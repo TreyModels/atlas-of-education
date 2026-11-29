@@ -392,7 +392,7 @@ function renderStoryStep() {
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(i === storyStep));
-    b.addEventListener('click', () => { storyStep = i; renderStoryStep(); updateURL(); });
+    b.addEventListener('click', () => { storyStep = i; renderStoryStep(); updateURL(); $('story-title').focus(); });
     return b;
   });
   $('story-dots').replaceChildren(...dots);
@@ -749,7 +749,9 @@ function buildInlineTinker(r) {
 
 function showAssumptions() {
   const dict = T();
-  const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const aliases = { '寄宿': 'boarding', '住宿': 'boarding', '住校': 'boarding' };
+  const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+    .map((word) => aliases[word] || word);
   const wantedGroup = $('group').value;
   const wantedModel = $('version').value;
   const onlyTinkerable = $('tinkerable-only').checked;
@@ -890,13 +892,13 @@ async function start() {
   });
   $('btn-skip-explorer').addEventListener('click', () => navigateMode('explorer', 'findings'));
   $('btn-back-story').addEventListener('click', () => navigateMode('storyboard'));
-  $('story-prev').addEventListener('click', () => { if (storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); } });
-  $('story-next').addEventListener('click', () => { if (storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); } });
+  $('story-prev').addEventListener('click', () => { if (storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
+  $('story-next').addEventListener('click', () => { if (storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
 
   window.addEventListener('keydown', (e) => {
     if (mode !== 'storyboard' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' && storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); }
-    if (e.key === 'ArrowLeft' && storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); }
+    if (e.key === 'ArrowRight' && storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); }
+    if (e.key === 'ArrowLeft' && storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); }
   });
 
   try {
@@ -964,7 +966,7 @@ async function start() {
     });
 
     $('copy-bib').addEventListener('click', async () => {
-      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, Trey},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 1.4, Atlas of Education},\n  doi = {10.5281/zenodo.24369167}\n}`;
+      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 1.5 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         $('cite-status').textContent = T().bibCopied;

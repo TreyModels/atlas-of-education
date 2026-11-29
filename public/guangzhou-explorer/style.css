@@ -246,6 +246,7 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8
 }
 
 #story-chart { border-radius: 10px; }
+.story-stage #story-title { scroll-margin-top: 5rem; }
 .story-text .story-lead { font-size: 1.11rem; }
 
 
@@ -312,3 +313,9 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8
 .methods-experiments dt { font-weight: 700; padding-top: .75rem; border-top: 1px solid #dce7e6; }
 .methods-experiments dd { margin: .3rem 0 .9rem; }
 .study-scale { margin: .25rem 0; color: #075954; font-weight: 700; }
+.intro-outputs { margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem .8rem; }
+.intro-outputs a { font-weight: 700; text-underline-offset: .18em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

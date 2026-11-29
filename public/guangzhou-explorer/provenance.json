@@ -1,5 +1,6 @@
 {
-  "release": "Guangzhou explorer revision 1.4, 28 November 2026",
+  "release": "Guangzhou Education Explorer and working paper companion, Revision 1.5 draft, 29 November 2026",
+  "saved_simulation_baseline": "Revision 1.4 model and saved cases, 28 November 2026",
   "atlas_collection_doi": "10.5281/zenodo.24369167",
   "original": "1,024 settings, 40,000 pupils each. Other original experiments are labeled by their own scope.",
   "choice": "40 settings and two legacy benchmarks, seeds 2201 to 2208, 40,000 pupils per seed.",

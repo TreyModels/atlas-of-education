@@ -39,8 +39,9 @@
     cx.font='600 11px system-ui';cx.fillStyle='#d5f5ed';cx.textAlign='right';
     cx.fillText(zh?'前10%模拟录取线':'Top 10% university proxy',x1-5,y(90)-5,x1-x0-10);
     cx.textAlign='left';cx.fillStyle='#ecf5f5';
-    cx.fillText(zh?'初始能力排名':'Starting ability rank',x0,h-23);
-    cx.textAlign='right';cx.fillText(zh?'最终录取排名':'Final placement rank',x1,h-23);
+    const compact = w < 440;
+    cx.fillText(zh?(compact?'初始能力':'初始能力排名'):(compact?'Starting ability':'Starting ability rank'),x0,h-23);
+    cx.textAlign='right';cx.fillText(zh?(compact?'最终名次':'最终录取排名'):(compact?'Final placement':'Final placement rank'),x1,h-23);
     cx.strokeStyle='#53717c';cx.lineWidth=1;
     for(const x of [x0,x1]){cx.beginPath();cx.moveTo(x,y0);cx.lineTo(x,y1);cx.stroke();}
     const drawPath = ([from, to], u, featured) => {

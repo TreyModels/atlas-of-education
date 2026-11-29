@@ -16,6 +16,23 @@
   ];
   const language = () => document.documentElement.lang.startsWith('zh') ? 1 : 0;
   const labels = () => names.map(pair => pair[language()]);
+  const contrastRatio = (a, b) => {
+    const luminance = hex => {
+      const rgb = hex.match(/[0-9a-f]{2}/gi).map(v => parseInt(v, 16) / 255)
+        .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+    };
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x,y) + .05) / (Math.min(x,y) + .05);
+  };
+  const heatColor = intensity => {
+    const h = 169 / 60, s = .43, l = (94 - 65 * intensity) / 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(h % 2 - 1));
+    const m = l - c / 2;
+    const [r,g,b] = h < 1 ? [c,x,0] : h < 2 ? [x,c,0] : h < 3 ? [0,c,x] : h < 4 ? [0,x,c] : h < 5 ? [x,0,c] : [c,0,x];
+    return '#' + [r,g,b].map(v => Math.round((v + m) * 255).toString(16).padStart(2,'0')).join('');
+  };
   const el = (tag, value) => {
     const element = document.createElement(tag);
     if (value !== undefined) element.textContent = value;
@@ -80,8 +97,9 @@
           btn.type = 'button';
           const intensity = cell.n ? (value-min)/(max-min || 1) : 0;
           if (cell.n) {
-            btn.style.backgroundColor = 'hsl(169 43% ' + (94-65*intensity) + '%)';
-            btn.style.color = intensity >= .60 ? '#fff' : '#102f35';
+            const background = heatColor(intensity);
+            btn.style.backgroundColor = background;
+            btn.style.color = contrastRatio(background, '#ffffff') >= contrastRatio(background, '#102f35') ? '#fff' : '#102f35';
           }
           const description = labels()[rowAxis] + ' ' + limit(rowAxis,y) + '–' + limit(rowAxis,y+1) + ' · ' +
             labels()[colAxis] + ' ' + limit(colAxis,x) + '–' + limit(colAxis,x+1) + ' · ' +
