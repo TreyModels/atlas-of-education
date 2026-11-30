@@ -22,8 +22,10 @@ if __name__ == '__main__':
     out = {}
     for tag in ('rev14', 'boarding', 'all_day'):
         a = np.array([r[tag] for r in R])
+        q = lambda x: np.quantile(x, [.5, .05, .95]).tolist()
         out[tag] = dict(S_median=float(np.median(a[:, 0])), S_below_1=float((a[:, 0] < 1).mean()),
-                        poor40=float(np.median(a[:, 1])), rich40=float(np.median(a[:, 2])))
+                        poor40=float(np.median(a[:, 1])), rich40=float(np.median(a[:, 2])),
+                        S_q=q(a[:, 0]), poor40_q=q(a[:, 1]), rich40_q=q(a[:, 2]))
     gap = lambda t: np.array([r[t][2] - r[t][1] for r in R])
     out['gap_change_all_day_minus_boarding_pp'] = dict(zip(['p05', 'median', 'p95'],
         (100 * np.quantile(gap('all_day') - gap('boarding'), [.05, .5, .95])).round(2).tolist()))

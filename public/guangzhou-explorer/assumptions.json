@@ -50,6 +50,36 @@
     "description": "Home-input contribution to initial skill per SD of log wealth."
   },
   {
+    "id": "HOME_HS",
+    "name": "Family input that continues in senior high",
+    "group": "Population and household resources",
+    "model": "Original Guangzhou model",
+    "value": "0 (principal model)",
+    "range": "0% to 100% in the Revision 1.6 supplementary sweep",
+    "basis": "Share of the faded home advantage restored by continuing family input; unmeasured. Zero reproduces the principal model exactly.",
+    "description": "For day pupils, the share of the early home advantage lost to fading that continuing family support restores during senior high. Teacher and early-tutoring components still fade."
+  },
+  {
+    "id": "BOARD_HOME",
+    "name": "Family input that reaches boarders",
+    "group": "Population and household resources",
+    "model": "Original Guangzhou model",
+    "value": "25%",
+    "range": "0% to 50% in the Revision 1.6 supplementary sweep",
+    "basis": "Assumed; boarders spend school weeks away from home. Their actual contact with home is unmeasured.",
+    "description": "Boarders receive this fraction of the continuing family input that day pupils receive."
+  },
+  {
+    "id": "BOARD_SHARE",
+    "name": "Share of senior-high pupils who board",
+    "group": "Population and household resources",
+    "model": "Original Guangzhou model",
+    "value": "84.6%",
+    "range": "Fixed; 0% in the every-pupil-at-home comparison",
+    "basis": "Beds divided by planned places at public academic campuses in the compiled 2026 inventory; capacity, not measured occupancy.",
+    "description": "Probability that a pupil boards in senior high, used only for continuing family input in the Revision 1.6 sweep."
+  },
+  {
     "id": "N_JUNIOR",
     "name": "Number of junior schools",
     "group": "School access and hukou",

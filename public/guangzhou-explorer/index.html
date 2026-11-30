@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guangzhou Education Explorer · James W. Menefee III · Atlas of Education</title>
-<meta name="description" content="Bilingual (EN/中文) interactive research companion to Educational Opportunity and Private Tutoring in Guangzhou (Revision 1.5 draft), with the Revision 1.4 simulation baseline.">
+<meta name="description" content="Bilingual (EN/中文) interactive research companion to Educational Opportunity and Private Tutoring in Guangzhou (Revision 1.6 draft), with the Revision 1.4 simulation baseline.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js" defer></script>
@@ -36,25 +36,26 @@
 <main id="content">
   <section class="intro">
     <div class="intro-copy">
-      <div class="kicker" data-i18n="kicker">INTERACTIVE EXPLORER · REVISION 1.5 DRAFT · 1.4 MODEL BASELINE</div>
+      <div class="kicker" data-i18n="kicker">INTERACTIVE EXPLORER · REVISION 1.6 DRAFT · 1.4 MODEL BASELINE</div>
       <h1 data-i18n="heroTitle">Can talented pupils from poorer families reach a selective university in Guangzhou?</h1>
       <p class="lead" data-i18n="heroLead">This is a simulation study of educational opportunity. We modeled 40,000 synthetic pupils in each of 1,024 sets of assumptions about families, schools and tutoring, then compared who secured a fixed number of university proxy places.</p>
       <p class="study-scale" data-i18n="studyScale">40.96 million simulated pupil-runs in the main study</p>
       <p class="lead" data-i18n="heroAnswer">Yes, many do in the simulation. Among local pupils who start in the top tenth of ability, about 66 in 100 from poorer families reach a simulated selective university place. Among their richer peers, about 82 in 100 do.</p>
       <p class="fine" data-i18n="heroEvidence">These are simulated results, not admission records or predictions for a particular pupil. Testing them against reality requires evidence on actual applications and admissions, teacher assignments, tutoring and pupil outcomes. Starting ability is a model construct, not a directly observed measure.</p>
       <p class="fine" data-i18n="twoGatesIntro">Two different gates shape this comparison. Zhongkao scores and available places first sort pupils into academic high school or vocational study. Within high schools, the model can then reassign pupils to classes. At Gaokao, pupils compete for university places; the top tenth of the modeled ranking is a selective-place proxy. Equal entrance scores compare pupils after unequal preparation. Equal starting ability compares pupils before those earlier opportunities have shaped their scores.</p>
-      <p class="intro-outputs"><a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="downloadPaper">Download the revised working paper draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
+      <p class="lead" data-i18n="newIn16">New in Revision 1.6: the principal model lets family resources add to learning only before the zhongkao, so we reran all 1,024 settings with family support continuing through senior high. Because about 85% of pupils board, the results barely move (65.0% and 82.1%). If every pupil lived at home, the poorer group’s rate would fall to 60.9%. In the model, boarding helps keep the route open.</p>
+      <p class="intro-outputs"><a href="paper.html" data-i18n="downloadPaper">Read the working paper (Revision 1.6 draft)</a> <a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="paper15">Revision 1.5 draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
       <p class="fine" data-i18n="packageScope">The revised analysis package contains the corrected independent-switch reassignment analysis. The dated archives below preserve the Revision 1.4 baseline and the separate household-choice follow-up.</p>
       <div class="byline">
         <span data-i18n="bylineAuthor">Dr. Trey Menefee</span>
         <span aria-hidden="true">·</span>
-        <span data-i18n="bylineMeta">Revision 1.4 simulation baseline · companion to Revision 1.5 draft · 29 November 2026</span>
+        <span data-i18n="bylineMeta">Revision 1.4 simulation baseline · companion to Revision 1.6 draft · 30 November 2026</span>
         <span aria-hidden="true">·</span>
         <span class="badge-precomputed" data-i18n="badgePrecomputed">Results from saved simulations</span>
       </div>
       <div class="mode-bar" role="group" aria-label="Reading mode">
         <a href="#storyboard-shell" class="mode-btn" data-mode="storyboard" aria-current="location" data-i18n="modeStory">Guided Storyboard (6 steps)</a>
-        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 134 Assumptions</button>
+        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 137 Assumptions</button>
         <a href="methods.html" class="mode-btn" id="methods-link" data-i18n="methodsLink">How we ran the study</a>
       </div>
     </div>
@@ -133,10 +134,10 @@
 
   <nav class="tabs" aria-label="Explorer sections">
     <button type="button" data-tab="findings" aria-controls="findings" aria-pressed="true">
-      Explore results <span class="tab-count" id="topic-count-badge">14</span>
+      Explore results <span class="tab-count" id="topic-count-badge">15</span>
     </button>
     <button type="button" data-tab="assumptions" aria-controls="assumptions" aria-pressed="false">
-      Assumptions &amp; tinker <span class="tab-count" id="assumption-count-badge">134</span>
+      Assumptions &amp; tinker <span class="tab-count" id="assumption-count-badge">137</span>
     </button>
     <button type="button" data-tab="sources" aria-controls="sources" aria-pressed="false">
       Sources, DOI &amp; provenance
@@ -222,7 +223,7 @@
     <div class="assumption-head">
       <div>
         <h2 id="assumption-title">Assumptions, parameters &amp; in-page tinkering</h2>
-        <p>Inspect the default, tested range, and empirical basis for all 134 documented parameters across both models. Parameters marked <strong>Tinkerable</strong> include an inline saved-run slider so you can test how changing that assumption shifts the outcome—or flag any row with a structured critique.</p>
+        <p>Inspect the default, tested range, and empirical basis for all 137 documented parameters across both models. Parameters marked <strong>Tinkerable</strong> include an inline saved-run slider so you can test how changing that assumption shifts the outcome—or flag any row with a structured critique.</p>
       </div>
     </div>
 
@@ -261,7 +262,7 @@
       <div class="cite-card">
         <h3>Cite this working paper &amp; collection</h3>
         <p class="fine">Collection DOI: <a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener"><strong>https://doi.org/10.5281/zenodo.24369167</strong></a></p>
-        <pre id="apa-cite" class="cite-block">Menefee, J. W., III. (2026). Educational opportunity and private tutoring in Guangzhou (Working paper, Revision 1.5 draft). Atlas of Education. https://doi.org/10.5281/zenodo.24369167 (Atlas collection DOI)</pre>
+        <pre id="apa-cite" class="cite-block">Menefee, J. W., III. (2026). Educational opportunity and private tutoring in Guangzhou (Working paper, Revision 1.6 draft). Atlas of Education. https://doi.org/10.5281/zenodo.24369167 (Atlas collection DOI)</pre>
         <div class="cite-actions">
           <button type="button" class="secondary" id="copy-apa">Copy APA citation</button>
           <button type="button" class="ghost" id="copy-bib">Copy BibTeX</button>
@@ -272,14 +273,15 @@
       <div class="cite-card">
         <h3>Download verified data snapshots</h3>
         <ul class="download-list">
-          <li><a href="data.json" download><code>data.json</code> — All 14 topics &amp; saved cases</a></li>
-          <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 134-parameter register</span></a></li>
+          <li><a href="data.json" download><code>data.json</code> — All 15 topics &amp; saved cases</a></li>
+          <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 137-parameter register</span></a></li>
           <li><a href="story_paths.json" download><code>story_paths.json</code> — <span data-i18n="dlStory">Real saved example-cohort results</span></a></li>
           <li><a href="provenance.json" download><code>provenance.json</code> — Experiment scope &amp; SHA-256 hashes</a></li>
           <li><a href="./research/original-model-code-results-2026-11-28.zip" download data-i18n="originalPackageSource">Revision 1.4 baseline model code and outputs (28 Nov 2026)</a></li>
           <li><a href="./research/household-choice-model-and-results-2026-11-28.zip" download data-i18n="choicePackageSource">Separate household-choice follow-up code and results (28 Nov 2026)</a></li>
           <li><a href="./research/reassignment-analysis-revision-1.5.zip" download data-i18n="reassignmentPackageSource">Corrected independent-switch reassignment analysis code and results (Revision 1.5)</a></li>
           <li class="fine" data-i18n="packageScopeSource">The first two archives are preserved baselines and do not by themselves reproduce the corrected reassignment results in the Revision 1.5 draft.</li>
+          <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-revision-1.6-home-input" target="_blank" rel="noopener" data-i18n="homeInputSource">Revision 1.6 family-input and boarding sweep: code and results (GitHub)</a></li>
           <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-working-paper" target="_blank" rel="noopener">GitHub working-paper archive (earlier revision)</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener">Zenodo Atlas of Education collection</a></li>
         </ul>

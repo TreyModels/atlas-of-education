@@ -17,10 +17,11 @@ const TOPIC_GROUP_DEFS = [
   { id: 'core', topics: ['access', 'fairness', 'fade', 'hukou'] },
   { id: 'mech', topics: ['inputs', 'restriction', 'ranks', 'ranks-legacy'] },
   { id: 'choice', topics: ['grade', 'calendar', 'wealth', 'fulltime'] },
-  { id: 'sens', topics: ['schools', 'skills'] }
+  { id: 'sens', topics: ['boarding-home', 'schools', 'skills'] }
 ];
 
 const topicsFor = {
+  HOME_HS: 'boarding-home', BOARD_HOME: 'boarding-home',
   SCHOOLS: 'schools', N_WEIGHT: 'skills', NONHUKOU: 'hukou', QUOTA: 'hukou',
   DECAY: 'fade', HOME: 'inputs', TEACH_ZONE: 'inputs', PRE_EFF: 'restriction',
   POST_EFF: 'restriction', REBAND: 'inputs', BAN_GRAD: 'restriction', BAN_RED: 'restriction',
@@ -966,7 +967,7 @@ async function start() {
     });
 
     $('copy-bib').addEventListener('click', async () => {
-      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 1.5 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
+      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 1.6 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         $('cite-status').textContent = T().bibCopied;
