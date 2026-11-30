@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Illustrative Guangzhou education model.
+
+TOP_TEACH and PEER are cumulative two-stage top-band premiums, applied at half
+their value per stage. BAN_GRAD controls a hypothesized wealth gradient in
+effective tutoring restrictions. Alternative-route bonuses are mutually exclusive.
+Each stage draws from its own SeedSequence child, so paired runs on one seed
+share the same draws even when a switch skips or resizes a step.
+See ASSUMPTIONS.md for evidence, units, and limitations.
+"""
+import numpy as np
+
+P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
+         N_JUNIOR=300, JR_CLASSES=6, TEACH_SD=0.20, TEACH_ZONE=0.10,
+         ACAD=0.65, ELITE=0.10, ZHIBIAO=0.5, N_HS=60, HS_CLASS=50,
+         SCHOOL_VA=0.10, TOP_BAND=1 / 8, TOP_TEACH=0.15, PEER=0.29, HS_TEACH_SD=0.20,
+         GROW=0.5, DECAY=0.5, REBAND=True, NOISE=0.35,
+         # stylized hukou and cost inputs; see ASSUMPTIONS.md
+         NONHUKOU=0.20,     # share of cohort without local hukou (assumption; author saw 10-20% non-locals in an elite school)
+         NH_WEALTH=-0.3,    # mean log-wealth shift of non-hukou families (assumption)
+         MINBAN_PEN=0.15,   # junior teacher-quality penalty in minban / purchased places (assumed penalty)
+         QUOTA=0.15,        # max share of PUBLIC academic seats for non-hukou [D 8-15% core, 8-18% outer; 8-20% from 2027]
+         PRIVATE_COST=75_000, AFFORD=0.40, MED_INCOME=200_000,
+         N_PRIV=12, ZB_FLOOR=0.30,
+         # tutoring and alternative-route assumptions
+         PRE_SHARE=0.4,    # share of families buying pre-gate tutoring with no ban (wealth-weighted)
+         BAN_RED=0.4,      # central effective reduction in pre-gate tutoring
+         BAN_GRAD=0.5,     # assumed wealth gradient in the effective reduction
+         PRE_EFF=0.075,    # skill gain (SD) for a pre-gate tutoring taker
+         REBAND_PERF=0.3,  # weight on current rank in the senior-2 composite ranking
+         BOARD=True,       # boarding: term tutoring only at weekends; False = day schools, evenings open
+         TERM_SHARE=0.10,  # share of academic pupils tutoring in term when boarding (both tails); x3 when not boarding
+         HOL_SHARE=0.40,   # share of academic pupils tutoring in holidays (both tails, wealth-weighted)
+         POST_EFF=0.05,    # gaokao gain (SD) for a term or holiday tutoring taker (each)
+         FT_SHARE=0.03,    # share of cohort in full-time institution study (keeps school place) [practitioner check; assumption]
+         FT_COST=140_000,  # yuan/yr, small class [assumption: 60-80k/semester]; one-to-one ~1.2m/yr
+         FT_EFF=0.0,
+         INSURE=1.0,       # take-up rises with (family wealth rank - child's skill rank): fear of falling below the family
+         RHO_DEMAND=0.5,   # take-up rises with classmates' take-up (peer escalation of demand)
+         ART_SHARE=0.04,   # share of cohort on the art-exam route (wealth-weighted, weaker academically)
+         ART_BONUS=0.8,    # SD by which the art route lowers the academic score needed for the same university
+         HK_SHARE=0.01,    # share of cohort sitting as Hong Kong/Macau/Taiwan residents (wealth top 30%)
+         HK_BONUS=1.0,
+         # stylised Hong Kong regime levers (0 in Guangzhou scenarios)
+         ELITE_BUY=0.0,    # share of elite seats obtained by paying (fee-paying direct-subsidy schools), by wealth among academic pupils
+         ZONE_ADMIT=0.0,    # weight of neighbourhood (school net) in elite admission ranking, SD per SD
+         # minimal non-cognitive extension (inert while N_WEIGHT = 0; swept in cn_extension.py)
+         CN_CORR=0.25,      # correlation of cognitive (C = tal) and non-cognitive (N) skill
+         N_WEALTH=0.15,     # correlation of N with log wealth
+         N_WEIGHT=0.0,      # senior-high learning gain per SD of N
+         # real school structure (see calibrated.py); None keeps the stylised 60 + 12 schools
+         SCHOOLS=None,      # dict of arrays: plan, beds, cutoff, private
+         COHORT=151_000,    # zhongkao candidates, 2026
+         ACAD_PLAN=101_720, # reported academic-track places, used to rescale school plans
+         # policy controls (dr_experiment.py); defaults leave results unchanged
+         BLOCK_ABOVE=None,  # local wealth quantile at or above which families buy no tutoring (rank_bands.py)
+         EFF_SLOPE=0.0,     # tutoring-effect multiplier 1 + EFF_SLOPE*(2*wealth rank - 1); >0 favours richer pupils
+         BAN_TARGET=None,   # target cut in expected pre-gate take-up; solves the multiplier for each gradient
+         POST_RED_TERM=0.0, # proportional cut in term-time take-up probability
+         POST_RED_HOL=0.0,  # proportional cut in holiday take-up probability
+         BED_SCALE=1.0,     # multiplies each school's boarding rate (eras.py)
+         PRIV_FILL=0.8,     # share of private places filled (2025 completion reported 60.4%)
+         # Revision 1.6: family input during senior high (0 reproduces Revision 1.4 exactly)
+         HOME_HS=0.0,       # share of the faded home advantage that continuing family input restores (day pupils)
+         BOARD_HOME=0.25,   # boarders' continuing home input as a fraction of day pupils'
+         BOARD_SHARE=0.846) # share of academic pupils boarding; 2026 public inventory beds / plan
+
+
+def run(**kw):
+    p = {**P, **kw}; n = p['n']
+    # The first seven children are the model stages; the eighth serves the C/N extension.
+    (rng_pop, rng_jr, rng_zk, rng_hs1, rng_hs2, rng_post, rng_gk,
+     rng_cn) = [np.random.default_rng(s) for s in np.random.SeedSequence(p['seed']).spawn(8)]
+    J = p['N_JUNIOR']
+    zone_j = rng_pop.normal(size=J)                               # neighbourhood wealth of each junior school zone
+    jr = rng_pop.integers(0, J, n)
+    hukou = rng_pop.random(n) >= p['NONHUKOU']
+    logw = p['SEG'] * zone_j[jr] + np.sqrt(1 - p['SEG'] ** 2) * rng_pop.normal(size=n) + p['NH_WEALTH'] * (~hukou)
+    income = p['MED_INCOME'] * np.exp(0.7 * logw)
+    a = p['TAL_WEALTH']; e_tal = rng_pop.normal(size=n)
+    tal = a * logw + np.sqrt(1 - a ** 2) * e_tal
+    # N shares the C residual so that corr(C, N) and corr(N, log wealth) match their targets (unit-variance wealth).
+    b = p['N_WEALTH']; load = (p['CN_CORR'] - a * b) / np.sqrt(1 - a ** 2)
+    free = 1 - b ** 2 - load ** 2
+    assert free > 0, 'CN_CORR, N_WEALTH and TAL_WEALTH are jointly infeasible'
+    ncog = b * logw + load * e_tal + np.sqrt(free) * rng_cn.normal(size=n)
+    # junior teachers: each junior school has JR_CLASSES teachers; quality = zone gradient + noise
+    tq_j = p['TEACH_ZONE'] * zone_j[:, None] + p['TEACH_SD'] * rng_jr.normal(size=(J, p['JR_CLASSES']))
+    jcls = rng_jr.integers(0, p['JR_CLASSES'], n)                    # random assignment within junior school (balanced classes rule)
+    jteach = np.where(hukou, tq_j[jr, jcls], -p['MINBAN_PEN'] + p['TEACH_SD'] * rng_jr.normal(size=n))
+    wr = (np.argsort(np.argsort(logw)) + .5) / n                  # wealth rank
+    ban_eff = np.clip(p['BAN_RED'] * (1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr)), 0.0, 1.0)
+    pre_base = np.clip(p['PRE_SHARE'] * 2 * wr, 0, 1)
+    if p['BAN_TARGET'] is not None:
+        shape = np.clip(1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr), 0, None)
+        cut = lambda k: (pre_base * np.clip(k * shape, 0, 1)).mean() / pre_base.mean()
+        lo, hi = 0.0, 1.0
+        while cut(hi) < p['BAN_TARGET']:
+            hi *= 2; assert hi < 1e9, 'BAN_TARGET unreachable'
+        for _ in range(60):
+            mid = (lo + hi) / 2; lo, hi = (mid, hi) if cut(mid) < p['BAN_TARGET'] else (lo, mid)
+        ban_eff = np.clip(hi * shape, 0, 1)
+    pre_p = pre_base * (1.0 - ban_eff)
+    pre = rng_jr.random(n) < pre_p
+    blocked = (np.zeros(n, bool) if p['BLOCK_ABOVE'] is None
+               else logw >= np.quantile(logw[hukou], p['BLOCK_ABOVE']))
+    pre = pre & ~blocked
+    eff_mult = 1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)
+    head = jteach + p['HOME'] * logw + p['PRE_EFF'] * pre * eff_mult
+    skill15 = tal + head
+    zk = skill15 + p['NOISE'] * rng_zk.normal(size=n)
+
+    # --- gate: academic seats; elite seats half by open ranking, half by each junior school's quota (zhibiao)
+    seats = int(p['ACAD'] * n); order = np.argsort(-zk); nh = ~hukou[order]
+    allowed = ~nh | (np.cumsum(nh) <= int(p['QUOTA'] * seats))
+    public = np.zeros(n, bool); public[order[allowed][:seats]] = True
+    line = zk[public].min()
+    shut = (~hukou) & (~public) & (zk >= line)
+    private = shut & (p['PRIVATE_COST'] < p['AFFORD'] * income)
+    S = p['SCHOOLS']
+    if S is not None:
+        # Real plans: public places by score; any family that can pay may take an unfilled private place.
+        scale = p['ACAD_PLAN'] / S['plan'].sum() * n / p['COHORT']
+        seats = int(round(S['plan'][~S['private']].sum() * scale))
+        allowed = ~nh | (np.cumsum(nh) <= int(p['QUOTA'] * seats))
+        public = np.zeros(n, bool); public[order[allowed][:seats]] = True
+        payers = order[(~public & (p['PRIVATE_COST'] < p['AFFORD'] * income))[order]]
+        private = np.zeros(n, bool)
+        private[payers[:int(round(S['plan'][S['private']].sum() * scale * p['PRIV_FILL']))]] = True
+        line = zk[public].min(); shut = (~hukou) & (~public) & (zk >= line)
+    exitp = shut & ~private
+    acad = public
+    # Simplified 2026 rules: zhibiao only for Guangzhou-hukou pupils; seats per junior school in proportion to
+    # its ELIGIBLE pupils; a minimum score (top ZB_FLOOR of the cohort); unused seats revert to open admission.
+    # Open elite admission caps non-hukou at QUOTA of elite seats (school-specific cap applied to the elite tier).
+    n_el = int(p['ELITE'] * n); elite = np.zeros(n, bool)
+    q_seats = int(p['ZHIBIAO'] * n_el)
+    floor = np.quantile(zk, 1 - p['ZB_FLOOR'])
+    elig = acad & hukou
+    if q_seats and elig.any():
+        cnt = np.bincount(jr[elig], minlength=J); tot = cnt.sum()
+        for j in np.flatnonzero(cnt):
+            k = int(round(q_seats * cnt[j] / tot))
+            idx = np.flatnonzero(elig & (jr == j) & (zk >= floor))
+            if k and idx.size: elite[idx[np.argsort(-zk[idx])[:k]]] = True
+    zhib = elite.copy()
+    if p['ELITE_BUY'] > 0:
+        cand_b = np.flatnonzero(acad & ~elite); kb = int(p['ELITE_BUY'] * n_el)
+        elite[cand_b[np.argsort(-logw[cand_b])[:kb]]] = True
+    rest = np.flatnonzero(acad & ~elite); rest = rest[np.argsort(-(zk[rest] + p['ZONE_ADMIT'] * zone_j[jr][rest]))]
+    nh_cap = int(p['QUOTA'] * n_el) - int((elite & ~hukou).sum())
+    nhr = ~hukou[rest]; ok = ~nhr | (np.cumsum(nhr) <= nh_cap)
+    elite[rest[ok][:max(n_el - elite.sum(), 0)]] = True
+    # high schools: elite pupils spread over elite schools (first 10% of N_HS), regular over the rest, by score order
+    H = p['N_HS']; n_elite_hs = max(1, int(round(H * p['ELITE'] / p['ACAD'])))
+    hs = np.full(n, -1)
+    def assign(mask, lo, hi):
+        idx = np.flatnonzero(mask); idx = idx[np.argsort(-zk[idx])]
+        for c, part in enumerate(np.array_split(idx, hi - lo)): hs[part] = lo + c
+    n_priv = p['N_PRIV']
+    if S is None:
+        assign(elite, 0, n_elite_hs); assign(acad & ~elite, n_elite_hs, H)
+        if private.any(): assign(private, H, H + n_priv)
+    else:
+        # Schools in observed cutoff order, with capacities proportional to real plans; elite pupils fill the top.
+        by_cut = np.argsort(-S['cutoff'], kind='stable')
+        pub_s, priv_s = by_cut[~S['private'][by_cut]], by_cut[S['private'][by_cut]]
+        H, n_priv = len(pub_s), len(priv_s)
+        def fill(idx, schools, first):
+            edges = np.rint(np.cumsum(S['plan'][schools]) / S['plan'][schools].sum() * len(idx)).astype(int)
+            for c, part in enumerate(np.split(idx, edges[:-1])): hs[part] = first + c
+        idx = np.flatnonzero(public); fill(idx[np.lexsort((-zk[idx], ~elite[idx]))], pub_s, 0)
+        idx = np.flatnonzero(private); fill(idx[np.argsort(-zk[idx])], priv_s, H)
+        n_elite_hs = int(hs[elite].max()) + 1
+        bed_rate = p['BED_SCALE'] * np.minimum(1, S['beds'] / S['plan'])[np.concatenate([pub_s, priv_s])]
+    acad = public | private
+    school_va = np.where((hs >= 0) & (hs < H), np.where(hs < n_elite_hs, 2, 1) * p['SCHOOL_VA'], 0.0)
+
+    def band_and_class(score):
+        band = np.zeros(n, bool); cls = np.full(n, -1)
+        for s in range(H + n_priv):
+            idx = np.flatnonzero(hs == s)
+            if not idx.size: continue
+            idx = idx[np.argsort(-score[idx])]
+            ntop = max(1, int(round(p['TOP_BAND'] * idx.size)))
+            band[idx[:ntop]] = True
+            for c, part in enumerate(np.array_split(idx, max(1, idx.size // p['HS_CLASS']))): cls[part] = s * 1000 + c
+        return band, cls
+    band1, cls1 = band_and_class(zk)
+    def teacher_effects(rng, cls):
+        # Fixed (school, class) table: a class keeps its draw even if class counts elsewhere change.
+        table = p['HS_TEACH_SD'] * rng.normal(size=(H + n_priv, 1000))
+        assert (cls % 1000).max() < 1000
+        return np.where(cls >= 0, table[np.maximum(cls, 0) // 1000, np.maximum(cls, 0) % 1000], 0.0)
+    # Half the cumulative top-band premium is applied at each stage.
+    e16 = rng_hs1.normal(size=n)
+    hteach1 = teacher_effects(rng_hs1, cls1) + band1 * (0.5 * p['TOP_TEACH'])
+    peer1 = band1 * (0.5 * p['PEER'])
+    # Revision 1.6: boarding status from its own stream so Revision 1.4 draws are unchanged.
+    rng_board = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(9)[8])
+    boarder_hs = rng_board.random(n) < p['BOARD_SHARE']
+    # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
+    # Teacher and early-tutoring components of the head start still fade at DECAY.
+    home_hs = p['HOME_HS'] * p['DECAY'] * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
+    skill16 = home_hs + tal + (1 - p['DECAY']) * head + p['GROW'] * tal + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    obs16 = skill16 + p['NOISE'] * e16
+    if p['REBAND']:
+        # Composite ranking preserves each school’s top-band size
+        r16 = (np.argsort(np.argsort(obs16)) + .5) / n; r15 = (np.argsort(np.argsort(zk)) + .5) / n
+        band2, cls2 = band_and_class(p['REBAND_PERF'] * r16 + (1 - p['REBAND_PERF']) * r15)
+        hteach2 = teacher_effects(rng_hs2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
+    else:
+        band2, cls2, hteach2 = band1, cls1, hteach1
+    peer2 = band2 * (0.5 * p['PEER'])
+    # post-gate tutoring: both tails of the academic skill distribution, wealth-weighted
+    a_idx = acad
+    sr = np.full(n, .5); sr[a_idx] = (np.argsort(np.argsort(skill16[a_idx])) + .5) / a_idx.sum()
+    tail = np.where((sr < .2) | (sr > .8), 2.0, 0.5)
+    tw = tail * (0.5 + wr)                                          # mean about 1
+    if S is None:
+        term_share = p['TERM_SHARE'] * (1 if p['BOARD'] else 3)
+    else:
+        # Boarding follows each school's beds (capacity, not measured occupancy); day pupils have 3x term demand.
+        boarder = (hs >= 0) & (rng_post.random(n) < bed_rate[np.maximum(hs, 0)])
+        term_share = p['TERM_SHARE'] * np.where(boarder, 1, 3)
+    gap = np.clip(wr - sr, 0, None)                                 # fear of falling: richer family, weaker child
+    base_t = np.clip(term_share * tw / tw[a_idx].mean() + p['INSURE'] * term_share * gap, 0, 1)
+    base_h = np.clip(p['HOL_SHARE'] * tw / tw[a_idx].mean() + p['INSURE'] * p['HOL_SHARE'] * gap, 0, 1)
+    # peer escalation: one round of classmates' take-up
+    c2 = np.where(cls2 >= 0, cls2, -1); ok = a_idx & (c2 >= 0)
+    uc, inv = np.unique(c2[ok], return_inverse=True)
+    def peer_mean(x):
+        m = np.zeros(n); sums = np.bincount(inv, weights=x[ok]); cnt = np.bincount(inv); m[ok] = (sums / cnt)[inv]; return m
+    pm_t, pm_h = peer_mean(base_t), peer_mean(base_h)
+    # Per-pupil draws: selection is by random key, so a changed candidate set cannot shift other pupils' draws.
+    u_term, u_hol, key_ft, key_hk = rng_post.random((4, n))
+    key_art = rng_post.exponential(size=n)
+    def smallest(candidates, key, k):
+        out = np.zeros(n, bool); out[candidates[np.argsort(key[candidates])[:k]]] = True
+        return out
+    p_term = np.where(a_idx, np.clip(base_t * (1 + p['RHO_DEMAND'] * pm_t / np.maximum(term_share, 1e-9)), 0, 1), 0.0) * (1.0 - p['POST_RED_TERM'])
+    term = a_idx & (u_term < p_term)
+    p_hol = np.where(a_idx, np.clip(base_h * (1 + p['RHO_DEMAND'] * pm_h / max(p['HOL_SHARE'], 1e-9)), 0, 1), 0.0) * (1.0 - p['POST_RED_HOL'])
+    hol = a_idx & (u_hol < p_hol)
+    # full-time institution route: affordable (cost < 50% income), weaker half, chosen to reach FT_SHARE of cohort
+    cand = a_idx & (p['FT_COST'] < 0.5 * income) & (sr < .5)
+    ft = np.zeros(n, bool)
+    if p['FT_SHARE'] > 0 and cand.any():
+        ft = smallest(np.flatnonzero(cand), key_ft, int(p['FT_SHARE'] * n))
+    # Blocking removes only the blocked families' own purchases; other pupils keep their draws.
+    term, hol, ft = term & ~blocked, hol & ~blocked, ft & ~blocked
+    in_school = np.where(ft, 0.0, hteach2 + peer2)
+    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult + ft * p['FT_EFF']
+    gk = skill18 + p['NOISE'] * rng_gk.normal(size=n)
+    # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
+    # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.
+    hkr = np.zeros(n, bool)
+    rich = np.flatnonzero(a_idx & (wr > .7))
+    if p['HK_SHARE'] > 0 and rich.size:
+        hkr = smallest(rich, key_hk, int(p['HK_SHARE'] * n))
+    w_art = np.where(a_idx & ~hkr, (wr ** 2) * (1.5 - sr), 0)
+    art = np.zeros(n, bool)
+    if p['ART_SHARE'] > 0 and w_art.sum() > 0:
+        # Smallest Exp(1)/weight keys sample without replacement in proportion to weight (Efraimidis-Spirakis).
+        art = smallest(np.flatnonzero(w_art > 0), key_art / np.maximum(w_art, 1e-300), int(p['ART_SHARE'] * n))
+    gk_eff = gk + p['ART_BONUS'] * art + p['HK_BONUS'] * hkr
+    gk_acad = np.where(acad, gk_eff, -np.inf)
+    uni = gk_acad >= np.sort(gk_acad)[::-1][int(.10 * n) - 1]
+    sub = (np.where(hukou, 19_600, 5_000) * 6 + np.where(hukou, 32_100, 6_000) * 3
+           + np.where(public, 41_500, np.where(private | exitp, 0, 38_400)) * 3.0)
+    return dict(boarder_hs=boarder_hs, home_hs=home_hs, blocked=blocked, pre_p=pre_p, pre_base=pre_base, p_term=p_term, p_hol=p_hol, ncog=ncog, art=art, hkr=hkr, gk_eff=gk_eff, wr=wr, sr=sr, pre=pre, term=term, hol=hol, ft=ft, ft_cand=cand, hukou=hukou, public=public, private=private, exitp=exitp, income=income, subsidy=sub, zhib=zhib, p=p, tal=tal, logw=logw, zone=zone_j[jr], jr=jr, jteach=jteach, head=head, skill15=skill15, zk=zk,
+                acad=acad, elite=elite, hs=hs, school_va=school_va, band1=band1, cls1=cls1, band2=band2, cls2=cls2,
+                hteach2=hteach2, peer2=peer2, skill18=skill18, gk=gk, uni=uni, n_elite_hs=n_elite_hs)
