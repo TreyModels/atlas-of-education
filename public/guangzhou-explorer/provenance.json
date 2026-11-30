@@ -1,5 +1,5 @@
 {
-  "release": "Guangzhou Education Explorer and working paper, Revision 1.6 draft, 30 November 2026",
+  "release": "Guangzhou Education Explorer and working paper, Revision 2.0 draft, 30 November 2026",
   "saved_simulation_baseline": "Revision 1.4 model and saved cases, 28 November 2026",
   "atlas_collection_doi": "10.5281/zenodo.24369167",
   "original": "1,024 settings, 40,000 pupils each. Other original experiments are labeled by their own scope.",
@@ -23,10 +23,12 @@
     "draws.csv": "203553cb46778627fa5432f141b1fa9dcb777978d4e1a42389a47f03cb0c1d07",
     "draws_home.csv": "d6f37b046f8ab347c8ea34157535f449d4df52b6615f0274212fb30cf3a5e057",
     "summary_home.json": "b2b549741068186c7e90f70eed31a23d9e115322712b17703384cf3a7d776d08",
-    "boarding_contrast.json": "2ece79b1108efb81cc80e48e19cce176c3f9d8f2ff941942182ce9b6b28bee53"
+    "boarding_contrast.json": "2ece79b1108efb81cc80e48e19cce176c3f9d8f2ff941942182ce9b6b28bee53",
+    "summary_fit.json": "0cd6c3b6332edc4eba534e225de007690496b69955ac822df785e4c8f4d03a34",
+    "draws_fit.csv": "ec5de2f1f29b715883085f772978609e5e583f562508a6633695287aea4b1f24"
   },
   "served_hashes": {
-    "data.json": "f73e8f5d46e11961f67c71a41161374622a30d512818fc7a04f32f382418c9c5",
+    "data.json": "f812807a0c621b180fc3cf81a646e5b286c94d40e980f80c987392bd8d2fc205",
     "assumptions.json": "63e77c1f3bc4d0535a7a7ee537e71205ac11dbf5f3932a24a781c3e9f1fcacfe",
     "story_paths.json": "be098697004dd84ffbb0149d721d6dfa46a2a8d547996fee2d361abbe16fcd03",
     "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1"

@@ -1,7 +1,8 @@
-"""Write the Revision 1.6 results into the Guangzhou explorer's data.json and provenance.json.
+"""Write the Revision 1.6 and 2.0-draft results into the Guangzhou explorer's data.json and provenance.json.
 
-Reads draws_home.csv and boarding_contrast.json (this folder); writes the 'boarding-home'
-topic and refreshes the served and source hashes. Run after sweep_home.py and boarding_contrast.py.
+Reads draws_home.csv and boarding_contrast.json (this folder) for the 'boarding-home' topic, and
+draws_fit.csv for the 'fitted' topic (fit to observed targets; see fit_reality.py); refreshes the
+served and source hashes. Run after sweep_home.py, boarding_contrast.py, fit_reality.py.
 """
 import csv, hashlib, json
 from pathlib import Path
@@ -50,18 +51,53 @@ topic = dict(
 data_path = SITE / 'data.json'
 data = json.loads(data_path.read_text())
 data['boarding-home'] = topic
+
+# ---- 'fitted' topic: draws_fit.csv (4,096 settings, 193 accepted against three observed targets)
+frows = list(csv.DictReader((ROOT / 'draws_fit.csv').open()))
+fc = lambda k: np.array([float(r[k]) for r in frows])
+acc = fc('accepted') == 1
+gap_eff = 100 * ((fc('fit_rich40') - fc('fit_poor40')) - (fc('notut_rich40') - fc('notut_poor40')))
+subsets = [
+    ('All 4,096 settings', np.ones(len(frows), bool), 'Every setting drawn, accepted or not.'),
+    ('Fitted: the 193 settings that match the targets', acc,
+     'Settings matching pre-gate tutoring 15–30% of the cohort, post-gate 20–40% of academic pupils, and family wealth '
+     'explaining 8–17% of zhongkao variance.'),
+    ('Fitted, early advantages fade by half or more (DECAY 0.5 or more)', acc & (fc('DECAY') >= .5),
+     'Fitted settings in which at least half of the early advantage fades by senior high.'),
+    ('Fitted, strong tutoring effects', acc & (fc('PRE_EFF') >= .1) & (fc('POST_EFF') >= .066),
+     'Fitted settings with pre-gate effects of 0.1 SD or more and post-gate effects of 0.066 SD or more per episode.'),
+]
+fcases = []
+for label, m, note in subsets:
+    fcases.append(dict(
+        label=label, values=[pct(fc('fit_poor40')[m]), pct(fc('fit_rich40')[m])],
+        caption=f'{int(m.sum()):,} settings. {note} Median score-standardized rich-to-poor ratio {np.median(fc("fit_S")[m]):.2f}; '
+                f'tutoring changes the rich–poor gap by {np.median(gap_eff[m]):+.1f} percentage points (median).'))
+data['fitted'] = dict(
+    label='Fitted to observed tutoring take-up and score gradients',
+    description='Settings drawn afresh and kept only if they reproduce observed tutoring take-up and the observed wealth '
+                'gradient in zhongkao scores. Among the fitted settings the poorer-richer gap in reaching a university '
+                'proxy place stays large, and tutoring accounts for only a small part of it.',
+    metric='Share securing a university proxy place (%)',
+    series=['Poorer local households', 'Richer local households'],
+    cases=fcases, domain=[0, 100],
+    interval='Median and 5th–95th percentiles across the settings in each case',
+    default=1, parameter='PRE_EFF', line=None)
+data_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 data_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 prov_path = SITE / 'provenance.json'
 prov = json.loads(prov_path.read_text())
-prov['release'] = 'Guangzhou Education Explorer and working paper, Revision 1.6 draft, 30 November 2026'
+prov['release'] = 'Guangzhou Education Explorer and working paper, Revision 2.0 draft, 30 November 2026'
 prov['family_input'] = ('Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing '
                         'senior-high family input and boarding (research/guangzhou-revision-1.6-home-input).')
-for name in ('draws_home.csv', 'summary_home.json', 'boarding_contrast.json'):
+for name in ('draws_home.csv', 'summary_home.json', 'boarding_contrast.json', 'summary_fit.json', 'draws_fit.csv'):
     prov['source_hashes'][name] = sha(ROOT / name)
 for name in list(prov['served_hashes']):
     prov['served_hashes'][name] = sha(SITE / name)
 prov_path.write_text(json.dumps(prov, ensure_ascii=False, indent=2) + '\n')
 for c in cases:
     print(c['label'], [round(v[0], 1) for v in c['values']], c['caption'][-70:])
+for c in fcases:
+    print(c['label'], [round(v[0], 1) for v in c['values']], c['caption'])

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guangzhou Education Explorer · James W. Menefee III · Atlas of Education</title>
-<meta name="description" content="Bilingual (EN/中文) interactive research companion to Educational Opportunity and Private Tutoring in Guangzhou (Revision 1.6 draft), with the Revision 1.4 simulation baseline.">
+<meta name="description" content="Bilingual (EN/中文) interactive research companion to Educational Opportunity and Private Tutoring in Guangzhou (Revision 2.0 draft), with the Revision 1.4 simulation baseline.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js" defer></script>
@@ -36,20 +36,20 @@
 <main id="content">
   <section class="intro">
     <div class="intro-copy">
-      <div class="kicker" data-i18n="kicker">INTERACTIVE EXPLORER · REVISION 1.6 DRAFT · 1.4 MODEL BASELINE</div>
+      <div class="kicker" data-i18n="kicker">INTERACTIVE EXPLORER · REVISION 2.0 DRAFT · 1.4 MODEL BASELINE</div>
       <h1 data-i18n="heroTitle">Can talented pupils from poorer families reach a selective university in Guangzhou?</h1>
       <p class="lead" data-i18n="heroLead">This is a simulation study of educational opportunity. We modeled 40,000 synthetic pupils in each of 1,024 sets of assumptions about families, schools and tutoring, then compared who secured a fixed number of university proxy places.</p>
       <p class="study-scale" data-i18n="studyScale">40.96 million simulated pupil-runs in the main study</p>
       <p class="lead" data-i18n="heroAnswer">Yes, many do in the simulation. Among local pupils who start in the top tenth of ability, about 66 in 100 from poorer families reach a simulated selective university place. Among their richer peers, about 82 in 100 do.</p>
       <p class="fine" data-i18n="heroEvidence">These are simulated results, not admission records or predictions for a particular pupil. Testing them against reality requires evidence on actual applications and admissions, teacher assignments, tutoring and pupil outcomes. Starting ability is a model construct, not a directly observed measure.</p>
       <p class="fine" data-i18n="twoGatesIntro">Two different gates shape this comparison. Zhongkao scores and available places first sort pupils into academic high school or vocational study. Within high schools, the model can then reassign pupils to classes. At Gaokao, pupils compete for university places; the top tenth of the modeled ranking is a selective-place proxy. Equal entrance scores compare pupils after unequal preparation. Equal starting ability compares pupils before those earlier opportunities have shaped their scores.</p>
-      <p class="lead" data-i18n="newIn16">New in Revision 1.6: the principal model lets family resources add to learning only before the zhongkao, so we reran all 1,024 settings with family support continuing through senior high. Because about 85% of pupils board, the results barely move (65.0% and 82.1%). If every pupil lived at home, the poorer group’s rate would fall to 60.9%. In the model, boarding helps keep the route open.</p>
-      <p class="intro-outputs"><a href="paper.html" data-i18n="downloadPaper">Read the working paper (Revision 1.6 draft)</a> <a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="paper15">Revision 1.5 draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
+      <p class="lead" data-i18n="newIn16">New in the Revision 2.0 draft: we also drew 4,096 new settings and kept the 193 that match observed tutoring take-up (15–30% of the cohort before the gate, 20–40% of academic pupils after it) and a family-wealth share of zhongkao score variance of 8–17% (PISA 2018 B-S-J-Z: 12.6%). In these fitted settings, poorer high-ability pupils reach a university proxy place at 64.1% (54.8–73.0) and richer at 82.5% (75.4–89.3), a gap of 17.2 points. Tutoring changes that gap by about 1.4 points, around 7% of it. The tiles below are from the principal 1,024-setting design.</p>
+      <p class="intro-outputs"><a href="paper.html" data-i18n="downloadPaper">Read the working paper (Revision 2.0 draft)</a> <a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="paper15">Revision 1.5 draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
       <p class="fine" data-i18n="packageScope">The revised analysis package contains the corrected independent-switch reassignment analysis. The dated archives below preserve the Revision 1.4 baseline and the separate household-choice follow-up.</p>
       <div class="byline">
         <span data-i18n="bylineAuthor">Dr. Trey Menefee</span>
         <span aria-hidden="true">·</span>
-        <span data-i18n="bylineMeta">Revision 1.4 simulation baseline · companion to Revision 1.6 draft · 30 November 2026</span>
+        <span data-i18n="bylineMeta">Revision 1.4 simulation baseline · companion to Revision 2.0 draft · 30 November 2026</span>
         <span aria-hidden="true">·</span>
         <span class="badge-precomputed" data-i18n="badgePrecomputed">Results from saved simulations</span>
       </div>
@@ -63,11 +63,11 @@
     <div class="intro-stats" aria-label="Headline results from the principal 1,024-setting experiment">
       <div class="stat">
         <strong>65.8<small>%</small></strong>
-        <span data-i18n="statPoor">Poorer 40% (local, top 10% ability)</span>
+        <span data-i18n="statPoor">Poorer 40% (local, top 10% ability) · principal 1,024-setting design</span>
       </div>
       <div class="stat rich">
         <strong>81.8<small>%</small></strong>
-        <span data-i18n="statRich">Richer 40% (local, top 10% ability)</span>
+        <span data-i18n="statRich">Richer 40% (local, top 10% ability) · principal 1,024-setting design</span>
       </div>
       <div class="ratio-strip">
         <span class="ratio-label" data-i18n="ratioLabel">Richer-to-poorer rate ratio:</span>
@@ -134,7 +134,7 @@
 
   <nav class="tabs" aria-label="Explorer sections">
     <button type="button" data-tab="findings" aria-controls="findings" aria-pressed="true">
-      Explore results <span class="tab-count" id="topic-count-badge">15</span>
+      Explore results <span class="tab-count" id="topic-count-badge">16</span>
     </button>
     <button type="button" data-tab="assumptions" aria-controls="assumptions" aria-pressed="false">
       Assumptions &amp; tinker <span class="tab-count" id="assumption-count-badge">137</span>
@@ -262,7 +262,7 @@
       <div class="cite-card">
         <h3>Cite this working paper &amp; collection</h3>
         <p class="fine">Collection DOI: <a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener"><strong>https://doi.org/10.5281/zenodo.24369167</strong></a></p>
-        <pre id="apa-cite" class="cite-block">Menefee, J. W., III. (2026). Educational opportunity and private tutoring in Guangzhou (Working paper, Revision 1.6 draft). Atlas of Education. https://doi.org/10.5281/zenodo.24369167 (Atlas collection DOI)</pre>
+        <pre id="apa-cite" class="cite-block">Menefee, J. W., III. (2026). Educational opportunity and private tutoring in Guangzhou (Working paper, Revision 2.0 draft). Atlas of Education. https://doi.org/10.5281/zenodo.24369167 (Atlas collection DOI)</pre>
         <div class="cite-actions">
           <button type="button" class="secondary" id="copy-apa">Copy APA citation</button>
           <button type="button" class="ghost" id="copy-bib">Copy BibTeX</button>
@@ -273,7 +273,7 @@
       <div class="cite-card">
         <h3>Download verified data snapshots</h3>
         <ul class="download-list">
-          <li><a href="data.json" download><code>data.json</code> — All 15 topics &amp; saved cases</a></li>
+          <li><a href="data.json" download><code>data.json</code> — All 16 topics &amp; saved cases</a></li>
           <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 137-parameter register</span></a></li>
           <li><a href="story_paths.json" download><code>story_paths.json</code> — <span data-i18n="dlStory">Real saved example-cohort results</span></a></li>
           <li><a href="provenance.json" download><code>provenance.json</code> — Experiment scope &amp; SHA-256 hashes</a></li>
