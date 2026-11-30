@@ -1,9 +1,9 @@
 """Evidence-narrowed design for the full paper (Revision 2.0 draft).
 
 Same 1,024 settings and cohort seeds as the published sweep and sweep_home.py, with:
-- PRE_EFF narrowed from 0-0.3 to 0-0.1 SD and POST_EFF from 0-0.2 to 0-0.1 SD per episode
-  (the same uniform draw rescaled, so every other input is unchanged), following Chinese
-  estimates that are mostly small, null or negative;
+- PRE_EFF narrowed from 0-0.15 to 0-0.1 SD (the same uniform draw rescaled, so every other input
+  is unchanged); POST_EFF stays at 0-0.1 SD per episode, as in Revision 1.4. Chinese estimates are
+  mostly small, null or negative. (Revision 1.2 used wider ranges, 0-0.3 and 0-0.2.)
 - continuing senior-high family input and boarding as in sweep_home.py.
 A paired arm sets both tutoring effects to zero (purchases unchanged) to measure tutoring's
 contribution to the gap. Writes draws_calibrated.csv.
