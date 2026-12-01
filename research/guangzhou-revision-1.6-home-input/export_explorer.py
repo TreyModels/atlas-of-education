@@ -65,9 +65,9 @@ subsets = [
     ('Fitted: the 877 settings that match the targets', acc,
      'Settings matching pre-gate tutoring 15–30% of the cohort, post-gate 20–40% of academic pupils, and family wealth '
      'explaining 8–17% of zhongkao variance.'),
-    ('Fitted, home advantage fades slowly (HOME_FADE_RATIO below one third)', acc & (fc('HOME_FADE_RATIO') < 1 / 3),
+    ('Fitted, home advantage fades slowly', acc & (fc('HOME_FADE_RATIO') < 1 / 3),
      'Fitted settings in which the home advantage fades at less than a third of the rate of the teacher and early-tutoring parts.'),
-    ('Fitted, strong ability complementarity (TUT_TAL_SLOPE above two thirds)', acc & (fc('TUT_TAL_SLOPE') > 2 / 3),
+    ('Fitted, tutoring helps stronger pupils much more', acc & (fc('TUT_TAL_SLOPE') > 2 / 3),
      'Fitted settings in which tutoring helps higher-ability pupils much more than lower-ability pupils.'),
 ]
 fcases = []
@@ -97,6 +97,7 @@ prov['family_input'] = ('Revision 1.6 supplementary sweep: the published 1,024 s
 for name in ('draws_home.csv', 'summary_home.json', 'boarding_contrast.json', 'summary_fit.json', 'draws_fit.csv',
              'summary_fit2.json', 'draws_fit2.csv'):
     prov['source_hashes'][name] = sha(ROOT / name)
+prov['served_hashes'].setdefault('dials.json', '')  # written by export_dials.py
 for name in list(prov['served_hashes']):
     prov['served_hashes'][name] = sha(SITE / name)
 prov_path.write_text(json.dumps(prov, ensure_ascii=False, indent=2) + '\n')

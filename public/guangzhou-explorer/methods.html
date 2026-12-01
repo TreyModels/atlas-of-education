@@ -13,6 +13,7 @@
   <nav class="masthead-links" aria-label="Language"><a href="#en">English</a><a href="#zh" lang="zh-Hans">中文</a></nav>
 </header>
 <main class="methods-main">
+<p class="desktop-note" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Best viewed on a desktop or tablet; it works on phones too. <span lang="zh-Hans">建议在电脑或平板上浏览；手机上同样可用。</span></span></p>
 <article id="en">
   <header class="methods-hero">
     <h1>How we studied educational opportunity in Guangzhou</h1>
@@ -57,7 +58,9 @@
       <dt>Fitting to observed targets (Revision 2.1 draft)</dt>
       <dd>Draw 20,480 new settings from the published ranges, with senior-high tutoring take-up allowed to fall lower, plus continuing family input and boarding. Keep the 877 that match three observed targets: pre-gate tutoring by 15–30% of the cohort, post-gate tutoring by 20–40% of academic pupils, and family wealth explaining 8–17% of zhongkao score variance (PISA 2018 B-S-J-Z: 12.6%). Each setting is also run with tutoring effects set to zero to isolate what tutoring adds to the rich–poor gap.</dd>
       <dt>Revision 2.1 reruns: split decay, non-local ability and complementarity</dt>
-      <dd>The fitted design now has three model changes. The home advantage fades at its own rate, DECAY × HOME_FADE_RATIO with the ratio drawn from 0 to 1, so it fades no faster than teacher and early-tutoring gains; the lower wealth of non-local families no longer lowers their children’s starting ability; and tutoring helps higher-ability pupils more (TUT_TAL_SLOPE, 0 to 1). Each setting is run on the same cohort with the old single decay rate to isolate the first change. With 877 accepted settings, the one-way thirds, rank correlations, boarding contrast (all pupils at home versus boarders cut off from continuing family input) and switch-offs of home input, teacher neighborhood gradient and pre-gate tutoring are computed on the fitted settings themselves. With the new inputs at their defaults the model reproduces the earlier results exactly.</dd>
+      <dd>The fitted design now has three model changes. The home advantage fades at its own rate: the common fade rate multiplied by a home-advantage ratio drawn from 0 to 1, so it fades no faster than teacher and early-tutoring gains; the lower wealth of non-local families no longer lowers their children’s starting ability; and tutoring helps higher-ability pupils more, by an amount drawn from 0 (equally) to 1 (much more). Each setting is run on the same cohort with the old single decay rate to isolate the first change. With 877 accepted settings, the one-way thirds, rank correlations, boarding contrast (all pupils at home versus boarders cut off from continuing family input) and switch-offs of home input, teacher neighborhood gradient and pre-gate tutoring are computed on the fitted settings themselves. With the new inputs at their defaults the model reproduces the earlier results exactly.</dd>
+      <dt>Set the dials yourself (Revision 2.1 draft)</dt>
+      <dd>The explorer’s dials page does no new simulation. It looks up the 20,480 runs saved above. For each dial you set, a run is weighted by how close its value is to yours (a bell-shaped weighting that ignores dials you leave alone), and each answer is the weighted middle value (median) of the runs. The page also reports the effective number of runs behind the answer and warns when it is small. By default only the 877 runs that match the survey targets are used. <a href="./#dials">Open the dials</a>.</dd>
       <dt>Structural robustness and repeated cohorts</dt>
       <dd>Compare the stylized school system with the compiled inventory and run five additional-skill weights to test how strongly conclusions depend on what exams reward. Repeat eight cohorts at each of 128 fixed settings in the original design to separate cohort-to-cohort noise from sensitivity to assumptions.</dd>
     </dl>
@@ -71,10 +74,12 @@
     <h2>What we checked and where to look</h2>
     <p>Computational checks cover seat counts, exclusive routes, matched exam draws, and whether wealth ratios approach parity when wealth channels are disabled. The revised choice study checks baseline parity, zero-access controls, and reproducibility of reruns. Lean verifies selected mathematical properties of constrained rankings. The full stochastic program and its empirical validity require separate checks.</p>
     <ul>
-      <li><a href="./?mode=explorer&amp;tab=assumptions">Assumptions and parameter register</a></li>
+      <li><a href="./#dials">Set the dials yourself</a></li>
+      <li><a href="./?mode=explorer&amp;tab=assumptions">Assumptions register</a></li>
       <li><a href="./?mode=explorer&amp;tab=sources">Saved results and provenance</a></li>
       <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/public/guangzhou-explorer">Explorer source and served data on GitHub</a></li>
       <li><a href="paper.html">Working paper (Revision 2.1 draft)</a></li>
+      <li><a href="math.html">The math and the code: every model equation beside the code that runs it</a></li>
       <li><a href="paper-revision-2.0.html">Earlier working paper (Revision 2.0, archived)</a></li>
       <li><a href="paper-revision-1.6.html">Earlier working paper (Revision 1.6)</a></li>
       <li><a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf">Earlier working paper draft (Revision 1.5, PDF)</a></li>
@@ -113,7 +118,8 @@
       <dt>修订后的家庭补习选择</dt><dd>学生面临年度预算、价格、可用时段、补习供给和预期收益约束，可选择补习组合或不购买。九年级覆盖所有入学学生，高二覆盖普通高中学生，并允许全日制补习替代当年学校投入。先用 8,000 名学生的试验队列设定参与情景，再以八个配对队列比较 40 组设定及两项旧模型基准。</dd>
       <dt>高中阶段家庭支持与住校（修订版 1.6）</dt><dd>主模型只让家庭资源在中考前影响学习。本实验用相同的 1,024 组设定与队列，在高中阶段恢复部分已消退的家庭优势：走读生恢复 0–100%，住校生获得其中 0–50%；住校生占 84.6%（依据 2026 年公办校区床位与招生计划之比）。较贫困高能力学生的比例从 65.8% 变为 65.0%。若让所有学生获得全部延续投入：住校生不获得时为 65.1%；所有学生走读时降至 60.9%，贫富差距中位数扩大 3.3 个百分点。新参数设为零时完全复现主实验结果。</dd>
       <dt>拟合观察到的目标（修订版 2.1 草稿）</dt><dd>在已发布的参数范围内重新抽取 20,480 组设定（允许高中阶段补习参与率更低，并加入持续的家庭投入与住校），只保留同时符合三项观察目标的 877 组：中考前补习参与率占同龄人 15–30%，入学后占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%（PISA 2018 北京—上海—江苏—浙江：12.6%）。每组设定还会将补习效应设为零重新运行，以分离补习对富贫差距的贡献。</dd>
-      <dt>修订版 2.1 重新运行：分速消退、非本地能力与互补性</dt><dd>拟合设计现含三处模型改动：家庭优势以自己的速度消退（DECAY × HOME_FADE_RATIO，比值在 0 到 1 间抽取），消退不快于教师与早期补习带来的优势；非本地家庭较低的财富不再拉低其子女的起始能力；补习对高能力学生帮助更大（TUT_TAL_SLOPE，0 到 1）。每组设定还在同一队列上用原先的单一消退速度重新运行，以分离第一项改动。877 组被接受的设定足以直接在拟合设定上计算分三组的单项结果、秩相关、住校对比（全部走读与住校生不获得持续家庭投入）以及关闭家庭投入、社区师资梯度和早期补习的结果。新参数取默认值时完全复现此前结果。</dd>
+      <dt>修订版 2.1 重新运行：分速消退、非本地能力与互补性</dt><dd>拟合设计现含三处模型改动：家庭优势以自己的速度消退（通用消退速度乘以一个在 0 到 1 之间抽取的家庭优势比值），消退不快于教师与早期补习带来的优势；非本地家庭较低的财富不再拉低其子女的起始能力；补习对高能力学生帮助更大，帮助的程度在 0（一视同仁）到 1（大得多）之间抽取。每组设定还在同一队列上用原先的单一消退速度重新运行，以分离第一项改动。877 组被接受的设定足以直接在拟合设定上计算分三组的单项结果、秩相关、住校对比（全部走读与住校生不获得持续家庭投入）以及关闭家庭投入、社区师资梯度和早期补习的结果。新参数取默认值时完全复现此前结果。</dd>
+      <dt>自己动手调旋钮（修订版 2.1 草稿）</dt><dd>“旋钮”页面不运行任何新的模拟，只是查找上面已保存的 20,480 次模拟。你设置的每个旋钮，都会让取值越接近你设置的模拟占越大的权重（钟形加权，你不动的旋钮会被忽略），每个答案都是这些模拟加权后的中间值（中位数）。页面还会给出答案背后的有效模拟数，数字很小时会提醒。默认只使用与调查目标相符的 877 次模拟。<a href="./?lang=zh#dials">打开旋钮页面</a>。</dd>
       <dt>排名档位与稳健性</dt><dd>比较扣除较富裕家庭补习贡献前后的排名档位。固定分流分析保持学校和轨道分配不变，完整重跑允许路径改变。比较不同校园结构和五种额外技能权重。原实验还在 128 组固定设定中各重复八次，以区分抽样波动和设定差异。</dd>
     </dl>
   </section>
@@ -121,7 +127,7 @@
     <h2>图表解读与核验</h2>
     <p>主实验通常展示设定间中位数及第 5 至第 95 百分位，家庭补习选择图通常展示八个种子的均值、最小值和最大值。这些反映模拟设计中的变动。动画连接保存的起点和终点排名，中间曲线用于示意。网页展示已保存的结果。</p>
     <p>代码核验包括名额、路径互斥、配对考试随机数、财富渠道关闭后比率是否接近 1，以及修订模型的基准一致性和无供给对照。Lean 核验部分排名数学性质。真实政策影响和全市补习率需要独立实证资料。</p>
-    <p><a href="./?lang=zh&amp;mode=explorer&amp;tab=assumptions">查看假设和参数</a> · <a href="./?lang=zh&amp;mode=explorer&amp;tab=sources">查看结果来源</a> · <a href="paper.html">工作论文（修订版 2.1 草稿，英文）</a> · <a href="paper-revision-2.0.html">修订版 2.0 存档（英文）</a></p>
+    <p><a href="./?lang=zh#dials">自己动手调旋钮</a> · <a href="./?lang=zh&amp;mode=explorer&amp;tab=assumptions">查看假设清单</a> · <a href="./?lang=zh&amp;mode=explorer&amp;tab=sources">查看结果来源</a> · <a href="paper.html">工作论文（修订版 2.1 草稿，英文）</a> · <a href="paper-revision-2.0.html">修订版 2.0 存档（英文）</a></p>
   </section>
 </article>
 </main>

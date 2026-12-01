@@ -30,10 +30,11 @@
     "draws_fit2.csv": "64d02a8724a42c07d69a0e5db51cfd1357ef2631686e8f179b6fa7dc42f64272"
   },
   "served_hashes": {
-    "data.json": "eff62274a57473c3b0ea4fbb4665c0e3b61244e4de56bfba88a33a72669ecc3c",
-    "assumptions.json": "ba6b2301f4faab36f9dca30f29f3eaab452beeb638186d87fb7ef7c23da28b3b",
+    "data.json": "8b58d575c7057cdb3159f3f9f1981f6c84a99499f1b611b29f1ec3085b2c64c1",
+    "assumptions.json": "904592cba70e1dee3d625ca30b4dcf7f91851e00cb778df75e54cf43b7540a68",
     "story_paths.json": "be098697004dd84ffbb0149d721d6dfa46a2a8d547996fee2d361abbe16fcd03",
-    "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1"
+    "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1",
+    "dials.json": "d963730e36ead099328362d65b66503e8367bfd49cb1f133f65762d646818ad0"
   },
   "family_input": "Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing senior-high family input and boarding (research/guangzhou-revision-1.6-home-input)."
 }

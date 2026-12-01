@@ -14,12 +14,13 @@ window.GZ_I18N = {
     heroTitle: "Is Guangzhou’s school system fair to talented children from poorer families?",
     heroLead: "I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?",
     researchersSummary: "For researchers: working paper, code and data",
-    storyHint: "New here? The guided story below has nine short steps. Each one explains an idea before it shows a number.",
+    storyHint: "New here? The guided story below has nine short steps. Each one explains an idea before it shows a number. Want to test your own ideas? Go to “Set the dials yourself”, just after the story.",
     heroMethod: "We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 877 that match what surveys observe, and looked at what holds in all of them.",
     bylineAuthor: 'James W. Menefee III',
     bylineMeta: 'Revision 1.4 simulation baseline · companion to Revision 2.1 draft · 1 December 2026',
     badgePrecomputed: 'Results from saved simulations',
     methodsLink: 'How we ran the study',
+    mathLink: 'The math and the code',
     heroAnswer: "What we found: the system does find talent. Places go overwhelmingly by ability. But family advantage gets through on top. Among talented pupils, about 62 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families.",
     heroEvidence: "This is a model, not a measurement. It is a tool for thinking and for deciding what data to collect, not a prediction for any real pupil or school. Starting ability is a model construct, not something we can observe directly.",
     downloadPaper: 'Read the working paper (Revision 2.1 draft)',
@@ -311,6 +312,10 @@ window.GZ_I18N = {
         "callout": "The model is built so that other tier-one cities can be modelled the same way, once their own rules and data are plugged in. It does not yet describe any city other than Guangzhou. If you have data that could help, or you think we got an assumption wrong, please get in touch or contribute.",
         "ctas": [
           {
+            "label": "Set the dials yourself",
+            "action": "dials"
+          },
+          {
             "label": "Get in touch or contribute",
             "action": "github"
           },
@@ -358,9 +363,9 @@ window.GZ_I18N = {
     sweepSub: (n) => `${n} saved ${n === 1 ? 'case' : 'cases'} · click any row to jump`,
     casePos: (i, n) => `Case ${i} of ${n}`,
     deltaTitle: (label) => `Difference vs. baseline (${label}):`,
-    assumpTitle: 'Assumptions, parameters & in-page tinkering',
-    assumpLead: 'Inspect the default, tested range, and empirical basis for all 140 documented parameters across both models. Parameters marked Tinkerable include an inline saved-run slider so you can test how changing that assumption shifts the outcome—or flag any row with a structured critique.',
-    lblSearch: 'Search parameters',
+    assumpTitle: 'Assumptions, and what happens if you change them',
+    assumpLead: 'See the starting value, the range we tested and the evidence for all 140 documented assumptions across both models. Rows marked “Try it” have a small slider over saved runs, so you can see how changing that assumption shifts the outcome. You can also suggest a change to any row. “SD” means standard deviation: a typical spread between pupils. Researchers can open “For researchers: code name” on any row to find the matching name in the code.',
+    lblSearch: 'Search assumptions',
     phSearch: 'Try boarding, decay, income, hukou, or gain',
     lblGroup: 'Category',
     optAllGroups: 'All categories',
@@ -368,7 +373,7 @@ window.GZ_I18N = {
     optAllModels: 'Both models',
     lblTinkerableOnly: 'Show only parameters with saved interactive comparisons',
     assumpCount: (shown, total) => `Showing ${shown} of ${total} documented assumptions`,
-    pillTinker: 'Tinkerable',
+    pillTinker: 'Try it',
     metaModelCat: 'Model & category',
     metaDefault: 'Default value',
     metaRange: 'Saved range / uncertainty',
@@ -379,7 +384,7 @@ window.GZ_I18N = {
     baselineTag: 'baseline',
     btnOpenChart: 'Show selected case in chart',
     btnChallenge: 'Challenge / suggest adjustment',
-    challengeTitle: (id) => `Challenge parameter: ${id}`,
+    challengeTitle: (name) => `Suggest a change to: ${name}`,
     phSuggested: (val) => `Suggested value or range (current: ${val})`,
     phNote: 'Empirical source, Guangzhou context, or rationale for adjustment...',
     btnCopyNote: 'Copy structured note for Dr. Trey Menefee',
@@ -436,12 +441,13 @@ window.GZ_I18N = {
     heroTitle: "广州的教育体系，对家庭较贫困的优秀孩子公平吗？",
     heroLead: "我在广州一所公办高中任教。我的学生住校，一整天都在学校。我问起周末补习，他们说没有。于是我想问一个更大的问题：这套体系能不能发现有天赋的孩子，不论家庭出身，并把他们托举到应有的位置？包括我自己的学生在内，每个孩子都得到公平的机会了吗？",
     researchersSummary: "研究者专区：工作论文、代码与数据",
-    storyHint: "初次来访？下面的导览共九个简短步骤，每一步先把一个概念讲清楚，再给出数字。",
+    storyHint: "初次来访？下面的导览共九个简短步骤，每一步先把一个概念讲清楚，再给出数字。想试试自己的想法？导览之后就是“自己动手调旋钮”。",
     heroMethod: "我们无法追踪真实学生从中考一路走到高考，因为这类衔接起来的记录并不向研究者开放。所以我们造了一座假想的城市：4 万名虚拟学生，按广州 2026 年的招生规则走一遍。我们尝试了 20,480 组不同的合理假设，只保留与调查观察相符的 877 组，再看哪些结论在所有这些版本里都成立。",
     bylineAuthor: 'James W. Menefee III',
     bylineMeta: '修订版 1.4 模拟基线 · 修订版 2.1 草稿交互伴侣 · 2026年12月1日',
     badgePrecomputed: '展示已保存的模拟结果',
     methodsLink: '研究方法',
+    mathLink: '数学公式与代码',
     heroAnswer: "我们的发现：这套体系确实能发现人才，名额绝大部分按能力分配。但在能力之外，家庭优势仍然起作用。在起点能力很高的学生中，家庭较贫困的每 100 人约有 62 人获得重点大学名额，家庭较富裕的约有 83 人。",
     heroEvidence: "这是模型，不是实测。它是帮助我们思考、并判断该去收集哪些数据的工具，不是对任何真实学生或学校的预测。起始能力是模型里的构造，我们无法直接观察。",
     downloadPaper: '阅读工作论文（修订版 2.1 草稿，英文）',
@@ -653,8 +659,8 @@ window.GZ_I18N = {
             "label": "家庭优势消退较慢",
             "topic": "fitted",
             "caseId": 2,
-            "metric": "Share reaching a selective university place (%)",
-            "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
+            "metric": "进入重点大学名额的学生比例（%）",
+            "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
             "pill": "273 个家庭优势消退较慢的版本",
             "caption": "家庭优势消退较慢时，较贫困学生的结果略差：约 60%，较富裕学生约 83%。"
           },
@@ -733,6 +739,10 @@ window.GZ_I18N = {
         "callout": "这个模型的设计，使其他一线城市在填入各自的规则和数据后，也能用同样的方法建模。目前它只描述广州，并不描述其他城市。如果你手里有可能帮上忙的数据，或者认为我们的某个假设有误，欢迎联系我们或参与贡献。",
         "ctas": [
           {
+            "label": "自己动手调旋钮",
+            "action": "dials"
+          },
+          {
             "label": "联系我们或参与贡献",
             "action": "github"
           },
@@ -780,9 +790,9 @@ window.GZ_I18N = {
     sweepSub: (n) => `共 ${n} 个已保存情境 · 点击任意行快速切换`,
     casePos: (i, n) => `第 ${i} / ${n} 个情境`,
     deltaTitle: (label) => `相对基准情境（${label}）的变化：`,
-    assumpTitle: '全部 140 项模型假设、参数与页内调试',
-    assumpLead: '查看两套模型中每项参数的默认值、测试区间与经验依据。标注「可交互调试」的参数内置预计算滑块，可直接观察调整该假设后结果如何变化；您也可对任意一条假设填写修正建议并一键复制结构化反馈。',
-    lblSearch: '搜索参数或关键词',
+    assumpTitle: '全部 140 项模型假设，以及改动它们会怎样',
+    assumpLead: '查看两套模型中每项假设的起始取值、测试范围和证据依据。标注“可动手试”的假设带有一个小滑块，可以看到调整该假设后结果如何变化；你也可以对任意一条假设提出修改建议。“SD”指标准差，即学生之间的典型差距。研究者可展开每条假设中的“研究者专用：代码名称”，对照代码里的名称。',
+    lblSearch: '搜索假设或关键词',
     phSearch: '如：寄宿 (boarding)、住校、消退 (decay)、收入 (income)、户籍 (hukou)',
     lblGroup: '参数类别',
     optAllGroups: '全部类别',
@@ -790,7 +800,7 @@ window.GZ_I18N = {
     optAllModels: '全部模型',
     lblTinkerableOnly: '仅显示支持页内对比调试的参数',
     assumpCount: (shown, total) => `当前显示 ${shown} / ${total} 项已记录假设`,
-    pillTinker: '可交互调试',
+    pillTinker: '可动手试',
     metaModelCat: '模型与类别',
     metaDefault: '默认值',
     metaRange: '已测试区间 / 不确定性',
@@ -801,7 +811,7 @@ window.GZ_I18N = {
     baselineTag: '基准',
     btnOpenChart: '在图表中显示所选情景',
     btnChallenge: '质疑 / 提出修正建议',
-    challengeTitle: (id) => `针对参数提出建议：${id}`,
+    challengeTitle: (name) => `针对这项假设提出建议：${name}`,
     phSuggested: (val) => `建议值或合理区间（当前默认：${val}）`,
     phNote: '请填写实证文献、广州一线经验或调整理由……',
     btnCopyNote: '复制结构化反馈发给 Dr. Trey Menefee',
@@ -859,21 +869,24 @@ window.GZ_I18N = {
         description: '主模型显示，广州公办体系为贫困高能力本地生提供了可观的向上通道，但与富裕群体之间仍存在稳定的财富差距。',
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间'
+        interval: '已保存参数设定下的中位数与第5–95百分位区间',
+        cases: [{"label": "前 5% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 5% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 10% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 10% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 20% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 20% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}]
       },
       fairness: {
-        label: '中考分数能反映全部公平性吗？',
-        description: '当按学生已经考出的中考分数分组比较时，家庭优势显得很小；一旦前移至初始能力口径，差距立刻拉大。',
+        label: '中考分数能反映全部公平性吗？（早期基线）',
+        description: '这是最初 1,024 次模拟的早期基线，当时尚未用调查数据校准模型。按学生已经考出的中考分数分组比较时，家庭优势显得很小；一旦改按起始能力比较，差距立刻拉大。与调查数据相符的 877 次模拟给出的新答案，请看“拟合观察到的补习参与率与成绩梯度”，或自己动手调旋钮。',
         metric: '富贫重点大学通道比率（1.0 为完全均等）',
         series: ['富贫比率'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间'
+        interval: '已保存参数设定下的中位数与第5–95百分位区间',
+        cases: [{"label": "分数相近", "caption": "本地学生，取中考分数最高的五分之一。在各分数段内做标准化。"}, {"label": "分数和起始能力都相近", "caption": "分数最高的五分之一。在有对应数据的“分数与能力”组合里联合标准化。"}, {"label": "起始能力相近", "caption": "本地学生，取起始能力最高的五分之一。在各能力段内做标准化。"}]
       },
       fade: {
         label: '早期学习优势能持续多久？',
         description: '在早期优势消退更多的参数组中，贫困高能力学生的升学机会显著上升。',
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '各消退区间内的中位数与第5–95百分位区间'
+        interval: '各消退区间内的中位数与第5–95百分位区间',
+        cases: [{"label": "0–15% 消退", "caption": "该区间内有 177 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "15–30% 消退", "caption": "该区间内有 171 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "30–45% 消退", "caption": "该区间内有 165 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "45–60% 消退", "caption": "该区间内有 177 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "60–75% 消退", "caption": "该区间内有 164 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "75–90% 消退", "caption": "该区间内有 170 组已保存设定。其他抽样输入也在各区间内外变化。"}]
       },
       inputs: {
         label: '哪些投入对贫困学生影响最大？',
@@ -929,14 +942,16 @@ window.GZ_I18N = {
         description: '重新抽取设定，只保留能复现观察到的补习参与率以及家庭财富与中考成绩梯度的设定。在拟合设定中，贫困与富裕家庭进入模拟重点大学通道的差距依然很大，补习只解释其中一小部分。',
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '各情境内设定的中位数与第5–95百分位区间'
+        interval: '各情境内设定的中位数与第5–95百分位区间',
+        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下，富裕与贫困学生的机会之比中位数 0.95；补习使富贫差距变化 +1.9 个百分点（中位数）。"}, {"label": "与调查相符：877 组设定", "caption": "877 组设定。中考前补习占同龄人 15–30%、入学后占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，三项目标都相符。同分数下的机会之比中位数 0.94；补习使富贫差距变化 +1.7 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "273 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 0.97；补习使富贫差距变化 +1.7 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "277 组设定。补习对能力较高学生的帮助远大于能力较低的学生。同分数下的机会之比中位数 0.94；补习使富贫差距变化 +1.9 个百分点（中位数）。"}]
       },
       'boarding-home': {
         label: '高中阶段家庭支持是否仍然重要？',
         description: '主模型只让家庭资源在中考前影响学习。这些模拟让家庭投入延续到高中。多数学生住校时结果几乎不变；若所有学生都走读，较贫困群体会进一步落后。',
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '1,024 组已保存参数设定下的中位数与第5–95百分位区间'
+        interval: '1,024 组已保存参数设定下的中位数与第5–95百分位区间',
+        cases: [{"label": "主模型：中考后没有家庭投入", "caption": "修订版 1.4 在已发布的 1,024 组设定上的结果。同分数下的机会之比中位数 0.91；在 75% 的设定中低于 1。"}, {"label": "持续的家庭投入，84.6% 的学生住校", "caption": "同样的 1,024 组设定和队列。走读生恢复已消退的家庭优势的 0–100%，住校生得到其中的 0–50%。机会之比中位数 0.93；73% 的设定中低于 1。"}, {"label": "家庭投入全额，但住校生得不到", "caption": "走读生保留全部家庭优势；占 84.6% 的住校生得不到恢复的那部分。机会之比中位数 0.92；73% 的设定中低于 1。"}, {"label": "家庭投入全额，所有学生都走读", "caption": "没有住校：每名学生在高中阶段都保留全部家庭优势。机会之比中位数 0.99；55% 的设定中低于 1。"}]
       },
       schools: {
         label: '引入216所真实校区清单是否改变结论？',
@@ -969,3 +984,254 @@ window.GZ_I18N = {
     }
   }
 };
+
+/* ---------------------------------------------------------------------------------------------
+   Additions: desktop note, opening animation, "Set the dials yourself", and plain-English
+   wording for the explorer, assumptions and sources tabs. No variable or code names appear in
+   any visible string; code names live only in data files and in a collapsed "for researchers" detail.
+   --------------------------------------------------------------------------------------------- */
+Object.assign(window.GZ_I18N.en, {
+  desktopNote: 'Best viewed on a desktop or tablet; it works on phones too.',
+  modeDials: 'Set the dials yourself',
+  skipToDials: 'Set the dials yourself ↓',
+  dialsKicker: 'TRY IT YOURSELF',
+  heroDialsLink: 'Think we got an assumption wrong? You can change the main ones yourself.',
+  tabFindings: 'Explore results',
+  tabAssumptions: 'Assumptions & tinker',
+  tabSources: 'Sources, DOI & provenance',
+  explorerDialsBtn: 'Set the dials yourself',
+  topicHeadingDefault: 'Who reaches a selective university',
+  lblSlider: 'Saved case slider',
+  sweepNote: 'Click any saved case to compare',
+  mapLead: 'The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.',
+  forResearchers: 'For researchers: code name',
+  forResearchersNote: 'The name this assumption has in the model code and in the saved data files:',
+  assumpSdNote: 'SD = standard deviation, a typical spread between pupils.',
+  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 877 runs that match survey data is 0.94 at the same score and 1.26 at the same score and talent.',
+  fairnessJumpFitted: 'See the newer, survey-matched answer',
+  fairnessJumpDials: 'Set the dials yourself',
+  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 877 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
+  citeLead: 'Collection DOI:',
+  dlDataLabel: 'All 16 topics and saved cases',
+  dlDialsLabel: 'The 20,480 saved runs behind the dials',
+  dlProvLabel: 'Experiment scope and SHA-256 fingerprints',
+  provPlain: 'A SHA-256 fingerprint is a long code that changes if even one character of a file changes, so you can check that the numbers on this page match the saved files.',
+  flow: {
+    title: 'Watch talented pupils pass through the two gates',
+    aria: 'Animation. Dots for imaginary talented pupils, teal for poorer families and orange for richer families, pass the high-school entrance exam, a banded high school and the university entrance exam. More of the richer pupils than the poorer pupils end in a selective university place.',
+    illustration: 'Illustration',
+    legendPoor: 'Poorer family',
+    legendRich: 'Richer family',
+    gate1: 'Gate 1 · Zhongkao',
+    gate1sub: 'high-school entrance exam',
+    gate2: 'Gate 2 · Gaokao',
+    gate2sub: 'university entrance exam',
+    band: 'Banded high-school classes',
+    spawn: 'Talented pupils',
+    binUni: 'Selective university place',
+    binOther: 'Other routes',
+    per100: 'in 100',
+    caption: (poor, rich, academic) => `Each dot is an imaginary talented pupil. The paths and timing are an illustration. The end counts come from our saved runs: about ${poor} in 100 talented pupils from poorer families and ${rich} in 100 from richer families reach a selective university place. At the first gate, ${academic} in 100 talented pupils in the saved example group entered an academic high school.`,
+    pause: 'Pause',
+    play: 'Resume',
+    replay: 'Replay'
+  },
+  dials: {
+    title: 'Set the dials yourself',
+    lead: 'Every answer here comes from runs we already computed; the page finds the runs closest to your settings.',
+    sub: 'Move a dial to say what you think is true. Dials you leave alone are averaged over everything we tried. Nothing new is simulated in your browser.',
+    notSet: 'Not set (any value)',
+    clear: 'Clear',
+    groupMain: 'Main dials',
+    groupAsk: 'Questions people ask',
+    presetsLabel: 'Try a scenario',
+    presets: [
+      { id: 'tutoring', label: 'Tutoring works much better than studies suggest', desc: 'Sets only the tutoring dial to a very high effect.' },
+      { id: 'family', label: 'Family advantage lasts', desc: 'A strong home boost that fades slowly, while school gains fade less.' },
+      { id: 'luck', label: 'Exams are luckier', desc: 'Sets only the luck-in-exam-scores dial to very high.' }
+    ],
+    reset: 'Reset all dials',
+    toggle: 'Only versions that match real survey data',
+    toggleHint: (a, n) => `${a.toLocaleString('en')} of the ${n.toLocaleString('en')} saved runs match surveys on how many pupils take tutoring and how much family background explains score differences. Untick to use all of them.`,
+    resultsTitle: 'What the saved runs say',
+    loading: 'Loading the saved runs…',
+    error: 'The saved runs could not be loaded. Please refresh the page.',
+    setCount: (k, n) => `${k} of ${n} dials set; the rest are averaged over.`,
+    noneSet: 'No dials set: this is the answer averaged over every saved run.',
+    ess: (e, m) => `Effective number of runs behind this answer: about ${e.toLocaleString('en')} (out of ${m.toLocaleString('en')} in the pool).`,
+    warnFew: 'Few saved runs near these settings — treat with caution.',
+    warnVeryFew: 'Very few saved runs are near these settings, so this answer rests on only a handful of runs. Treat it as a rough hint.',
+    legend: 'The dark tick on each bar is the answer with no dials set. On the ratio bars the dashed line marks 1.00, equal chances.',
+    levels: ['Very low', 'Low', 'Middle', 'High', 'Very high'],
+    lean: {
+      low: 'Runs that match surveys lean toward the low end.',
+      mid: 'Runs that match surveys cover the whole range.',
+      high: 'Runs that match surveys lean toward the high end.'
+    },
+    plausible: 'Plausible range',
+    vs: 'vs. no dials set',
+    same: 'about the same as with no dials set',
+    mini: { poor: 'Poorer', rich: 'Richer', gap: 'Gap', runs: 'Runs' },
+    rows: {
+      poor: { label: 'Talented pupils from poorer families who reach a selective university place', fmt: (n) => `${n} in 100`, help: 'Out of every 100 pupils who start in the top tenth for ability, from the poorest 40% of local families.' },
+      rich: { label: 'Equally talented pupils from richer families who reach one', fmt: (n) => `${n} in 100`, help: 'The same, for the richest 40% of local families.' },
+      gap: { label: 'The gap between them', fmt: (n) => `${n} points`, help: 'Richer minus poorer, in places per 100 talented pupils.' },
+      S: { label: 'Richer ÷ poorer chance at the same entrance score', fmt: (n) => String(n), help: '1.00 means equal chances for pupils with the same zhongkao score. Below 1.00 means poorer pupils do slightly better.' },
+      Sstar: { label: 'Richer ÷ poorer chance at the same score and the same starting talent', fmt: (n) => String(n), help: 'Above 1.00 means richer pupils are more likely to win a place. 1.25 means about a quarter more likely.' },
+      T: { label: 'Richer ÷ poorer chance at the same starting talent, whatever the score', fmt: (n) => String(n), help: 'Compares pupils who started equally talented, without looking at how they scored.' },
+      tut: { label: 'Share of the gap that tutoring accounts for', fmt: (n) => `${n}%`, help: 'We switch tutoring off in each run and see how much of the gap disappears.' }
+    },
+    summary: (res, base, nSet) => {
+      const r = (x) => Math.round(x);
+      return nSet
+        ? `With your dials, about ${r(res.poor)} in 100 talented poorer pupils and ${r(res.rich)} in 100 talented richer pupils reach a selective university place, a gap of ${r(res.gap)} points. With no dials set it is ${r(base.poor)} and ${r(base.rich)}.`
+        : `With no dials set, about ${r(res.poor)} in 100 talented poorer pupils and ${r(res.rich)} in 100 talented richer pupils reach a selective university place, a gap of ${r(res.gap)} points. Move a dial to see what changes.`;
+    },
+    how: {
+      summary: 'How the answer is found',
+      body: [
+        'We saved 20,480 runs of the imaginary city, each with its own mix of assumptions. For every dial you set, a run counts for more the closer its value is to yours. It is a bell-shaped weighting: a run whose value is a fifth of the dial’s range away counts about 60% as much. Dials you leave alone are ignored, so those assumptions are averaged over everything we tried.',
+        'Each number shown is the weighted median: the middle value of the saved runs after weighting. Tutoring’s share of the gap compares each run with the same run when tutoring is switched off.',
+        'The effective number of runs says how many equally weighted runs the answer is worth. When it is small, the answer rests on few runs and can jump around.',
+        'With “only versions that match real survey data” ticked, we use the 877 runs whose tutoring take-up and family-background effects match surveys. Unticked, we use all 20,480.'
+      ]
+    },
+    items: {
+      DECAY: { name: 'How fast early advantages fade', help: 'By senior high school, how much of the head start from early teaching, home and tutoring has worn off.', lo: 'Most of it lasts', hi: 'Most of it fades', fmt: '{v}% of the head start has faded', evidence: 'Studies of school-year gains find they fade fast (toward high). How fast a home advantage fades is not known.' },
+      HOME: { name: 'How much family background boosts learning before age 15', help: 'How much extra learning a richer home brings before the high-school entrance exam.', lo: 'Almost none', hi: 'A big boost', evidence: '' },
+      HOME_FADE_RATIO: { name: 'How long home advantage lasts compared with school gains', help: 'Low: the home advantage fades much more slowly than gains from teachers and tutoring. High: it fades just as fast.', lo: 'Home advantage lasts much longer', hi: 'Fades as fast as school gains', fmt: 'Home advantage fades at {v}% of the speed of school gains', evidence: 'Not known from data, so we test everything from much longer-lasting to equal.' },
+      TEACH_SD: { name: 'How much teachers differ in quality', help: 'How big the gap is between a weaker and a stronger teacher.', lo: 'All much alike', hi: 'Big differences', evidence: '' },
+      TEACH_ZONE: { name: 'Neighbourhood gap in teacher quality', help: 'How much better junior-school teachers are in richer neighbourhoods.', lo: 'No gap', hi: 'A large gap', evidence: '' },
+      NOISE: { name: 'How much luck is in an exam score', help: 'How much a score depends on the day rather than on real learning.', lo: 'Very reliable', hi: 'Quite lucky', evidence: '' },
+      TUT_EFF: { name: 'How much tutoring raises scores', help: 'The score boost one pupil gets from tutoring, both before and after the high-school entrance exam.', lo: 'Hardly at all', hi: 'Quite a lot', evidence: 'Most studies (mainly Chinese): low. A few Korean studies: higher.' },
+      TUT_TAL_SLOPE: { name: 'Does tutoring help stronger pupils more?', help: 'Low: tutoring helps every pupil the same. High: it helps stronger pupils much more than weaker ones.', lo: 'Helps everyone equally', hi: 'Helps stronger pupils much more', evidence: 'Not well measured, so we test the whole range.' },
+      BOARD_HOME: { name: 'How much contact boarders keep with home', help: 'Boarders live at school most of the week. This is how much of day pupils’ family support they still get.', lo: 'Almost none', hi: 'About half as much', fmt: 'Boarders get {v}% of what day pupils get', evidence: 'Not measured. This is one of the data gaps.' },
+      BAN_RED: { name: 'How strictly the Double Reduction tutoring ban is enforced', help: 'How much the ban cuts tutoring before the high-school entrance exam.', lo: 'Barely enforced', hi: 'Cuts it by about 60%', fmt: 'Early tutoring cut by about {v}%', evidence: 'A survey found about half as many pupils tutoring after the ban, but spending fell much less, so the true cut is hard to pin down.' },
+      NONHUKOU: { name: 'Share of pupils without local hukou', help: 'Pupils without a Guangzhou household registration face different school-place rules.', lo: '10 in 100 pupils', hi: '40 in 100 pupils', fmt: '{v} in 100 pupils', evidence: 'The real share is uncertain, so we test 10 to 40 in 100.' },
+      ART_SHARE: { name: 'Size of the art-exam route', help: 'How many pupils reach university through the art-exam route instead of the ordinary exam. The much smaller Hong Kong joint-exam route varies freely in the saved runs.', lo: 'Almost nobody', hi: '6 in 100 pupils', fmt: '{v} in 100 pupils', evidence: 'We test 0 to 6 in 100 pupils.' }
+    }
+  }
+});
+
+Object.assign(window.GZ_I18N.zh, {
+  desktopNote: '建议在电脑或平板上浏览；手机上同样可用。',
+  modeDials: '自己动手调旋钮',
+  skipToDials: '自己动手调旋钮 ↓',
+  dialsKicker: '亲自试一试',
+  heroDialsLink: '觉得我们的某项假设不对？主要的几项你可以自己改。',
+  tabFindings: '探索模拟结果',
+  tabAssumptions: '假设清单与页内调试',
+  tabSources: '文献、DOI 与数据溯源',
+  explorerDialsBtn: '自己动手调旋钮',
+  topicHeadingDefault: '谁能进入重点大学名额',
+  lblSlider: '已保存情境滑块',
+  sweepNote: '点击任一已保存情境进行比较',
+  mapLead: '主图一次切换一个已保存场景。这里可以在全部 1,024 组设定中同时比较两个假设。每个方格显示落入两个区间的模拟结果平均值。',
+  forResearchers: '研究者专用：代码名称',
+  forResearchersNote: '这项假设在模型代码和已保存数据文件中的名称：',
+  assumpSdNote: 'SD 即标准差，指学生之间的典型差距。',
+  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 877 次模拟给出的新答案是：分数相同时 0.94，分数和能力都相同时 1.26。',
+  fairnessJumpFitted: '查看与调查相符的新答案',
+  fairnessJumpDials: '自己动手调旋钮',
+  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 877 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
+  citeLead: '数据集 DOI：',
+  dlDataLabel: '全部 16 个主题与已保存情境',
+  dlDialsLabel: '“旋钮”背后的 20,480 次已保存模拟',
+  dlProvLabel: '实验范围与 SHA-256 指纹',
+  provPlain: 'SHA-256 指纹是一长串代码，文件哪怕改动一个字符它就会变，所以你可以核对本页的数字与已保存文件是否一致。',
+  flow: {
+    title: '看看能力出众的学生如何通过两道关口',
+    aria: '动画：每个圆点代表一名虚拟的优秀学生，青绿色来自较贫困家庭，橙色来自较富裕家庭。他们依次经过中考、高中分层班级和高考。较富裕家庭的学生最终进入重点大学名额的比例更高。',
+    illustration: '示意图',
+    legendPoor: '较贫困家庭',
+    legendRich: '较富裕家庭',
+    gate1: '第一关 · 中考',
+    gate1sub: '高中阶段学校招生考试',
+    gate2: '第二关 · 高考',
+    gate2sub: '大学入学考试',
+    band: '高中分层班级',
+    spawn: '优秀学生',
+    binUni: '重点大学名额',
+    binOther: '其他路径',
+    per100: '每 100 人',
+    caption: (poor, rich, academic) => `每个圆点是一名虚拟的优秀学生。路径与时间只是示意。最终的数字来自已保存的模拟：家庭较贫困的优秀学生每 100 人约 ${poor} 人、家庭较富裕的约 ${rich} 人获得重点大学名额。在第一关，已保存的示例组中每 100 名优秀学生有 ${academic} 人进入了普通高中。`,
+    pause: '暂停',
+    play: '继续',
+    replay: '重播'
+  },
+  dials: {
+    title: '自己动手调旋钮',
+    lead: '这里的每一个答案都来自我们已经算好的模拟；页面会找出与你的设置最接近的那些模拟。',
+    sub: '移动旋钮，表达你认为什么是真的。你不动的旋钮，会对我们试过的所有取值取平均。浏览器里不会运行任何新的模拟。',
+    notSet: '未设置（任意取值）',
+    clear: '清除',
+    groupMain: '主要旋钮',
+    groupAsk: '大家常问的问题',
+    presetsLabel: '试试这些情景',
+    presets: [
+      { id: 'tutoring', label: '补习比研究显示的有效得多', desc: '只把补习效果这个旋钮调到很高。' },
+      { id: 'family', label: '家庭优势持续存在', desc: '家庭助力很大且消退很慢，学校带来的收益消退得较少。' },
+      { id: 'luck', label: '考试更靠运气', desc: '只把“成绩里的运气成分”这个旋钮调到很高。' }
+    ],
+    reset: '全部重置',
+    toggle: '只用与真实调查数据相符的版本',
+    toggleHint: (a, n) => `在已保存的 ${n.toLocaleString('en')} 次模拟中，有 ${a.toLocaleString('en')} 次在补习参与率和家庭背景对成绩差异的解释力上与调查相符。取消勾选则使用全部模拟。`,
+    resultsTitle: '已保存的模拟显示了什么',
+    loading: '正在载入已保存的模拟……',
+    error: '无法载入已保存的模拟，请刷新页面。',
+    setCount: (k, n) => `已设置 ${k} 个旋钮（共 ${n} 个）；其余取平均。`,
+    noneSet: '尚未设置任何旋钮：这是对全部已保存模拟取平均的答案。',
+    ess: (e, m) => `这个答案背后的有效模拟数：约 ${e.toLocaleString('en')}（候选池共 ${m.toLocaleString('en')} 个）。`,
+    warnFew: '与这些设置接近的已保存模拟很少——请谨慎看待。',
+    warnVeryFew: '与这些设置接近的已保存模拟极少，这个答案只依赖寥寥几次模拟，只能当作粗略的提示。',
+    legend: '每根条上的深色短线是未设置任何旋钮时的答案。比值条上的虚线标出 1.00，即机会相同。',
+    levels: ['很低', '较低', '中等', '较高', '很高'],
+    lean: {
+      low: '与调查相符的模拟偏向低端。',
+      mid: '与调查相符的模拟覆盖整个范围。',
+      high: '与调查相符的模拟偏向高端。'
+    },
+    plausible: '合理范围',
+    vs: '较未设置旋钮时',
+    same: '与未设置旋钮时基本相同',
+    mini: { poor: '较贫困', rich: '较富裕', gap: '差距', runs: '有效模拟数' },
+    rows: {
+      poor: { label: '家庭较贫困的优秀学生中，获得重点大学名额的比例', fmt: (n) => `每 100 人中约 ${n} 人`, help: '指起始能力排前十分之一、且家庭财富处于本地最低 40% 的学生，每 100 人的情况。' },
+      rich: { label: '能力同样出众、家庭较富裕的学生中，获得名额的比例', fmt: (n) => `每 100 人中约 ${n} 人`, help: '同样的统计，对象是本地家庭财富最高的 40%。' },
+      gap: { label: '两者之间的差距', fmt: (n) => `${n} 个百分点`, help: '较富裕减去较贫困，单位是每 100 名优秀学生中的名额数。' },
+      S: { label: '中考分数相同时，富裕学生的机会 ÷ 贫困学生的机会', fmt: (n) => String(n), help: '1.00 表示中考分数相同的学生机会相同；低于 1.00 表示较贫困学生的机会略高。' },
+      Sstar: { label: '分数和起始能力都相同时，富裕学生的机会 ÷ 贫困学生的机会', fmt: (n) => String(n), help: '高于 1.00 表示较富裕学生更有可能获得名额；1.25 即高约四分之一。' },
+      T: { label: '起始能力相同时（不论分数），富裕学生的机会 ÷ 贫困学生的机会', fmt: (n) => String(n), help: '比较起点同样优秀的学生，不看他们后来的分数。' },
+      tut: { label: '补习在差距中所占的份额', fmt: (n) => `${n}%`, help: '在每次模拟中把补习关掉，看有多大一部分差距随之消失。' }
+    },
+    summary: (res, base, nSet) => {
+      const r = (x) => Math.round(x);
+      return nSet
+        ? `按你的设置，能力出众的较贫困学生每 100 人约 ${r(res.poor)} 人、较富裕学生约 ${r(res.rich)} 人获得重点大学名额，差距为 ${r(res.gap)} 个百分点。不设置任何旋钮时分别是 ${r(base.poor)} 和 ${r(base.rich)}。`
+        : `不设置任何旋钮时，能力出众的较贫困学生每 100 人约 ${r(res.poor)} 人、较富裕学生约 ${r(res.rich)} 人获得重点大学名额，差距为 ${r(res.gap)} 个百分点。移动一个旋钮，看看会有什么变化。`;
+    },
+    how: {
+      summary: '这个答案是怎么得出的',
+      body: [
+        '我们保存了 20,480 次假想城市的模拟，每次的假设组合都不同。你设置的每一个旋钮，都会让取值越接近你设置的模拟占越大的权重。这是一种钟形加权：取值与你的设置相差旋钮范围五分之一的模拟，权重约为 60%。你不动的旋钮会被忽略，也就是对我们试过的所有取值取平均。',
+        '页面上的每个数字都是加权中位数，即加权后各次已保存模拟的中间值。“补习在差距中所占的份额”，是把每次模拟与关掉补习的同一次模拟相比得出的。',
+        '“有效模拟数”表示这个答案相当于多少次权重相同的模拟。数字很小时，答案只依赖少数几次模拟，可能忽高忽低。',
+        '勾选“只用与真实调查数据相符的版本”时，使用补习参与率和家庭背景影响与调查相符的 877 次模拟；取消勾选则使用全部 20,480 次。'
+      ]
+    },
+    items: {
+      DECAY: { name: '早期优势消退得有多快', help: '到高中阶段，早期教学、家庭和补习带来的领先优势已经消退了多少。', lo: '大部分保留', hi: '大部分消退', fmt: '{v}% 的领先优势已经消退', evidence: '关于学年收益的研究发现它们消退很快（偏高）；家庭优势消退多快尚不清楚。' },
+      HOME: { name: '15 岁之前，家庭背景对学习的助力有多大', help: '中考之前，较富裕的家庭能带来多少额外的学习收益。', lo: '几乎没有', hi: '助力很大', evidence: '' },
+      HOME_FADE_RATIO: { name: '家庭优势比学校带来的收益持续得更久吗', help: '数值低：家庭优势比教师和补习带来的收益消退慢得多；数值高：两者消退一样快。', lo: '家庭优势持续久得多', hi: '与学校收益一样快消退', fmt: '家庭优势的消退速度是学校收益的 {v}%', evidence: '数据上尚无定论，所以我们从“持续久得多”一直测试到“一样快”。' },
+      TEACH_SD: { name: '教师质量的差别有多大', help: '一位较弱的教师和一位较强的教师之间差距有多大。', lo: '都差不多', hi: '差别很大', evidence: '' },
+      TEACH_ZONE: { name: '不同社区之间教师质量的差距', help: '较富裕社区的初中教师比其他社区好多少。', lo: '没有差距', hi: '差距很大', evidence: '' },
+      NOISE: { name: '一次考试成绩里有多少运气成分', help: '成绩有多少取决于当天的发挥，而不是真实的学习水平。', lo: '非常可靠', hi: '运气成分很大', evidence: '' },
+      TUT_EFF: { name: '补习能让成绩提高多少', help: '一名学生靠补习能多得多少分，包括中考之前和之后。', lo: '几乎没用', hi: '提高很多', evidence: '多数研究（主要来自中国）：低。少数韩国研究：较高。' },
+      TUT_TAL_SLOPE: { name: '补习对成绩更强的学生帮助更大吗', help: '数值低：补习对每个学生帮助相同；数值高：对较强的学生帮助大得多。', lo: '对所有人帮助相同', hi: '对较强学生帮助大得多', evidence: '测量不充分，所以我们测试整个范围。' },
+      BOARD_HOME: { name: '住校生与家里保持多少联系', help: '住校生一周大部分时间住在学校。这里指他们仍能得到的、相当于走读生所得家庭支持的比例。', lo: '几乎没有', hi: '约为走读生的一半', fmt: '住校生得到走读生的 {v}%', evidence: '尚无实测数据，这是我们缺少的数据之一。' },
+      BAN_RED: { name: '“双减”补习禁令执行得有多严', help: '禁令把中考前的补习减少了多少。', lo: '几乎没有执行', hi: '减少约 60%', fmt: '中考前补习减少约 {v}%', evidence: '一项调查发现禁令后补习的学生约少了一半，但花费降幅小得多，所以真实的减幅很难确定。' },
+      NONHUKOU: { name: '没有广州户口的学生占多少', help: '没有广州户籍的学生，面临不同的学位规则。', lo: '每 100 人中 10 人', hi: '每 100 人中 40 人', fmt: '每 100 名学生中 {v} 人', evidence: '真实比例不确定，我们测试每 100 人中 10 到 40 人。' },
+      ART_SHARE: { name: '艺考路线的规模', help: '通过艺术类考试路线升入大学、而不走普通高考的学生有多少。规模小得多的香港联合招考路线，在各次已保存的模拟中自由变化。', lo: '几乎没有', hi: '每 100 人中 6 人', fmt: '每 100 名学生中 {v} 人', evidence: '我们测试每 100 人中 0 到 6 人。' }
+    }
+  }
+});

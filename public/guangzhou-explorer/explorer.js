@@ -61,19 +61,44 @@ let focusedAssumption = '';
 const tinkerSelections = new Map();
 
 const T = () => (window.GZ_I18N && window.GZ_I18N[lang]) || window.GZ_I18N.en;
+
+/* Plain wording: no code or variable names reach the screen. Anything that still looks like a code name
+   (CAPITAL_WORDS joined by underscores) is turned into ordinary words; standard-deviation units are spelled out. */
+const CODE_WORDS = {
+  HS_TEACH_SD: 'senior teacher variation', DECAY_HOME: 'home-advantage fade rate', HOME_FADE_RATIO: 'home-advantage fade ratio',
+  TAL_WEALTH: 'link between starting ability and family wealth', NH_WEALTH: 'wealth shift for non-local families',
+  TUT_TAL_SLOPE: 'tutoring help for stronger pupils', BAN_RED: 'reduction in early tutoring', BAN_GRAD: 'wealth tilt of the restriction',
+  PRE_SHARE: 'pre-entrance tutoring scale', PRE_EFF: 'pre-entrance tutoring gain', POST_EFF: 'senior tutoring gain', HOME_HS: 'family input in senior high',
+  BOARD_HOME: 'boarders’ family contact', N_WEIGHT: 'weight on the extra skill', TEACH_ZONE: 'neighbourhood teacher gap'
+};
+function plain(value) {
+  if (typeof value !== 'string') return value;
+  return value
+    .replace(/(\d+(?:\.\d+)?) SD\b/g, (m, n) => `${n} standard deviation${Number(n) === 1 ? '' : 's'}`)
+    .replace(/\bSD of /g, 'Spread (standard deviation) of ')
+    .replace(/score-standardized rich-to-poor ratio/g, 'richer ÷ poorer ratio at the same entrance score')
+    .replace(/\bbudget(\d+)\b/g, 'budget $1%')
+    .replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g, (m) => CODE_WORDS[m] || m.toLowerCase().replace(/_/g, ' '));
+}
 const locTopic = (id) => {
   const raw = topics[id];
-  const ov = T().topics[id];
-  if (!ov) return raw;
+  const ov = T().topics[id] || {};
+  const pick = (a, b) => plain(a || b);
   return {
     ...raw,
-    label: ov.label || raw.label,
-    description: ov.description || raw.description,
-    metric: ov.metric || raw.metric,
-    series: ov.series || raw.series,
-    interval: ov.interval || raw.interval
+    label: pick(ov.label, raw.label),
+    description: pick(ov.description, raw.description),
+    metric: pick(ov.metric, raw.metric),
+    series: (ov.series || raw.series).map(plain),
+    interval: pick(ov.interval, raw.interval),
+    cases: raw.cases.map((c, i) => ({
+      ...c,
+      label: plain(ov.cases?.[i]?.label || c.label),
+      caption: plain(ov.cases?.[i]?.caption || c.caption)
+    }))
   };
 };
+const reducedMotion = () => (window.GZ_MOTION ? window.GZ_MOTION.reduced() : false);
 const locGroup = (g) => T().groups[g] || g;
 const locModel = (m) => T().models[m] || m;
 const option = (value, label) => { const el = make('option', label); el.value = value; return el; };
@@ -103,6 +128,11 @@ function applyStaticLocalization() {
     const key = el.dataset.i18n;
     if (typeof dict[key] === 'string') el.textContent = dict[key];
   });
+  document.querySelectorAll('[data-i18n-path]').forEach((el) => {
+    const value = el.dataset.i18nPath.split('.').reduce((o, k) => (o ? o[k] : undefined), dict);
+    if (typeof value === 'string') el.textContent = value;
+  });
+  applyFlowText();
   $('search').placeholder = dict.phSearch;
   document.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
@@ -113,6 +143,7 @@ function setMode(nextMode, targetTab = null, setURL = true) {
   mode = nextMode === 'explorer' ? 'explorer' : 'storyboard';
   $('storyboard-shell').hidden = mode !== 'storyboard';
   $('explorer-shell').hidden = mode !== 'explorer';
+  $('dials').hidden = mode !== 'storyboard';
   document.querySelectorAll('[data-mode]').forEach((b) => {
     if (b.tagName === 'A') {
       if (b.dataset.mode === mode) b.setAttribute('aria-current', 'location');
@@ -129,6 +160,15 @@ function setMode(nextMode, targetTab = null, setURL = true) {
   if (setURL) updateURL();
 }
 
+function goDials() {
+  if (mode !== 'storyboard') setMode('storyboard');
+  window.GZ_DIALS?.ensureLoaded();
+  const section = $('dials');
+  section.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  $('dials-title').focus({ preventScroll: true });
+  if (location.hash !== '#dials') history.replaceState(null, '', location.pathname + location.search + '#dials');
+}
+
 function navigateMode(nextMode, targetTab = null) {
   setMode(nextMode, targetTab);
   const panel = $(mode === 'storyboard' ? 'storyboard-shell' : 'explorer-shell');
@@ -141,6 +181,7 @@ function setLanguage(nextLang) {
   lang = nextLang === 'zh' ? 'zh' : 'en';
   try { localStorage.setItem('gz_lang', lang); } catch {}
   applyStaticLocalization();
+  window.GZ_DIALS?.setLang(lang);
   if (topics) {
     renderStoryStep();
     renderCategoryBar();
@@ -153,15 +194,67 @@ function setLanguage(nextLang) {
   updateURL();
 }
 
+/* ==================== OPENING ANIMATION AND HEADLINE NUMBERS ==================== */
+let flowData = null;
+function updateFlowCaption() {
+  const f = T().flow;
+  if (!f || !flowData) return;
+  $('flow-caption').textContent = f.caption(Math.round(flowData.poor), Math.round(flowData.rich), Math.round(flowData.academic));
+}
+function updateFlowToggle(state) {
+  const f = T().flow;
+  const btn = $('flow-toggle');
+  if (!f || !btn) return;
+  const st = state || window.GZ_FLOW?.state || 'playing';
+  btn.textContent = st === 'done' ? f.replay : st === 'paused' ? f.play : f.pause;
+  btn.hidden = reducedMotion();
+}
+function applyFlowText() {
+  const f = T().flow;
+  if (!f || !$('flow-tag')) return;
+  $('flow-tag').textContent = f.illustration;
+  $('flow-lg-poor').textContent = f.legendPoor;
+  $('flow-lg-rich').textContent = f.legendRich;
+  updateFlowCaption();
+  updateFlowToggle();
+  if (window.GZ_FLOW?.isMounted()) window.GZ_FLOW.setLabels(f);
+}
+function mountFlow() {
+  const fitted = topics?.fitted?.cases?.[1]?.values;
+  if (!fitted || !window.GZ_FLOW) { $('flow-hero').hidden = true; return; }
+  flowData = {
+    poor: fitted[0][0], rich: fitted[1][0],
+    academic: storyPaths?.example_cohort_profiles?.poor10_top10?.academic_pct ?? 100
+  };
+  updateFlowCaption();
+  window.GZ_FLOW.mount($('flow-canvas'), {
+    poor: flowData.poor, rich: flowData.rich, labels: T().flow,
+    onState: (st) => updateFlowToggle(st)
+  });
+  $('flow-toggle').addEventListener('click', () => { window.GZ_FLOW.togglePause(); updateFlowToggle(); });
+}
+function countUpStats() {
+  if (reducedMotion() || !window.GZ_MOTION) return;
+  document.querySelectorAll('.stat strong[data-count]').forEach((el) => {
+    const end = Number(el.dataset.count);
+    const node = el.firstChild;
+    if (!node || node.nodeType !== 3) return;
+    window.GZ_MOTION.tween(1100, (e) => { node.nodeValue = (end * e).toFixed(1); }, () => { node.nodeValue = end.toFixed(1); });
+  });
+}
+
 /* ==================== SHARED CHART PLOTTER ==================== */
-function plotTopicToCanvas(canvasId, topicId, caseIdx) {
+const plotState = {};   // what each chart canvas last drew, so the next draw can glide from it
+const plotCancel = {};
+function plotTopicToCanvas(canvasId, topicId, caseIdx, overrideValues) {
   const c = $(canvasId);
   if (!c || !topics || !topics[topicId]) return;
   const w = Math.round(c.getBoundingClientRect().width);
   if (!w) return;
   const t = locTopic(topicId);
-  const s = t.cases[caseIdx];
+  const s = { ...t.cases[caseIdx], values: overrideValues || t.cases[caseIdx].values };
   const ref = t.cases[t.default];
+  if (!overrideValues) plotState[canvasId] = { topic: topicId, values: s.values.map((v) => v.slice()) };
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const h = 104 + 54 * s.values.length;
   c.style.height = h + 'px';
@@ -254,6 +347,23 @@ function plotTopicToCanvas(canvasId, topicId, caseIdx) {
   });
 }
 
+/* Same chart, new case: the dots and ranges glide to their new places instead of jumping. */
+function animatePlot(canvasId, topicId, caseIdx) {
+  if (plotCancel[canvasId]) plotCancel[canvasId]();
+  const prev = plotState[canvasId];
+  const next = locTopic(topicId).cases[caseIdx].values;
+  if (!prev || prev.topic !== topicId || prev.values.length !== next.length || reducedMotion() || !window.GZ_MOTION) {
+    plotTopicToCanvas(canvasId, topicId, caseIdx);
+    return;
+  }
+  const from = prev.values;
+  plotCancel[canvasId] = window.GZ_MOTION.tween(420, (e) => {
+    const cur = next.map((n, i) => n.map((x, j) => (x === null || from[i][j] === null ? x : from[i][j] + (x - from[i][j]) * e)));
+    plotTopicToCanvas(canvasId, topicId, caseIdx, cur);
+    plotState[canvasId] = { topic: topicId, values: cur };
+  }, () => { plotState[canvasId] = { topic: topicId, values: next.map((v) => v.slice()) }; });
+}
+
 function renderValueRows(containerId, topicId, caseIdx) {
   const t = locTopic(topicId);
   const s = t.cases[caseIdx];
@@ -295,7 +405,7 @@ function renderStoryDataChart(topicId, caseIdxOrId, over = {}) {
   $('story-pill').textContent = over.pill || s.label;
   $('story-caption').textContent = over.caption || s.caption;
   renderValueRows('story-values', topicId, idx);
-  requestAnimationFrame(() => plotTopicToCanvas('story-chart', topicId, idx));
+  requestAnimationFrame(() => animatePlot('story-chart', topicId, idx));
 }
 
 function renderStoryMonteCarlo() {
@@ -327,6 +437,13 @@ function renderStoryMonteCarlo() {
   });
 }
 
+/* Bars start empty and grow to their value (a CSS transition; instant under reduced motion). */
+function growBar(fill, width) {
+  if (reducedMotion()) { fill.style.width = width; return; }
+  fill.style.width = '0%';
+  requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = width; }));
+}
+
 function addGateBar(target, label, value, accent = false) {
   const row = make('div', undefined, accent ? 'gate-bar accent' : 'gate-bar');
   const labelRow = make('div');
@@ -334,7 +451,7 @@ function addGateBar(target, label, value, accent = false) {
   const track = make('div', undefined, 'gate-track');
   track.setAttribute('aria-hidden', 'true');
   const fill = make('span');
-  fill.style.width = value + '%';
+  growBar(fill, value + '%');
   track.append(fill);
   row.append(labelRow, track);
   target.append(row);
@@ -392,7 +509,7 @@ function renderStoryBars(spec) {
     const track = make('div', undefined, 'gate-track');
     track.setAttribute('aria-hidden', 'true');
     const fill = make('span');
-    fill.style.width = Math.min(100, (row.value / spec.max) * 100) + '%';
+    growBar(fill, Math.min(100, (row.value / spec.max) * 100) + '%');
     track.append(fill);
     if (spec.mark) {
       const mark = make('i', undefined, 'bar-mark');
@@ -428,6 +545,7 @@ function runStoryAction(action) {
   if (action === 'explorer') navigateMode('explorer', 'findings');
   else if (action === 'assumptions') navigateMode('explorer', 'assumptions');
   else if (action === 'sources') navigateMode('explorer', 'sources');
+  else if (action === 'dials') goDials();
   else if (action === 'methods') location.href = lang === 'zh' ? 'methods.html#zh' : 'methods.html';
   else if (action === 'github') window.open('https://github.com/TreyModels/atlas-of-education', '_blank', 'noopener');
 }
@@ -453,6 +571,10 @@ function renderStoryStep() {
   $('story-step-counter').textContent = stepStr;
   $('story-nav-counter').textContent = stepStr;
 
+  const stage0 = document.querySelector('.story-stage');
+  stage0.classList.remove('enter');
+  void stage0.offsetWidth;
+  stage0.classList.add('enter');
   $('story-tag').textContent = beat.tag;
   $('story-title').textContent = beat.title;
   $('story-lead').textContent = beat.lead;
@@ -663,6 +785,22 @@ function display(setURL = true) {
 
   renderValueRows('result-values', current, index);
 
+  const note = $('topic-note');
+  if (current === 'fairness') {
+    note.hidden = false;
+    const toFitted = make('button', dict.fairnessJumpFitted, 'ghost small-btn');
+    toFitted.type = 'button';
+    toFitted.addEventListener('click', () => pick('fitted', 1));
+    const toDials = make('button', dict.fairnessJumpDials, 'ghost small-btn');
+    toDials.type = 'button';
+    toDials.addEventListener('click', goDials);
+    const actions = make('div', undefined, 'control-actions');
+    actions.append(toFitted, toDials);
+    note.replaceChildren(make('strong', dict.fairnessNote), actions);
+  } else {
+    note.hidden = true;
+  }
+
   const deltaBox = $('delta-box');
   if (index !== t.default && ref) {
     deltaBox.hidden = false;
@@ -676,7 +814,7 @@ function display(setURL = true) {
     deltaBox.hidden = true;
   }
 
-  if (mode === 'explorer' && tab === 'findings') plotTopicToCanvas('chart', current, index);
+  if (mode === 'explorer' && tab === 'findings') animatePlot('chart', current, index);
   renderSweepOverview();
   if (setURL) updateURL();
 }
@@ -740,7 +878,7 @@ function buildInlineTinker(r) {
   slider.max = String(t.cases.length - 1);
   slider.step = '1';
   slider.value = String(localIdx);
-  slider.setAttribute('aria-label', r.name);
+  slider.setAttribute('aria-label', plain(r.name));
 
   const readout = make('div', undefined, 'inline-tinker-readout');
   function updateReadout(idx) {
@@ -792,24 +930,28 @@ function showAssumptions() {
     const box = make('details', undefined, 'entry');
     box.id = 'assumption-' + r.id;
     const title = make('summary');
-    title.append(make('span', r.name), make('code', r.id));
+    title.append(make('span', plain(r.name)));
     if (topicsFor[r.id]) title.append(make('span', dict.pillTinker, 'pill-tinker'));
 
     const body = make('div', undefined, 'entry-body');
     const meta = make('dl', undefined, 'register-meta');
     [
       [dict.metaModelCat, `${locModel(r.model)} · ${locGroup(r.group)}`],
-      [dict.metaDefault, r.value],
-      [dict.metaRange, r.range]
+      [dict.metaDefault, plain(r.value)],
+      [dict.metaRange, plain(r.range)]
     ].forEach(([label, value]) => {
       const item = make('div');
       item.append(make('dt', label), make('dd', value));
       meta.append(item);
     });
-    body.append(meta, make('p', r.description), make('p', dict.basisPrefix + r.basis, 'fine'));
+    body.append(meta, make('p', plain(r.description)), make('p', dict.basisPrefix + plain(r.basis), 'fine'));
 
     const tinkerEl = buildInlineTinker(r);
     if (tinkerEl) body.append(tinkerEl);
+
+    const researcher = make('details', undefined, 'for-researchers');
+    researcher.append(make('summary', dict.forResearchers), make('p', dict.forResearchersNote, 'fine'), make('code', r.id));
+    body.append(researcher);
 
     const actions = make('div', undefined, 'entry-actions');
     if (topicsFor[r.id]) {
@@ -841,7 +983,7 @@ function showAssumptions() {
     copyNoteBtn.addEventListener('click', async () => {
       const text = [
         lang === 'zh' ? '广州教育模型假设反馈（修订版 1.4 · Dr. Trey Menefee）' : 'Guangzhou Model Assumption Note (Rev 1.4 · Dr. Trey Menefee)',
-        `${r.name} [${r.id}]`,
+        `${plain(r.name)} [${r.id}]`,
         `${locModel(r.model)} · ${locGroup(r.group)}`,
         `Default: ${r.value} | Range: ${r.range}`,
         `Suggested: ${propInput.value.trim() || '(not specified)'}`,
@@ -855,7 +997,7 @@ function showAssumptions() {
     });
 
     challengeBox.append(
-      make('strong', dict.challengeTitle(r.id)),
+      make('strong', dict.challengeTitle(plain(r.name))),
       propInput,
       noteArea,
       (() => { const row = make('div', undefined, 'cite-actions'); row.append(copyNoteBtn, statusSpan); return row; })()
@@ -912,6 +1054,13 @@ async function start() {
   });
   $('btn-skip-explorer').addEventListener('click', () => navigateMode('explorer', 'findings'));
   $('btn-back-story').addEventListener('click', () => navigateMode('storyboard'));
+  $('btn-to-dials').addEventListener('click', goDials);
+  $('dials-link').addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    goDials();
+  });
+  window.GZ_DIALS?.init({ lang });
   $('story-prev').addEventListener('click', () => { if (storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
   $('story-next').addEventListener('click', () => { if (storyStep < storyLast()) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
 
@@ -945,11 +1094,14 @@ async function start() {
     showAssumptions();
     renderProvenanceTable();
 
+    mountFlow();
+    countUpStats();
     const rawCase = params.get('case');
     goTab(params.get('tab') || 'findings', false);
     pick(params.get('topic') || 'access', rawCase === null ? undefined : Number(rawCase), false);
     setMode(mode, null, false);
 
+    if (location.hash === '#dials' && mode === 'storyboard') setTimeout(goDials, 250);
     if (focusedAssumption && mode === 'explorer') {
       document.getElementById('assumption-' + focusedAssumption)?.scrollIntoView({ behavior: 'smooth' });
     }

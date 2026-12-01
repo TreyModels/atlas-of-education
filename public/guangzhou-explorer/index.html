@@ -8,7 +8,10 @@
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js" defer></script>
+<script src="motion.js" defer></script>
 <script src="mc_canvas.js" defer></script>
+<script src="flow_canvas.js" defer></script>
+<script src="dials.js" defer></script>
 <script src="explorer.js" defer></script>
 <script src="parameter-map.js" defer></script>
 </head>
@@ -34,10 +37,23 @@
 </header>
 
 <main id="content">
+  <p class="desktop-note" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-i18n="desktopNote">Best viewed on a desktop or tablet; it works on phones too.</span></p>
   <section class="intro">
     <div class="intro-copy">
       <div class="kicker" data-i18n="kicker">A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.1 DRAFT</div>
       <h1 data-i18n="heroTitle">Is Guangzhou’s school system fair to talented children from poorer families?</h1>
+      <figure class="flow-hero" id="flow-hero" aria-labelledby="flow-title">
+        <figcaption class="flow-head">
+          <span id="flow-title" class="flow-title" data-i18n-path="flow.title">Watch talented pupils pass through the two gates</span>
+          <span class="flow-tag" id="flow-tag">Illustration</span>
+        </figcaption>
+        <div class="flow-frame"><canvas id="flow-canvas" role="img" aria-label="Animation of talented pupils passing through two gates"></canvas></div>
+        <div class="flow-foot">
+          <span class="flow-legend"><i class="lg poor" aria-hidden="true"></i><span id="flow-lg-poor">Poorer family</span><i class="lg rich" aria-hidden="true"></i><span id="flow-lg-rich">Richer family</span></span>
+          <button type="button" class="ghost small-btn" id="flow-toggle">Replay</button>
+        </div>
+        <p class="fine flow-caption" id="flow-caption"></p>
+      </figure>
       <p class="lead" data-i18n="heroLead">I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?</p>
       <p class="lead" data-i18n="heroMethod">We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 877 that match what surveys observe, and looked at what holds in all of them.</p>
       <p class="lead" data-i18n="heroAnswer">What we found: the system does find talent. Places go overwhelmingly by ability. But family advantage gets through on top. Among talented pupils, about 62 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families.</p>
@@ -46,7 +62,9 @@
       <div class="mode-bar" role="group" aria-label="Reading mode">
         <a href="#storyboard-shell" class="mode-btn" data-mode="storyboard" aria-current="location" data-i18n="modeStory">Guided story (9 short steps)</a>
         <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 140 Assumptions</button>
+        <a href="#dials" class="mode-btn mode-dials" id="dials-link" data-i18n="modeDials">Set the dials yourself</a>
         <a href="methods.html" class="mode-btn" id="methods-link" data-i18n="methodsLink">How we ran the study</a>
+        <a href="math.html" class="mode-btn" id="math-link" data-i18n="mathLink">The math and the code</a>
       </div>
       <div class="byline">
         <span data-i18n="bylineAuthor">Dr. Trey Menefee</span>
@@ -64,11 +82,11 @@
 
     <div class="intro-stats" aria-label="Headline results from the 877 fitted versions of the simulated city">
       <div class="stat">
-        <strong>62.2<small>%</small></strong>
+        <strong data-count="62.2">62.2<small>%</small></strong>
         <span data-i18n="statPoor">of talented pupils from poorer families reach a selective university place</span>
       </div>
       <div class="stat rich">
-        <strong>83.0<small>%</small></strong>
+        <strong data-count="83.0">83.0<small>%</small></strong>
         <span data-i18n="statRich">of equally talented pupils from richer families do</span>
       </div>
       <div class="ratio-strip">
@@ -129,20 +147,31 @@
     </div>
   </section>
 
+  <section id="dials" class="panel dials-panel" aria-labelledby="dials-title">
+    <div class="dials-head">
+      <div class="kicker" data-i18n="dialsKicker">TRY IT YOURSELF</div>
+      <h2 id="dials-title" tabindex="-1" data-i18n-path="dials.title">Set the dials yourself</h2>
+      <p class="lead dials-lead" data-i18n-path="dials.lead">Every answer here comes from runs we already computed; the page finds the runs closest to your settings.</p>
+      <p class="fine" data-i18n-path="dials.sub">Move a dial to say what you think is true. Dials you leave alone are averaged over everything we tried. Nothing new is simulated in your browser.</p>
+    </div>
+    <div id="dials-mount"></div>
+  </section>
+
   <div id="explorer-shell" hidden>
     <div class="explorer-top-return">
       <button type="button" class="ghost small-btn" id="btn-back-story" data-i18n="backToStory">← Guided Storyboard</button>
+      <button type="button" class="ghost small-btn" id="btn-to-dials" data-i18n="explorerDialsBtn">Set the dials yourself</button>
     </div>
 
   <nav class="tabs" aria-label="Explorer sections">
     <button type="button" data-tab="findings" aria-controls="findings" aria-pressed="true">
-      Explore results <span class="tab-count" id="topic-count-badge">16</span>
+      <span data-i18n="tabFindings">Explore results</span> <span class="tab-count" id="topic-count-badge">16</span>
     </button>
     <button type="button" data-tab="assumptions" aria-controls="assumptions" aria-pressed="false">
-      Assumptions &amp; tinker <span class="tab-count" id="assumption-count-badge">140</span>
+      <span data-i18n="tabAssumptions">Assumptions &amp; tinker</span> <span class="tab-count" id="assumption-count-badge">140</span>
     </button>
     <button type="button" data-tab="sources" aria-controls="sources" aria-pressed="false">
-      Sources, DOI &amp; provenance
+      <span data-i18n="tabSources">Sources, DOI &amp; provenance</span>
     </button>
   </nav>
 
@@ -152,14 +181,14 @@
 
     <div class="explorer">
       <div class="controls">
-        <label for="topic">Research question</label>
+        <label for="topic" data-i18n="lblTopic">Research question</label>
         <select id="topic"></select>
         <h2 id="explorer-title" tabindex="-1">Who reaches a selective university</h2>
         <p id="explanation"></p>
 
         <div class="case-control">
           <div class="case-label-row">
-            <label for="case-select">Saved parameter setting</label>
+            <label for="case-select" data-i18n="lblCase">Saved parameter setting</label>
             <span id="case-position" class="fine"></span>
           </div>
           <select id="case-select"></select>
@@ -170,9 +199,10 @@
           <span id="copy-status" class="sr-only" role="status"></span>
         </div>
 
+        <div id="topic-note" class="delta-box topic-note" hidden></div>
         <div id="delta-box" class="delta-box" hidden></div>
 
-        <p class="fine guardrail-note">Controls step strictly through discrete saved runs from completed experiments. No live simulation is executed in the browser.</p>
+        <p class="fine guardrail-note" data-i18n="guardrail">Controls step strictly through discrete saved runs from completed experiments. No live simulation is executed in the browser.</p>
       </div>
 
       <div class="chart-column">
@@ -198,7 +228,7 @@
 
         <section class="sweep-panel" aria-labelledby="sweep-heading">
           <div class="sweep-head">
-            <h3 id="sweep-heading">Saved sweep overview</h3>
+            <h3 id="sweep-heading" data-i18n="sweepHeading">Saved sweep overview</h3>
             <span id="sweep-subtitle" class="fine">Click any saved case to compare</span>
           </div>
           <div id="sweep-list" class="sweep-list"></div>
@@ -207,7 +237,7 @@
     </div>
     <section class="sweep-panel parameter-map" aria-labelledby="map-title">
       <h3 id="map-title" data-i18n="mapTitle">How do two assumptions change the result?</h3>
-      <p data-i18n="mapIntro">The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.</p>
+      <p data-i18n="mapLead">The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.</p>
       <div class="map-controls">
         <label><span data-i18n="mapRows">Rows</span><select id="map-rows"></select></label>
         <label><span data-i18n="mapColumns">Columns</span><select id="map-columns"></select></label>
@@ -224,22 +254,22 @@
   <section id="assumptions" class="panel assumption-panel" aria-labelledby="assumption-title" hidden>
     <div class="assumption-head">
       <div>
-        <h2 id="assumption-title">Assumptions, parameters &amp; in-page tinkering</h2>
-        <p>Inspect the default, tested range, and empirical basis for all 140 documented parameters across both models. Parameters marked <strong>Tinkerable</strong> include an inline saved-run slider so you can test how changing that assumption shifts the outcome—or flag any row with a structured critique.</p>
+        <h2 id="assumption-title" data-i18n="assumpTitle">Assumptions, and what happens if you change them</h2>
+        <p data-i18n="assumpLead">Inspect the default, tested range, and empirical basis for all 140 documented assumptions.</p>
       </div>
     </div>
 
     <div class="filters">
       <div>
-        <label for="search">Search parameters</label>
+        <label for="search" data-i18n="lblSearch">Search assumptions</label>
         <input id="search" type="search" placeholder="Try boarding, decay, income, hukou, or gain">
       </div>
       <div>
-        <label for="group">Category</label>
+        <label for="group" data-i18n="lblGroup">Category</label>
         <select id="group"><option value="">All categories</option></select>
       </div>
       <div>
-        <label for="version">Model</label>
+        <label for="version" data-i18n="lblModel">Model</label>
         <select id="version"><option value="">Both models</option></select>
       </div>
     </div>
@@ -247,7 +277,7 @@
     <div class="filter-bar-secondary">
       <label class="toggle-check">
         <input type="checkbox" id="tinkerable-only">
-        <span>Show only parameters with saved interactive comparisons</span>
+        <span data-i18n="lblTinkerableOnly">Show only assumptions with saved interactive comparisons</span>
       </label>
       <p id="assumption-count" class="fine" role="status"></p>
     </div>
@@ -257,28 +287,29 @@
 
   <!-- TAB 3: SOURCES, DOI & PROVENANCE -->
   <section id="sources" class="panel source-panel" aria-labelledby="source-title" hidden>
-    <h2 id="source-title">Sources, citation &amp; data provenance</h2>
-    <p>The principal admissions experiment spans <strong>1,024 parameter settings</strong> with 40,000 synthetic pupils each. The revised tutoring-choice experiment spans <strong>40 settings plus 2 legacy benchmarks</strong> across 8 paired 40,000-pupil cohorts (seeds 2201–2208). Both studies use synthetic cohorts to isolate mechanisms under stated assumptions.</p>
+    <h2 id="source-title" data-i18n="srcTitle">Sources, citation &amp; data provenance</h2>
+    <p data-i18n="srcLeadPlain">The main admissions experiment tried 1,024 sets of assumptions.</p>
 
     <div class="citation-grid">
       <div class="cite-card">
-        <h3>Cite this working paper &amp; collection</h3>
-        <p class="fine">Collection DOI: <a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener"><strong>https://doi.org/10.5281/zenodo.24369167</strong></a></p>
+        <h3 data-i18n="citeHeading">Cite this working paper &amp; collection</h3>
+        <p class="fine"><span data-i18n="citeLead">Collection DOI:</span> <a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener"><strong>https://doi.org/10.5281/zenodo.24369167</strong></a></p>
         <pre id="apa-cite" class="cite-block">Menefee, J. W., III. (2026). Educational opportunity and private tutoring in Guangzhou (Working paper, Revision 2.1 draft). Atlas of Education. https://doi.org/10.5281/zenodo.24369167 (Atlas collection DOI)</pre>
         <div class="cite-actions">
-          <button type="button" class="secondary" id="copy-apa">Copy APA citation</button>
-          <button type="button" class="ghost" id="copy-bib">Copy BibTeX</button>
+          <button type="button" class="secondary" id="copy-apa" data-i18n="btnCopyApa">Copy APA citation</button>
+          <button type="button" class="ghost" id="copy-bib" data-i18n="btnCopyBib">Copy BibTeX</button>
           <span id="cite-status" class="fine" role="status"></span>
         </div>
       </div>
 
       <div class="cite-card">
-        <h3>Download verified data snapshots</h3>
+        <h3 data-i18n="dlHeading">Download verified data snapshots</h3>
         <ul class="download-list">
-          <li><a href="data.json" download><code>data.json</code> — All 16 topics &amp; saved cases</a></li>
+          <li><a href="data.json" download><code>data.json</code> — <span data-i18n="dlDataLabel">All 16 topics and saved cases</span></a></li>
+          <li><a href="dials.json" download><code>dials.json</code> — <span data-i18n="dlDialsLabel">The 20,480 saved runs behind the dials</span></a></li>
           <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 140-parameter register</span></a></li>
           <li><a href="story_paths.json" download><code>story_paths.json</code> — <span data-i18n="dlStory">Real saved example-cohort results</span></a></li>
-          <li><a href="provenance.json" download><code>provenance.json</code> — Experiment scope &amp; SHA-256 hashes</a></li>
+          <li><a href="provenance.json" download><code>provenance.json</code> — <span data-i18n="dlProvLabel">Experiment scope and SHA-256 fingerprints</span></a></li>
           <li><a href="./research/original-model-code-results-2026-11-28.zip" download data-i18n="originalPackageSource">Revision 1.4 baseline model code and outputs (28 Nov 2026)</a></li>
           <li><a href="./research/household-choice-model-and-results-2026-11-28.zip" download data-i18n="choicePackageSource">Separate household-choice follow-up code and results (28 Nov 2026)</a></li>
           <li><a href="./research/reassignment-analysis-revision-1.5.zip" download data-i18n="reassignmentPackageSource">Corrected independent-switch reassignment analysis code and results (Revision 1.5)</a></li>
@@ -290,7 +321,7 @@
       </div>
     </div>
 
-    <h3>Empirical &amp; institutional anchors</h3>
+    <h3 data-i18n="anchorsHeading">Empirical &amp; institutional anchors</h3>
     <ul class="anchor-list">
       <li><strong>Bray, M. (2007).</strong> <em>The shadow education system: Private tutoring and its implications for planners</em> (2nd ed.). UNESCO IIEP. <a href="https://etico.iiep.unesco.org/sites/default/files/2017-09/118486e.pdf" target="_blank" rel="noopener">PDF</a></li>
       <li><strong>Bray, M. (2024).</strong> Timescapes of shadow education: Patterns and forces in the temporal features of private supplementary tutoring. <em>Globalisation, Societies and Education, 22</em>(5), 890–903. <a href="https://doi.org/10.1080/14767724.2022.2143330" target="_blank" rel="noopener">DOI</a></li>
@@ -303,8 +334,8 @@
       <li><strong>Kang, C., &amp; Park, Y. S. (n.d.) &amp; Ryu, D., &amp; Kang, C. (2013).</strong> Distributional and middle-school test-score tutoring effects in South Korea (sensitivity references). <a href="https://www.kdi.re.kr/upload/10152/Paper_9.pdf" target="_blank" rel="noopener">KDI Paper</a> · <a href="https://doi.org/10.1111/asej.12002" target="_blank" rel="noopener">Asian Economic Journal</a></li>
     </ul>
 
-    <h3>Cryptographic provenance (SHA-256)</h3>
-    <p class="fine">Loaded live from <code>provenance.json</code> so every displayed chart can be traced directly back to its saved output file.</p>
+    <h3 data-i18n="provHeading">Cryptographic provenance (SHA-256)</h3>
+    <p class="fine" data-i18n="provPlain">A SHA-256 fingerprint is a long code that changes if even one character of a file changes.</p>
     <div id="provenance-table-wrap" class="table-scroll"></div>
   </section>
 
