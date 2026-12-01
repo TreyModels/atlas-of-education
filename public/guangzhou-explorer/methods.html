@@ -27,6 +27,8 @@
     <h3>How the model relates to 2026 Guangzhou rules</h3>
     <p>This is a plain-language crosswalk, not a claim that the simulation implements every administrative detail. For Zhongkao placement, 2026 guidance covers district and school eligibility, admission batches, and ordered preferences. Public and private schools follow distinct control lines. School-specific quota allocation and cutoffs also shape places. We use these rules to anchor eligibility, capacities, and cutoffs, but the model does not yet assign pupils from their actual ordered school preferences. Its internal class reassignment is a school-practice scenario, not a municipal placement rule. The final top-decile outcome is a selective university place proxy, not an individual Gaokao admissions forecast. Guangdong university admissions have their own application and selection rules and are simplified here. Quota draws outside published 2026 ranges are exploratory.</p>
     <ul><li><a href="https://gzzk.gz.gov.cn/zwgk/tzwj/content/post_10811630.html">Guangzhou 2026 Zhongkao admissions guidance</a></li><li><a href="https://jyj.gz.gov.cn/gk/zfxxgkml/ywgz/zsks/content/post_10788402.html">Guangzhou 2026 school-specific admissions plans</a></li><li><a href="https://szeb.sz.gov.cn/attachment/1/1713/1713627/12781791.pdf">Guangdong university admissions reference</a></li></ul>
+    <h3>Inequality indices</h3>
+    <p>The concentration index C = 2·cov(y, r)/mean(y) measures how far a place y is concentrated among richer families (r is the fractional wealth rank among local pupils; 0 means places are independent of wealth). The merit benchmark gives the same number of places by starting ability alone, and the excess concentration, C minus the benchmark, is the part due to family advantage beyond talent (0.12 at the selective-university gate).</p>
     <details>
       <summary>How the original model represents schools and exam routes</summary>
       <p>School and class inputs enter the learning score separately. Top-class teaching and peer premiums accumulate over two stages. The first assignment uses entrance rank; later assignment can blend entrance rank with Senior 1 performance. This makes it possible for a pupil to gain from joining a stronger class even when moving to a stronger school is out of reach. The ordinary and alternative exam routes share a final rank in the model, with route adjustments standing in for separate admissions processes.</p>
@@ -94,6 +96,8 @@
     <h2>模型与数据依据</h2>
     <p>合成学生拥有起始能力、家庭财富、户籍及学校和社区等属性。家庭投入、教师、补习及考试随机波动影响分数。模型依据招生和名额规则模拟中考分流、高中重新分班和高考阶段的竞争，以最终排名前十分之一作为选择性大学录取的代理指标。</p>
     <p>广州公开的招生规定、招生计划和住宿数据为制度参数提供依据。216 校区版本中，61 所学校的分数线经过插补；学位数量为暂定值，且未纳入学生志愿。该版本的分数、成绩与能力联合、能力比率分别为 0.90、1.17、1.31；主实验为 0.91、1.17、1.37。高能力学生中，较贫困与较富裕群体的比例分别为 66.0% 和 80.0%；主实验为 65.8% 和 81.8%。这检验学校结构的敏感性，并未复现真实志愿排序。</p>
+    <h3>不平等指数</h3>
+    <p>集中指数 C = 2·cov(y, r)/mean(y) 衡量名额 y 向富裕家庭集中的程度（r 为本地学生中的家庭财富分位排名；0 表示名额与财富无关）。能力基准按起始能力分配同样数量的名额，超额集中即 C 减去该基准，反映超出能力之外、由家庭优势造成的部分（重点大学为 0.12）。</p>
     <h3>与 2026 年广州规则的对应关系</h3>
     <p>中考招生指南涉及区与学校的资格条件、招生批次和有序志愿；公办与民办学校有不同管理流程，学校专项计划及分数线也影响录取。本模型用这些规则确定资格、学位和分数线，但尚未按学生真实的有序志愿分配学校。校内重新分班是学校实践情景，并非市级录取规则。最终排名前十分之一仅作为选择性大学名额代理，不是个人高考录取预测。广东高校招生另有志愿与录取规则，本模型作了简化。超出 2026 年公开范围的配额抽取属于探索性设定。</p>
     <ul><li><a href="https://gzzk.gz.gov.cn/zwgk/tzwj/content/post_10811630.html">广州市 2026 年中考招生指引</a></li><li><a href="https://jyj.gz.gov.cn/gk/zfxxgkml/ywgz/zsks/content/post_10788402.html">广州市 2026 年学校招生计划</a></li><li><a href="https://szeb.sz.gov.cn/attachment/1/1713/1713627/12781791.pdf">广东省高校招生参考文件</a></li></ul>
