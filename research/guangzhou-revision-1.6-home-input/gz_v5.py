@@ -63,7 +63,11 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 1.6: family input during senior high (0 reproduces Revision 1.4 exactly)
          HOME_HS=0.0,       # share of the faded home advantage that continuing family input restores (day pupils)
          BOARD_HOME=0.25,   # boarders' continuing home input as a fraction of day pupils'
-         BOARD_SHARE=0.846) # share of academic pupils boarding; 2026 public inventory beds / plan
+         BOARD_SHARE=0.846, # share of academic pupils boarding; 2026 public inventory beds / plan
+         # Revision 1.7 extensions (defaults reproduce Revision 1.6 exactly)
+         DECAY_HOME=None,   # fade of the home part of the head start in senior 1; None = DECAY
+         NH_TALENT=True,    # True: talent uses log wealth incl. the NH_WEALTH shift; False: talent ignores the shift
+         TUT_TAL_SLOPE=0.0) # tutoring-effect multiplier 1 + slope*(2*talent rank - 1); >0 favours abler pupils
 
 
 def run(**kw):
@@ -78,7 +82,10 @@ def run(**kw):
     logw = p['SEG'] * zone_j[jr] + np.sqrt(1 - p['SEG'] ** 2) * rng_pop.normal(size=n) + p['NH_WEALTH'] * (~hukou)
     income = p['MED_INCOME'] * np.exp(0.7 * logw)
     a = p['TAL_WEALTH']; e_tal = rng_pop.normal(size=n)
-    tal = a * logw + np.sqrt(1 - a ** 2) * e_tal
+    logw_t = logw if p['NH_TALENT'] else logw - p['NH_WEALTH'] * (~hukou)
+    tal = a * logw_t + np.sqrt(1 - a ** 2) * e_tal
+    tr = (np.argsort(np.argsort(tal)) + .5) / n                    # starting-ability rank
+    mult_tal = 1.0 + p['TUT_TAL_SLOPE'] * (2.0 * tr - 1.0)
     # N shares the C residual so that corr(C, N) and corr(N, log wealth) match their targets (unit-variance wealth).
     b = p['N_WEALTH']; load = (p['CN_CORR'] - a * b) / np.sqrt(1 - a ** 2)
     free = 1 - b ** 2 - load ** 2
@@ -105,8 +112,11 @@ def run(**kw):
     blocked = (np.zeros(n, bool) if p['BLOCK_ABOVE'] is None
                else logw >= np.quantile(logw[hukou], p['BLOCK_ABOVE']))
     pre = pre & ~blocked
-    eff_mult = 1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)
-    head = jteach + p['HOME'] * logw + p['PRE_EFF'] * pre * eff_mult
+    eff_mult = (1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)) * mult_tal
+    dh = p['DECAY'] if p['DECAY_HOME'] is None else p['DECAY_HOME']
+    head_other = jteach + p['PRE_EFF'] * pre * eff_mult
+    head_home = p['HOME'] * logw
+    head = head_other + head_home
     skill15 = tal + head
     zk = skill15 + p['NOISE'] * rng_zk.normal(size=n)
 
@@ -201,8 +211,8 @@ def run(**kw):
     boarder_hs = rng_board.random(n) < p['BOARD_SHARE']
     # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
     # Teacher and early-tutoring components of the head start still fade at DECAY.
-    home_hs = p['HOME_HS'] * p['DECAY'] * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
-    skill16 = home_hs + tal + (1 - p['DECAY']) * head + p['GROW'] * tal + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
+    skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * tal + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
     obs16 = skill16 + p['NOISE'] * e16
     if p['REBAND']:
         # Composite ranking preserves each school’s top-band size
