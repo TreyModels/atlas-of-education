@@ -1,6 +1,6 @@
-# PARAMETERS: every input of `gz_v5.run()` in the Revision 2.2 (v3) design
+# PARAMETERS: every input of `gz_v5.run()` in the Revision 2.3 (v4) design
 
-Generated for `fit_reality_v3.py` (SEED 1122026, 20,480 settings, 40,000 pupils each). Swept inputs are drawn independently from uniform ranges (`ranges.json`, with HOL_SHARE widened to 0.05-0.6, plus HOME_HS, BOARD_HOME, HOME_FADE_RATIO, TUT_TAL_SLOPE); `HS_TEACH_SD` is set equal to `TEACH_SD`; `DECAY_HOME = DECAY * HOME_FADE_RATIO`. Settings are accepted when pre-gate share is 15-30%, post-gate share 20-40% and wealth R2 of zhongkao 8-17%. Unit convention (TUT_STD=True): tutoring effects are in SD of the relevant exam score, measured with all tutoring effects removed from the same cohort. "Assumption" means no direct empirical basis. The source column is a summary of the notes in `gz_v5.py` and `ASSUMPTIONS.md` (working-paper folder), not a fresh literature review.
+Generated for `fit_reality_v4.py` (SEED 1122026, 20,480 settings, 40,000 pupils each; same draws and cohort seeds as v3 except for the Revision 2.3 changes below). Swept inputs are drawn independently from uniform ranges (`ranges.json`, with HOL_SHARE widened to 0.05-0.6, plus HOME_HS, BOARD_HOME, HOME_FADE_RATIO, TUT_TAL_SLOPE, and in v4 GROW and DYN_COMP, drawn from a separate RNG stream `SeedSequence([SEED, i, 23])` so every other input of a draw equals its v3 value); `HS_TEACH_SD` is set equal to `TEACH_SD`; `DECAY_HOME = DECAY * HOME_FADE_RATIO`. Settings are accepted when pre-gate share is 15-30%, post-gate share 20-40% and wealth R2 of zhongkao 8-17%. Revision 2.3 fixes in v4: `BOARD_LINK=True`, `ROUTE_STD=True`, `TUT_STD=True` (all default to off/False in `gz_v5.py`, which then reproduces Revision 2.2 and Revision 1.4 exactly). Unit convention (TUT_STD=True): tutoring effects are in SD of the relevant exam score, measured with all tutoring effects removed from the same cohort. "Assumption" means no direct empirical basis. The source column is a summary of the notes in `gz_v5.py` and `ASSUMPTIONS.md` (working-paper folder), not a fresh literature review.
 
 | Input | Meaning | Value in v3 design | Source / basis |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Generated for `fit_reality_v3.py` (SEED 1122026, 20,480 settings, 40,000 pupils 
 | `TOP_TEACH` | Cumulative teacher premium of the top band (half applied at each of two stages) | swept U(0.1, 0.35) | Wu et al. 2019 magnet-class effect 0.435 SD with teacher share ~29/71; range is a sensitivity choice |
 | `PEER` | Cumulative peer premium of the top band (half per stage) | swept U(0.1, 0.35) | Wu et al. 2019 (peer share of 0.435 SD); range is a sensitivity choice |
 | `HS_TEACH_SD` | SD of senior-high class-teacher effects | = TEACH_SD | tied to TEACH_SD in every setting |
-| `GROW` | Extra senior-high learning per unit of talent (talent enters skill with weight 1+GROW) | fixed 0.5 | assumption |
+| `GROW` | Senior-high learning growth per unit of the growth base (talent, or the DYN_COMP blend of talent and skill at 15) | swept U(0.25, 0.75) in v4 (fixed 0.5 in v3) | assumption; swept from Revision 2.3 |
 | `DECAY` | Fraction of the teacher and pre-gate-tutoring parts of the head start that fades by senior high | swept U(0, 0.9) | unmeasured; flagged as highly influential; assumption |
 | `REBAND` | Senior-2 class reshuffle on a composite ranking (and fresh year-2 teacher table) on/off | fixed True | informant evidence that classes are reshuffled; structural switch |
 | `NOISE` | SD of exam noise (zhongkao, interim, gaokao) | swept U(0.25, 0.5) | assumption (same magnitude reused) |
@@ -41,7 +41,7 @@ Generated for `fit_reality_v3.py` (SEED 1122026, 20,480 settings, 40,000 pupils 
 | `BAN_GRAD` | Wealth gradient in the effective reduction (>0: poorer families comply more) | swept U(0, 1) | assumption motivated by Liu et al. 2024, Liu and Bray 2025, Yang 2026; not estimated |
 | `PRE_EFF` | Pre-gate tutoring gain per taker. Under TUT_STD=True, in SD of zhongkao score | swept U(0, 0.15) | Chinese tutoring estimates mostly small/null/negative; 0-0.15 SD is the literature-motivated range |
 | `REBAND_PERF` | Weight on senior-1 performance (vs zhongkao rank) in senior-2 class assignment | swept U(0, 0.5) | informant evidence |
-| `BOARD` | Boarding regime: True = term tutoring only at weekends; False triples term demand | fixed True | structural scenario switch; True for Guangzhou |
+| `BOARD` | Boarding regime: True = term tutoring only at weekends; False triples term demand | fixed True (ignored when BOARD_LINK=True) | structural scenario switch; True for Guangzhou |
 | `TERM_SHARE` | Term-time tutoring take-up scale among academic pupils when boarding | swept U(0.02, 0.15) | informant and author observation; uncertain |
 | `HOL_SHARE` | Holiday tutoring take-up scale among academic pupils | swept U(0.05, 0.6) | Wei 2024 first-tier senior high 39.6% (pre-policy ceiling); range widened to 0.05-0.6 in v2 |
 | `POST_EFF` | Gaokao gain per term or holiday tutoring episode. Under TUT_STD=True, in SD of gaokao score among academic pupils | swept U(0, 0.1) | literature mixed, near zero in meta-analysis; 0-0.1 SD |
@@ -51,9 +51,9 @@ Generated for `fit_reality_v3.py` (SEED 1122026, 20,480 settings, 40,000 pupils 
 | `INSURE` | Strength of "fear of falling": take-up rises with (family wealth rank - child skill rank) | swept U(0, 2) | assumption (informant mechanism) |
 | `RHO_DEMAND` | Peer escalation: take-up rises with classmates' take-up | swept U(0, 1) | assumption |
 | `ART_SHARE` | Share of cohort on the art-exam route (wealth-weighted, weaker academically) | swept U(0, 0.06) | informant evidence |
-| `ART_BONUS` | SD by which the art route lowers the gaokao score needed for the same university | swept U(0.3, 1.2) | informant description; assumed scale |
+| `ART_BONUS` | SD by which (gaokao-score SD when ROUTE_STD=True: multiplied by sd_gk0, median 1.38 among accepted settings; raw SD when False) the art route lowers the gaokao score needed for the same university | swept U(0.3, 1.2) | informant description; assumed scale |
 | `HK_SHARE` | Share of cohort sitting as Hong Kong/Macau/Taiwan residents (wealth top 30%) | swept U(0, 0.02) | informant evidence |
-| `HK_BONUS` | SD advantage of the Hong Kong/Macau/Taiwan joint-exam route | swept U(0.5, 1.5) | informant description; assumed scale |
+| `HK_BONUS` | SD advantage (gaokao-score SD when ROUTE_STD=True; multiplied by sd_gk0) of the Hong Kong/Macau/Taiwan joint-exam route | swept U(0.5, 1.5) | informant description; assumed scale |
 | `ELITE_BUY` | Share of elite seats bought (Hong Kong-style regime lever) | fixed 0.0 | not used (0) in Guangzhou scenarios |
 | `ZONE_ADMIT` | Weight of neighbourhood in elite admission ranking (Hong Kong-style lever) | fixed 0.0 | not used (0) |
 | `CN_CORR` | Correlation of cognitive and non-cognitive skill | fixed 0.25 | assumption; inert because N_WEIGHT=0 |
@@ -78,4 +78,7 @@ Generated for `fit_reality_v3.py` (SEED 1122026, 20,480 settings, 40,000 pupils 
 | `TUT_STD` | Tutoring effects in SD of the exam score (zk pre-gate; gk among academic pupils post-gate) | True (fixed) | Revision 2.2 unit fix; True in v3 |
 | `REASSIGN_CLASS` | Recompute senior-2 bands/classes (None = follow REBAND) | fixed None (follows REBAND=True); contrast (b) sets explicitly | Revision 1.5 switch; contrast (b) sets True/False |
 | `TEACHER_PERSIST` | Reuse the year-1 teacher table in year 2 (None = not REBAND) | fixed None (follows REBAND=True); contrast (b) sets explicitly | Revision 1.5 switch; contrast (b) uses False in both arms |
+| `BOARD_LINK` | True (with SCHOOLS None): post-gate term-tutoring demand uses the per-pupil boarder flag `boarder_hs` (drawn from BOARD_SHARE on its own random stream, for every pupil): TERM_SHARE x1 for boarders, x3 for day pupils, instead of the global BOARD switch | True in v4 (default False) | Revision 2.3 fix; structural |
+| `ROUTE_STD` | ART_BONUS and HK_BONUS are multiplied by `sd_gk0`, the gaokao-score SD used for post-gate tutoring, so they are in gaokao-SD units | True in v4 (default False; intended with TUT_STD=True) | Revision 2.3 fix |
+| `DYN_COMP` | Dynamic complementarity / self-productivity (Cunha and Heckman): senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 (`skill15`, before exam noise) standardized to the mean and SD of tal in the cohort. w = 0 is the old talent-only growth | swept U(0, 1) in v4 (default 0) | assumption; Revision 2.3 extension |
 | `HOME_FADE_RATIO` (design variable, not a run() input) | Ratio of home fade to DECAY: DECAY_HOME = DECAY * HOME_FADE_RATIO | swept U(0, 1) | assumption (Revision 1.7) |

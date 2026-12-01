@@ -71,7 +71,11 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 2.2 extensions (defaults reproduce Revision 1.7 exactly)
          TUT_STD=False,     # True: PRE_EFF is in SD of zhongkao score zk, POST_EFF and FT_EFF in SD of gaokao score gk among
                             #   academic pupils, each measured in the no-tutoring version of the same cohort
-         REASSIGN_CLASS=None, TEACHER_PERSIST=None) # Revision 1.5 switches; None = follow REBAND (see REASSIGNMENT_SWITCHES.md)
+         REASSIGN_CLASS=None, TEACHER_PERSIST=None, # Revision 1.5 switches; None = follow REBAND (see REASSIGNMENT_SWITCHES.md)
+         # Revision 2.3 extensions (defaults reproduce Revision 2.2 exactly)
+         BOARD_LINK=False,  # True (SCHOOLS None): term-tutoring demand follows each pupil's boarder flag (boarder_hs): x1 boarders, x3 day pupils
+         ROUTE_STD=False,   # True: ART_BONUS and HK_BONUS are in gaokao-SD units (multiplied by sd_gk0, the SD used for post-gate tutoring)
+         DYN_COMP=0.0)      # w in [0,1]: senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 standardized to tal's mean and SD
 
 
 def run(**kw):
@@ -218,12 +222,19 @@ def run(**kw):
     hteach1 = teacher_effects(teacher1, cls1) + band1 * (0.5 * p['TOP_TEACH'])
     peer1 = band1 * (0.5 * p['PEER'])
     # Revision 1.6: boarding status from its own stream so Revision 1.4 draws are unchanged.
+    # Drawn for every pupil, before the post-gate step that BOARD_LINK needs it in.
     rng_board = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(9)[8])
     boarder_hs = rng_board.random(n) < p['BOARD_SHARE']
+    # Revision 2.3 DYN_COMP: growth builds on accumulated skill at 15 (family and school head start included), not only on talent.
+    if p['DYN_COMP'] == 0.0:
+        grow_base = tal
+    else:
+        z15 = (skill15 - skill15.mean()) / skill15.std() * tal.std() + tal.mean()
+        grow_base = (1 - p['DYN_COMP']) * tal + p['DYN_COMP'] * z15
     # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
     # Teacher and early-tutoring components of the head start still fade at DECAY.
     home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
-    skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * tal + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
     obs16 = skill16 + p['NOISE'] * e16
     reassign_class = p['REBAND'] if p['REASSIGN_CLASS'] is None else p['REASSIGN_CLASS']
     persist_teacher = (not p['REBAND']) if p['TEACHER_PERSIST'] is None else p['TEACHER_PERSIST']
@@ -243,7 +254,9 @@ def run(**kw):
     sr = np.full(n, .5); sr[a_idx] = (np.argsort(np.argsort(skill16[a_idx])) + .5) / a_idx.sum()
     tail = np.where((sr < .2) | (sr > .8), 2.0, 0.5)
     tw = tail * (0.5 + wr)                                          # mean about 1
-    if S is None:
+    if S is None and p['BOARD_LINK']:
+        term_share = p['TERM_SHARE'] * np.where(boarder_hs, 1, 3)   # same per-pupil boarder flag as continuing home input
+    elif S is None:
         term_share = p['TERM_SHARE'] * (1 if p['BOARD'] else 3)
     else:
         # Boarding follows each school's beds (capacity, not measured occupancy); day pupils have 3x term demand.
@@ -294,7 +307,8 @@ def run(**kw):
     if p['ART_SHARE'] > 0 and w_art.sum() > 0:
         # Smallest Exp(1)/weight keys sample without replacement in proportion to weight (Efraimidis-Spirakis).
         art = smallest(np.flatnonzero(w_art > 0), key_art / np.maximum(w_art, 1e-300), int(p['ART_SHARE'] * n))
-    gk_eff = gk + p['ART_BONUS'] * art + p['HK_BONUS'] * hkr
+    s_route = sd_gk0 if p['ROUTE_STD'] else 1.0
+    gk_eff = gk + p['ART_BONUS'] * s_route * art + p['HK_BONUS'] * s_route * hkr
     gk_acad = np.where(acad, gk_eff, -np.inf)
     uni = gk_acad >= np.sort(gk_acad)[::-1][int(.10 * n) - 1]
     sub = (np.where(hukou, 19_600, 5_000) * 6 + np.where(hukou, 32_100, 6_000) * 3
