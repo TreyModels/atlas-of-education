@@ -39,6 +39,52 @@
     luck: { NOISE: 0.95 }
   };
 
+  /* Shareable scenarios: the dials ride in the URL hash as  #dials=decay:0.2,home:0.75,fit:0
+     Each value is the dial position from 0 (low end) to 1 (high end). fit:0 means "all runs"; leaving fit out
+     keeps the default "only versions that match real survey data". Unknown keys and out-of-range values are ignored. */
+  const URL_KEYS = {
+    DECAY: 'decay', HOME: 'home', HOME_FADE_RATIO: 'fade', TEACH_SD: 'teachers', TEACH_ZONE: 'zone', NOISE: 'luck',
+    TUT_EFF: 'tutor', TUT_TAL_SLOPE: 'skew', BOARD_HOME: 'boarders', BAN_RED: 'ban', NONHUKOU: 'nonlocal', ART_SHARE: 'art'
+  };
+  const KEY_BY_URL = Object.fromEntries(Object.entries(URL_KEYS).map(([k, v]) => [v, k]));
+  function parseHash(hash) {
+    const m = /^#dials=(.*)$/.exec(hash || '');
+    if (!m) return null;
+    let raw = m[1];
+    try { raw = decodeURIComponent(raw); } catch { /* keep the raw text */ }
+    const set = {};
+    let fit;
+    for (const part of raw.split(/[,;]/)) {
+      const [k, v] = part.split(':');
+      if (!k || v === undefined || v.trim() === '') continue;
+      const num = Number(v);
+      if (!Number.isFinite(num)) continue;
+      if (k === 'fit') { if (num === 0 || num === 1) fit = num === 1; continue; }
+      const key = Object.hasOwn(KEY_BY_URL, k) ? KEY_BY_URL[k] : null;
+      if (key && num >= 0 && num <= 1) set[key] = Math.round(num * 100) / 100;
+    }
+    return { set, fit };
+  }
+  function toHash() {
+    const parts = Object.entries(state.set)
+      .filter(([k, v]) => URL_KEYS[k] && Number.isFinite(v))
+      .map(([k, v]) => `${URL_KEYS[k]}:${Math.round(v * 100) / 100}`);
+    if (!state.onlyMatching) parts.push('fit:0');
+    return parts.length ? '#dials=' + parts.join(',') : '';
+  }
+  let onChange = null;
+  let urlTimer = 0;
+  function syncURL(now) {
+    clearTimeout(urlTimer);
+    const run = () => { urlTimer = 0; try { onChange ? onChange() : history.replaceState(null, '', location.pathname + location.search + toHash()); } catch { /* sandboxed or throttled */ } };
+    if (now) run(); else urlTimer = setTimeout(run, 200);
+  }
+  function scenarioLink() {
+    const u = new URL(location.href);
+    u.hash = toHash();
+    return u.toString();
+  }
+
   let lang = 'en';
   let root = null;           // #dials-mount
   let data = null;           // prepared arrays
@@ -50,6 +96,7 @@
   let target = null;
   let cancelTween = () => {};
   let summaryTimer = 0;
+  let restored = false;
   let lastWarn = '';
   const baselines = {};
 
@@ -202,7 +249,7 @@
     const reset = el('button', 'ghost small-btn', d.reset);
     reset.type = 'button';
     reset.id = 'dials-reset';
-    reset.addEventListener('click', () => { state.set = {}; syncControls(); update(); });
+    reset.addEventListener('click', () => { state.set = {}; state.onlyMatching = true; syncControls(); update(); syncURL(true); });
     refs.reset = reset;
     preRow.append(reset);
     pre.append(preRow);
@@ -222,13 +269,33 @@
     cb.type = 'checkbox';
     cb.id = 'dials-only-matching';
     cb.checked = state.onlyMatching;
-    cb.addEventListener('change', () => { state.onlyMatching = cb.checked; update(); });
+    cb.addEventListener('change', () => { state.onlyMatching = cb.checked; update(); syncURL(true); });
     tg.append(cb, el('span', null, d.toggle));
     refs.toggle = cb;
     left.append(tg);
     const hint = el('p', 'fine dials-toggle-hint');
     hint.textContent = d.toggleHint(data ? data.nAcc : 877, data ? data.N : 20480);
     left.append(hint);
+
+    // share
+    const share = el('div', 'dials-share');
+    const copyBtn = el('button', 'secondary small-btn', d.copyLink);
+    copyBtn.type = 'button';
+    copyBtn.id = 'dials-copy-link';
+    const copyMsg = el('span', 'fine dials-copy-msg');
+    copyMsg.id = 'dials-copy-msg';
+    copyMsg.setAttribute('role', 'status');
+    copyBtn.addEventListener('click', async () => {
+      const link = scenarioLink();
+      let ok = false;
+      try { await navigator.clipboard.writeText(link); ok = true; } catch { /* fall back below */ }
+      if (!ok) { try { window.prompt(D().copyPrompt, link); ok = true; } catch { /* ignore */ } }
+      copyMsg.textContent = ok ? D().copied : '';
+      clearTimeout(copyMsg._t);
+      copyMsg._t = setTimeout(() => { copyMsg.textContent = ''; }, 2500);
+    });
+    share.append(copyBtn, copyMsg);
+    left.append(share);
 
     // results
     right.append(el('h3', 'dials-results-title', d.resultsTitle));
@@ -325,6 +392,7 @@
       state.set[def.key] = Number(input.value) / 100;
       syncDial(def.key);
       scheduleUpdate();
+      syncURL(false);
     });
     slide.append(input);
     const ends = el('div', 'dial-ends');
@@ -336,7 +404,7 @@
     const clear = el('button', 'dial-clear', d.clear);
     clear.type = 'button';
     clear.setAttribute('aria-label', `${d.clear}: ${item.name}`);
-    clear.addEventListener('click', () => { delete state.set[def.key]; syncDial(def.key); scheduleUpdate(); });
+    clear.addEventListener('click', () => { delete state.set[def.key]; syncDial(def.key); scheduleUpdate(); syncURL(true); });
     foot.append(note, clear);
     wrap.append(top, help, slide, ends, foot);
     refs.dials[def.key] = { wrap, input, out, clear };
@@ -389,6 +457,7 @@
     state.set = { ...PRESETS[id] };
     syncControls();
     update();
+    syncURL(true);
   }
 
   /* ---------- results ---------- */
@@ -473,9 +542,25 @@
   window.GZ_DIALS = {
     init(cfg) {
       lang = cfg.lang || 'en';
+      onChange = typeof cfg.onChange === 'function' ? cfg.onChange : null;
       root = document.getElementById('dials-mount');
       if (!root) return;
+      const fromURL = parseHash(location.hash);
+      if (fromURL) {
+        state.set = fromURL.set;
+        if (fromURL.fit !== undefined) state.onlyMatching = fromURL.fit;
+        restored = Object.keys(fromURL.set).length > 0 || fromURL.fit === false;
+      }
+      window.addEventListener('hashchange', () => {
+        const next = parseHash(location.hash);
+        if (!next) return;
+        state.set = next.set;
+        state.onlyMatching = next.fit !== undefined ? next.fit : true;
+        syncControls();
+        update();
+      });
       build();
+      if (restored) ensureLoaded();
       const section = document.getElementById('dials');
       const start = () => ensureLoaded();
       if ('IntersectionObserver' in window) {
@@ -488,6 +573,8 @@
     },
     setLang(next) { lang = next === 'zh' ? 'zh' : 'en'; if (root) build(); },
     ensureLoaded,
+    hash: toHash,
+    get restored() { return restored; },
     /* for tests and for researchers: current answer without touching the DOM */
     query(setMap, onlyMatching = true) { return data ? compute(setMap, onlyMatching) : null; },
     get ready() { return !!data; }

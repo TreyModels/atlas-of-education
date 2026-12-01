@@ -48,7 +48,8 @@ const params = new URLSearchParams(location.search);
 let savedLanguage;
 try { savedLanguage = localStorage.getItem('gz_lang'); } catch {}
 let lang = (params.get('lang') || savedLanguage || 'en') === 'zh' ? 'zh' : 'en';
-let mode = (params.get('mode') === 'explorer' || params.get('tab') || params.get('topic') || params.get('assumption')) ? 'explorer' : 'storyboard';
+const dialsInHash = /^#dials=/.test(location.hash);
+let mode = (!dialsInHash && (params.get('mode') === 'explorer' || params.get('tab') || params.get('topic') || params.get('assumption'))) ? 'explorer' : 'storyboard';
 let storyStep = Math.max(0, Math.min(20, Math.trunc(Number(params.get('step')) || 0)));
 
 let beat2Compare = 'rich10_p60';
@@ -73,6 +74,7 @@ const CODE_WORDS = {
 };
 function plain(value) {
   if (typeof value !== 'string') return value;
+  if (lang === 'zh') return value.replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g, (m) => CODE_WORDS_ZH[m] || '');
   return value
     .replace(/(\d+(?:\.\d+)?) SD\b/g, (m, n) => `${n} standard deviation${Number(n) === 1 ? '' : 's'}`)
     .replace(/\bSD of /g, 'Spread (standard deviation) of ')
@@ -80,6 +82,9 @@ function plain(value) {
     .replace(/\bbudget(\d+)\b/g, 'budget $1%')
     .replace(/\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g, (m) => CODE_WORDS[m] || m.toLowerCase().replace(/_/g, ' '));
 }
+const CODE_WORDS_ZH = {};
+/* Field in an assumption record for the current language: name_zh, description_zh, ... fall back to English. */
+const af = (r, key) => (lang === 'zh' && r[key + '_zh']) || r[key];
 const locTopic = (id) => {
   const raw = topics[id];
   const ov = T().topics[id] || {};
@@ -93,8 +98,8 @@ const locTopic = (id) => {
     interval: pick(ov.interval, raw.interval),
     cases: raw.cases.map((c, i) => ({
       ...c,
-      label: plain(ov.cases?.[i]?.label || c.label),
-      caption: plain(ov.cases?.[i]?.caption || c.caption)
+      label: plain(ov.cases?.[i]?.label || (lang === 'zh' && T().caseLabels?.[c.label]) || c.label),
+      caption: plain(ov.cases?.[i]?.caption || (lang === 'zh' && T().caption?.(c.caption)) || c.caption)
     }))
   };
 };
@@ -116,7 +121,8 @@ function updateURL() {
     q.set('step', String(storyStep));
   }
   const qs = q.toString();
-  history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+  const dialsHash = window.GZ_DIALS?.hash?.() || '';
+  history.replaceState(null, '', (qs ? '?' + qs : location.pathname) + dialsHash);
 }
 
 function applyStaticLocalization() {
@@ -131,6 +137,10 @@ function applyStaticLocalization() {
   document.querySelectorAll('[data-i18n-path]').forEach((el) => {
     const value = el.dataset.i18nPath.split('.').reduce((o, k) => (o ? o[k] : undefined), dict);
     if (typeof value === 'string') el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const value = dict[el.dataset.i18nAria];
+    if (typeof value === 'string') el.setAttribute('aria-label', value);
   });
   applyFlowText();
   $('search').placeholder = dict.phSearch;
@@ -166,7 +176,7 @@ function goDials() {
   const section = $('dials');
   section.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
   $('dials-title').focus({ preventScroll: true });
-  if (location.hash !== '#dials') history.replaceState(null, '', location.pathname + location.search + '#dials');
+  if (!/^#dials(=|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + (window.GZ_DIALS?.hash?.() || '#dials'));
 }
 
 function navigateMode(nextMode, targetTab = null) {
@@ -756,7 +766,6 @@ function pick(topicID, chosen, setURL = true) {
     populateTopicSelect();
   }
   $('topic').value = current;
-  $('case-select').replaceChildren(...t.cases.map((r, i) => option(String(i), r.label)));
   $('case-slider').max = String(t.cases.length - 1);
   display(setURL);
 }
@@ -767,6 +776,11 @@ function display(setURL = true) {
   const s = t.cases[index];
   const ref = t.cases[t.default];
 
+  const selectKey = current + '|' + lang;
+  if ($('case-select').dataset.key !== selectKey) {
+    $('case-select').replaceChildren(...t.cases.map((r, i) => option(String(i), r.label)));
+    $('case-select').dataset.key = selectKey;
+  }
   $('case-select').value = String(index);
   $('case-slider').value = String(index);
   $('case-slider').setAttribute('aria-valuetext', s.label);
@@ -882,7 +896,7 @@ function buildInlineTinker(r) {
   slider.max = String(t.cases.length - 1);
   slider.step = '1';
   slider.value = String(localIdx);
-  slider.setAttribute('aria-label', plain(r.name));
+  slider.setAttribute('aria-label', plain(af(r, 'name')));
 
   const readout = make('div', undefined, 'inline-tinker-readout');
   function updateReadout(idx) {
@@ -915,8 +929,7 @@ function buildInlineTinker(r) {
 function showAssumptions() {
   const dict = T();
   const aliases = { '寄宿': 'boarding', '住宿': 'boarding', '住校': 'boarding' };
-  const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-    .map((word) => aliases[word] || word);
+  const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const wantedGroup = $('group').value;
   const wantedModel = $('version').value;
   const onlyTinkerable = $('tinkerable-only').checked;
@@ -925,11 +938,11 @@ function showAssumptions() {
     if (onlyTinkerable && !topicsFor[r.id]) return false;
     return (!wantedGroup || r.group === wantedGroup) &&
       (!wantedModel || r.model === wantedModel) &&
-      words.every((w) =>
+      words.every((word) => [word, aliases[word]].filter(Boolean).some((w) =>
         Object.values(r).some((val) => String(val).toLowerCase().includes(w)) ||
         locGroup(r.group).toLowerCase().includes(w) ||
         locModel(r.model).toLowerCase().includes(w)
-      );
+      ));
   });
 
   $('assumption-count').textContent = dict.assumpCount(rows.length, assumptions.length);
@@ -937,21 +950,21 @@ function showAssumptions() {
     const box = make('details', undefined, 'entry');
     box.id = 'assumption-' + r.id;
     const title = make('summary');
-    title.append(make('span', plain(r.name)));
+    title.append(make('span', plain(af(r, 'name'))));
     if (topicsFor[r.id]) title.append(make('span', dict.pillTinker, 'pill-tinker'));
 
     const body = make('div', undefined, 'entry-body');
     const meta = make('dl', undefined, 'register-meta');
     [
       [dict.metaModelCat, `${locModel(r.model)} · ${locGroup(r.group)}`],
-      [dict.metaDefault, plain(r.value)],
-      [dict.metaRange, plain(r.range)]
+      [dict.metaDefault, plain(af(r, 'value'))],
+      [dict.metaRange, plain(af(r, 'range'))]
     ].forEach(([label, value]) => {
       const item = make('div');
       item.append(make('dt', label), make('dd', value));
       meta.append(item);
     });
-    body.append(meta, make('p', plain(r.description)), make('p', dict.basisPrefix + plain(r.basis), 'fine'));
+    body.append(meta, make('p', plain(af(r, 'description'))), make('p', dict.basisPrefix + plain(af(r, 'basis')), 'fine'));
 
     const tinkerEl = buildInlineTinker(r);
     if (tinkerEl) body.append(tinkerEl);
@@ -980,7 +993,7 @@ function showAssumptions() {
     challengeBox.hidden = true;
     const propInput = document.createElement('input');
     propInput.type = 'text';
-    propInput.placeholder = dict.phSuggested(r.value);
+    propInput.placeholder = dict.phSuggested(af(r, 'value'));
     const noteArea = document.createElement('textarea');
     noteArea.placeholder = dict.phNote;
     const copyNoteBtn = make('button', dict.btnCopyNote, 'secondary');
@@ -989,22 +1002,22 @@ function showAssumptions() {
 
     copyNoteBtn.addEventListener('click', async () => {
       const text = [
-        lang === 'zh' ? '广州教育模型假设反馈（修订版 1.4 · Dr. Trey Menefee）' : 'Guangzhou Model Assumption Note (Rev 1.4 · Dr. Trey Menefee)',
-        `${plain(r.name)} [${r.id}]`,
+        dict.noteTitle,
+        `${plain(af(r, 'name'))} [${r.id}]`,
         `${locModel(r.model)} · ${locGroup(r.group)}`,
-        `Default: ${r.value} | Range: ${r.range}`,
-        `Suggested: ${propInput.value.trim() || '(not specified)'}`,
-        `Rationale: ${noteArea.value.trim() || '(not specified)'}`,
-        `Link: ${location.origin}${location.pathname}?lang=${lang}&mode=explorer&tab=assumptions&assumption=${encodeURIComponent(r.id)}`
+        `${dict.noteDefault}: ${af(r, 'value')} | ${dict.noteRange}: ${af(r, 'range')}`,
+        `${dict.noteSuggested}: ${propInput.value.trim() || dict.noteUnspecified}`,
+        `${dict.noteRationale}: ${noteArea.value.trim() || dict.noteUnspecified}`,
+        `${dict.noteLink}: ${location.origin}${location.pathname}?lang=${lang}&mode=explorer&tab=assumptions&assumption=${encodeURIComponent(r.id)}`
       ].join('\n');
       try {
         await navigator.clipboard.writeText(text);
         statusSpan.textContent = dict.noteCopied;
-      } catch { window.prompt('Copy:', text); }
+      } catch { window.prompt(dict.promptCopy, text); }
     });
 
     challengeBox.append(
-      make('strong', dict.challengeTitle(plain(r.name))),
+      make('strong', dict.challengeTitle(plain(af(r, 'name')))),
       propInput,
       noteArea,
       (() => { const row = make('div', undefined, 'cite-actions'); row.append(copyNoteBtn, statusSpan); return row; })()
@@ -1071,7 +1084,7 @@ async function start() {
     event.preventDefault();
     goDials();
   });
-  window.GZ_DIALS?.init({ lang });
+  window.GZ_DIALS?.init({ lang, onChange: updateURL });
   $('story-prev').addEventListener('click', () => { if (storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
   $('story-next').addEventListener('click', () => { if (storyStep < storyLast()) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
 
@@ -1112,7 +1125,7 @@ async function start() {
     pick(params.get('topic') || 'access', rawCase === null ? undefined : Number(rawCase), false);
     setMode(mode, null, false);
 
-    if (location.hash === '#dials' && mode === 'storyboard') setTimeout(goDials, 250);
+    if (/^#dials(=|$)/.test(location.hash) && mode === 'storyboard') setTimeout(goDials, 250);
     if (focusedAssumption && mode === 'explorer') {
       document.getElementById('assumption-' + focusedAssumption)?.scrollIntoView({ behavior: 'smooth' });
     }
@@ -1138,14 +1151,14 @@ async function start() {
         $('copy').textContent = T().btnCopied;
         $('copy-status').textContent = T().btnCopied;
         setTimeout(() => { $('copy').textContent = T().btnCopyLink; }, 1600);
-      } catch { window.prompt('Copy:', location.href); }
+      } catch { window.prompt(T().promptCopy, location.href); }
     });
 
     $('copy-apa').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText($('apa-cite').textContent.trim());
         $('cite-status').textContent = T().apaCopied;
-      } catch { window.prompt('Copy APA:', $('apa-cite').textContent.trim()); }
+      } catch { window.prompt(T().promptCopy, $('apa-cite').textContent.trim()); }
     });
 
     $('copy-bib').addEventListener('click', async () => {
@@ -1153,7 +1166,7 @@ async function start() {
       try {
         await navigator.clipboard.writeText(bib);
         $('cite-status').textContent = T().bibCopied;
-      } catch { window.prompt('Copy BibTeX:', bib); }
+      } catch { window.prompt(T().promptCopy, bib); }
     });
 
     new ResizeObserver(() => {

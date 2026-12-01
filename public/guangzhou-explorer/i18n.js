@@ -793,7 +793,7 @@ window.GZ_I18N = {
     assumpTitle: '全部 140 项模型假设，以及改动它们会怎样',
     assumpLead: '查看两套模型中每项假设的起始取值、测试范围和证据依据。标注“可动手试”的假设带有一个小滑块，可以看到调整该假设后结果如何变化；你也可以对任意一条假设提出修改建议。“SD”指标准差，即学生之间的典型差距。研究者可展开每条假设中的“研究者专用：代码名称”，对照代码里的名称。',
     lblSearch: '搜索假设或关键词',
-    phSearch: '如：寄宿 (boarding)、住校、消退 (decay)、收入 (income)、户籍 (hukou)',
+    phSearch: '如：住校、消退、收入、户籍、补习',
     lblGroup: '参数类别',
     optAllGroups: '全部类别',
     lblModel: '所属模型',
@@ -1234,4 +1234,151 @@ Object.assign(window.GZ_I18N.zh, {
       ART_SHARE: { name: '艺考路线的规模', help: '通过艺术类考试路线升入大学、而不走普通高考的学生有多少。规模小得多的香港联合招考路线，在各次已保存的模拟中自由变化。', lo: '几乎没有', hi: '每 100 人中 6 人', fmt: '每 100 名学生中 {v} 人', evidence: '我们测试每 100 人中 0 到 6 人。' }
     }
   }
+});
+
+/* ---------------------------------------------------------------------------------------------
+   Chinese wording for the saved cases that data.json stores in English, plus the remaining
+   labels (skip link, accessible names, source links, copied notes) and the dials link button.
+   explorer.js reads caseLabels / caption() when a topic has no hand-written Chinese case text.
+   --------------------------------------------------------------------------------------------- */
+Object.assign(window.GZ_I18N.en, {
+  skipLink: 'Skip to content',
+  ariaLanguage: 'Language',
+  ariaMode: 'Reading mode',
+  ariaHeadline: 'Headline results from the 877 fitted versions of the simulated city',
+  ariaStorySteps: 'Storyboard steps',
+  ariaSections: 'Explorer sections',
+  ariaFilterTopics: 'Filter research questions by theme',
+  ariaPrevCase: 'Previous saved case',
+  ariaNextCase: 'Next saved case',
+  ariaCaseSlider: 'Saved case slider',
+  ariaChart: 'Saved result chart',
+  ariaStoryChart: 'Storyboard saved result chart',
+  linkEarlierArchive: 'GitHub working-paper archive (earlier revision)',
+  linkZenodo: 'Zenodo Atlas of Education collection',
+  noteTitle: 'Guangzhou Model Assumption Note (Rev 1.4 · Dr. Trey Menefee)',
+  noteDefault: 'Default', noteRange: 'Range', noteSuggested: 'Suggested', noteRationale: 'Rationale', noteLink: 'Link',
+  noteUnspecified: '(not specified)', promptCopy: 'Copy:'
+});
+Object.assign(window.GZ_I18N.zh, {
+  skipLink: '跳到正文',
+  ariaLanguage: '语言',
+  ariaMode: '阅读方式',
+  ariaHeadline: '与调查相符的 877 个模拟版本得出的主要结果',
+  ariaStorySteps: '故事步骤',
+  ariaSections: '浏览器分区',
+  ariaFilterTopics: '按主题筛选研究问题',
+  ariaPrevCase: '上一个已保存情境',
+  ariaNextCase: '下一个已保存情境',
+  ariaCaseSlider: '已保存情境滑块',
+  ariaChart: '已保存结果图',
+  ariaStoryChart: '故事步骤中的已保存结果图',
+  linkEarlierArchive: 'GitHub 工作论文存档（早期修订版）',
+  linkZenodo: 'Zenodo 上的“教育图集”合集',
+  noteTitle: '广州教育模型假设反馈（修订版 1.4 · Dr. Trey Menefee）',
+  noteDefault: '默认值', noteRange: '取值范围', noteSuggested: '建议取值', noteRationale: '理由', noteLink: '链接',
+  noteUnspecified: '（未填写）', promptCopy: '请复制：',
+  caseLabels: {
+    'Reference': '基准情形',
+    'Remove wealth-linked home inputs': '去掉与财富挂钩的家庭投入',
+    'Remove neighborhood teacher gradient': '去掉社区之间的教师差距',
+    'Remove pre-gate tutoring effects': '去掉中考前补习的效果',
+    'Remove all three early inputs': '同时去掉三项早期投入',
+    'Remove post-gate paid channels': '去掉中考后的付费渠道',
+    'Turn off later class reassignment': '关闭高二重新分班',
+    'Junior 0 · senior 0 score gain': '初中提分 0 · 高中提分 0',
+    'Junior 0.05 · senior 0.025 score gain': '初中提分 0.05 · 高中提分 0.025',
+    'Junior 0.075 · senior 0.05 score gain': '初中提分 0.075 · 高中提分 0.05',
+    'Junior 0.15 · senior 0.1 score gain': '初中提分 0.15 · 高中提分 0.1',
+    'Junior 0.3 · senior 0.2 score gain': '初中提分 0.3 · 高中提分 0.2',
+    'Junior 0.5 · senior 0.4 score gain': '初中提分 0.5 · 高中提分 0.4',
+    'No tutoring': '没有补习',
+    '0.08 SD': '0.08 个标准差',
+    '0.18 SD · central': '0.18 个标准差 · 中心情形',
+    '0.39 SD': '0.39 个标准差',
+    '0.75 SD · stress': '0.75 个标准差 · 压力测试',
+    '1.00 SD · stress': '1.00 个标准差 · 压力测试',
+    'Central post-policy case': '政策实施后的中心情形',
+    'Forced no tutoring': '强制不补习',
+    'No seller access': '没有补习机构可选',
+    'Zero gain and public signal': '提分与公众预期均为零',
+    '0.08 SD learning gain and signal': '提分与预期均为 0.08 个标准差',
+    '0.39 SD learning gain and signal': '提分与预期均为 0.39 个标准差',
+    '0.75 SD stress': '0.75 个标准差 · 压力测试',
+    '1.00 SD stress': '1.00 个标准差 · 压力测试',
+    'Zero gains with unchanged beliefs': '实际提分为零，家庭预期不变',
+    'Grade 11 higher realized gains only': '仅高二实际提分更高',
+    'Grade 11 higher expectations only': '仅高二家庭预期更高',
+    'Post low': '政策后 · 参与率低',
+    'Pre low': '政策前 · 参与率低',
+    'Pre middle': '政策前 · 参与率中等',
+    'Post high': '政策后 · 参与率高',
+    'Pre high': '政策前 · 参与率高',
+    'Part price low': '非全日制收费较低',
+    'Part price high': '非全日制收费较高',
+    'Larger group quality penalty': '大班质量打折',
+    'Higher hours': '课时更多',
+    'Access low': '补习机构较少',
+    'Access high': '补习机构较多',
+    'Boarder term window grows from one to three hours': '住校生学期内可用时间从 1 小时增至 3 小时',
+    'Rank-linked senior boarding': '高二住校名额按排名分配',
+    'Ses reverse': '家庭越富越不愿补习',
+    'Ses neutral': '家庭财富不直接影响意愿',
+    'Ses stronger': '家庭财富更强烈地推高意愿',
+    'Budget 10': '补习预算为收入的 10%',
+    'Budget 40': '补习预算为收入的 40%',
+    'Budget 80': '补习预算为收入的 80%',
+    'Full-time group 120k': '全日制小班年费 12 万元',
+    'Full-time group 160k': '全日制小班年费 16 万元',
+    'Premium quality high': '高端补习质量更高',
+    'Premium 10 months budget80': '高端一对一按 10 个月计价 · 预算 80%',
+    'Premium 1600k budget80': '高端一对一年费 160 万元 · 预算 80%',
+    'Premium quality budget80': '高端补习质量更高 · 预算 80%',
+    'Decay 10': '初三提分消退 10%',
+    'Decay 80': '初三提分消退 80%',
+    'None decay 10': '无补习对照 · 消退 10%',
+    'None decay 80': '无补习对照 · 消退 80%',
+    'Stylized school design': '简化的学校设计',
+    '216-campus design': '216 个校区的设计',
+    'Additional skill weight 0': '额外能力权重 0',
+    'Additional skill weight 0.125': '额外能力权重 0.125',
+    'Additional skill weight 0.25': '额外能力权重 0.25',
+    'Additional skill weight 0.375': '额外能力权重 0.375',
+    'Additional skill weight 0.5': '额外能力权重 0.5',
+    'Public academic': '公办普通高中',
+    'Private academic': '民办普通高中',
+    'Modeled exit': '模型中的退出',
+    'Vocational': '职业教育',
+    'Original lower effect': '原始模型 · 较低效果',
+    'Original strong effect': '原始模型 · 较强效果'
+  },
+  /* Captions that data.json stores in English; digits are carried over unchanged. */
+  caption(s) {
+    const rules = [
+      [/^Saved mechanism reference\.$/, () => '已保存的机制对照基准。'],
+      [/^Median paired change for poorer pupils: ([+-]?)([\d.]+) percentage points\.$/, (m) => `较贫困学生的配对变化中位数：${m[1] === '-' ? '−' : m[1]}${m[2]} 个百分点。`],
+      [/^Paired change for poorer local pupils in the top ability tenth\. Both arms use the same (\d+)% aggregate cut in expected early take-up\.$/, (m) => `能力最高十分之一的较贫困本地学生的配对变化。两组都使早期补习参与率的整体预期降幅为 ${m[1]}%。`],
+      [/^Poorer local-hukou pupils in the top talent tenth, approximately ([\d,]+) per cohort\. Rank changes are calculated with school and track placements fixed\.$/, (m) => `起始能力最高十分之一的较贫困本地户籍学生，每个队列约 ${m[1]} 人。排位变化是在学校和分流去向固定不变的前提下计算的。`],
+      [/^Mean group sizes per seed in chart order: ([\d, ]+)\. Household cap (\d+)% of annual income\. Common gain ([\d.]+) SD\. Public signal ([\d.]+) SD\. Part-time price ([\d.]+)× reference\. Usable boarding term window (\d+) h\.$/,
+        (m) => `各随机种子的平均人数（按图中顺序）：${m[1].replace(/,\s+/g, '、')}。家庭补习开支上限为年收入的 ${m[2]}%。统一提分 ${m[3]} 个标准差，公众预期 ${m[4]} 个标准差。非全日制收费为参照价的 ${m[5]} 倍。住校生学期内可用的补习时间为 ${m[6]} 小时。`],
+      [/^Counts per ([\d,]+)-pupil cohort\. Offer counts include only academic pupils whose synthetic annual budget covered premium tuition\.$/, (m) => `每个 ${m[1]} 人队列中的人数。可负担的邀约数只统计模拟年度预算能够支付高端学费的学术方向学生。`],
+      [/^Multiple institutional and school inputs differ\. Campus plans and bed counts are provisional, and (\d+) school cutoffs were imputed\.$/, (m) => `制度与学校层面的多项输入都不相同。校区招生计划和床位数是暂定的，其中 ${m[1]} 个学校分数线是估算补齐的。`],
+      [/^The principal design uses zero extra weight\. Here pupils selected for high measured inputs gain as those same inputs receive more weight\.$/, () => '主设计中额外能力的权重为零。此处，随着这项能力的权重提高，凭这些可测投入入选的学生获益更多。'],
+      [/^Denominator is pupils without local hukou in the simulated cohort\. Separate medians across settings can sum to a number other than (\d+)\.?$/, (m) => `分母是模拟队列中没有本地户籍的学生。各路径在各设定中的中位数分别计算，相加后不一定等于 ${m[1]}。`],
+      [/^Tutoring-only score contribution\. Wealth, ability and placement definitions follow the original rank-band experiment\.$/, () => '只计入补习带来的分数。财富、能力和名额分配的定义沿用原始的排位档次实验。']
+    ];
+    for (const [re, fn] of rules) { const m = s.match(re); if (m) return fn(m); }
+    return null;
+  }
+});
+
+Object.assign(window.GZ_I18N.en.dials, {
+  copyLink: 'Copy link to this scenario',
+  copied: 'Link copied. Anyone who opens it sees your dial settings.',
+  copyPrompt: 'Copy this link:'
+});
+Object.assign(window.GZ_I18N.zh.dials, {
+  copyLink: '复制本情景的链接',
+  copied: '链接已复制。打开它的人会看到你设置的旋钮。',
+  copyPrompt: '请复制此链接：'
 });

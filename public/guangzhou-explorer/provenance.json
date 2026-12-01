@@ -31,7 +31,7 @@
   },
   "served_hashes": {
     "data.json": "8b58d575c7057cdb3159f3f9f1981f6c84a99499f1b611b29f1ec3085b2c64c1",
-    "assumptions.json": "904592cba70e1dee3d625ca30b4dcf7f91851e00cb778df75e54cf43b7540a68",
+    "assumptions.json": "bcfec0c11af2cba49da705b14790ff41a04d64ba87308318df00fe80f933ae87",
     "story_paths.json": "be098697004dd84ffbb0149d721d6dfa46a2a8d547996fee2d361abbe16fcd03",
     "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1",
     "dials.json": "d963730e36ead099328362d65b66503e8367bfd49cb1f133f65762d646818ad0"

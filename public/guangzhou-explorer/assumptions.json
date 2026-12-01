@@ -7,7 +7,11 @@
     "value": "60,000",
     "range": "40,000 in the principal sweep and paired tutoring-choice runs; 151,000 in the 2026 school-structure model",
     "basis": "Computational design",
-    "description": "The standalone Python function defaults to 60,000. Synthetic cohort size is distinct from an observed pupil count."
+    "description": "The standalone Python function defaults to 60,000. Synthetic cohort size is distinct from an observed pupil count.",
+    "name_zh": "每个模拟队列的学生人数",
+    "description_zh": "独立运行的程序默认为 60,000 人。模拟队列的规模与真实观察到的学生人数是两回事。",
+    "basis_zh": "计算设计",
+    "range_zh": "主扫描和配对的补习选择实验中为 40,000；2026 年学校结构模型中为 151,000"
   },
   {
     "id": "seed",
@@ -17,7 +21,11 @@
     "value": "0",
     "range": "Varies by run; principal design seed root 27112026",
     "basis": "Computational design",
-    "description": "Each cohort seed generates separate random streams for population, school and exam stages."
+    "description": "Each cohort seed generates separate random streams for population, school and exam stages.",
+    "name_zh": "随机种子",
+    "description_zh": "每个队列的随机种子，会为人口、学校和考试三个环节分别生成独立的随机数序列。",
+    "basis_zh": "计算设计",
+    "range_zh": "各次运行不同；主设计的种子根为 27112026"
   },
   {
     "id": "TAL_WEALTH",
@@ -27,7 +35,11 @@
     "value": "0.1",
     "range": "0 to 0.3 in principal sweep",
     "basis": "Correlation; assumed.",
-    "description": "Correlation between latent talent and log wealth."
+    "description": "Correlation between latent talent and log wealth.",
+    "name_zh": "起始能力与家庭财富的关联",
+    "description_zh": "潜在天赋与家庭财富（取对数）之间的相关程度。",
+    "basis_zh": "相关系数；假定值。",
+    "range_zh": "主扫描中为 0 至 0.3"
   },
   {
     "id": "SEG",
@@ -37,7 +49,11 @@
     "value": "0.6",
     "range": "Fixed in the principal sweep",
     "basis": "Assumed",
-    "description": "Controls how strongly a family’s synthetic wealth follows its assigned junior school zone."
+    "description": "Controls how strongly a family’s synthetic wealth follows its assigned junior school zone.",
+    "name_zh": "社区财富与家庭财富的关联",
+    "description_zh": "决定一个家庭的模拟财富在多大程度上随其所在的初中片区而变。",
+    "basis_zh": "假定值",
+    "range_zh": "主扫描中固定不变"
   },
   {
     "id": "HOME",
@@ -47,7 +63,11 @@
     "value": "0.15",
     "range": "0 to 0.3 in principal sweep",
     "basis": "SD per wealth SD; assumed and identified as a key driver.",
-    "description": "Home-input contribution to initial skill per SD of log wealth."
+    "description": "Home-input contribution to initial skill per SD of log wealth.",
+    "name_zh": "家庭资源带来的学习优势",
+    "description_zh": "家庭资源对起始水平的贡献，按家庭财富（取对数）每高出一个标准差计算。",
+    "basis_zh": "财富每高出一个标准差对应的标准差变化；假定值，且被识别为关键驱动因素。",
+    "range_zh": "主扫描中为 0 至 0.3"
   },
   {
     "id": "HOME_HS",
@@ -57,7 +77,12 @@
     "value": "0 (principal model)",
     "range": "0% to 100% in the Revision 1.6 supplementary sweep",
     "basis": "Share of the faded home advantage restored by continuing family input; unmeasured. Zero reproduces the principal model exactly.",
-    "description": "For day pupils, the share of the early home advantage lost to fading that continuing family support restores during senior high. Teacher and early-tutoring components still fade."
+    "description": "For day pupils, the share of the early home advantage lost to fading that continuing family support restores during senior high. Teacher and early-tutoring components still fade.",
+    "name_zh": "高中阶段仍在持续的家庭投入",
+    "description_zh": "对走读生而言，早期家庭优势因消退而损失的部分，有多大比例会被高中阶段持续的家庭支持补回来。教师和早期补习带来的优势仍会消退。",
+    "basis_zh": "持续的家庭投入补回已消退家庭优势的比例；未经测量。取零时完全还原主模型。",
+    "value_zh": "0（主模型）",
+    "range_zh": "修订版 1.6 补充扫描中为 0% 至 100%"
   },
   {
     "id": "BOARD_HOME",
@@ -67,7 +92,11 @@
     "value": "25%",
     "range": "0% to 50% in the Revision 1.6 supplementary sweep",
     "basis": "Assumed; boarders spend school weeks away from home. Their actual contact with home is unmeasured.",
-    "description": "Boarders receive this fraction of the continuing family input that day pupils receive."
+    "description": "Boarders receive this fraction of the continuing family input that day pupils receive.",
+    "name_zh": "能传到住校生身上的家庭投入",
+    "description_zh": "住校生能得到的持续家庭投入，占走读生所得的比例。",
+    "basis_zh": "假定值；住校生上学周不在家，他们与家庭的实际接触并未测量。",
+    "range_zh": "修订版 1.6 补充扫描中为 0% 至 50%"
   },
   {
     "id": "BOARD_SHARE",
@@ -77,7 +106,11 @@
     "value": "84.6%",
     "range": "Fixed; 0% in the every-pupil-at-home comparison",
     "basis": "Beds divided by planned places at public academic campuses in the compiled 2026 inventory; capacity, not measured occupancy.",
-    "description": "Probability that a pupil boards in senior high, used only for continuing family input in the Revision 1.6 sweep."
+    "description": "Probability that a pupil boards in senior high, used only for continuing family input in the Revision 1.6 sweep.",
+    "name_zh": "高中住校学生的比例",
+    "description_zh": "学生在高中住校的概率。只在修订版 1.6 的补充扫描中用于计算持续的家庭投入。",
+    "basis_zh": "按整理的 2026 年校区清单，用公办学术方向校区的床位数除以计划招生数得出；这是容量，不是实测的入住人数。",
+    "range_zh": "固定；在“所有学生都走读”的对照中为 0%"
   },
   {
     "id": "N_JUNIOR",
@@ -87,7 +120,11 @@
     "value": "300",
     "range": "Fixed for the stylized design",
     "basis": "Model structure",
-    "description": "Three hundred synthetic junior school zones receive standardized wealth draws."
+    "description": "Three hundred synthetic junior school zones receive standardized wealth draws.",
+    "name_zh": "初中学校数量",
+    "description_zh": "模型设有三百个模拟的初中片区，每个片区抽取一个标准化的财富值。",
+    "basis_zh": "模型结构",
+    "range_zh": "简化设计中固定不变"
   },
   {
     "id": "JR_CLASSES",
@@ -97,7 +134,11 @@
     "value": "6",
     "range": "Fixed",
     "basis": "Model structure",
-    "description": "Pupils are assigned randomly to a junior class within their school."
+    "description": "Pupils are assigned randomly to a junior class within their school.",
+    "name_zh": "每所初中的班级数",
+    "description_zh": "学生在所在学校内被随机分到某个初中班级。",
+    "basis_zh": "模型结构",
+    "range_zh": "固定"
   },
   {
     "id": "TEACH_SD",
@@ -107,7 +148,11 @@
     "value": "0.2",
     "range": "0.15 to 0.45 in principal sweep",
     "basis": "SD units; literature range cited in register is 0.17–0.50 SD.",
-    "description": "Spread (standard deviation) of teacher effects in junior schools; the same spread is used for senior high schools."
+    "description": "Spread (standard deviation) of teacher effects in junior schools; the same spread is used for senior high schools.",
+    "name_zh": "初中教师效果的差异大小",
+    "description_zh": "初中教师效果的离散程度（标准差）；高中教师沿用同一数值。",
+    "basis_zh": "以标准差为单位；本登记表引用的文献范围为 0.17–0.50 个标准差。",
+    "range_zh": "主扫描中为 0.15 至 0.45"
   },
   {
     "id": "TEACH_ZONE",
@@ -117,7 +162,11 @@
     "value": "0.1",
     "range": "0 to 0.25 in principal sweep",
     "basis": "SD per SD of zone wealth; assumed.",
-    "description": "Junior teacher-quality gradient per SD of zone wealth."
+    "description": "Junior teacher-quality gradient per SD of zone wealth.",
+    "name_zh": "富裕片区初中的教师优势",
+    "description_zh": "片区财富每高出一个标准差，初中教师质量随之上升的幅度。",
+    "basis_zh": "片区财富每高出一个标准差对应的标准差变化；假定值。",
+    "range_zh": "主扫描中为 0 至 0.25"
   },
   {
     "id": "ACAD",
@@ -127,7 +176,11 @@
     "value": "65%",
     "range": "45% to 70% in principal sweep",
     "basis": "Share; upper end widened so the author-compiled 2026 figure (101,720 seats / about 151,000 candidates = 67.4%) is inside the sweep. Private entrants can raise the final academic share above this.",
-    "description": "Share of cohort initially assigned a public academic-track place before private/exit handling."
+    "description": "Share of cohort initially assigned a public academic-track place before private/exit handling.",
+    "name_zh": "公办普通高中（学术方向）名额",
+    "description_zh": "在处理民办和分流之前，最初获得公办学术方向名额的学生占整个队列的比例。",
+    "basis_zh": "比例；上限已拓宽，使作者整理的 2026 年数据（101,720 个名额 ÷ 约 151,000 名考生 = 67.4%）落在扫描范围之内。民办入学者可使最终学术方向比例高于此数。",
+    "range_zh": "主扫描中为 45% 至 70%"
   },
   {
     "id": "ELITE",
@@ -137,7 +190,11 @@
     "value": "10%",
     "range": "10% in the principal sweep; changes with academic capacity in the era sensitivity",
     "basis": "Modeling choice",
-    "description": "Share of all pupils eligible for a selective high-school seat. This is a separate admissions stage from the university proxy."
+    "description": "Share of all pupils eligible for a selective high-school seat. This is a separate admissions stage from the university proxy.",
+    "name_zh": "重点高中名额",
+    "description_zh": "有资格获得重点高中学位的学生占全体学生的比例。这是与大学名额代理指标不同的另一个录取环节。",
+    "basis_zh": "建模选择",
+    "range_zh": "主扫描中为 10%；在年代敏感性检验中随学术方向名额而变"
   },
   {
     "id": "ZHIBIAO",
@@ -147,7 +204,11 @@
     "value": "50%",
     "range": "30% to 60% in principal sweep",
     "basis": "Share; official-rules motivated, but the sweep includes values below the stated 50% minimum (see rule mismatch below).",
-    "description": "Fraction of the model’s elite-seat pool reserved for school-based zhibiao allocation, among local-hukou eligible academic pupils."
+    "description": "Fraction of the model’s elite-seat pool reserved for school-based zhibiao allocation, among local-hukou eligible academic pupils.",
+    "name_zh": "重点高中名额中指标到校的比例",
+    "description_zh": "重点高中名额池中，留给指标到校分配的比例；对象是具有本地户籍、符合条件的学术方向学生。",
+    "basis_zh": "比例；依据官方规则设定，但扫描范围包含低于所述 50% 下限的取值（见下文的规则出入）。",
+    "range_zh": "主扫描中为 30% 至 60%"
   },
   {
     "id": "N_HS",
@@ -157,7 +218,11 @@
     "value": "60",
     "range": "60 stylized public schools; 2026 school-structure scenario uses a campus roster",
     "basis": "Model structure",
-    "description": "Public academic secondary schools in the stylized model."
+    "description": "Public academic secondary schools in the stylized model.",
+    "name_zh": "公办高中数量",
+    "description_zh": "简化模型中公办学术方向高中的数量。",
+    "basis_zh": "模型结构",
+    "range_zh": "60 所简化的公办学校；2026 年学校结构情景使用校区名册"
   },
   {
     "id": "HS_CLASS",
@@ -167,7 +232,11 @@
     "value": "50",
     "range": "Fixed",
     "basis": "Model structure",
-    "description": "Pupils are grouped into roughly balanced classes using an integer school size divided by the target."
+    "description": "Pupils are grouped into roughly balanced classes using an integer school size divided by the target.",
+    "name_zh": "高中目标班级规模",
+    "description_zh": "用学校人数除以目标班额取整，把学生大致均匀地分成若干个班。",
+    "basis_zh": "模型结构",
+    "range_zh": "固定"
   },
   {
     "id": "SCHOOL_VA",
@@ -177,7 +246,11 @@
     "value": "0.1",
     "range": "0 to 0.5 in principal sweep",
     "basis": "SD; literature range of 0–0.20 widened to 0–0.50.",
-    "description": "School value added per regular tier; elite tier receives twice this amount in the code."
+    "description": "School value added per regular tier; elite tier receives twice this amount in the code.",
+    "name_zh": "普通公办高中带来的学习增益",
+    "description_zh": "每个普通层级的学校增值；在代码中，重点层级获得的是这个数值的两倍。",
+    "basis_zh": "以标准差为单位；文献范围 0–0.20 已拓宽到 0–0.50。",
+    "range_zh": "主扫描中为 0 至 0.5"
   },
   {
     "id": "TOP_BAND",
@@ -187,7 +260,11 @@
     "value": "12.5%",
     "range": "Fixed",
     "basis": "Assumed",
-    "description": "Per school, rank pupils and assign the top eighth to the top band, rounded with a minimum of one."
+    "description": "Per school, rank pupils and assign the top eighth to the top band, rounded with a minimum of one.",
+    "name_zh": "各高中最高档学生的比例",
+    "description_zh": "在每所学校内给学生排名，把前八分之一划入最高档，向上取整，至少一人。",
+    "basis_zh": "假定值",
+    "range_zh": "固定"
   },
   {
     "id": "TOP_TEACH",
@@ -197,7 +274,11 @@
     "value": "0.15",
     "range": "0.1 to 0.35 in principal sweep",
     "basis": "Model score units; motivated by Wu et al. (2019), not a fitted interval.",
-    "description": "Cumulative two-stage teaching premium; half applied per stage."
+    "description": "Cumulative two-stage teaching premium; half applied per stage.",
+    "name_zh": "最高档班级额外的教学优势",
+    "description_zh": "两个阶段累计的教学加成；每个阶段各计入一半。",
+    "basis_zh": "模型分数单位；参考 Wu 等人（2019），并非拟合得到的区间。",
+    "range_zh": "主扫描中为 0.1 至 0.35"
   },
   {
     "id": "PEER",
@@ -207,7 +288,11 @@
     "value": "0.29",
     "range": "0.1 to 0.35 in principal sweep",
     "basis": "Model score units; default total 0.44. Broad independent ranges are sensitivity choices.",
-    "description": "Cumulative two-stage peer premium; half applied per stage."
+    "description": "Cumulative two-stage peer premium; half applied per stage.",
+    "name_zh": "最高档班级额外的同伴优势",
+    "description_zh": "两个阶段累计的同伴加成；每个阶段各计入一半。",
+    "basis_zh": "模型分数单位；默认合计 0.44。各自独立的宽范围属于敏感性设定。",
+    "range_zh": "主扫描中为 0.1 至 0.35"
   },
   {
     "id": "HS_TEACH_SD",
@@ -217,7 +302,11 @@
     "value": "0.2",
     "range": "Linked to junior teacher SD in the sampled analysis, 0.15–0.45",
     "basis": "Linked sweep input",
-    "description": "Controls variation of senior class teacher effects. The standalone reference is 0.20."
+    "description": "Controls variation of senior class teacher effects. The standalone reference is 0.20.",
+    "name_zh": "高中教师效果的差异大小",
+    "description_zh": "控制高中各班教师效果的差异大小。独立运行的参考值为 0.20。",
+    "basis_zh": "与其他扫描输入联动",
+    "range_zh": "在抽样分析中与初中教师效果的标准差联动，取值 0.15–0.45"
   },
   {
     "id": "GROW",
@@ -227,7 +316,11 @@
     "value": "0.5",
     "range": "Fixed",
     "basis": "Assumed",
-    "description": "A senior-school skill increment of 0.5 model score units per latent talent unit."
+    "description": "A senior-school skill increment of 0.5 model score units per latent talent unit.",
+    "name_zh": "高中学习与起始能力的关系",
+    "description_zh": "高中阶段，潜在天赋每高一个单位，模型分数多增长 0.5 个单位。",
+    "basis_zh": "假定值",
+    "range_zh": "固定"
   },
   {
     "id": "DECAY",
@@ -237,7 +330,11 @@
     "value": "50%",
     "range": "0% to 90% in principal sweep",
     "basis": "Fraction; unmeasured and flagged as highly influential.",
-    "description": "Fraction of the pre-entrance “head start” that fades by the later high-school stage. In the principal model one common fade rate applies to the home, junior-school teacher, and pre-entrance tutoring parts; in the Revision 2.1 fitted design the home part fades at its own rate (see “Fade rate of the home advantage”)."
+    "description": "Fraction of the pre-entrance “head start” that fades by the later high-school stage. In the principal model one common fade rate applies to the home, junior-school teacher, and pre-entrance tutoring parts; in the Revision 2.1 fitted design the home part fades at its own rate (see “Fade rate of the home advantage”).",
+    "name_zh": "早期优势消退的比例",
+    "description_zh": "中考前的“先发优势”到高中后期消退的比例。在主模型中，家庭、初中教师和中考前补习三部分适用同一个消退速度；在修订版 2.1 的拟合设计中，家庭部分按自己的速度消退（见“家庭优势的消退速度”）。",
+    "basis_zh": "比例；未经测量，且被标记为影响很大。",
+    "range_zh": "主扫描中为 0% 至 90%"
   },
   {
     "id": "DECAY_HOME",
@@ -247,7 +344,12 @@
     "value": "Same as the share of early advantages that fades (principal model)",
     "range": "The share of early advantages that fades, multiplied by a home-advantage ratio drawn from 0 to 1 in the Revision 2.1 fitted design (median among fitted settings 0.53)",
     "basis": "Assumed; no estimate for Guangzhou. Home advantage is more like a stock (parental education, expectations, study habits) than a teacher-induced gain, so it should fade no faster. A ratio of 1 reproduces the single decay rate exactly.",
-    "description": "Share of the home part of the head start lost by senior high. The teacher and early-tutoring parts still fade at the common rate. Each fitted setting is paired with a single-fade-rate version to isolate the effect."
+    "description": "Share of the home part of the head start lost by senior high. The teacher and early-tutoring parts still fade at the common rate. Each fitted setting is paired with a single-fade-rate version to isolate the effect.",
+    "name_zh": "家庭优势的消退速度（与学校带来的增益相比）",
+    "description_zh": "家庭这部分先发优势到高中时损失的比例。教师和早期补习的部分仍按共同速度消退。每个拟合设定都与“统一消退速度”的版本配对，以便单独看出这一差异的影响。",
+    "basis_zh": "假定值；没有广州的估计。家庭优势更像一种存量（父母的教育程度、期望、学习习惯），而不是教师带来的增益，因此消退速度不应更快。比值取 1 时，与单一消退速度完全一致。",
+    "value_zh": "与早期优势的消退比例相同（主模型）",
+    "range_zh": "等于早期优势的消退比例乘以家庭优势比值；在修订版 2.1 的拟合设计中，该比值在 0 到 1 之间抽取（拟合设定中位数 0.53）"
   },
   {
     "id": "REBAND",
@@ -257,7 +359,12 @@
     "value": "Yes",
     "range": "On and off in saved comparisons",
     "basis": "Structural scenario",
-    "description": "The model may reassign senior-year classes using a weighted composite of original entrance ranking and interim performance."
+    "description": "The model may reassign senior-year classes using a weighted composite of original entrance ranking and interim performance.",
+    "name_zh": "高二是否重新分班",
+    "description_zh": "模型可以用入学排名和阶段性成绩的加权综合分，在高二重新调整班级。",
+    "basis_zh": "结构性情景",
+    "value_zh": "是",
+    "range_zh": "已保存的对照中开启与关闭各一次"
   },
   {
     "id": "NOISE",
@@ -267,7 +374,11 @@
     "value": "0.35",
     "range": "0.25 to 0.5 in principal sweep",
     "basis": "SD; assumed. A common magnitude is reused across exams.",
-    "description": "SD of exam measurement noise, used at zhongkao, interim high-school observation, and gaokao."
+    "description": "SD of exam measurement noise, used at zhongkao, interim high-school observation, and gaokao.",
+    "name_zh": "考试分数中的随机波动",
+    "description_zh": "考试测量误差的标准差，用于中考、高中阶段性观察和高考。",
+    "basis_zh": "以标准差为单位；假定值。各次考试共用同一个量级。",
+    "range_zh": "主扫描中为 0.25 至 0.5"
   },
   {
     "id": "NONHUKOU",
@@ -277,7 +388,11 @@
     "value": "20%",
     "range": "10% to 40% in principal sweep",
     "basis": "Share; unknown.",
-    "description": "Fraction of the synthetic cohort without local hukou."
+    "description": "Fraction of the synthetic cohort without local hukou.",
+    "name_zh": "没有广州户籍的学生比例",
+    "description_zh": "模拟队列中没有本地户籍的学生比例。",
+    "basis_zh": "比例；未知。",
+    "range_zh": "主扫描中为 10% 至 40%"
   },
   {
     "id": "NH_WEALTH",
@@ -287,7 +402,11 @@
     "value": "-0.3",
     "range": "-0.6 to 0 in principal sweep",
     "basis": "Wealth-index units; assumed.",
-    "description": "Additive mean wealth shift for non-hukou families."
+    "description": "Additive mean wealth shift for non-hukou families.",
+    "name_zh": "非本地户籍家庭的财富差距",
+    "description_zh": "给非本地户籍家庭的平均财富统一加上的差值。",
+    "basis_zh": "财富指数单位；假定值。",
+    "range_zh": "主扫描中为 -0.6 至 0"
   },
   {
     "id": "NH_TALENT",
@@ -297,7 +416,12 @@
     "value": "On (principal model); off in the Revision 2.1 fitted design",
     "range": "Switch; not swept",
     "basis": "Modeling choice; no evidence either way. With the switch on, the wealth shift for non-hukou families also lowered their children’s drawn ability whenever the link between starting ability and family wealth is above zero.",
-    "description": "When off, the wealth shift for non-local families lowers their tutoring purchases and home input but not their children’s starting ability."
+    "description": "When off, the wealth shift for non-local families lowers their tutoring purchases and home input but not their children’s starting ability.",
+    "name_zh": "非本地家庭较低的财富是否拉低孩子的起始能力",
+    "description_zh": "关闭时，非本地家庭的财富差距只会减少他们的补习购买和家庭投入，不会降低孩子的起始能力。",
+    "basis_zh": "建模选择；没有任何证据支持哪一方。开关打开时，只要起始能力与家庭财富之间的关联大于零，非户籍家庭的财富差距也会拉低其子女抽到的能力。",
+    "value_zh": "开启（主模型）；在修订版 2.1 的拟合设计中关闭",
+    "range_zh": "开关；未做扫描"
   },
   {
     "id": "MINBAN_PEN",
@@ -307,7 +431,11 @@
     "value": "0.15",
     "range": "0 to 0.3 in principal sweep",
     "basis": "SD; assumed; register cites private-school VA near zero.",
-    "description": "Junior-school teacher-quality penalty for non-hukou pupils, standing in for minban or purchased-place schooling."
+    "description": "Junior-school teacher-quality penalty for non-hukou pupils, standing in for minban or purchased-place schooling.",
+    "name_zh": "非本地户籍学生的初中教师效果",
+    "description_zh": "非本地户籍学生在初中所遇教师质量的折扣，用来近似民办学校或购买学位的就读情形。",
+    "basis_zh": "以标准差为单位；假定值；登记表引用的文献显示民办学校的增值接近零。",
+    "range_zh": "主扫描中为 0 至 0.3"
   },
   {
     "id": "QUOTA",
@@ -317,7 +445,11 @@
     "value": "15%",
     "range": "8% to 20% in principal sweep",
     "basis": "Share; rules cited as 8–15% core districts, 8–18% outer districts, and 8–20% from 2027. The sweep reaches beyond the stated 2026 outer-district upper bound.",
-    "description": "Maximum non-hukou fraction used for public academic seats and, separately, for the elite tier."
+    "description": "Maximum non-hukou fraction used for public academic seats and, separately, for the elite tier.",
+    "name_zh": "公办与重点高中录取中非本地户籍的上限",
+    "description_zh": "公办学术方向名额以及（另行计算的）重点层级名额中，可录取的非本地户籍学生的最高比例。",
+    "basis_zh": "比例；所引规则为核心城区 8–15%、外围城区 8–18%、2027 年起 8–20%。扫描范围超出了 2026 年外围城区所述的上限。",
+    "range_zh": "主扫描中为 8% 至 20%"
   },
   {
     "id": "PRIVATE_COST",
@@ -327,7 +459,12 @@
     "value": "¥75,000 per year",
     "range": "Fixed in the principal sweep",
     "basis": "Assumed price",
-    "description": "Annual private high-school fee in yuan. Code checks whether it is strictly below the stated allowed share of modeled income."
+    "description": "Annual private high-school fee in yuan. Code checks whether it is strictly below the stated allowed share of modeled income.",
+    "name_zh": "民办高中年学费",
+    "description_zh": "民办高中的年学费（元）。代码会检查学费是否严格低于规定的家庭收入占比上限。",
+    "basis_zh": "假定价格",
+    "value_zh": "每年 75,000 元",
+    "range_zh": "主扫描中固定不变"
   },
   {
     "id": "AFFORD",
@@ -337,7 +474,11 @@
     "value": "40%",
     "range": "Fixed in the principal sweep",
     "basis": "Assumed affordability rule",
-    "description": "The private-school fee must fall below 40% of annual modeled household income. This is separate from the revised tutoring budget."
+    "description": "The private-school fee must fall below 40% of annual modeled household income. This is separate from the revised tutoring budget.",
+    "name_zh": "民办学费可占家庭收入的比例",
+    "description_zh": "民办学费必须低于模拟家庭年收入的 40%。这与修订后的补习预算是两回事。",
+    "basis_zh": "假定的负担能力规则",
+    "range_zh": "主扫描中固定不变"
   },
   {
     "id": "MED_INCOME",
@@ -347,7 +488,12 @@
     "value": "¥200,000 per year",
     "range": "Fixed in displayed runs",
     "basis": "Synthetic income scale",
-    "description": "Income equals the reference value times exp(0.7 × log wealth). The resulting cohort median and upper tail vary."
+    "description": "Income equals the reference value times exp(0.7 × log wealth). The resulting cohort median and upper tail vary.",
+    "name_zh": "家庭年收入基准",
+    "description_zh": "收入等于基准值乘以 e^(0.7 × 财富对数)。由此得到的队列收入中位数和高收入尾部会有所不同。",
+    "basis_zh": "模拟的收入尺度",
+    "value_zh": "每年 200,000 元",
+    "range_zh": "在展示的运行中固定不变"
   },
   {
     "id": "N_PRIV",
@@ -357,7 +503,11 @@
     "value": "12",
     "range": "12 in the stylized design; roster used in the 2026 structure scenario",
     "basis": "Model structure",
-    "description": "Number of private school groups. The stylized default has no separate count cap on private seats."
+    "description": "Number of private school groups. The stylized default has no separate count cap on private seats.",
+    "name_zh": "民办高中数量",
+    "description_zh": "民办学校的数量。简化设计中对民办学位没有单独的人数上限。",
+    "basis_zh": "模型结构",
+    "range_zh": "简化设计中为 12；2026 年结构情景使用名册"
   },
   {
     "id": "ZB_FLOOR",
@@ -367,7 +517,11 @@
     "value": "30%",
     "range": "20% to 40% in principal sweep",
     "basis": "Share; assumed, described as consistent with 2026 rules.",
-    "description": "Minimum score threshold for zhibiao eligibility, expressed as the top fraction of the full synthetic cohort."
+    "description": "Minimum score threshold for zhibiao eligibility, expressed as the top fraction of the full synthetic cohort.",
+    "name_zh": "指标到校的中考分数下限",
+    "description_zh": "获得指标到校资格的最低分数线，以占整个模拟队列最高分的比例表示。",
+    "basis_zh": "比例；假定值，据称与 2026 年的规定相符。",
+    "range_zh": "主扫描中为 20% 至 40%"
   },
   {
     "id": "PRE_SHARE",
@@ -377,7 +531,11 @@
     "value": "40%",
     "range": "20% to 60% in principal sweep",
     "basis": "Share scale; practitioner check; assumption and CIEFR 2017 survey (38.1%) cited.",
-    "description": "Wealth-weighted probability scale for pre-gate tutoring absent the ban."
+    "description": "Wealth-weighted probability scale for pre-gate tutoring absent the ban.",
+    "name_zh": "无限制时中考前补习的规模",
+    "description_zh": "在没有补习限制的情况下，中考前补习的概率规模（按财富加权）。",
+    "basis_zh": "比例尺度；经一线从业者核对；属假定值，并参考了 CIEFR 2017 年调查（38.1%）。",
+    "range_zh": "主扫描中为 20% 至 60%"
   },
   {
     "id": "BAN_RED",
@@ -387,7 +545,11 @@
     "value": "40%",
     "range": "0% to 60% in principal sweep",
     "basis": "Sensitivity assumption; household trends do not identify this effect.",
-    "description": "Central effective tutoring reduction before the wealth gradient."
+    "description": "Central effective tutoring reduction before the wealth gradient.",
+    "name_zh": "中考前补习的削减幅度",
+    "description_zh": "在考虑财富差异之前，补习有效减少的中心幅度。",
+    "basis_zh": "敏感性假设；家庭层面的趋势无法识别这一效应。",
+    "range_zh": "主扫描中为 0% 至 60%"
   },
   {
     "id": "BAN_GRAD",
@@ -397,7 +559,11 @@
     "value": "0.5",
     "range": "0 to 1 in principal sweep",
     "basis": "Assumed coefficient, motivated by Liu et al. (2024), Liu and Bray (2025), and Yang (2026). None estimates this range.",
-    "description": "Wealth gradient in effective restriction, increasing reduction among poorer pupils."
+    "description": "Wealth gradient in effective restriction, increasing reduction among poorer pupils.",
+    "name_zh": "限制政策随家庭财富而变的程度",
+    "description_zh": "限制措施的有效程度随财富变化的斜率，较贫困学生的补习被削减得更多。",
+    "basis_zh": "假定的系数，参考 Liu 等人（2024）、Liu 和 Bray（2025）以及 Yang（2026）。这些研究都没有估计过这一范围。",
+    "range_zh": "主扫描中为 0 至 1"
   },
   {
     "id": "PRE_EFF",
@@ -407,7 +573,11 @@
     "value": "0.075",
     "range": "0 to 0.15 in principal sweep",
     "basis": "SD; judgment anchored to null, small or negative findings (Zhang Y. 2013; Zhang L. 2024; Zhang Z. et al. 2025). No source gives these bounds; negative values are not sampled.",
-    "description": "Initial-skill gain for a pupil taking pre-gate tutoring."
+    "description": "Initial-skill gain for a pupil taking pre-gate tutoring.",
+    "name_zh": "中考前补习带来的提分",
+    "description_zh": "参加中考前补习的学生所获得的起始水平提升。",
+    "basis_zh": "以标准差为单位；判断依据是无效应、小效应或负效应的研究结果（Zhang Y. 2013；Zhang L. 2024；Zhang Z. 等 2025）。没有任何文献给出这些界限；负值不参与抽样。",
+    "range_zh": "主扫描中为 0 至 0.15"
   },
   {
     "id": "REBAND_PERF",
@@ -417,7 +587,11 @@
     "value": "0.3",
     "range": "0 to 0.5 in principal sweep",
     "basis": "Weight; practitioner check; assumption.",
-    "description": "Weight on observed senior-1 performance versus zhongkao rank in senior-2 class assignment."
+    "description": "Weight on observed senior-1 performance versus zhongkao rank in senior-2 class assignment.",
+    "name_zh": "重新分班时新成绩所占的权重",
+    "description_zh": "高二分班时，高一实际成绩与中考排名各占的权重。",
+    "basis_zh": "权重；经一线从业者核对；假定值。",
+    "range_zh": "主扫描中为 0 至 0.5"
   },
   {
     "id": "BOARD",
@@ -427,7 +601,12 @@
     "value": "Yes",
     "range": "Boarding or day school in stylized runs",
     "basis": "Assumed structural comparison",
-    "description": "Day schools triple the term tutoring probability scale. The separate school-roster scenario uses school bed capacity ratios."
+    "description": "Day schools triple the term tutoring probability scale. The separate school-roster scenario uses school bed capacity ratios.",
+    "name_zh": "住校或走读学校的情景",
+    "description_zh": "走读制学校的学期内补习概率规模是住校制的三倍。另一套学校名册情景则使用各校的床位比例。",
+    "basis_zh": "假定的结构性对照",
+    "value_zh": "是",
+    "range_zh": "简化运行中为住校制或走读制学校"
   },
   {
     "id": "TERM_SHARE",
@@ -437,7 +616,11 @@
     "value": "10%",
     "range": "2% to 15% in principal sweep",
     "basis": "Share scale; practitioner check and author observation, uncertain.",
-    "description": "Baseline term tutoring take-up scale for academic pupils when boarding (both skill-distribution tails); tripled for day pupils."
+    "description": "Baseline term tutoring take-up scale for academic pupils when boarding (both skill-distribution tails); tripled for day pupils.",
+    "name_zh": "学期内补习的参与规模",
+    "description_zh": "学术方向学生在住校时（技能分布的两端）学期内补习参与的基准规模；走读生为其三倍。",
+    "basis_zh": "比例尺度；经一线从业者核对，并结合作者观察，仍不确定。",
+    "range_zh": "主扫描中为 2% 至 15%"
   },
   {
     "id": "HOL_SHARE",
@@ -447,7 +630,11 @@
     "value": "40%",
     "range": "20% to 60% in principal sweep",
     "basis": "Share scale; practitioner check; assumption.",
-    "description": "Baseline holiday tutoring take-up scale (both tails), before wealth/skill weighting."
+    "description": "Baseline holiday tutoring take-up scale (both tails), before wealth/skill weighting.",
+    "name_zh": "寒暑假补习的参与规模",
+    "description_zh": "寒暑假补习参与的基准规模（技能分布的两端），尚未按财富和能力加权。",
+    "basis_zh": "比例尺度；经一线从业者核对；假定值。",
+    "range_zh": "主扫描中为 20% 至 60%"
   },
   {
     "id": "POST_EFF",
@@ -457,7 +644,11 @@
     "value": "0.05",
     "range": "0 to 0.1 in principal sweep",
     "basis": "Standard deviations per episode; same literature and caveat as the pre-entrance tutoring gain. Stress values 0.20 and 0.40 are run in the mechanism tests.",
-    "description": "Gaokao-skill gain per term or holiday tutoring episode."
+    "description": "Gaokao-skill gain per term or holiday tutoring episode.",
+    "name_zh": "高中阶段一次补习的效果",
+    "description_zh": "每参加一次学期内或假期补习，高考技能的提升幅度。",
+    "basis_zh": "每次补习对应的标准差；文献来源和需要注意之处与中考前补习提分相同。机制检验中还运行了 0.20 和 0.40 两个压力测试值。",
+    "range_zh": "主扫描中为 0 至 0.1"
   },
   {
     "id": "FT_SHARE",
@@ -467,7 +658,11 @@
     "value": "3%",
     "range": "0% to 5% in principal sweep",
     "basis": "Share; assumption informed by a practitioner check; denominator unconfirmed.",
-    "description": "Target share of the whole cohort in full-time outside-institution study while retaining a school place."
+    "description": "Target share of the whole cohort in full-time outside-institution study while retaining a school place.",
+    "name_zh": "全日制校外学习的目标比例",
+    "description_zh": "在保留学籍的同时全日制校外学习的学生，占整个队列的目标比例。",
+    "basis_zh": "比例；假定值，参考了一线从业者的核对；分母未经确认。",
+    "range_zh": "主扫描中为 0% 至 5%"
   },
   {
     "id": "FT_COST",
@@ -477,7 +672,12 @@
     "value": "¥140,000 per year",
     "range": "Fixed in the principal sweep",
     "basis": "Illustrative price",
-    "description": "Annual assumed small-group price. Legacy affordability requires the fee to be below half of modeled household income."
+    "description": "Annual assumed small-group price. Legacy affordability requires the fee to be below half of modeled household income.",
+    "name_zh": "全日制小班年学费",
+    "description_zh": "假定的小班全日制年学费。沿用的旧规则要求学费低于模拟家庭收入的一半。",
+    "basis_zh": "示意价格",
+    "value_zh": "每年 140,000 元",
+    "range_zh": "主扫描中固定不变"
   },
   {
     "id": "FT_EFF",
@@ -487,7 +687,11 @@
     "value": "0",
     "range": "-0.2 to 0.3 in principal sweep",
     "basis": "SD; sign unknown. Pupils in this route lose modeled in-school teacher and peer effects.",
-    "description": "Gaokao-skill effect of full-time institution study relative to school-class effects."
+    "description": "Gaokao-skill effect of full-time institution study relative to school-class effects.",
+    "name_zh": "全日制补习的提分（未扣除放弃的校内学习）",
+    "description_zh": "全日制机构学习相对于学校班级的高考技能提升。",
+    "basis_zh": "以标准差为单位；正负方向未知。走这条路线的学生会失去模型中的校内教师和同伴效应。",
+    "range_zh": "主扫描中为 -0.2 至 0.3"
   },
   {
     "id": "INSURE",
@@ -497,7 +701,11 @@
     "value": "1",
     "range": "0 to 2 in principal sweep",
     "basis": "Behavioral coefficient; assumed approximation of assumed mechanism.",
-    "description": "Strength of tutoring response to a positive gap between family wealth rank and pupil skill rank (“fear of falling”)."
+    "description": "Strength of tutoring response to a positive gap between family wealth rank and pupil skill rank (“fear of falling”).",
+    "name_zh": "成绩落后于家庭财富排名时的补习需求",
+    "description_zh": "当家庭财富排名高于学生的能力排名时，补习需求被推高的强度（即“怕掉队”的心理）。",
+    "basis_zh": "行为系数；是对一个假定机制的假定近似。",
+    "range_zh": "主扫描中为 0 至 2"
   },
   {
     "id": "RHO_DEMAND",
@@ -507,7 +715,11 @@
     "value": "0.5",
     "range": "0 to 1 in principal sweep",
     "basis": "Behavioral coefficient; assumed.",
-    "description": "Strength of one-round peer escalation in classmates’ tutoring take-up."
+    "description": "Strength of one-round peer escalation in classmates’ tutoring take-up.",
+    "name_zh": "同学对补习需求的影响",
+    "description_zh": "同学的补习参与对本人补习需求的一轮攀比影响强度。",
+    "basis_zh": "行为系数；假定值。",
+    "range_zh": "主扫描中为 0 至 1"
   },
   {
     "id": "ART_SHARE",
@@ -517,7 +729,11 @@
     "value": "4%",
     "range": "0% to 6% in principal sweep",
     "basis": "Share; practitioner check; assumption.",
-    "description": "Target share of cohort taking the art-exam route; selection is weighted toward wealthier and lower-skill academic pupils."
+    "description": "Target share of cohort taking the art-exam route; selection is weighted toward wealthier and lower-skill academic pupils.",
+    "name_zh": "走艺考路线的目标比例",
+    "description_zh": "走艺考路线的学生占队列的目标比例；选取时偏向较富裕、学业较弱的学术方向学生。",
+    "basis_zh": "比例；经一线从业者核对；假定值。",
+    "range_zh": "主扫描中为 0% 至 6%"
   },
   {
     "id": "ART_BONUS",
@@ -527,7 +743,11 @@
     "value": "0.8",
     "range": "0.3 to 1.2 in principal sweep",
     "basis": "SD; assumption that the specialist exam is easier; assumed scale.",
-    "description": "Additive effective-score advantage for art route."
+    "description": "Additive effective-score advantage for art route.",
+    "name_zh": "艺考路线的分数优势（近似值）",
+    "description_zh": "艺考路线额外加到有效分数上的数值。",
+    "basis_zh": "以标准差为单位；假定专业考试更容易；量级为假定值。",
+    "range_zh": "主扫描中为 0.3 至 1.2"
   },
   {
     "id": "HK_SHARE",
@@ -537,7 +757,11 @@
     "value": "1%",
     "range": "0% to 2% in principal sweep",
     "basis": "Share; practitioner check; assumption.",
-    "description": "Target share of cohort using the Hong Kong/Macau/Taiwan joint-exam route; selected from the wealthiest academic pupils."
+    "description": "Target share of cohort using the Hong Kong/Macau/Taiwan joint-exam route; selected from the wealthiest academic pupils.",
+    "name_zh": "走港澳台联招路线的目标比例",
+    "description_zh": "走港澳台联招路线的学生占队列的目标比例；从最富裕的学术方向学生中选取。",
+    "basis_zh": "比例；经一线从业者核对；假定值。",
+    "range_zh": "主扫描中为 0% 至 2%"
   },
   {
     "id": "HK_BONUS",
@@ -547,7 +771,11 @@
     "value": "1",
     "range": "0.5 to 1.5 in principal sweep",
     "basis": "SD; assumption of easier entry; assumed scale.",
-    "description": "Additive effective-score advantage for the joint-exam route."
+    "description": "Additive effective-score advantage for the joint-exam route.",
+    "name_zh": "联招路线的分数优势（近似值）",
+    "description_zh": "联招路线额外加到有效分数上的数值。",
+    "basis_zh": "以标准差为单位；假定入学门槛更低；量级为假定值。",
+    "range_zh": "主扫描中为 0.5 至 1.5"
   },
   {
     "id": "ELITE_BUY",
@@ -557,7 +785,11 @@
     "value": "0%",
     "range": "Zero in Guangzhou",
     "basis": "Off in Guangzhou",
-    "description": "Inactive option retained for a Hong Kong comparison, assigning part of the selective capacity by wealth."
+    "description": "Inactive option retained for a Hong Kong comparison, assigning part of the selective capacity by wealth.",
+    "name_zh": "为“购买”保留的重点高中名额",
+    "description_zh": "一个未启用的选项，为与香港对照而保留：按财富分配一部分重点高中名额。",
+    "basis_zh": "广州不采用",
+    "range_zh": "广州为零"
   },
   {
     "id": "ZONE_ADMIT",
@@ -567,7 +799,11 @@
     "value": "0",
     "range": "Zero in Guangzhou",
     "basis": "Off in Guangzhou",
-    "description": "Inactive option retained for a Hong Kong comparison, adding a neighborhood score weight for open selective entry."
+    "description": "Inactive option retained for a Hong Kong comparison, adding a neighborhood score weight for open selective entry.",
+    "name_zh": "重点高中录取中的社区权重",
+    "description_zh": "一个未启用的选项，为与香港对照而保留：在开放的重点高中录取中加入社区分数权重。",
+    "basis_zh": "广州不采用",
+    "range_zh": "广州为零"
   },
   {
     "id": "CN_CORR",
@@ -577,7 +813,11 @@
     "value": "0.25",
     "range": "0 to 0.50 in the extension",
     "basis": "Assumed extension inputs",
-    "description": "Target association of starting cognitive and noncognitive skills. No pupil data calibrate it."
+    "description": "Target association of starting cognitive and noncognitive skills. No pupil data calibrate it.",
+    "name_zh": "认知能力与非认知能力的关联",
+    "description_zh": "起始认知能力与非认知能力之间的目标关联度。没有任何学生数据可用来校准。",
+    "basis_zh": "假定的扩展输入",
+    "range_zh": "扩展设计中为 0 至 0.50"
   },
   {
     "id": "N_WEALTH",
@@ -587,7 +827,11 @@
     "value": "0.15",
     "range": "0 to 0.30 in the extension",
     "basis": "Assumed extension inputs",
-    "description": "Target association between noncognitive skill and modeled log wealth."
+    "description": "Target association between noncognitive skill and modeled log wealth.",
+    "name_zh": "非认知能力与家庭财富的关联",
+    "description_zh": "非认知能力与模拟家庭财富（取对数）之间的目标关联度。",
+    "basis_zh": "假定的扩展输入",
+    "range_zh": "扩展设计中为 0 至 0.30"
   },
   {
     "id": "N_WEIGHT",
@@ -597,7 +841,10 @@
     "value": "0",
     "range": "0, 0.125, 0.25, 0.375, 0.50",
     "basis": "Saved noncognitive extension",
-    "description": "Senior-high gain per unit of noncognitive skill. The paper’s main sweep sets this to zero."
+    "description": "Senior-high gain per unit of noncognitive skill. The paper’s main sweep sets this to zero.",
+    "name_zh": "高中学习中非认知能力的权重",
+    "description_zh": "非认知能力每增加一个单位，高中阶段增长的幅度。论文的主扫描把它设为零。",
+    "basis_zh": "已保存的非认知能力扩展"
   },
   {
     "id": "SCHOOLS",
@@ -607,7 +854,12 @@
     "value": "Stylized school layout",
     "range": "Stylized layout or optional 216-campus roster",
     "basis": "Optional public-data sensitivity",
-    "description": "If enabled, school plans, beds, ownership and cutoff order affect assignment. The data are provisional and 61 cutoffs are imputed."
+    "description": "If enabled, school plans, beds, ownership and cutoff order affect assignment. The data are provisional and 61 cutoffs are imputed.",
+    "name_zh": "是否采用学校层面的数据",
+    "description_zh": "开启后，学校的招生计划、床位、办学性质和录取分数线顺序会影响学生分配。这些数据仍是暂定的，其中 61 个分数线是估算补齐的。",
+    "basis_zh": "可选的公开数据敏感性检验",
+    "value_zh": "简化的学校布局",
+    "range_zh": "简化布局，或可选的 216 个校区名册"
   },
   {
     "id": "COHORT",
@@ -617,7 +869,11 @@
     "value": "151,000",
     "range": "Fixed for 2026 school-structure sensitivity",
     "basis": "Reported reference figure",
-    "description": "About 151,000 entrance-exam candidates are used for scaling school capacity."
+    "description": "About 151,000 entrance-exam candidates are used for scaling school capacity.",
+    "name_zh": "中考报考人数的参照规模",
+    "description_zh": "以约 151,000 名中考考生作为校准学校容量的参照。",
+    "basis_zh": "已报告的参照数字",
+    "range_zh": "2026 年学校结构敏感性检验中固定不变"
   },
   {
     "id": "ACAD_PLAN",
@@ -627,7 +883,11 @@
     "value": "101,720",
     "range": "101,720 in the 2026 scenario; roughly 20%–43% of 151,000 in the stylized 2000 scenario",
     "basis": "Provisional school-plan anchor",
-    "description": "The model rescales the compiled campus plan total of 104,584 to this reference figure. The two totals differ."
+    "description": "The model rescales the compiled campus plan total of 104,584 to this reference figure. The two totals differ.",
+    "name_zh": "学术方向招生名额的参照数",
+    "description_zh": "模型把整理所得的校区计划总数 104,584 按比例调整到这一参照数。两个总数并不相等。",
+    "basis_zh": "暂定的学校计划基准",
+    "range_zh": "2026 年情景中为 101,720；简化的 2000 年情景中约为 151,000 的 20%–43%"
   },
   {
     "id": "BLOCK_ABOVE",
@@ -637,7 +897,12 @@
     "value": "Off",
     "range": "Off or 0.60 in rank-band comparison",
     "basis": "Counterfactual design",
-    "description": "Removes tutoring and full-time study for families above the local 60th wealth percentile. Comparisons can hold placements fixed or recompute them."
+    "description": "Removes tutoring and full-time study for families above the local 60th wealth percentile. Comparisons can hold placements fixed or recompute them.",
+    "name_zh": "取消补习购买的本地财富门槛",
+    "description_zh": "把本地财富处于第 60 百分位以上的家庭的补习和全日制学习一并取消。比较时可以固定名额不变，也可以重新计算名额。",
+    "basis_zh": "反事实设计",
+    "value_zh": "关闭",
+    "range_zh": "在排位档次对照中为关闭或 0.60"
   },
   {
     "id": "EFF_SLOPE",
@@ -647,7 +912,11 @@
     "value": "0",
     "range": "0 or 0.50 in the effectiveness grid",
     "basis": "Assumed sensitivity",
-    "description": "Tutoring effects are multiplied by 1 + slope × (2 × wealth rank − 1). Positive slope gives richer pupils larger returns."
+    "description": "Tutoring effects are multiplied by 1 + slope × (2 × wealth rank − 1). Positive slope gives richer pupils larger returns.",
+    "name_zh": "补习提分随家庭财富的变化",
+    "description_zh": "补习效果乘以 1 + 斜率 × (2 × 财富排名 − 1)。斜率为正时，较富裕学生的回报更大。",
+    "basis_zh": "假定的敏感性设置",
+    "range_zh": "在效果网格中取 0 或 0.50"
   },
   {
     "id": "TUT_TAL_SLOPE",
@@ -657,7 +926,12 @@
     "value": "0 (principal model)",
     "range": "0 to 1 in the Revision 2.1 fitted design (median among fitted settings 0.49)",
     "basis": "Direction from studies finding larger tutoring benefits for students in stronger standing or better-resourced schools (Zhang Y. 2013; Zhang Z. et al. 2025; Kang and Park, n.d.); the size is unmeasured.",
-    "description": "Tutoring effects are multiplied by 1 + slope × (2 × starting-ability rank − 1). A positive slope gives abler pupils larger returns and never makes the effect negative."
+    "description": "Tutoring effects are multiplied by 1 + slope × (2 × starting-ability rank − 1). A positive slope gives abler pupils larger returns and never makes the effect negative.",
+    "name_zh": "补习提分随起始能力的变化",
+    "description_zh": "补习效果乘以 1 + 斜率 × (2 × 起始能力排名 − 1)。斜率为正时，能力较强的学生回报更大，但效果不会变成负数。",
+    "basis_zh": "方向依据是一些研究发现，名次靠前或资源较好学校的学生从补习中获益更大（Zhang Y. 2013；Zhang Z. 等 2025；Kang 和 Park，未标注年份）；具体幅度未经测量。",
+    "value_zh": "0（主模型）",
+    "range_zh": "修订版 2.1 拟合设计中为 0 到 1（拟合设定中位数 0.49）"
   },
   {
     "id": "BAN_TARGET",
@@ -667,7 +941,12 @@
     "value": "Off",
     "range": "Off, 20% or 40%",
     "basis": "Paired restriction design",
-    "description": "Uses a numerical solver to reach a fixed average expected reduction in early tutoring so different wealth gradients are comparable."
+    "description": "Uses a numerical solver to reach a fixed average expected reduction in early tutoring so different wealth gradients are comparable.",
+    "name_zh": "早期补习参与率的目标降幅",
+    "description_zh": "用数值求解器使早期补习的平均预期降幅固定下来，这样不同财富斜率下的结果才可以相互比较。",
+    "basis_zh": "配对的限制政策设计",
+    "value_zh": "关闭",
+    "range_zh": "关闭、20% 或 40%"
   },
   {
     "id": "POST_RED_TERM",
@@ -677,7 +956,11 @@
     "value": "0%",
     "range": "0 or 0.25 in paired restriction runs",
     "basis": "Assumed policy scenario",
-    "description": "Multiplies baseline modeled post-gate term tutoring probability by one minus this cut."
+    "description": "Multiplies baseline modeled post-gate term tutoring probability by one minus this cut.",
+    "name_zh": "学期内补习概率的降幅",
+    "description_zh": "把模型中中考后学期内补习的基准概率乘以（1 减去这个降幅）。",
+    "basis_zh": "假定的政策情景",
+    "range_zh": "在配对的限制政策运行中取 0 或 0.25"
   },
   {
     "id": "POST_RED_HOL",
@@ -687,7 +970,11 @@
     "value": "0%",
     "range": "0 or 0.25 in paired restriction runs",
     "basis": "Assumed policy scenario",
-    "description": "Multiplies baseline modeled holiday tutoring probability by one minus this cut."
+    "description": "Multiplies baseline modeled holiday tutoring probability by one minus this cut.",
+    "name_zh": "寒暑假补习概率的降幅",
+    "description_zh": "把模型中寒暑假补习的基准概率乘以（1 减去这个降幅）。",
+    "basis_zh": "假定的政策情景",
+    "range_zh": "在配对的限制政策运行中取 0 或 0.25"
   },
   {
     "id": "BED_SCALE",
@@ -697,7 +984,11 @@
     "value": "1",
     "range": "0–0.30 around 2000; 0.60–0.90 around 2017; 1 in 2026 scenario",
     "basis": "Stylized era sensitivity",
-    "description": "Multiplies the bed-to-plan ratio used as an input to synthetic boarding status. Capacity and actual occupancy can differ."
+    "description": "Multiplies the bed-to-plan ratio used as an input to synthetic boarding status. Capacity and actual occupancy can differ.",
+    "name_zh": "学校住宿容量的倍数",
+    "description_zh": "乘在“床位与招生计划之比”上，这个比值是合成住校状态的输入。容量与实际入住人数可能不同。",
+    "basis_zh": "简化的年代敏感性检验",
+    "range_zh": "2000 年前后为 0–0.30；2017 年前后为 0.60–0.90；2026 年情景中为 1"
   },
   {
     "id": "PRIV_FILL",
@@ -707,7 +998,11 @@
     "value": "80%",
     "range": "0.60–1.00 in school-structure comparison",
     "basis": "Assumed range",
-    "description": "Share of the private-seat plan filled before checking uptake. The reported 2025 completion rate was 60.4%."
+    "description": "Share of the private-seat plan filled before checking uptake. The reported 2025 completion rate was 60.4%.",
+    "name_zh": "民办名额的招满比例",
+    "description_zh": "在检验报名情况之前，民办学位计划被招满的比例。2025 年报告的完成率为 60.4%。",
+    "basis_zh": "假定范围",
+    "range_zh": "学校结构对照中为 0.60–1.00"
   },
   {
     "id": "v5_population_draws",
@@ -717,7 +1012,12 @@
     "value": "Normal zone and individual wealth draws",
     "range": "Fixed distribution form",
     "basis": "Synthetic population",
-    "description": "Pupils are assigned uniformly to junior zones. Household log wealth adds a zone component, an independent normal residual and a nonlocal shift. No pupil microdata are fitted."
+    "description": "Pupils are assigned uniformly to junior zones. Household log wealth adds a zone component, an independent normal residual and a nonlocal shift. No pupil microdata are fitted.",
+    "name_zh": "虚拟学生与家庭财富是怎样生成的",
+    "description_zh": "学生被均匀分配到各初中片区。家庭财富（取对数）由片区成分、一个独立的正态残差和非本地户籍的差值组成。模型没有用任何学生个体数据做拟合。",
+    "basis_zh": "模拟人口",
+    "value_zh": "片区与个人财富均按正态分布抽取",
+    "range_zh": "分布形式固定"
   },
   {
     "id": "v5_income_dispersion",
@@ -727,7 +1027,12 @@
     "value": "0.70 on log wealth",
     "range": "Fixed",
     "basis": "Assumed distribution",
-    "description": "Annual income is the reference value times exp(0.7 × log wealth). Household assets and cash buffers are omitted."
+    "description": "Annual income is the reference value times exp(0.7 × log wealth). Household assets and cash buffers are omitted.",
+    "name_zh": "财富换算成收入的倍数",
+    "description_zh": "年收入等于基准值乘以 e^(0.7 × 财富对数)。家庭资产和现金储备不在考虑之列。",
+    "basis_zh": "假定分布",
+    "value_zh": "对财富对数取 0.70",
+    "range_zh": "固定"
   },
   {
     "id": "v5_talent_draw",
@@ -737,7 +1042,12 @@
     "value": "Wealth component plus independent normal residual",
     "range": "Fixed distribution form",
     "basis": "Synthetic population",
-    "description": "Latent ability includes the link between starting ability and family wealth times log wealth, and a scaled residual. It is unobserved in the real school records. Noncognitive skill shares an ability residual so joint correlations can be constructed."
+    "description": "Latent ability includes the link between starting ability and family wealth times log wealth, and a scaled residual. It is unobserved in the real school records. Noncognitive skill shares an ability residual so joint correlations can be constructed.",
+    "name_zh": "起始能力是怎样生成的",
+    "description_zh": "潜在能力由“起始能力与家庭财富的关联”乘以财富对数，再加上一个按比例缩放的残差构成。在真实的学校记录中它是观察不到的。非认知能力共用同一个能力残差，以便构造出联合相关。",
+    "basis_zh": "模拟人口",
+    "value_zh": "财富成分加上独立的正态残差",
+    "range_zh": "分布形式固定"
   },
   {
     "id": "v5_junior_teacher",
@@ -747,7 +1057,12 @@
     "value": "Assigned school-class draw for locals; separate draw for nonlocals",
     "range": "Fixed mechanism",
     "basis": "Stylized institutional assumption",
-    "description": "Locals share a class-level teacher effect; nonlocals receive separate draws centered at minus the modeled penalty. Real schools use more varied arrangements."
+    "description": "Locals share a class-level teacher effect; nonlocals receive separate draws centered at minus the modeled penalty. Real schools use more varied arrangements.",
+    "name_zh": "按户籍分配的初中教师",
+    "description_zh": "本地户籍学生共享班级层面的教师效果；非本地户籍学生另行抽取，中心值为模型设定的折扣的负值。现实中的学校安排要多样得多。",
+    "basis_zh": "简化的制度假设",
+    "value_zh": "本地户籍学生按分配到的学校班级抽取；非本地户籍学生另行抽取",
+    "range_zh": "机制固定"
   },
   {
     "id": "v5_early_learning",
@@ -757,7 +1072,12 @@
     "value": "Junior teacher + home contribution + early tutoring",
     "range": "Common fade rate in saved runs",
     "basis": "Additive learning model",
-    "description": "Starting test skill is initial talent plus the modeled head start. The exam adds independent Gaussian noise. One fade rate applies to all three sources of early advantage."
+    "description": "Starting test skill is initial talent plus the modeled head start. The exam adds independent Gaussian noise. One fade rate applies to all three sources of early advantage.",
+    "name_zh": "早期优势是怎样形成的",
+    "description_zh": "起始测试水平等于初始天赋加上模型设定的先发优势，考试再叠加独立的高斯噪声。家庭、教师和早期补习这三个来源的早期优势共用同一个消退速度。",
+    "basis_zh": "加法式学习模型",
+    "value_zh": "初中教师 + 家庭贡献 + 早期补习",
+    "range_zh": "已保存的运行中使用统一的消退速度"
   },
   {
     "id": "v5_pre_tutoring",
@@ -767,7 +1087,12 @@
     "value": "Clipped wealth-weighted probability",
     "range": "Fixed shape; scale and restriction vary",
     "basis": "Assumed demand response",
-    "description": "Before enforcement the probability is the pre-entrance tutoring scale × 2 × wealth rank, clipped at one. The cut is the reduction in early tutoring × (1 + the wealth tilt of the restriction × (1 − 2 × wealth rank)), clipped between zero and one."
+    "description": "Before enforcement the probability is the pre-entrance tutoring scale × 2 × wealth rank, clipped at one. The cut is the reduction in early tutoring × (1 + the wealth tilt of the restriction × (1 − 2 × wealth rank)), clipped between zero and one.",
+    "name_zh": "原始模型中的早期补习规则",
+    "description_zh": "在限制生效之前，补习概率等于中考前补习规模 × 2 × 财富排名，上限为 1。削减幅度等于补习削减率 ×（1 + 限制政策的财富倾斜 ×（1 − 2 × 财富排名）），并限制在 0 到 1 之间。",
+    "basis_zh": "假定的需求反应",
+    "value_zh": "按财富加权并设上限的概率",
+    "range_zh": "形状固定；规模与限制幅度可变"
   },
   {
     "id": "v5_school_assignment",
@@ -777,7 +1102,12 @@
     "value": "Public ordering by entrance score under nonlocal quota",
     "range": "Stylized or roster variant",
     "basis": "Stylized institutional rule",
-    "description": "In the stylized model, high-scoring nonlocals blocked by the public quota can buy a private place if affordable, else exit. The roster variant allows families that meet the threshold to compete for finite private places. Remaining pupils do not enter the academic track."
+    "description": "In the stylized model, high-scoring nonlocals blocked by the public quota can buy a private place if affordable, else exit. The roster variant allows families that meet the threshold to compete for finite private places. Remaining pupils do not enter the academic track.",
+    "name_zh": "公办与民办高中的名额分配",
+    "description_zh": "在简化模型中，被公办名额上限挡在门外的高分非本地学生，如果负担得起可以购买民办学位，否则退出。名册版本则允许达到门槛的家庭竞争有限的民办名额。其余学生不进入学术方向。",
+    "basis_zh": "简化的制度规则",
+    "value_zh": "按中考分数排序录取，并受非本地户籍名额上限约束",
+    "range_zh": "简化版或名册版"
   },
   {
     "id": "v5_quota_assignment",
@@ -787,7 +1117,12 @@
     "value": "Local academic pupils above a cohort-wide minimum",
     "range": "Fixed allocation rule",
     "basis": "2026 policy-inspired approximation",
-    "description": "The school-based pool is divided proportionally across junior schools using their eligible academic pupils, rounded and filled by score. Open admission uses the remaining seats and separate nonlocal cap. Actual criteria vary."
+    "description": "The school-based pool is divided proportionally across junior schools using their eligible academic pupils, rounded and filled by score. Open admission uses the remaining seats and separate nonlocal cap. Actual criteria vary.",
+    "name_zh": "学校指标内的重点名额由谁获得",
+    "description_zh": "指标到校的名额池按各初中符合条件的学术方向学生人数按比例分配，取整后再按分数填满。开放录取使用剩余名额，并另有非本地户籍的上限。现实中的具体标准各地不同。",
+    "basis_zh": "参考 2026 年政策的近似",
+    "value_zh": "全队列最低分数线以上的本地学术方向学生",
+    "range_zh": "分配规则固定"
   },
   {
     "id": "v5_tiers",
@@ -797,7 +1132,12 @@
     "value": "Twice regular added value in selective public schools",
     "range": "Fixed multiplier and assignment order",
     "basis": "Assumed school-effect shape",
-    "description": "Pupils are assigned by score order to selective, regular public and private schools. Private pupils get no public-school value-added term in this construction."
+    "description": "Pupils are assigned by score order to selective, regular public and private schools. Private pupils get no public-school value-added term in this construction.",
+    "name_zh": "高中分层与学校加成",
+    "description_zh": "学生按分数顺序被分到重点高中、普通公办高中和民办学校。在这一设定中，民办学校的学生没有公办学校的增值项。",
+    "basis_zh": "假定的学校效应形态",
+    "value_zh": "重点公办高中的增值为普通学校的两倍",
+    "range_zh": "倍数与分配顺序固定"
   },
   {
     "id": "v5_stages",
@@ -807,7 +1147,12 @@
     "value": "Half the cumulative premium per stage",
     "range": "Fixed schedule",
     "basis": "Literature-motivated approximation",
-    "description": "Stage 1 and stage 2 each give half of the cumulative teaching and peer premium to pupils in that stage’s top band. A pupil in both receives the full cumulative amount."
+    "description": "Stage 1 and stage 2 each give half of the cumulative teaching and peer premium to pupils in that stage’s top band. A pupil in both receives the full cumulative amount.",
+    "name_zh": "两个阶段中的教师与同伴优势",
+    "description_zh": "第一阶段和第二阶段各自把累计教学加成和同伴加成的一半给予该阶段最高档的学生。两个阶段都在最高档的学生获得全部累计加成。",
+    "basis_zh": "参考文献的近似",
+    "value_zh": "每个阶段各计入累计加成的一半",
+    "range_zh": "日程固定"
   },
   {
     "id": "v5_later_learning",
@@ -817,7 +1162,12 @@
     "value": "Retained head start + talent-related growth + school terms",
     "range": "Fixed additive form",
     "basis": "Model structure",
-    "description": "School value added and class effects are added to initial talent, the retained early advantage and talent-related growth. The optional noncognitive term appears only in senior high school."
+    "description": "School value added and class effects are added to initial talent, the retained early advantage and talent-related growth. The optional noncognitive term appears only in senior high school.",
+    "name_zh": "后期学习水平是怎样累积的",
+    "description_zh": "学校增值和班级效果，加在初始天赋、保留下来的早期优势和与天赋相关的增长之上。可选的非认知能力项只出现在高中阶段。",
+    "basis_zh": "模型结构",
+    "value_zh": "保留的先发优势 + 与天赋相关的增长 + 学校各项",
+    "range_zh": "加法形式固定"
   },
   {
     "id": "v5_teacher_table",
@@ -827,7 +1177,12 @@
     "value": "1,000 draws per school-stage table",
     "range": "Fixed computational ceiling",
     "basis": "Paired random design",
-    "description": "Class-level teacher draws use stable school-class indices. Without re-banding, the first-stage class and teacher draws carry forward."
+    "description": "Class-level teacher draws use stable school-class indices. Without re-banding, the first-stage class and teacher draws carry forward.",
+    "name_zh": "按学校和班级分别设定的教师效果",
+    "description_zh": "班级层面的教师效果按稳定的“学校-班级”编号抽取。如果不重新分班，第一阶段的班级和教师抽样会沿用到后面。",
+    "basis_zh": "配对随机设计",
+    "value_zh": "每张“学校-阶段”表抽取 1,000 次",
+    "range_zh": "计算上限固定"
   },
   {
     "id": "v5_tail_demand",
@@ -837,7 +1192,12 @@
     "value": "2× below the 20th or above the 80th skill percentile; 0.5× between",
     "range": "Fixed rule",
     "basis": "Assumed demand shape",
-    "description": "Multiplies these skill weights by 0.5 + family wealth rank. Demand also responds to a positive gap between family wealth rank and pupil skill rank. Nonacademic pupils are excluded."
+    "description": "Multiplies these skill weights by 0.5 + family wealth rank. Demand also responds to a positive gap between family wealth rank and pupil skill rank. Nonacademic pupils are excluded.",
+    "name_zh": "哪些学术方向的学生更倾向于补习",
+    "description_zh": "把这些能力权重再乘以 0.5 + 家庭财富排名。补习需求也会随家庭财富排名高于学生能力排名的差距而上升。非学术方向的学生不在其中。",
+    "basis_zh": "假定的需求形态",
+    "value_zh": "技能排名低于第 20 或高于第 80 百分位时为 2 倍，其间为 0.5 倍",
+    "range_zh": "规则固定"
   },
   {
     "id": "v5_peer_tutoring",
@@ -847,7 +1207,12 @@
     "value": "One round of feedback",
     "range": "Fixed number of rounds",
     "basis": "Assumed behavior",
-    "description": "Final uptake probabilities depend on average predicted classmate uptake. They are clipped to a probability range. This is not a market equilibrium."
+    "description": "Final uptake probabilities depend on average predicted classmate uptake. They are clipped to a probability range. This is not a market equilibrium.",
+    "name_zh": "同学补习需求的反馈",
+    "description_zh": "最终参与概率取决于同学预测参与率的平均值，并限制在一个概率范围内。这不是市场均衡。",
+    "basis_zh": "假定的行为",
+    "value_zh": "一轮反馈",
+    "range_zh": "轮数固定"
   },
   {
     "id": "v5_legacy_fulltime",
@@ -857,7 +1222,12 @@
     "value": "Academic pupils below median academic skill and price below half of income",
     "range": "Fixed eligibility; target varies",
     "basis": "Stylized affordability and selection",
-    "description": "Draw randomly among eligible candidates up to the target. Their final school teacher and peer terms are replaced by a full-time learning term. The legacy rules can still count term and holiday episodes."
+    "description": "Draw randomly among eligible candidates up to the target. Their final school teacher and peer terms are replaced by a full-time learning term. The legacy rules can still count term and holiday episodes.",
+    "name_zh": "原始模型中谁会选择全日制校外学习",
+    "description_zh": "在符合条件的候选人中随机抽取，直到达到目标人数。他们最终的学校教师和同伴项被一个全日制学习项取代。旧规则仍可能把学期和假期的补习次数计入。",
+    "basis_zh": "简化的负担能力与选拔设定",
+    "value_zh": "学术技能低于中位数的学术方向学生，且价格低于收入的一半",
+    "range_zh": "资格条件固定；目标可变"
   },
   {
     "id": "v5_art_selection",
@@ -867,7 +1237,12 @@
     "value": "Weight = wealth rank squared × (1.5 − skill rank)",
     "range": "Fixed weights",
     "basis": "Assumed route proxy",
-    "description": "Sample within the academic track after the joint-exam selection. Pupils receive at most one route bonus, applied to the effective exam ranking."
+    "description": "Sample within the academic track after the joint-exam selection. Pupils receive at most one route bonus, applied to the effective exam ranking.",
+    "name_zh": "艺考路线的选择",
+    "description_zh": "在联招选择之后，从学术方向的学生中抽样。每名学生最多获得一种路线加分，并加到有效考试排名上。",
+    "basis_zh": "假定的路线替代指标",
+    "value_zh": "权重 = 财富排名的平方 ×（1.5 − 技能排名）",
+    "range_zh": "权重固定"
   },
   {
     "id": "v5_joint_selection",
@@ -877,7 +1252,12 @@
     "value": "Academic pupils above the 70th wealth percentile",
     "range": "Fixed pool",
     "basis": "Assumed route proxy",
-    "description": "The sampled joint-exam route is a proxy. Actual citizenship, exam eligibility and separately allocated capacities are not implemented."
+    "description": "The sampled joint-exam route is a proxy. Actual citizenship, exam eligibility and separately allocated capacities are not implemented.",
+    "name_zh": "港澳台联招路线的选择",
+    "description_zh": "抽样得到的联招路线只是一个近似替代。实际的国籍、考试资格以及单独分配的名额都没有实现。",
+    "basis_zh": "假定的路线替代指标",
+    "value_zh": "财富处于第 70 百分位以上的学术方向学生",
+    "range_zh": "名额池固定"
   },
   {
     "id": "v5_university_capacity",
@@ -887,7 +1267,12 @@
     "value": "10% of the full cohort, filled from the academic track",
     "range": "Fixed target; 4,000 in 40,000 principal cohorts",
     "basis": "Modeled selection outcome",
-    "description": "Admission is based on final effective score. The original code admits all tied at the cutoff, and the principal sweep tests capacity. Alternative routes change who enters the pool."
+    "description": "Admission is based on final effective score. The original code admits all tied at the cutoff, and the principal sweep tests capacity. Alternative routes change who enters the pool.",
+    "name_zh": "重点大学录取结果",
+    "description_zh": "录取依据最终有效分数。原始代码会把与分数线持平的学生全部录取，主扫描对名额总量做了检验。其他升学路线会改变进入竞争池的人群。",
+    "basis_zh": "模型得出的选拔结果",
+    "value_zh": "占全队列的 10%，从学术方向学生中选取",
+    "range_zh": "目标固定；在 40,000 人的主队列中为 4,000"
   },
   {
     "id": "v5_subsidy",
@@ -897,7 +1282,12 @@
     "value": "Six primary, three junior, and three senior years",
     "range": "Fixed yuan amounts",
     "basis": "Accounting assumption",
-    "description": "Primary local/nonlocal ¥19,600/¥5,000 annually; junior ¥32,100/¥6,000; senior public academic ¥41,500, other modeled school route ¥38,400, private or exit ¥0. Subsidies do not affect admissions."
+    "description": "Primary local/nonlocal ¥19,600/¥5,000 annually; junior ¥32,100/¥6,000; senior public academic ¥41,500, other modeled school route ¥38,400, private or exit ¥0. Subsidies do not affect admissions.",
+    "name_zh": "政府补贴的核算（近似）",
+    "description_zh": "小学阶段本地与非本地分别约为每年 19,600 元和 5,000 元；初中分别为 32,100 元和 6,000 元；高中公办学术方向 41,500 元，模型中其他学校路线 38,400 元，民办或退出为 0。补贴不影响录取。",
+    "basis_zh": "核算假设",
+    "value_zh": "小学六年、初中三年、高中三年",
+    "range_zh": "金额（元）固定"
   },
   {
     "id": "v5_legacy_spending",
@@ -907,7 +1297,12 @@
     "value": "¥45,000 early, ¥35,080 senior term, ¥20,000 senior holiday, twice annual full-time fee",
     "range": "Fixed unit costs",
     "basis": "Accounting assumption",
-    "description": "Multiply each participation indicator by this amount and add. Assumes early purchases for three years and senior purchases for two years. This differs from the annual revised choice model."
+    "description": "Multiply each participation indicator by this amount and add. Assumes early purchases for three years and senior purchases for two years. This differs from the annual revised choice model.",
+    "name_zh": "原始模型的五年补习开支（近似）",
+    "description_zh": "把每一项参与指标乘以这个金额后相加。假定中考前三年和高中两年都有购买。这与按年度计算的修订版选择模型不同。",
+    "basis_zh": "核算假设",
+    "value_zh": "早期 45,000 元，高中学期 35,080 元，高中假期 20,000 元，另加两倍的全日制年费",
+    "range_zh": "单位成本固定"
   },
   {
     "id": "v5_strata",
@@ -917,7 +1312,12 @@
     "value": "Local wealth bottom/top 40% or 10%; full cohort top 5%, 10% or 20% of latent talent",
     "range": "Saved analysis groupings",
     "basis": "Outcome definitions",
-    "description": "The conditional opportunity rate is a university proxy among these pupils. Local registration and latent starting ability are explicit analytical restrictions."
+    "description": "The conditional opportunity rate is a university proxy among these pupils. Local registration and latent starting ability are explicit analytical restrictions.",
+    "name_zh": "怎样界定较贫困、较富裕和高能力",
+    "description_zh": "条件机会率是这些学生中获得大学名额代理指标的比例。本地户籍和潜在起始能力是明确的分析限定条件。",
+    "basis_zh": "结果指标的定义",
+    "value_zh": "本地财富最低／最高的 40% 或 10%；全队列中潜在天赋最高的 5%、10% 或 20%",
+    "range_zh": "已保存的分析分组"
   },
   {
     "id": "v5_ratios",
@@ -927,7 +1327,12 @@
     "value": "Rich-to-poor admission rates within comparable groups",
     "range": "Score and ability bins; joint support reported",
     "basis": "Outcome definitions",
-    "description": "Score and ability comparisons average rates within 10 bins in the corresponding top quintile. Joint comparison uses five score by five ability bins within the top score quintile; retain cells with at least five rich and five poor pupils and report pooled support."
+    "description": "Score and ability comparisons average rates within 10 bins in the corresponding top quintile. Joint comparison uses five score by five ability bins within the top score quintile; retain cells with at least five rich and five poor pupils and report pooled support.",
+    "name_zh": "三种财富比较的定义",
+    "description_zh": "分数和能力两种比较，是在对应的最高五分之一内分 10 个区间分别计算机会率后取平均。联合比较则在分数最高的五分之一内按“五个分数段 × 五个能力段”划分，保留富裕与贫困学生各至少五人的格子，并报告合并后的样本支持。",
+    "basis_zh": "结果指标的定义",
+    "value_zh": "可比较群体内，富裕与贫困学生的录取率之比",
+    "range_zh": "分数与能力分段；报告联合样本支持"
   },
   {
     "id": "v5_rank_bands",
@@ -937,7 +1342,12 @@
     "value": "Top 1%, 1–5%, 5–10%, 10–25%, 25–50%, lower academic, nonacademic",
     "range": "Fixed bands",
     "basis": "Outcome definition",
-    "description": "Ranks use the full simulated cohort and final effective score. A move down a band does not necessarily mean losing university proxy admission."
+    "description": "Ranks use the full simulated cohort and final effective score. A move down a band does not necessarily mean losing university proxy admission.",
+    "name_zh": "排位下滑实验中的排位档次",
+    "description_zh": "排名基于整个模拟队列和最终有效分数。下滑一个档次并不一定意味着失去大学名额代理指标。",
+    "basis_zh": "结果指标的定义",
+    "value_zh": "前 1%、1–5%、5–10%、10–25%、25–50%、其余学术方向、非学术方向",
+    "range_zh": "档次固定"
   },
   {
     "id": "v5_design",
@@ -947,7 +1357,12 @@
     "value": "1,024 independent parameter settings, 40,000 pupils each",
     "range": "32 uniformly sampled independent inputs",
     "basis": "Sensitivity design",
-    "description": "Ranges define the design rather than empirical probability distributions for Guangzhou. The experiment uses matched exam and cohort draws for paired contrasts."
+    "description": "Ranges define the design rather than empirical probability distributions for Guangzhou. The experiment uses matched exam and cohort draws for paired contrasts.",
+    "name_zh": "主要抽样设计",
+    "description_zh": "各取值范围是设计出来的，并非广州的实证概率分布。实验在配对对照中使用相匹配的考试和队列抽样。",
+    "basis_zh": "敏感性设计",
+    "value_zh": "1,024 组独立的参数设定，每组 40,000 名学生",
+    "range_zh": "32 个均匀抽样的独立输入"
   },
   {
     "id": "v5_switches",
@@ -957,7 +1372,12 @@
     "value": "Combined and isolated policy comparisons",
     "range": "Saved discrete scenarios",
     "basis": "Counterfactual design",
-    "description": "The combined arm changes both early tutoring restriction and later class re-banding. The isolated arm changes only early tutoring restriction. Neither estimates a causal effect of Double Reduction."
+    "description": "The combined arm changes both early tutoring restriction and later class re-banding. The isolated arm changes only early tutoring restriction. Neither estimates a causal effect of Double Reduction.",
+    "name_zh": "限制政策与班级政策对照中改变了什么",
+    "description_zh": "“合并”一组同时改变中考前补习的限制和后期的班级重新分档。“单独”一组只改变中考前补习的限制。两者都不能推算出“双减”的因果效应。",
+    "basis_zh": "反事实设计",
+    "value_zh": "合并与单独的政策对照",
+    "range_zh": "已保存的离散情景"
   },
   {
     "id": "v5_campus_assumptions",
@@ -967,7 +1387,12 @@
     "value": "216 campuses; 104,584 compiled places versus 101,720 reported",
     "range": "216 rows and 61 imputed cutoffs",
     "basis": "Provisional administration inputs",
-    "description": "Uses observed cutoff ordering where available and ownership medians where missing. Principal ranges include school-quota values below 50% and nonlocal cap values above some cited 2026 district limits."
+    "description": "Uses observed cutoff ordering where available and ownership medians where missing. Principal ranges include school-quota values below 50% and nonlocal cap values above some cited 2026 district limits.",
+    "name_zh": "学校名册数据与政策范围",
+    "description_zh": "有观察到的录取分数线顺序时就用它，缺失时用办学性质的中位数补齐。主要范围包括低于 50% 的学校指标比例，以及高于 2026 年某些已引用区级上限的非本地户籍上限。",
+    "basis_zh": "暂定的行政数据输入",
+    "value_zh": "216 个校区；整理得到 104,584 个名额，对比已报告的 101,720 个",
+    "range_zh": "216 行，其中 61 个分数线为估算补齐"
   },
   {
     "id": "v5_era",
@@ -977,7 +1402,12 @@
     "value": "2026 institutions held fixed; selected take-up, bedding and place settings changed",
     "range": "512 matched draws",
     "basis": "Scenario design",
-    "description": "These sensitivity runs use the same school roster, policies and final university proxy capacity across eras. Circa 2000 academic places vary between 20% and 43% of the cohort."
+    "description": "These sensitivity runs use the same school roster, policies and final university proxy capacity across eras. Circa 2000 academic places vary between 20% and 43% of the cohort.",
+    "name_zh": "2000 年前后与 2017 年前后的近似情景",
+    "description_zh": "这些敏感性模拟在各个年代使用相同的学校名册、政策和最终的大学名额代理容量。2000 年前后，学术方向名额占队列的 20% 至 43% 不等。",
+    "basis_zh": "情景设计",
+    "value_zh": "2026 年的各所学校保持不变；只改变部分参与率、床位和名额设定",
+    "range_zh": "512 次匹配抽样"
   },
   {
     "id": "v5_scope",
@@ -987,7 +1417,12 @@
     "value": "University outcome proxy ends the main model",
     "range": "Fixed scope",
     "basis": "Model boundary",
-    "description": "Vocational education quality, employment, tuition and dorm costs for public high school, and non-monetary costs of long boarding days are excluded."
+    "description": "Vocational education quality, employment, tuition and dorm costs for public high school, and non-monetary costs of long boarding days are excluded.",
+    "name_zh": "未纳入的长期结果与家庭成本",
+    "description_zh": "不包括职业教育质量、就业、公办高中的学费和住宿费，以及长时间住校的非货币成本。",
+    "basis_zh": "模型边界",
+    "value_zh": "以大学名额代理指标作为主模型的终点",
+    "range_zh": "范围固定"
   },
   {
     "id": "name",
@@ -997,7 +1432,12 @@
     "value": "main",
     "range": "Saved case names from 40 revised arms",
     "basis": "Saved experiment design",
-    "description": "Each saved run has its own named scenario. The central case uses middle grades and a 0.18 SD gain and belief reference."
+    "description": "Each saved run has its own named scenario. The central case uses middle grades and a 0.18 SD gain and belief reference.",
+    "name_zh": "情景编号",
+    "description_zh": "每次已保存的模拟都有自己的情景名称。中心情景使用中间档的年级，提分和预期都取 0.18 个标准差。",
+    "basis_zh": "已保存的实验设计",
+    "value_zh": "主情景",
+    "range_zh": "来自 40 个修订分组的已保存情景名称"
   },
   {
     "id": "junior_period",
@@ -1007,7 +1447,12 @@
     "value": "After policy",
     "range": "Before or after policy",
     "basis": "Survey-informed scenario",
-    "description": "The two contexts have different annual purchase intercepts. Comparing contexts does not isolate a policy effect."
+    "description": "The two contexts have different annual purchase intercepts. Comparing contexts does not isolate a policy effect.",
+    "name_zh": "初三所处的市场环境",
+    "description_zh": "两种环境下的年度购买截距不同。在两者之间比较并不能分离出政策本身的效果。",
+    "basis_zh": "参考调查的情景",
+    "value_zh": "政策实施后",
+    "range_zh": "政策实施前或实施后"
   },
   {
     "id": "junior_level",
@@ -1017,7 +1462,12 @@
     "value": "Middle",
     "range": "Low, middle, high",
     "basis": "Survey-informed scenario",
-    "description": "After-policy targets are 15%, 25%, 35%; before-policy targets 35%, 45%, 55%. These are model targets for a held-out pilot, not city estimates."
+    "description": "After-policy targets are 15%, 25%, 35%; before-policy targets 35%, 45%, 55%. These are model targets for a held-out pilot, not city estimates.",
+    "name_zh": "初三年度补习参与率目标",
+    "description_zh": "政策之后的目标为 15%、25%、35%；政策之前的目标为 35%、45%、55%。这些是针对留出的试点样本设定的模型目标，不是全市估计值。",
+    "basis_zh": "参考调查的情景",
+    "value_zh": "中间档",
+    "range_zh": "低、中、高"
   },
   {
     "id": "senior_level",
@@ -1027,7 +1477,12 @@
     "value": "Middle",
     "range": "Low, middle, high",
     "basis": "Exploratory target bracket",
-    "description": "Targets among academic-track pupils are 20%, 30%, 40%. This target is independent of the Grade 9 policy scenario."
+    "description": "Targets among academic-track pupils are 20%, 30%, 40%. This target is independent of the Grade 9 policy scenario.",
+    "name_zh": "高二年度补习参与率目标",
+    "description_zh": "学术方向学生中的目标为 20%、30%、40%。这一目标与初三的政策情景无关。",
+    "basis_zh": "探索性的目标区间",
+    "value_zh": "中间档",
+    "range_zh": "低、中、高"
   },
   {
     "id": "gain",
@@ -1037,7 +1492,12 @@
     "value": "0.18 SD",
     "range": "0, 0.08, 0.18, 0.39, 0.75, 1.00 SD",
     "basis": "Literature-informed sensitivity",
-    "description": "Expected mean true gain before dose, quality and pupil response. The 0.75 and 1.00 SD scenarios stress the response. Published anchors use other settings and populations."
+    "description": "Expected mean true gain before dose, quality and pupil response. The 0.75 and 1.00 SD scenarios stress the response. Published anchors use other settings and populations.",
+    "name_zh": "补习的实际提分",
+    "description_zh": "在考虑剂量、质量和学生个体反应之前，平均真实提分的期望值。0.75 和 1.00 个标准差的情景是对反应强度的压力测试。已发表的参照值使用的是其他设定和人群。",
+    "basis_zh": "参考文献的敏感性设置",
+    "value_zh": "0.18 个标准差",
+    "range_zh": "0、0.08、0.18、0.39、0.75、1.00 个标准差"
   },
   {
     "id": "signal",
@@ -1047,7 +1507,12 @@
     "value": "0.18 SD",
     "range": "0, 0.08, 0.18, 0.39, 0.75, 1.00 SD",
     "basis": "Behavioral sensitivity",
-    "description": "The shared signal enters perception alongside format-specific noise and a common prior. It can vary independently from the realized gain."
+    "description": "The shared signal enters perception alongside format-specific noise and a common prior. It can vary independently from the realized gain.",
+    "name_zh": "公众对补习提分的预期",
+    "description_zh": "共享的预期信号，与各补习形式自带的噪声和一个共同的先验一起影响家庭的判断。它可以独立于实际提分单独变化。",
+    "basis_zh": "行为敏感性",
+    "value_zh": "0.18 个标准差",
+    "range_zh": "0、0.08、0.18、0.39、0.75、1.00 个标准差"
   },
   {
     "id": "junior_gain",
@@ -1057,7 +1522,12 @@
     "value": "Use shared realized gain",
     "range": "No override or 0.18 SD",
     "basis": "Paired experimental control",
-    "description": "Keeps Grade 9 gain at the middle reference when isolating a Grade 11 learning change."
+    "description": "Keeps Grade 9 gain at the middle reference when isolating a Grade 11 learning change.",
+    "name_zh": "初三实际提分的固定设定",
+    "description_zh": "把初三的提分保持在中间参照值，以便单独考察高二学习变化的影响。",
+    "basis_zh": "配对实验对照",
+    "value_zh": "采用共同的实际提分",
+    "range_zh": "不设定，或固定为 0.18 个标准差"
   },
   {
     "id": "junior_signal",
@@ -1067,7 +1537,12 @@
     "value": "Use shared signal",
     "range": "No override or 0.18 SD",
     "basis": "Paired experimental control",
-    "description": "Keeps Grade 9 beliefs at the middle reference when isolating a Grade 11 expectation change."
+    "description": "Keeps Grade 9 beliefs at the middle reference when isolating a Grade 11 expectation change.",
+    "name_zh": "初三预期信号的固定设定",
+    "description_zh": "把初三的预期保持在中间参照值，以便单独考察高二预期变化的影响。",
+    "basis_zh": "配对实验对照",
+    "value_zh": "采用共同的预期信号",
+    "range_zh": "不设定，或固定为 0.18 个标准差"
   },
   {
     "id": "budget_share",
@@ -1077,7 +1552,10 @@
     "value": "20%",
     "range": "10%, 20%, 40%, 80%",
     "basis": "Assumed annual affordability rule",
-    "description": "One annual cutoff for a pupil’s chosen package across seasons. The model does not deduct rent, food and other expenses or model borrowing, siblings, assets or carryover."
+    "description": "One annual cutoff for a pupil’s chosen package across seasons. The model does not deduct rent, food and other expenses or model borrowing, siblings, assets or carryover.",
+    "name_zh": "家庭收入中可用于补习的比例",
+    "description_zh": "学生所选方案在全年各时段的总花费使用同一个年度上限。模型不扣除房租、伙食等其他开支，也不考虑借贷、兄弟姐妹、资产或结转。",
+    "basis_zh": "假定的年度负担能力规则"
   },
   {
     "id": "part_price",
@@ -1087,7 +1565,10 @@
     "value": "1×",
     "range": "0.60×, 1×, 1.50×",
     "basis": "Assumed fee sensitivity",
-    "description": "Scales the assumed ¥110 hourly group and ¥250 hourly individual prices at a given quality scenario."
+    "description": "Scales the assumed ¥110 hourly group and ¥250 hourly individual prices at a given quality scenario.",
+    "name_zh": "非全日制补习的收费倍数",
+    "description_zh": "在给定的质量情景下，按比例调整假定的小班每小时 110 元、一对一每小时 250 元的价格。",
+    "basis_zh": "假定的收费敏感性"
   },
   {
     "id": "full_group_price",
@@ -1097,7 +1578,10 @@
     "value": "¥140,000",
     "range": "¥120,000, ¥140,000, ¥160,000",
     "basis": "Illustrative price sensitivity",
-    "description": "Cost of the term-only replacement option, corresponding to ¥60,000–¥80,000 per semester."
+    "description": "Cost of the term-only replacement option, corresponding to ¥60,000–¥80,000 per semester.",
+    "name_zh": "全日制小班年费",
+    "description_zh": "仅在学期内替代学校的全日制选项的费用，相当于每学期 6 万至 8 万元。",
+    "basis_zh": "示意的价格敏感性"
   },
   {
     "id": "premium_price",
@@ -1107,7 +1591,10 @@
     "value": "¥1,200,000",
     "range": "¥1,000,000, ¥1,200,000, ¥1,600,000",
     "basis": "Illustrative price sensitivity",
-    "description": "The reference extends ¥100,000 a month across twelve months. Lower stress prices use ten months. Several premium arms combine price with the 80% budget assumption."
+    "description": "The reference extends ¥100,000 a month across twelve months. Lower stress prices use ten months. Several premium arms combine price with the 80% budget assumption.",
+    "name_zh": "高端一对一年费",
+    "description_zh": "参照价按每月 10 万元、共十二个月计算。较低的压力测试价格按十个月计算。有几组高端方案把价格与 80% 的预算假设结合起来。",
+    "basis_zh": "示意的价格敏感性"
   },
   {
     "id": "premium_quality",
@@ -1117,7 +1604,11 @@
     "value": "1×",
     "range": "1× or 1.5×",
     "basis": "Assumed sensitivity",
-    "description": "Scales both perceived and realized package effects for premium tutoring. Its distance from average tutoring quality is unmeasured."
+    "description": "Scales both perceived and realized package effects for premium tutoring. Its distance from average tutoring quality is unmeasured.",
+    "name_zh": "高端补习的质量倍数",
+    "description_zh": "同时放大高端补习的预期效果和实际效果。它与一般补习质量的差距没有被测量过。",
+    "basis_zh": "假定的敏感性设置",
+    "range_zh": "1 倍或 1.5 倍"
   },
   {
     "id": "group_quality",
@@ -1127,7 +1618,11 @@
     "value": "1×",
     "range": "2/3× or 1×",
     "basis": "Assumed sensitivity",
-    "description": "A two-thirds arm proxies a larger-class quality penalty. The model has no observed relationship between group size and benefit."
+    "description": "A two-thirds arm proxies a larger-class quality penalty. The model has no observed relationship between group size and benefit.",
+    "name_zh": "非全日制小班的质量倍数",
+    "description_zh": "三分之二的取值用来近似大班带来的质量折扣。模型中并没有观察到班额与收益之间的关系。",
+    "basis_zh": "假定的敏感性设置",
+    "range_zh": "2/3 倍或 1 倍"
   },
   {
     "id": "access",
@@ -1137,7 +1632,10 @@
     "value": "1×",
     "range": "0×, 0.50×, 1×, 1.15×",
     "basis": "Assumed access sensitivity",
-    "description": "Multiplies season- and format-specific supplier probabilities. No access is a paired control."
+    "description": "Multiplies season- and format-specific supplier probabilities. No access is a paired control.",
+    "name_zh": "补习机构供给倍数",
+    "description_zh": "乘在各时段、各形式的供给概率上。“无供给”是一个配对对照。",
+    "basis_zh": "假定的可得性敏感性"
   },
   {
     "id": "hours",
@@ -1147,7 +1645,11 @@
     "value": "1×",
     "range": "1× or 1.5×",
     "basis": "Assumed dosage sensitivity",
-    "description": "Raises hours, price and the minimum usable time window together. Weekly defaults are two hours for group and one-and-a-half for individual."
+    "description": "Raises hours, price and the minimum usable time window together. Weekly defaults are two hours for group and one-and-a-half for individual.",
+    "name_zh": "每周非全日制补习时长的倍数",
+    "description_zh": "同时提高课时、价格和所需的最短可用时间窗口。每周的默认值是小班两小时、一对一一个半小时。",
+    "basis_zh": "假定的课时剂量敏感性",
+    "range_zh": "1 倍或 1.5 倍"
   },
   {
     "id": "board_term",
@@ -1157,7 +1659,12 @@
     "value": "1 hour",
     "range": "1 or 3 hours",
     "basis": "Assumed time-window scenario",
-    "description": "Shorter windows prevent booking a package that requires a larger block. Day pupils have a fixed four-hour modeled window."
+    "description": "Shorter windows prevent booking a package that requires a larger block. Day pupils have a fixed four-hour modeled window.",
+    "name_zh": "住校生学期内每周可用的补习时间",
+    "description_zh": "较短的时间窗口会使学生订不了需要更长时段的方案。走读生的模拟时间窗口固定为四小时。",
+    "basis_zh": "假定的时间窗口情景",
+    "value_zh": "1 小时",
+    "range_zh": "1 或 3 小时"
   },
   {
     "id": "boarding_rule",
@@ -1167,7 +1674,12 @@
     "value": "Random among academic-track pupils",
     "range": "Random or ranked by entrance score",
     "basis": "Assumed allocation sensitivity",
-    "description": "Selects the same 78% share under each rule. Grade 9 boarding remains a random 12%."
+    "description": "Selects the same 78% share under each rule. Grade 9 boarding remains a random 12%.",
+    "name_zh": "高二住校名额的分配规则",
+    "description_zh": "各种规则下选出的住校比例都是 78%。初三的住校仍是随机的 12%。",
+    "basis_zh": "假定的分配敏感性",
+    "value_zh": "在学术方向学生中随机",
+    "range_zh": "随机，或按中考分数排序"
   },
   {
     "id": "ses_coef",
@@ -1177,7 +1689,11 @@
     "value": "0.60 utility units",
     "range": "−0.60, 0, 0.60, 1.20",
     "basis": "Assumed behavioral sensitivity",
-    "description": "Adds the coefficient times the difference between household wealth rank and 0.5. Zero leaves the affordability channel and all other covariates in place."
+    "description": "Adds the coefficient times the difference between household wealth rank and 0.5. Zero leaves the affordability channel and all other covariates in place.",
+    "name_zh": "家庭财富排名对补习意愿的直接影响",
+    "description_zh": "加上这个系数乘以家庭财富排名与 0.5 之差。设为零时，仍保留支付能力这一渠道和其他所有协变量。",
+    "basis_zh": "假定的行为敏感性",
+    "value_zh": "0.60 个效用单位"
   },
   {
     "id": "force_none",
@@ -1187,7 +1703,12 @@
     "value": "No",
     "range": "On or off",
     "basis": "Paired comparison control",
-    "description": "If enabled every household chooses the no-purchase option. Ordinary school inputs are retained."
+    "description": "If enabled every household chooses the no-purchase option. Ordinary school inputs are retained.",
+    "name_zh": "强制所有家庭都不购买补习",
+    "description_zh": "开启后，每个家庭都会选择不购买补习。学校的常规投入保持不变。",
+    "basis_zh": "配对比较对照",
+    "value_zh": "否",
+    "range_zh": "开启或关闭"
   },
   {
     "id": "decay",
@@ -1197,7 +1718,10 @@
     "value": "50%",
     "range": "10%, 50%, 80%",
     "basis": "Assumed persistence sensitivity",
-    "description": "Uses the original fade mechanism with paired no-tutoring controls. The carried Grade 9 tutoring term fades with other early inputs."
+    "description": "Uses the original fade mechanism with paired no-tutoring controls. The carried Grade 9 tutoring term fades with other early inputs.",
+    "name_zh": "初三补习所得提分的消退比例",
+    "description_zh": "沿用原有的消退机制，并配以“无补习”的配对对照。带入后面的初三补习提分与其他早期投入一起消退。",
+    "basis_zh": "假定的持续性敏感性"
   },
   {
     "id": "choice_snapshots",
@@ -1207,7 +1731,12 @@
     "value": "Grade 9 and Grade 11",
     "range": "Fixed grade snapshots",
     "basis": "Experimental design",
-    "description": "Grade 9 covers the full incoming cohort. Grade 11 covers the academic track after high-school placement, including public and private academic schools. Other routes remain in the full-cohort denominator."
+    "description": "Grade 9 covers the full incoming cohort. Grade 11 covers the academic track after high-school placement, including public and private academic schools. Other routes remain in the full-cohort denominator.",
+    "name_zh": "模型涵盖的年级与学生群体",
+    "description_zh": "初三涵盖整个入学队列。高二涵盖高中分流后的学术方向学生，包括公办和民办学术高中。其他路线的学生仍计入全队列的分母。",
+    "basis_zh": "实验设计",
+    "value_zh": "初三和高二",
+    "range_zh": "年级快照固定"
   },
   {
     "id": "choice_menu",
@@ -1217,7 +1746,12 @@
     "value": "None, part-time group, part-time individual, full-time small group, premium one-to-one",
     "range": "Full-time available only in Grade 11",
     "basis": "Model structure",
-    "description": "Part-time packages can combine any nonempty group of three seasons, within one format. Both full-time modes are term-only and cannot coexist with another package."
+    "description": "Part-time packages can combine any nonempty group of three seasons, within one format. Both full-time modes are term-only and cannot coexist with another package.",
+    "name_zh": "年度补习的形式与时段",
+    "description_zh": "非全日制方案可以在同一种形式内任意组合三个时段中的非空组合。两种全日制模式都只限学期内，且不能与其他方案同时选择。",
+    "basis_zh": "模型结构",
+    "value_zh": "不补习、非全日制小班、非全日制一对一、全日制小班、高端一对一",
+    "range_zh": "仅高二可选全日制"
   },
   {
     "id": "choice_weeks",
@@ -1227,7 +1761,12 @@
     "value": "36 term, 6 summer, 2 winter",
     "range": "Fixed",
     "basis": "Assumed calendar",
-    "description": "These modeled seasons build annual amounts. Participation is the union of the seasonal indicators."
+    "description": "These modeled seasons build annual amounts. Participation is the union of the seasonal indicators.",
+    "name_zh": "每个时段按多少周计算",
+    "description_zh": "这些模型时段用来合成全年的数额。参与率是各时段指标的并集。",
+    "basis_zh": "假定的日历安排",
+    "value_zh": "学期 36 周、暑假 6 周、寒假 2 周",
+    "range_zh": "固定"
   },
   {
     "id": "choice_base_hours",
@@ -1237,7 +1776,12 @@
     "value": "2 hours group, 1.5 hours individual",
     "range": "Scaled by weekly package multiplier",
     "basis": "Assumed delivery model",
-    "description": "Each selected season requires enough weekly time for the whole package. The price is per hour × weekly hours × weeks booked."
+    "description": "Each selected season requires enough weekly time for the whole package. The price is per hour × weekly hours × weeks booked.",
+    "name_zh": "非全日制补习每周的课时包",
+    "description_zh": "所选的每个时段都需要有足够的每周时间容纳整个方案。价格 = 每小时价格 × 每周课时 × 预订周数。",
+    "basis_zh": "假定的授课模式",
+    "value_zh": "小班 2 小时，一对一 1.5 小时",
+    "range_zh": "随每周课时包倍数缩放"
   },
   {
     "id": "choice_base_prices",
@@ -1247,7 +1791,12 @@
     "value": "¥110/hour group, ¥250/hour individual",
     "range": "Scaled by part-time fee multiplier",
     "basis": "Assumed reference prices",
-    "description": "All prices describe hypothetical packages. There is no modeled supply curve or firm response to demand."
+    "description": "All prices describe hypothetical packages. There is no modeled supply curve or firm response to demand.",
+    "name_zh": "非全日制补习的基准价格",
+    "description_zh": "所有价格都针对假设的方案。模型中没有供给曲线，也没有机构对需求的反应。",
+    "basis_zh": "假定的参照价格",
+    "value_zh": "小班每小时 110 元，一对一每小时 250 元",
+    "range_zh": "随非全日制收费倍数缩放"
   },
   {
     "id": "choice_board_shares",
@@ -1257,7 +1806,12 @@
     "value": "12% Grade 9, 78% Grade 11 academic",
     "range": "Fixed shares; alternative G11 allocation rule",
     "basis": "Assumed population",
-    "description": "Grade 9 status is independently drawn for each pupil. Academic Grade 11 seats are allocated by sampled random keys or entrance rank."
+    "description": "Grade 9 status is independently drawn for each pupil. Academic Grade 11 seats are allocated by sampled random keys or entrance rank.",
+    "name_zh": "模型中的住校比例",
+    "description_zh": "初三的住校状态为每名学生独立抽取。高二学术方向的名额则按随机抽签或入学排名分配。",
+    "basis_zh": "假定的人群",
+    "value_zh": "初三 12%，高二学术方向 78%",
+    "range_zh": "比例固定；高二另有一种备选分配规则"
   },
   {
     "id": "choice_windows",
@@ -1267,7 +1821,12 @@
     "value": "Day 4/12/8 hours; boarder 1/8/6 hours per week",
     "range": "Boarding term can expand to 3 hours",
     "basis": "Assumed time windows",
-    "description": "Numbers are ordered term/summer/winter. A package fits only if each of its booked seasons has enough time. Full-time options replace the school day and bypass this after-school window."
+    "description": "Numbers are ordered term/summer/winter. A package fits only if each of its booked seasons has enough time. Full-time options replace the school day and bypass this after-school window.",
+    "name_zh": "学期与假期中的可用时间",
+    "description_zh": "数字按“学期／暑假／寒假”的顺序排列。只有每个预订时段都有足够时间，方案才可行。全日制选项替代整个学校日，不受放学后时间窗口的限制。",
+    "basis_zh": "假定的时间窗口",
+    "value_zh": "走读生每周 4／12／8 小时；住校生每周 1／8／6 小时",
+    "range_zh": "住校生学期内的时间可扩大到 3 小时"
   },
   {
     "id": "choice_availability",
@@ -1277,7 +1836,12 @@
     "value": "Group G9 85%/92%/88%; G11 87%/94%/90%",
     "range": "Individual 10 percentage points below group; clipped after multiplier",
     "basis": "Assumed supply availability",
-    "description": "Term/summer/winter probability is matched by season and format. Full-time base access is 30% small group and 20% premium among affordable eligible households."
+    "description": "Term/summer/winter probability is matched by season and format. Full-time base access is 30% small group and 20% premium among affordable eligible households.",
+    "name_zh": "各时段补习机构的供给概率",
+    "description_zh": "按“学期／暑假／寒假”分别设定，并按时段和形式匹配。在有支付能力的合格家庭中，全日制的基础可得性是：小班 30%，高端 20%。",
+    "basis_zh": "假定的供给可得性",
+    "value_zh": "小班：初三 85%／92%／88%；高二 87%／94%／90%",
+    "range_zh": "一对一比小班低 10 个百分点；乘以倍数后设上限"
   },
   {
     "id": "choice_beliefs",
@@ -1287,7 +1851,12 @@
     "value": "70% current signal + 30% prior of 0.08 SD + normal noise",
     "range": "Format-level noise SD 0.065; truncated at zero",
     "basis": "Assumed within-model cognition",
-    "description": "Families see prior performance signals and first-year band, with noise. Future pupil-specific outcomes are unavailable to their choice decision."
+    "description": "Families see prior performance signals and first-year band, with noise. Future pupil-specific outcomes are unavailable to their choice decision.",
+    "name_zh": "家庭怎样形成对补习效果的预期",
+    "description_zh": "家庭看到的是此前成绩的信号和高一时所在的档次，并带有噪声。孩子未来的个人结果，家庭在做决定时是无从知道的。",
+    "basis_zh": "模型内部假定的认知设定",
+    "value_zh": "70% 当前信号 + 30% 先验（0.08 个标准差）+ 正态噪声",
+    "range_zh": "形式层面噪声的标准差为 0.065；在零处截断"
   },
   {
     "id": "choice_preference",
@@ -1297,7 +1866,12 @@
     "value": "4 × expected net learning − 4 × cost/income",
     "range": "Fixed utility weights",
     "basis": "Assumed behavioral coefficients",
-    "description": "Adds a tail/remediation preference, wealth-rank preference, season taste and format preference relative to no tutoring. Deducts 0.0015 × annual hours for part-time; 0.25 for full-time group and 0.40 for premium."
+    "description": "Adds a tail/remediation preference, wealth-rank preference, season taste and format preference relative to no tutoring. Deducts 0.0015 × annual hours for part-time; 0.25 for full-time group and 0.40 for premium.",
+    "name_zh": "补习方案效用中的预期收益、价格与时间",
+    "description_zh": "在相对于“不补习”的效用上，加上拔尖／补差偏好、财富排名偏好、时段偏好和形式偏好。非全日制按每年课时扣减 0.0015，全日制小班扣 0.25，高端扣 0.40。",
+    "basis_zh": "假定的行为系数",
+    "value_zh": "4 × 预期净学习收益 − 4 × 费用／收入",
+    "range_zh": "效用权重固定"
   },
   {
     "id": "choice_preference_tails",
@@ -1307,7 +1881,12 @@
     "value": "0.25 × 2 × distance from middle skill rank + 0.14 × positive wealth-achievement gap",
     "range": "Fixed preference shape",
     "basis": "Assumed behavior",
-    "description": "Demand can rise for pupils at either end of the prior achievement distribution. The wealth-achievement term applies only when family wealth rank exceeds the pupil’s skill rank."
+    "description": "Demand can rise for pupils at either end of the prior achievement distribution. The wealth-achievement term applies only when family wealth rank exceeds the pupil’s skill rank.",
+    "name_zh": "查漏补缺与拔尖提高的偏好",
+    "description_zh": "处于以往成绩分布两端的学生，补习需求都可能上升。只有当家庭财富排名高于学生的能力排名时，才计入财富与成绩的差距项。",
+    "basis_zh": "假定的行为",
+    "value_zh": "0.25 × 2 × 与技能排名中位的距离 + 0.14 × 财富与成绩之间的正向差距",
+    "range_zh": "偏好形态固定"
   },
   {
     "id": "choice_preference_noise",
@@ -1317,7 +1896,12 @@
     "value": "Format Gumbel scale 0.55; season normal SD 0.12; prior score normal SD 0.25",
     "range": "Fixed distributions",
     "basis": "Assumed heterogeneity",
-    "description": "Season tastes add over selected periods. A household chooses the best feasible package only if its utility plus the grade-level intercept is positive relative to no purchase."
+    "description": "Season tastes add over selected periods. A household chooses the best feasible package only if its utility plus the grade-level intercept is positive relative to no purchase.",
+    "name_zh": "随机偏好与既往成绩信号",
+    "description_zh": "各时段的偏好在所选时段上叠加。只有当方案的效用加上年级截距相对于“不购买”为正时，家庭才会选择其中最好的可行方案。",
+    "basis_zh": "假定的个体差异",
+    "value_zh": "形式的耿贝尔分布尺度 0.55；时段的正态标准差 0.12；既往成绩的正态标准差 0.25",
+    "range_zh": "分布固定"
   },
   {
     "id": "choice_displacement",
@@ -1327,7 +1911,12 @@
     "value": "100% of current teacher/peer inputs replaced by either full-time format",
     "range": "No current school displacement for part-time",
     "basis": "Choice and score-accounting structure",
-    "description": "Families anticipate 0.05 school units plus 0.16 for a first-year top-band pupil, then normalize to the no-tutoring score scale. Accounting subtracts the actual modeled current teacher and peer terms. Enrollment, earlier school input, placements and other routes remain."
+    "description": "Families anticipate 0.05 school units plus 0.16 for a first-year top-band pupil, then normalize to the no-tutoring score scale. Accounting subtracts the actual modeled current teacher and peer terms. Enrollment, earlier school input, placements and other routes remain.",
+    "name_zh": "预期与实际的校内学习被挤占",
+    "description_zh": "家庭预期会挤占 0.05 个学校单位，高一时处于最高档的学生再加 0.16，然后换算成“无补习”的分数尺度。核算时再减去模型实际的当前教师和同伴项。入学、早期学校投入、名额分配和其他路线则保持不变。",
+    "basis_zh": "选择与分数核算的结构",
+    "value_zh": "当前的教师／同伴投入被任一全日制形式 100% 取代",
+    "range_zh": "非全日制补习不挤占当前的校内学习"
   },
   {
     "id": "choice_dose",
@@ -1337,7 +1926,12 @@
     "value": "Part-time annual hours ÷ 88, capped at 1.5×; full-time dose 1×",
     "range": "Hours and format-quality scenarios",
     "basis": "Assumed response shape",
-    "description": "Package prices and schedule account for all chosen hours. Realized gross effects use the matched no-tutoring score scale. Grade 9 scale uses all pupils and Grade 11 scale uses academic-track pupils."
+    "description": "Package prices and schedule account for all chosen hours. Realized gross effects use the matched no-tutoring score scale. Grade 9 scale uses all pupils and Grade 11 scale uses academic-track pupils.",
+    "name_zh": "补习课时如何折算成学习剂量",
+    "description_zh": "方案价格和日程涵盖所有选定的课时。实际的毛效应使用相匹配的“无补习”分数尺度。初三的尺度使用全体学生，高二的尺度使用学术方向的学生。",
+    "basis_zh": "假定的反应形态",
+    "value_zh": "非全日制年课时 ÷ 88，上限 1.5 倍；全日制剂量为 1 倍",
+    "range_zh": "课时与形式质量的情景"
   },
   {
     "id": "choice_realized_noise",
@@ -1347,7 +1941,12 @@
     "value": "Mean-preserving exp(0.30 × standard-normal draw − 0.045)",
     "range": "Fixed multiplier distribution",
     "basis": "Assumed heterogeneity",
-    "description": "Multiply the reference gain by dose, format quality, matched scale and unseen pupil-level realization. A zero true gain can still leave a negative net shift in full-time replacement."
+    "description": "Multiply the reference gain by dose, format quality, matched scale and unseen pupil-level realization. A zero true gain can still leave a negative net shift in full-time replacement.",
+    "name_zh": "实际提分在学生之间的差异",
+    "description_zh": "参照提分乘以剂量、形式质量、匹配的尺度和不可见的学生个体实现值。即使真实提分为零，全日制替代仍可能带来负的净变化。",
+    "basis_zh": "假定的个体差异",
+    "value_zh": "保持均值不变的 e^(0.30 × 标准正态抽样值 − 0.045)",
+    "range_zh": "倍数分布固定"
   },
   {
     "id": "choice_brackets",
@@ -1357,7 +1956,12 @@
     "value": "Grade 9 pre 25–40%, 40–50%, 50–65%; post 8–20%, 20–30%, 30–42%; G11 academic 12–25%, 25–35%, 35–50%",
     "range": "Reference bands are fixed; observed results vary across matched seeds",
     "basis": "Survey-informed scenario design",
-    "description": "The Grade 9 brackets use descriptive research as context. Grade 11 brackets are independently stipulated. These are assumed ranges rather than named surveys’ city-grade estimates."
+    "description": "The Grade 9 brackets use descriptive research as context. Grade 11 brackets are independently stipulated. These are assumed ranges rather than named surveys’ city-grade estimates.",
+    "name_zh": "年度补习参与率区间",
+    "description_zh": "初三的区间参考了描述性研究作为背景。高二的区间则是独立设定的。这些是假定的范围，而不是具名调查得出的分年级城市估计值。",
+    "basis_zh": "参考调查的情景设计",
+    "value_zh": "初三政策前 25–40%、40–50%、50–65%；政策后 8–20%、20–30%、30–42%；高二学术方向 12–25%、25–35%、35–50%",
+    "range_zh": "参照区间固定；观察到的结果在匹配的种子之间有所不同"
   },
   {
     "id": "choice_intercepts",
@@ -1367,7 +1971,12 @@
     "value": "Grade 9 before policy: -1.1007, -0.8598, -0.6012; Grade 9 after policy: -1.7553, -1.4000, -1.1007; Grade 11: -1.4904, -1.1834, -0.8939",
     "range": "Low, middle and high per context",
     "basis": "Fitted to synthetic pilot only",
-    "description": "Intercepts come from the price-adjusted best-offer utility distribution for 8,000 pilot pupils, seed 472001. They were frozen before eight definitive cohorts."
+    "description": "Intercepts come from the price-adjusted best-offer utility distribution for 8,000 pilot pupils, seed 472001. They were frozen before eight definitive cohorts.",
+    "name_zh": "各年级与情境下的参与率截距",
+    "description_zh": "截距来自 8,000 名试点学生、种子 472001 的“价格调整后最优方案效用”分布，在八个正式队列之前就已固定。",
+    "basis_zh": "仅对模拟试点数据做过拟合",
+    "value_zh": "初三政策前：-1.1007、-0.8598、-0.6012；初三政策后：-1.7553、-1.4000、-1.1007；高二：-1.4904、-1.1834、-0.8939",
+    "range_zh": "每种情境下分低、中、高"
   },
   {
     "id": "choice_matched_design",
@@ -1377,7 +1986,12 @@
     "value": "40 settings, eight 40,000-pupil seeds, 2201–2208",
     "range": "336 result rows including two legacy benchmarks",
     "basis": "Saved paired computations",
-    "description": "Each contrast shares pupil population and random draws where applicable. Seeds and grade differentiate latent choice streams. The 40 study settings do not span every combination."
+    "description": "Each contrast shares pupil population and random draws where applicable. Seeds and grade differentiate latent choice streams. The 40 study settings do not span every combination.",
+    "name_zh": "配对的补习选择实验",
+    "description_zh": "每组对照共享同一批学生和适用的随机抽样。种子和年级使潜在的选择随机流各不相同。40 个研究设定并未覆盖所有组合。",
+    "basis_zh": "已保存的配对计算",
+    "value_zh": "40 个设定，8 个 40,000 人的随机种子，编号 2201–2208",
+    "range_zh": "336 行结果，含两个旧版基准"
   },
   {
     "id": "choice_frozen_comparison",
@@ -1387,7 +2001,12 @@
     "value": "Family wealth at or above local 60th percentile",
     "range": "Net or gross subtraction saved",
     "basis": "Mechanism comparison",
-    "description": "Schools, class assignment, academic enrollment and exam-route bonuses stay fixed. The net version restores any displaced current school inputs."
+    "description": "Schools, class assignment, academic enrollment and exam-route bonuses stay fixed. The net version restores any displaced current school inputs.",
+    "name_zh": "名额固定时取消补习的效果",
+    "description_zh": "学校、班级分配、学术方向入学和考试路线加分都保持不变。“净效果”版本则把被挤占的当前学校投入加回来。",
+    "basis_zh": "机制比较",
+    "value_zh": "家庭财富处于本地第 60 百分位及以上",
+    "range_zh": "已保存净额或毛额的扣减方式"
   },
   {
     "id": "choice_budget_boundary",
@@ -1397,6 +2016,11 @@
     "value": "One income-based cap per pupil and modeled year",
     "range": "Assumed cap and synthetic income distribution",
     "basis": "Model boundary",
-    "description": "Actual available cash, taxes, essential spending, credit, scholarships, siblings and multi-year financial decisions are excluded."
+    "description": "Actual available cash, taxes, essential spending, credit, scholarships, siblings and multi-year financial decisions are excluded.",
+    "name_zh": "家庭预算与价格敏感性的边界",
+    "description_zh": "实际可用现金、税收、必要开支、信贷、奖学金、兄弟姐妹以及跨年度的财务决策都不在模型之内。",
+    "basis_zh": "模型边界",
+    "value_zh": "每名学生每个模拟年度设一个按收入计算的上限",
+    "range_zh": "假定的上限与模拟的收入分布"
   }
 ]
