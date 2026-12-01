@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Does the Sorting Machine Find Talent? · Working paper</title>
 <meta name="description" content="Working paper, Revision 2.1 draft: a simulation study of whether Guangzhou's two admission gates find talented pupils, and how family background, private tutoring and boarding change the answer.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="style.css">
 <style>
   .paper-main figure { margin: 1.6rem 0; }
@@ -28,18 +29,30 @@
   .paper-main table.text-table, .paper-main .references p, .paper-main p { overflow-wrap: anywhere; }
   .paper-main table.text-table { display: block; overflow-x: auto; }
   .paper-main .eq { max-width: 100%; overflow-x: auto; }
+  .paper-main > article > section:nth-of-type(n+2) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 </style>
 <script>
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' } };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous"></script>
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": { "href_matches": ["./*", "*.html"] },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 </head>
 <body class="methods-page">
+<a class="skip" href="#content">Skip to content</a>
 <header class="masthead">
   <a class="atlas" href="./">← Guangzhou Explorer</a>
   <nav class="masthead-links" aria-label="Related pages"><a href="methods.html">How we ran the study</a></nav>
 </header>
-<main class="methods-main paper-main">
+<main id="content" class="methods-main paper-main">
 <article>
   <header class="methods-hero">
     <h1>Does the Sorting Machine Find Talent? Family Background, Private Tutoring and Boarding in Guangzhou’s School System</h1>
@@ -252,7 +265,7 @@
     </div>
 <p class="table-note">The two fitted columns include continuing family input and boarding. The Revision 2.1 column adds the three model changes of Section 5.1. The principal 1.4 column is the Revision 1.4 sweep.</p>
     <figure>
-      <img src="paper-figures/fitted-figure-1.png" alt="Selective university proxy rates for local pupils in the top tenth of starting ability: poorest 10%, poorer 40%, richer 40% and richest 10% by wealth, with medians and 5th to 95th percentile bars across 877 fitted settings." width="1600" height="1000">
+      <img src="paper-figures/fitted-figure-1.png" alt="Selective university proxy rates for local pupils in the top tenth of starting ability: poorest 10%, poorer 40%, richer 40% and richest 10% by wealth, with medians and 5th to 95th percentile bars across 877 fitted settings." width="1600" height="1000" loading="lazy" decoding="async">
       <figcaption>Figure 1. Selective university proxy rates for local-hukou pupils in the top tenth of modeled starting ability, by wealth group. Dots mark medians and bars show the 5th to 95th percentiles across the 877 fitted settings. (Fitted design.)</figcaption>
     </figure>
 <p>Table 4 gives further outputs of the fitted design, with the median across all 20,480 settings for comparison. The poorer rate runs from 51.8% to 72.7% across the middle 90% of fitted settings, and the richer rate from 75.4% to 90.6%. At the wealth extremes, the poorest tenth reach the proxy 52.6% of the time and the richest tenth 88.6%.</p>
@@ -284,7 +297,7 @@
     <p>In the model the two results fit together. A poorer pupil at a given score tends to have more latent ability than a richer pupil at that score, because the richer pupil’s score includes a head start. Ability persists while the head start fades, so the poorer pupil does slightly better later, and S falls below 1. But among pupils who are equal in both score and ability, no such offset remains, and richer pupils are ahead. Put plainly, the system looks fair on the measure it uses, the score, but not when ability is also held equal. This is a mechanism of the model. Section 7 shows that S reaches parity when little fades, and that letting home advantage fade more slowly raises S toward parity without removing the gap in S*.</p>
     <p>The ability-standardized ratio T is 1.52. It compares equally able pupils whatever their scores and finds richer pupils ahead because earlier inputs boost their scores. The three ratios do not contradict one another, since each conditions on a different population (Figure 2).</p>
     <figure>
-      <img src="paper-figures/fitted-figure-2.png" alt="Rich-to-poor selective proxy ratios when score (S), score and ability (S*) or ability (T) is held equal; medians with 5th to 95th percentile bars across 877 fitted settings and a reference line at 1." width="1600" height="960">
+      <img src="paper-figures/fitted-figure-2.png" alt="Rich-to-poor selective proxy ratios when score (S), score and ability (S*) or ability (T) is held equal; medians with 5th to 95th percentile bars across 877 fitted settings and a reference line at 1." width="1600" height="960" loading="lazy" decoding="async">
       <figcaption>Figure 2. Rich-to-poor ratios of selective-proxy rates when score (S), score and starting ability together (S*) or starting ability (T) is held equal. Dots mark medians and bars show the 5th to 95th percentiles across the 877 fitted settings. The dashed line at 1 marks parity. (Fitted design.)</figcaption>
     </figure>
     <h3>6.3 Where the gap forms</h3>
@@ -353,7 +366,7 @@
 <p><strong>Differential decay.</strong> Revision 2.1 lets the home advantage fade at \(\mathrm{DECAY\_HOME}=\mathrm{DECAY}\times\mathrm{HOME\_FADE\_RATIO}\), and each fitted setting is paired with an arm that uses the single rate. Letting home fade more slowly raises S by a median 0.022 (5th to 95th percentile 0.00 to 0.13), and S rises in 92.6% of settings. The poorer rate falls by a median 0.9 points (−5.9 to 0.0), the richer rate rises by 0.3 points (0.0 to +2.4) and the gap widens by a median 1.2 points (0.0 to +8.3). In the single-decay arm S has a median of 0.90 (0.69 to 1.11) and is below 1 in 74.9% of settings, against 0.94 and 68.4% as drawn. The joint ratio S* rises by a median 0.028 and T by 0.040 (both from 0.00), so slower home fade-out moves S toward parity but does not close the gap in S*. The effect depends on how slowly home fades. In the lowest third of HOME_FADE_RATIO (0.00 to 0.35, 292 settings) S is 0.97 under split decay against 0.90 under single decay, a rise of 0.058, and the gap widens by 3.3 points. In the middle third (0.35 to 0.68) the rise is 0.025 and 1.5 points, and in the highest third (0.68 to 1.00) it is 0.007 and 0.4 points. The one-way thirds in Table 6 agree: from the lowest to the highest third of HOME_FADE_RATIO, the poorer rate goes from 60.3% to 63.8% and S from 0.97 to 0.91. Among the 273 fitted settings with HOME_FADE_RATIO below one third, the poorer rate has a median of 60.3% (51.5% to 71.3%), the richer rate 83.5% (75.4% to 91.8%) and S 0.97 (0.80 to 1.16). Revision 2.0 flagged this as a likely direction of bias. The paired result confirms the direction, and shows that it moves S by a few hundredths in the median and by more only where home fades much more slowly than the other parts. The medians of the paired differences are smaller than the difference of the two arms’ median gaps (21.0 − 17.8 = 3.2 points), for the reason given in the note in Section 6.1.</p>
 <p>Figure 3 shows the same pattern inside the 877 fitted settings, split into three DECAY bands. The poorer 40% median rises from 59.4% (DECAY below 0.3, 296 settings) to 61.9% (0.3 to 0.6, 283 settings) and 65.0% (0.6 or above, 298 settings). The richer 40% median moves from 83.1% to 83.2% and 82.7%. The 5th to 95th percentile bars overlap across bands, so the figure is descriptive.</p>
     <figure>
-      <img src="paper-figures/fitted-figure-3.png" alt="Selective proxy rates for poorer and richer 40% of local pupils in the top tenth of ability, by DECAY band (below 0.3, 0.3 to 0.6, 0.6 or above), with medians and 5th to 95th percentile bars across 877 fitted settings and the number of settings per band." width="1600" height="1120">
+      <img src="paper-figures/fitted-figure-3.png" alt="Selective proxy rates for poorer and richer 40% of local pupils in the top tenth of ability, by DECAY band (below 0.3, 0.3 to 0.6, 0.6 or above), with medians and 5th to 95th percentile bars across 877 fitted settings and the number of settings per band." width="1600" height="1120" loading="lazy" decoding="async">
       <figcaption>Figure 3. Rates for the poorer 40% and richer 40% of local pupils in the top tenth of ability, by assumed fade-out of early advantage (DECAY). Dots mark medians and bars show 5th to 95th percentiles within each band across the 877 fitted settings; n is the number of settings in each band (296, 283 and 298). (Fitted design.)</figcaption>
     </figure>
     <h3>7.3 If home input matters more before 15, or teachers vary more</h3>
@@ -369,7 +382,7 @@
     <p>The fixed-placement rank displacement asks who would change rank bands if wealthier families’ modeled tutoring contributions were removed while pupils stayed in the same schools and classes. In the principal 1.4 design, 4.1% of poorer local pupils in the top tenth of ability moved down one or more bands under the lower effect and 16.2% under the strong effect.</p>
     <p>A follow-up model replaces purchase probabilities with a household choice of annual packages. Participation is 24.3% in Grade 9 and 29.5% among academic-track Grade 11 pupils in the central case. The follow-up uses a different design from the original 4.1% and 16.2%. Its revised rank displacement is 3.0% in the central scenario and 9.8% at a sensitivity input of 0.39 SD, taken from an upper outcome-quantile estimate in Korean evidence (Kang and Park, n.d.). That input lies outside the 0 to 0.15 SD and 0 to 0.1 SD ranges of the fitted design. In the central comparison with no tutoring, the poorer high-ability group loses about six university proxy places on balance, with seed outcomes from 40 fewer to 16 more. At the higher efficacy the mean net loss is about 35 places.</p>
     <figure>
-      <img src="paper-figures/figure-5.jpg" alt="Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth, by assumed tutoring gain." width="1906" height="825">
+      <img src="paper-figures/figure-5.jpg" alt="Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth, by assumed tutoring gain." width="1906" height="825" loading="lazy" decoding="async">
       <figcaption>Figure 4. Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth. Points show mean shares across eight matched seeds, and intervals show their seed ranges. The 0.39 input uses an upper outcome-quantile estimate from Korean evidence as a sensitivity reference. The 1.00 input is a stress case. (Design: household-choice follow-up, not the fitted design.)</figcaption>
     </figure>
     <p>Demand assumptions matter for participation. When Grade 11 expected benefits rise with actual effectiveness held constant, participation goes from 29.5% to 35.0%. Among academic-track boarders in Grade 11, term participation is about 0.08% when one hour of term time is usable and 24.7% when three are. Premium individual replacement tuition at ¥1.2 million a year is chosen by no synthetic household. Among local-hukou families, the bottom and top 40% by wealth purchase at 16.1% and 33.9% in Grade 9 and at 20.5% and 37.5% in academic Grade 11. With the direct wealth preference removed, the rates are 20.3% and 26.9%, and 25.3% and 29.9%. Part of the participation gradient therefore comes from affordability and part from an assumed preference.</p>
@@ -381,7 +394,7 @@
     <p>Class reassignment lets pupils move into and out of top-band classes using later performance. In the principal 1.4 design, a bundled comparison turned reassignment on and also changed the second-year teacher table from persistent to independently redrawn. The on-minus-off contrast in the proxy rate is +4.03 percentage points for poorer high-ability pupils and +3.69 points for richer pupils.</p>
     <p>When the teacher-draw rule is held fixed at independent draws in both arms, the contrasts are +1.30 points for poorer pupils (5th to 95th percentile −1.28 to +3.84) and +0.14 points for richer pupils (−1.19 to +1.72). The bundled difference cannot be attributed to reassignment alone. The controlled contrast is closer to reassignment itself.</p>
     <figure>
-      <img src="paper-figures/figure-4.jpg" alt="Class reassignment on minus off, in percentage points, for poorer and richer high-ability local pupils under the bundled and controlled comparisons." width="1200" height="390">
+      <img src="paper-figures/figure-4.jpg" alt="Class reassignment on minus off, in percentage points, for poorer and richer high-ability local pupils under the bundled and controlled comparisons." width="1200" height="390" loading="lazy" decoding="async">
       <figcaption>Figure 5. Class reassignment and the selective-place proxy rate (final top 10% of the cohort) among high-ability locally registered pupils in the lower and upper 40% of household wealth. Dots show medians and bars show 5th–95th percentiles across 150 matched mechanism settings. The bundled historical comparison changes the teacher-table rule along with reassignment; the controlled comparison uses independent year-2 teacher draws in both arms. Intervals summarize settings, not sampling uncertainty. (Design: principal 1.4, not the fitted design.)</figcaption>
     </figure>
     <p>A separate sweep across the 1,024 principal settings (not the fitted design) compares the current default-policy arm with a baseline that removes a restriction setting and turns reassignment off. The median change in T is −0.039 and in S is −0.006. The poorer high-ability rate rises by a median 1.42 points (−1.29 to +4.18). The richer rate changes by +0.06 points (−1.65 to +1.68). This comparison changes two things at once and cannot identify reassignment’s separate contribution. These are scenario contrasts, not causal estimates.</p>

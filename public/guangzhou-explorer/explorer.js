@@ -573,8 +573,7 @@ function renderStoryStep() {
 
   const stage0 = document.querySelector('.story-stage');
   stage0.classList.remove('enter');
-  void stage0.offsetWidth;
-  stage0.classList.add('enter');
+  requestAnimationFrame(() => requestAnimationFrame(() => stage0.classList.add('enter')));
   $('story-tag').textContent = beat.tag;
   $('story-title').textContent = beat.title;
   $('story-lead').textContent = beat.lead;
@@ -804,12 +803,17 @@ function display(setURL = true) {
   const deltaBox = $('delta-box');
   if (index !== t.default && ref) {
     deltaBox.hidden = false;
-    const parts = s.values.map(([v], i) => {
+    const frag = document.createDocumentFragment();
+    frag.append(make('strong', dict.deltaTitle(ref.label)), document.createElement('br'));
+    s.values.forEach(([v], i) => {
+      if (i > 0) frag.append(' · ');
       const diff = v - ref.values[i][0];
       const cls = diff > 0.005 ? 'delta-pos' : diff < -0.005 ? 'delta-neg' : '';
-      return `<span>${t.series[i]}: <span class="${cls}">${fmtSigned(diff)}</span></span>`;
+      const outer = make('span');
+      outer.append(`${t.series[i]}: `, make('span', fmtSigned(diff), cls || undefined));
+      frag.append(outer);
     });
-    deltaBox.innerHTML = `<strong>${dict.deltaTitle(ref.label)}</strong><br>${parts.join(' · ')}`;
+    deltaBox.replaceChildren(frag);
   } else {
     deltaBox.hidden = true;
   }
@@ -886,12 +890,15 @@ function buildInlineTinker(r) {
     const ref = t.cases[t.default];
     caseLbl.textContent = `${c.label} (${idx + 1}/${t.cases.length})`;
     slider.setAttribute('aria-valuetext', c.label);
-    readout.innerHTML = c.values.map(([v, lo, hi], i) => {
+    const items = c.values.map(([v, lo, hi], i) => {
       const diff = v - ref.values[i][0];
       const diffTag = idx !== t.default ? ` (${fmtSigned(diff)} ${dict.vsBaseline})` : ` (${dict.baselineTag})`;
       const rangeTag = lo !== null ? ` [${fmt(lo)}–${fmt(hi)}]` : '';
-      return `<span><strong>${t.series[i]}:</strong> ${fmt(v)}${rangeTag}<span class="fine">${diffTag}</span></span>`;
-    }).join('');
+      const span = make('span');
+      span.append(make('strong', `${t.series[i]}:`), ` ${fmt(v)}${rangeTag}`, make('span', diffTag, 'fine'));
+      return span;
+    });
+    readout.replaceChildren(...items);
   }
   slider.addEventListener('input', () => {
     const selected = Number(slider.value);
@@ -1028,7 +1035,11 @@ function renderProvenanceTable() {
     ...Object.entries(provenance.source_hashes || {}).map(([k, v]) => [dict.layerSource, k, v])
   ];
   const table = make('table', undefined, 'prov-table');
-  table.innerHTML = `<thead><tr><th>${dict.provColLayer}</th><th>${dict.provColFile}</th><th>${dict.provColHash}</th></tr></thead>`;
+  const thead = make('thead');
+  const headTr = make('tr');
+  headTr.append(make('th', dict.provColLayer), make('th', dict.provColFile), make('th', dict.provColHash));
+  thead.append(headTr);
+  table.append(thead);
   const tbody = make('tbody');
   rows.forEach(([layer, file, hash]) => {
     const tr = make('tr');

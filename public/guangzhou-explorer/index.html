@@ -7,6 +7,8 @@
 <meta name="description" content="A plain-language, bilingual (EN/中文) guide to a simulation study of fairness in Guangzhou school admissions and private tutoring.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preload" href="story_paths.json" as="fetch" crossorigin>
 <script src="i18n.js" defer></script>
 <script src="motion.js" defer></script>
 <script src="mc_canvas.js" defer></script>
@@ -14,6 +16,16 @@
 <script src="dials.js" defer></script>
 <script src="explorer.js" defer></script>
 <script src="parameter-map.js" defer></script>
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": { "href_matches": ["./*", "*.html"] },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
