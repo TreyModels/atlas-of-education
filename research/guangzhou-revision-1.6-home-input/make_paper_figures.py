@@ -82,7 +82,7 @@ save(fig, "fitted-figure-1.png")
 
 # ---- Figure 2: S, S*, T
 S, SS, T = col("fit_S"), col("fit_Sstar"), col("fit_T")
-ratios = [("S: equal score", S), ("S*: equal score,\nand ability", SS), ("T: equal ability", T)]
+ratios = [("S: equal score", S), ("S*: equal score\nand ability", SS), ("T: equal ability", T)]
 print(f"\nFigure 2 (n={N}): median [5th, 95th]")
 for lab, x in ratios:
     m, lo, hi = q(x)
