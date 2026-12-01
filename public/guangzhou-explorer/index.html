@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guangzhou Education Explorer · James W. Menefee III · Atlas of Education</title>
-<meta name="description" content="Bilingual (EN/中文) interactive research companion to Educational Opportunity and Private Tutoring in Guangzhou (Revision 2.1 draft), with the Revision 1.4 simulation baseline.">
+<meta name="description" content="A plain-language, bilingual (EN/中文) guide to a simulation study of fairness in Guangzhou school admissions and private tutoring.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
 <script src="i18n.js" defer></script>
@@ -36,16 +36,18 @@
 <main id="content">
   <section class="intro">
     <div class="intro-copy">
-      <div class="kicker" data-i18n="kicker">INTERACTIVE EXPLORER · REVISION 2.1 DRAFT · 1.4 MODEL BASELINE</div>
-      <h1 data-i18n="heroTitle">Can talented pupils from poorer families reach a selective university in Guangzhou?</h1>
-      <p class="lead" data-i18n="heroLead">This is a simulation study of educational opportunity. We modeled 40,000 synthetic pupils in each of 1,024 sets of assumptions about families, schools and tutoring, then compared who secured a fixed number of university proxy places.</p>
-      <p class="study-scale" data-i18n="studyScale">40.96 million simulated pupil-runs in the main study</p>
-      <p class="lead" data-i18n="heroAnswer">Yes, many do in the simulation. Among local pupils who start in the top tenth of ability, about 66 in 100 from poorer families reach a simulated selective university place. Among their richer peers, about 82 in 100 do.</p>
-      <p class="fine" data-i18n="heroEvidence">These are simulated results, not admission records or predictions for a particular pupil. Testing them against reality requires evidence on actual applications and admissions, teacher assignments, tutoring and pupil outcomes. Starting ability is a model construct, not a directly observed measure.</p>
-      <p class="fine" data-i18n="twoGatesIntro">Two different gates shape this comparison. Zhongkao scores and available places first sort pupils into academic high school or vocational study. Within high schools, the model can then reassign pupils to classes. At Gaokao, pupils compete for university places; the top tenth of the modeled ranking is a selective-place proxy. Equal entrance scores compare pupils after unequal preparation. Equal starting ability compares pupils before those earlier opportunities have shaped their scores.</p>
-      <p class="lead" data-i18n="newIn16">New in the Revision 2.1 draft: we refit the model with three changes (the home advantage fades at its own, slower rate; non-local families’ lower wealth no longer lowers their children’s starting ability; tutoring helps higher-ability pupils more). We drew 20,480 new settings and kept the 877 that match observed tutoring take-up (15–30% of the cohort before the gate, 20–40% of academic pupils after it) and a family-wealth share of zhongkao score variance of 8–17% (PISA 2018 B-S-J-Z: 12.6%). In these fitted settings, poorer high-ability pupils reach a university proxy place at 62.2% (51.8–72.7) and richer at 83.0% (75.4–90.6), a gap of 21.0 points. The rich-to-poor ratio is 0.94 at equal scores and 1.26 at equal scores and starting ability. Tutoring changes that gap by about 1.7 points, a median 7.7% of it. Places are concentrated by family wealth beyond what talent alone would produce (excess concentration index 0.12 at the selective-university gate). The tiles below are from the principal 1,024-setting design.</p>
-      <p class="intro-outputs"><a href="paper.html" data-i18n="downloadPaper">Read the working paper (Revision 2.1 draft)</a> <a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="paper15">Revision 1.5 draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
-      <p class="fine" data-i18n="packageScope">The revised analysis package contains the corrected independent-switch reassignment analysis. The dated archives below preserve the Revision 1.4 baseline and the separate household-choice follow-up.</p>
+      <div class="kicker" data-i18n="kicker">A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.1 DRAFT</div>
+      <h1 data-i18n="heroTitle">Is Guangzhou’s school system fair to talented children from poorer families?</h1>
+      <p class="lead" data-i18n="heroLead">I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?</p>
+      <p class="lead" data-i18n="heroMethod">We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 877 that match what surveys observe, and looked at what holds in all of them.</p>
+      <p class="lead" data-i18n="heroAnswer">What we found: the system does find talent. Places go overwhelmingly by ability. But family advantage gets through on top. Among talented pupils, about 62 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families.</p>
+      <p class="fine" data-i18n="heroEvidence">This is a model, not a measurement. It is a tool for thinking and for deciding what data to collect, not a prediction for any real pupil or school. Starting ability is a model construct, not something we can observe directly.</p>
+      <p class="fine story-hint" data-i18n="storyHint">New here? The guided story below has nine short steps. Each one explains an idea before it shows a number.</p>
+      <div class="mode-bar" role="group" aria-label="Reading mode">
+        <a href="#storyboard-shell" class="mode-btn" data-mode="storyboard" aria-current="location" data-i18n="modeStory">Guided story (9 short steps)</a>
+        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 140 Assumptions</button>
+        <a href="methods.html" class="mode-btn" id="methods-link" data-i18n="methodsLink">How we ran the study</a>
+      </div>
       <div class="byline">
         <span data-i18n="bylineAuthor">Dr. Trey Menefee</span>
         <span aria-hidden="true">·</span>
@@ -53,32 +55,30 @@
         <span aria-hidden="true">·</span>
         <span class="badge-precomputed" data-i18n="badgePrecomputed">Results from saved simulations</span>
       </div>
-      <div class="mode-bar" role="group" aria-label="Reading mode">
-        <a href="#storyboard-shell" class="mode-btn" data-mode="storyboard" aria-current="location" data-i18n="modeStory">Guided Storyboard (6 steps)</a>
-        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 140 Assumptions</button>
-        <a href="methods.html" class="mode-btn" id="methods-link" data-i18n="methodsLink">How we ran the study</a>
-      </div>
+      <details class="researcher-links">
+        <summary data-i18n="researchersSummary">For researchers: working paper, code and data</summary>
+        <p class="intro-outputs"><a href="paper.html" data-i18n="downloadPaper">Read the working paper (Revision 2.1 draft)</a> <a href="./research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf" data-i18n="paper15">Revision 1.5 draft (PDF)</a> <a href="./research/reassignment-analysis-revision-1.5.zip" data-i18n="reassignmentPackage">Revised independent-switch analysis package</a> <a href="./research/original-model-code-results-2026-11-28.zip" data-i18n="originalPackage">Revision 1.4 baseline model archive</a> <a href="./research/household-choice-model-and-results-2026-11-28.zip" data-i18n="choicePackage">Separate household-choice follow-up archive</a></p>
+        <p class="fine" data-i18n="packageScope">The revised analysis package contains the corrected independent-switch reassignment analysis. The dated archives below preserve the Revision 1.4 baseline and the separate household-choice follow-up.</p>
+      </details>
     </div>
 
-    <div class="intro-stats" aria-label="Headline results from the principal 1,024-setting experiment">
+    <div class="intro-stats" aria-label="Headline results from the 877 fitted versions of the simulated city">
       <div class="stat">
-        <strong>65.8<small>%</small></strong>
-        <span data-i18n="statPoor">Poorer 40% (local, top 10% ability) · principal 1,024-setting design</span>
+        <strong>62.2<small>%</small></strong>
+        <span data-i18n="statPoor">of talented pupils from poorer families reach a selective university place</span>
       </div>
       <div class="stat rich">
-        <strong>81.8<small>%</small></strong>
-        <span data-i18n="statRich">Richer 40% (local, top 10% ability) · principal 1,024-setting design</span>
+        <strong>83.0<small>%</small></strong>
+        <span data-i18n="statRich">of equally talented pupils from richer families do</span>
       </div>
       <div class="ratio-strip">
-        <span class="ratio-label" data-i18n="ratioLabel">Richer-to-poorer rate ratio:</span>
-        <span><b>0.91</b> <span data-i18n="ratioScore">by entrance score</span></span>
+        <span class="ratio-label" data-i18n="ratioLabel">Richer pupils’ chance ÷ poorer pupils’ chance (1.00 = equal):</span>
+        <span><b>0.94</b> <span data-i18n="ratioScore">at the same entrance score: about even</span></span>
         <span aria-hidden="true">→</span>
-        <span><b>1.17</b> <span data-i18n="ratioJoint">joint score &amp; ability</span></span>
-        <span aria-hidden="true">→</span>
-        <span><b>1.37</b> <span data-i18n="ratioAbility">by starting ability</span></span>
+        <span><b>1.26</b> <span data-i18n="ratioJoint">at the same score and the same talent: about a quarter higher</span></span>
       </div>
-      <p class="stat-note" data-i18n="ratioMeaning">The headline rates compare modeled pupils with local registration in the top tenth of starting ability and the lower or upper 40% of family wealth. The outcome is the model’s final top tenth, a proxy for a selective place. A separate top-fifth comparison gives a richer-to-poorer ratio of 1.37: 37% higher, not 37 percentage points.</p>
-      <p class="stat-note" data-i18n="statNote">Medians across 1,024 assumption settings, each with 40,000 simulated pupils. The 40.96 million pupil-runs are computer calculations, not observed people. Ranges describe settings, not uncertainty about Guangzhou.</p>
+      <p class="stat-note" data-i18n="ratioMeaning">A ratio of 1.00 would mean equal chances. 1.26 means richer pupils are about 26% more likely to win a place, not 26 percentage points more.</p>
+      <p class="stat-note" data-i18n="statNote">Talented means starting in the top tenth for ability. Poorer and richer mean the lowest and highest 40% of local families by wealth. A selective university place is the model’s top 10% of the cohort, used as a stand-in for selective universities. Figures are middle values across the 877 versions of the simulated city. Across versions, the poorer rate runs from about 52 to 73 in 100 and the richer rate from about 75 to 91.</p>
     </div>
   </section>
 
@@ -86,12 +86,14 @@
     <div class="story-stage">
       <div class="story-text">
         <div id="story-tag" class="kicker"></div>
-        <h2 id="story-title" tabindex="-1">Same ability. Different odds.</h2>
-        <p id="story-lead" class="story-lead">Imagine two pupils who start in the top tenth of ability. Their families have very different resources. Do they have the same chance of finishing near the top?</p>
+        <h2 id="story-title" tabindex="-1">A teacher’s question</h2>
+        <p id="story-lead" class="story-lead"></p>
+        <div id="story-body" class="story-body"></div>
         <p id="story-sub" class="fine"></p>
         <div id="story-controls" class="story-controls"></div>
-        <div id="story-callout" class="delta-box" hidden></div>
+        <p id="story-bullets-lead" hidden></p>
         <ul id="story-bullets" class="story-bullets" hidden></ul>
+        <div id="story-callout" class="delta-box" hidden></div>
         <div id="story-ctas" class="story-ctas" hidden></div>
       </div>
       <div class="story-visual" id="story-visual-wrap">

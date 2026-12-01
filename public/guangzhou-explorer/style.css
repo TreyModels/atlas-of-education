@@ -321,3 +321,17 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Plain-language story additions */
+.story-body { display: grid; gap: .1rem; }
+.story-body p { margin: .35rem 0; font-size: 1rem; line-height: 1.62; color: #1d3135; }
+.story-body .gate-sequence { margin-top: .6rem; }
+.gate-sequence.plain-items li:nth-child(2) { background: #eaf3f5; border-color: #176b78; }
+.gate-sequence li strong { color: var(--navy); }
+.story-bars { margin-top: .8rem; }
+.gate-track { position: relative; }
+.bar-mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--navy); }
+.story-hint { margin: .2rem 0 0; }
+.researcher-links { margin-top: .9rem; font-size: .9rem; }
+.researcher-links summary { cursor: pointer; font-weight: 650; color: var(--teal); min-height: 44px; display: flex; align-items: center; }
+.researcher-links .intro-outputs { margin-top: .2rem; }

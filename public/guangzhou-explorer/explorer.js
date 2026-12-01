@@ -49,14 +49,9 @@ let savedLanguage;
 try { savedLanguage = localStorage.getItem('gz_lang'); } catch {}
 let lang = (params.get('lang') || savedLanguage || 'en') === 'zh' ? 'zh' : 'en';
 let mode = (params.get('mode') === 'explorer' || params.get('tab') || params.get('topic') || params.get('assumption')) ? 'explorer' : 'storyboard';
-let storyStep = Math.max(0, Math.min(5, Math.trunc(Number(params.get('step')) || 0)));
+let storyStep = Math.max(0, Math.min(20, Math.trunc(Number(params.get('step')) || 0)));
 
 let beat2Compare = 'rich10_p60';
-let beat3Opt = 0;
-let beat4Math = 'choice'; // 'choice' | 'legacy'
-let beat4Idx = 2;         // 0.18 SD central in ranks
-let beat4LegacyIdx = 1;   // 16.2% strong in ranks-legacy
-let beat5Idx = 3;         // 45-60% fade
 
 let tab = 'findings';
 let current = 'access';
@@ -276,8 +271,15 @@ function renderValueRows(containerId, topicId, caseIdx) {
   $(containerId).replaceChildren(...rows);
 }
 
-/* ==================== 6-BEAT STORYBOARD ==================== */
-function renderStoryDataChart(topicId, caseIdxOrId) {
+/* ==================== GUIDED STORYBOARD ==================== */
+/* Each beat in i18n.js has a `kind`: mc (animated pupil), gates (sorting steps),
+   choice (pill buttons that pick a saved chart case), slider (slide through the cases
+   of one saved topic) or text. Text, items and bars are shared by all kinds. */
+const storyBeats = () => T().storyBeats;
+const storyLast = () => storyBeats().length - 1;
+const storyState = {}; // per-step selection: pill index or slider index
+
+function renderStoryDataChart(topicId, caseIdxOrId, over = {}) {
   if (window.GZ_MC_CANVAS) window.GZ_MC_CANVAS.stop();
   const t = locTopic(topicId);
   let idx = t.default;
@@ -288,10 +290,10 @@ function renderStoryDataChart(topicId, caseIdxOrId) {
     idx = Math.max(0, Math.min(caseIdxOrId, t.cases.length - 1));
   }
   const s = t.cases[idx];
-  $('story-metric').textContent = t.metric;
-  $('story-interval').textContent = t.interval;
-  $('story-pill').textContent = s.label;
-  $('story-caption').textContent = s.caption;
+  $('story-metric').textContent = over.metric || t.metric;
+  $('story-interval').textContent = over.interval || t.interval;
+  $('story-pill').textContent = over.pill || s.label;
+  $('story-caption').textContent = over.caption || s.caption;
   renderValueRows('story-values', topicId, idx);
   requestAnimationFrame(() => plotTopicToCanvas('story-chart', topicId, idx));
 }
@@ -325,7 +327,20 @@ function renderStoryMonteCarlo() {
   });
 }
 
-function renderStoryGates() {
+function addGateBar(target, label, value, accent = false) {
+  const row = make('div', undefined, accent ? 'gate-bar accent' : 'gate-bar');
+  const labelRow = make('div');
+  labelRow.append(make('span', label), make('strong', value + '%'));
+  const track = make('div', undefined, 'gate-track');
+  track.setAttribute('aria-hidden', 'true');
+  const fill = make('span');
+  fill.style.width = value + '%';
+  track.append(fill);
+  row.append(labelRow, track);
+  target.append(row);
+}
+
+function renderStoryGates(beat) {
   if (!storyPaths) return;
   const copy = T().gates;
   const panel = $('story-extra');
@@ -349,18 +364,6 @@ function renderStoryGates() {
     choices.append(button);
     return [id, button];
   });
-  function addBar(target, label, value, accent = false) {
-    const row = make('div', undefined, accent ? 'gate-bar accent' : 'gate-bar');
-    const labelRow = make('div');
-    labelRow.append(make('span', label), make('strong', value + '%'));
-    const track = make('div', undefined, 'gate-track');
-    track.setAttribute('aria-hidden', 'true');
-    const fill = make('span');
-    fill.style.width = value + '%';
-    track.append(fill);
-    row.append(labelRow, track);
-    target.append(row);
-  }
   function updateComparison() {
     for (const [id, button] of buttons) {
       button.setAttribute('aria-pressed', String(beat2Compare === id));
@@ -369,26 +372,75 @@ function renderStoryGates() {
     const profiles = storyPaths.example_cohort_profiles;
     for (const [key, label] of [['academic_pct', copy.academic], ['selective_uni_pct', copy.university]]) {
       result.append(make('h4', label));
-      addBar(result, copy.poor, profiles.poor10_top10[key]);
-      addBar(result, beat2Compare === 'rich10_p60' ? copy.midRich : copy.highRich, profiles[beat2Compare][key], true);
+      addGateBar(result, copy.poor, profiles.poor10_top10[key]);
+      addGateBar(result, beat2Compare === 'rich10_p60' ? copy.midRich : copy.highRich, profiles[beat2Compare][key], true);
     }
   }
   comparison.append(make('h3', copy.compare), choices, result, make('p', copy.cohortNote, 'fine'));
   updateComparison();
-  const reband = make('section', undefined, 'gate-chart');
-  reband.append(make('h3', copy.reband));
-  addBar(reband, copy.without, 62.1);
-  addBar(reband, copy.with, 66.0);
-  reband.append(make('p', T().beat2RebandCallout, 'fine'));
-  panel.replaceChildren(steps, source, comparison, reband);
+  panel.replaceChildren(steps, source, comparison);
+}
+
+function renderStoryBars(spec) {
+  const box = make('section', undefined, 'gate-chart story-bars');
+  box.append(make('h3', spec.title));
+  const rows = make('div', undefined, 'gate-bars');
+  for (const row of spec.rows) {
+    const line = make('div', undefined, 'gate-bar');
+    const labelRow = make('div');
+    labelRow.append(make('span', row.label), make('strong', row.text));
+    const track = make('div', undefined, 'gate-track');
+    track.setAttribute('aria-hidden', 'true');
+    const fill = make('span');
+    fill.style.width = Math.min(100, (row.value / spec.max) * 100) + '%';
+    track.append(fill);
+    if (spec.mark) {
+      const mark = make('i', undefined, 'bar-mark');
+      mark.style.left = (spec.mark / spec.max) * 100 + '%';
+      track.append(mark);
+    }
+    line.append(labelRow, track);
+    rows.append(line);
+  }
+  box.append(rows);
+  if (spec.markLabel) box.append(make('p', spec.markLabel, 'fine'));
+  if (spec.note) box.append(make('p', spec.note, 'fine'));
+  return box;
+}
+
+function renderStoryBody(beat) {
+  const body = $('story-body');
+  body.replaceChildren();
+  for (const text of beat.paras || []) body.append(make('p', text));
+  if (beat.items) {
+    const list = make('ol', undefined, 'gate-sequence plain-items');
+    for (const [title, text] of beat.items) {
+      const li = make('li');
+      li.append(make('strong', title), make('span', text));
+      list.append(li);
+    }
+    body.append(list);
+  }
+  if (beat.bars) body.append(renderStoryBars(beat.bars));
+}
+
+function runStoryAction(action) {
+  if (action === 'explorer') navigateMode('explorer', 'findings');
+  else if (action === 'assumptions') navigateMode('explorer', 'assumptions');
+  else if (action === 'sources') navigateMode('explorer', 'sources');
+  else if (action === 'methods') location.href = lang === 'zh' ? 'methods.html#zh' : 'methods.html';
+  else if (action === 'github') window.open('https://github.com/TreyModels/atlas-of-education', '_blank', 'noopener');
 }
 
 function renderStoryStep() {
   if (!topics) return;
   const dict = T();
-  const beat = dict.storyBeats[storyStep];
+  const beats = dict.storyBeats;
+  storyStep = Math.max(0, Math.min(storyStep, beats.length - 1));
+  const beat = beats[storyStep];
+  const kind = beat.kind;
 
-  const dots = dict.storyBeats.map((_, i) => {
+  const dots = beats.map((_, i) => {
     const b = make('button', `${i + 1}`, 'story-dot');
     b.type = 'button';
     b.setAttribute('role', 'tab');
@@ -397,17 +449,18 @@ function renderStoryStep() {
     return b;
   });
   $('story-dots').replaceChildren(...dots);
-  const stepStr = dict.storyStepOf(storyStep + 1, dict.storyBeats.length);
+  const stepStr = dict.storyStepOf(storyStep + 1, beats.length);
   $('story-step-counter').textContent = stepStr;
   $('story-nav-counter').textContent = stepStr;
 
   $('story-tag').textContent = beat.tag;
   $('story-title').textContent = beat.title;
   $('story-lead').textContent = beat.lead;
-  $('story-sub').textContent = beat.subNote;
+  $('story-sub').textContent = beat.subNote || '';
+  renderStoryBody(beat);
 
   $('story-prev').disabled = storyStep === 0;
-  $('story-next').hidden = storyStep === dict.storyBeats.length - 1;
+  $('story-next').hidden = storyStep === beats.length - 1;
 
   const controls = $('story-controls');
   const callout = $('story-callout');
@@ -418,16 +471,19 @@ function renderStoryStep() {
   const chartSlider = $('story-chart-slider');
   window.GZ_MC_CANVAS?.stop();
   $('story-extra').hidden = true;
-  $('story-figure').hidden = storyStep === 1;
+  $('story-extra').replaceChildren();
+  $('story-figure').hidden = kind === 'gates' || kind === 'text';
+  $('story-visual-wrap').hidden = kind === 'text';
+  stage.classList.toggle('single-col', kind === 'text');
   chartSlider.replaceChildren();
   chartSlider.hidden = true;
+  callout.replaceChildren();
   callout.hidden = true;
   bullets.hidden = true;
+  $('story-bullets-lead').hidden = true;
   ctas.hidden = true;
 
-  if (storyStep === 0) {
-    $('story-visual-wrap').hidden = false;
-    stage.classList.remove('single-col');
+  if (kind === 'mc') {
     const pg = make('div', undefined, 'pill-group');
     const replay = make('button', dict.btnReplay, 'ghost');
     replay.type = 'button';
@@ -445,108 +501,71 @@ function renderStoryStep() {
     pg.append(replay, pause);
     renderStoryMonteCarlo();
     chartSlider.append(pg);
-  } else if (storyStep === 1) {
-    $('story-visual-wrap').hidden = false;
-    stage.classList.remove('single-col');
-    renderStoryGates();
-  } else if (storyStep === 2) {
-    $('story-visual-wrap').hidden = false;
-    stage.classList.remove('single-col');
+  } else if (kind === 'gates') {
+    renderStoryGates(beat);
+  } else if (kind === 'choice') {
+    const chosenIdx = storyState[storyStep] ?? 0;
     controls.append(make('label', beat.controlLabel));
     const pg = make('div', undefined, 'pill-group');
-    dict.beat3Options.forEach((opt, i) => {
+    beat.options.forEach((opt, i) => {
       const b = make('button', opt.label, 'choice-pill');
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(i === beat3Opt));
-      b.addEventListener('click', () => { beat3Opt = i; renderStoryStep(); });
+      b.setAttribute('aria-pressed', String(i === chosenIdx));
+      b.addEventListener('click', () => { storyState[storyStep] = i; renderStoryStep(); });
       pg.append(b);
     });
     controls.append(pg);
-    const chosen = dict.beat3Options[beat3Opt];
-    renderStoryDataChart(chosen.topic, chosen.caseId);
-  } else if (storyStep === 3) {
-    $('story-visual-wrap').hidden = false;
-    stage.classList.remove('single-col');
+    const chosen = beat.options[chosenIdx];
+    renderStoryDataChart(chosen.topic, chosen.caseId, { pill: chosen.pill, caption: chosen.caption, metric: chosen.metric, interval: chosen.interval });
+  } else if (kind === 'slider') {
+    const topic = topics[beat.topic];
+    const curVal = storyState[storyStep] ?? beat.startIdx ?? topic.default;
     controls.append(make('label', beat.controlLabel));
-    const pg = make('div', undefined, 'pill-group');
-    dict.beat4MathModes.forEach((m) => {
-      const b = make('button', m.label, 'choice-pill');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', String(beat4Math === m.id));
-      b.addEventListener('click', () => { beat4Math = m.id; renderStoryStep(); });
-      pg.append(b);
-    });
-    controls.append(pg);
-
-    const activeTopic = beat4Math === 'legacy' ? 'ranks-legacy' : 'ranks';
-    const curVal = beat4Math === 'legacy' ? beat4LegacyIdx : beat4Idx;
     const sliderRow = make('div', undefined, 'slider-controls');
     const slider = document.createElement('input');
     slider.type = 'range';
     slider.min = '0';
-    slider.max = String(topics[activeTopic].cases.length - 1);
+    slider.max = String(topic.cases.length - 1);
     slider.step = '1';
     slider.value = String(curVal);
-    slider.addEventListener('input', () => {
-      if (beat4Math === 'legacy') beat4LegacyIdx = Number(slider.value);
-      else beat4Idx = Number(slider.value);
-      lbl.textContent = topics[activeTopic].cases[Number(slider.value)].label;
-      renderStoryDataChart(activeTopic, Number(slider.value));
-    });
     slider.setAttribute('aria-label', beat.controlLabel);
-    sliderRow.append(slider);
-    const lbl = make('span', topics[activeTopic].cases[curVal].label, 'fine');
-    chartSlider.hidden = false;
-    chartSlider.append(sliderRow, lbl);
-    callout.hidden = false;
-    callout.textContent = dict.beat4RestrictionNote;
-    const policy = make('details', undefined, 'policy-note');
-    const source = make('a', dict.policySource);
-    source.href = 'https://www.mee.gov.cn/zcwj/zyygwj/202107/t20210724_849863.shtml';
-    policy.append(make('summary', dict.policyTitle), make('p', dict.policyBody), source);
-    callout.append(policy);
-    renderStoryDataChart(activeTopic, curVal);
-  } else if (storyStep === 4) {
-    $('story-visual-wrap').hidden = false;
-    stage.classList.remove('single-col');
-    controls.append(make('label', beat.controlLabel));
-    const sliderRow = make('div', undefined, 'slider-controls');
-    const slider = document.createElement('input');
-    slider.type = 'range';
-    slider.min = '0';
-    slider.max = String(topics.fade.cases.length - 1);
-    slider.step = '1';
-    slider.value = String(beat5Idx);
-    slider.setAttribute('aria-label', beat.controlLabel);
+    const lbl = make('span', beat.labels[curVal], 'fine');
     slider.addEventListener('input', () => {
-      beat5Idx = Number(slider.value);
-      lbl.textContent = topics.fade.cases[beat5Idx].label;
-      renderStoryDataChart('fade', beat5Idx);
+      storyState[storyStep] = Number(slider.value);
+      lbl.textContent = beat.labels[Number(slider.value)];
+      renderStoryDataChart(beat.topic, Number(slider.value), { pill: beat.labels[Number(slider.value)], caption: beat.chartCaption, metric: beat.metric, interval: beat.interval });
     });
     sliderRow.append(slider);
-    const lbl = make('span', topics.fade.cases[beat5Idx].label, 'fine');
     chartSlider.hidden = false;
     chartSlider.append(sliderRow, lbl);
+    renderStoryDataChart(beat.topic, curVal, { pill: beat.labels[curVal], caption: beat.chartCaption, metric: beat.metric, interval: beat.interval });
+  }
+
+  if (beat.callout) {
     callout.hidden = false;
-    callout.textContent = dict.beat5AblationNote;
-    renderStoryDataChart('fade', beat5Idx);
-  } else {
-    if (window.GZ_MC_CANVAS) window.GZ_MC_CANVAS.stop();
-    $('story-visual-wrap').hidden = true;
-    stage.classList.add('single-col');
+    callout.append(make('span', beat.callout));
+  }
+  if (beat.source) {
+    callout.hidden = false;
+    const link = make('a', beat.source.label);
+    link.href = beat.source.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    callout.append(make('br'), link);
+  }
+  if (beat.bullets) {
+    if (beat.bulletsLead) { $('story-bullets-lead').hidden = false; $('story-bullets-lead').textContent = beat.bulletsLead; }
     bullets.hidden = false;
     bullets.replaceChildren(...beat.bullets.map((b) => make('li', b)));
+  }
+  if (beat.ctas) {
     ctas.hidden = false;
-    const b1 = make('button', beat.ctaExplorer, 'secondary');
-    b1.type = 'button';
-    b1.addEventListener('click', () => navigateMode('explorer', 'findings'));
-    const b2 = make('button', beat.ctaAssumptions, 'ghost');
-    b2.type = 'button';
-    b2.addEventListener('click', () => navigateMode('explorer', 'assumptions'));
-    const b3 = make('button', beat.ctaSources, 'ghost');
-    b3.type = 'button';
-    b3.addEventListener('click', () => navigateMode('explorer', 'sources'));
-    ctas.replaceChildren(b1, b2, b3);
+    ctas.replaceChildren(...beat.ctas.map(({ label, action }, i) => {
+      const b = make('button', label, i === 0 ? 'secondary' : 'ghost');
+      b.type = 'button';
+      b.addEventListener('click', () => runStoryAction(action));
+      return b;
+    }));
   }
 }
 
@@ -894,11 +913,11 @@ async function start() {
   $('btn-skip-explorer').addEventListener('click', () => navigateMode('explorer', 'findings'));
   $('btn-back-story').addEventListener('click', () => navigateMode('storyboard'));
   $('story-prev').addEventListener('click', () => { if (storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
-  $('story-next').addEventListener('click', () => { if (storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
+  $('story-next').addEventListener('click', () => { if (storyStep < storyLast()) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); } });
 
   window.addEventListener('keydown', (e) => {
     if (mode !== 'storyboard' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' && storyStep < 5) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); }
+    if (e.key === 'ArrowRight' && storyStep < storyLast()) { storyStep += 1; renderStoryStep(); updateURL(); $('story-title').focus(); }
     if (e.key === 'ArrowLeft' && storyStep > 0) { storyStep -= 1; renderStoryStep(); updateURL(); $('story-title').focus(); }
   });
 
@@ -984,8 +1003,9 @@ async function start() {
       if (!width || width === frameWidth) return;
       frameWidth = width;
       if (mode !== 'storyboard') return;
-      if (storyStep <= 1) window.GZ_MC_CANVAS?.redraw();
-      else if (storyStep < 5) renderStoryStep();
+      const kind = storyBeats()[storyStep]?.kind;
+      if (kind === 'mc') window.GZ_MC_CANVAS?.redraw();
+      else if (kind === 'choice' || kind === 'slider') renderStoryStep();
     }).observe(frame);
   } catch (error) {
     $('load-error').hidden = false;
