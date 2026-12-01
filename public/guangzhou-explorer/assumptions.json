@@ -573,9 +573,9 @@
     "value": "0.075",
     "range": "0 to 0.15 in principal sweep",
     "basis": "SD; judgment anchored to null, small or negative findings (Zhang Y. 2013; Zhang L. 2024; Zhang Z. et al. 2025). No source gives these bounds; negative values are not sampled.",
-    "description": "Initial-skill gain for a pupil taking pre-gate tutoring.",
+    "description": "Initial-skill gain for a pupil taking pre-gate tutoring. From Revision 2.2 the gain is measured in standard deviations of the exam score itself (the model scales it by the score spread), so the stated size matches the test-score evidence.",
     "name_zh": "中考前补习带来的提分",
-    "description_zh": "参加中考前补习的学生所获得的起始水平提升。",
+    "description_zh": "参加中考前补习的学生所获得的起始水平提升。自修订版 2.2 起，该提升以考试成绩本身的标准差衡量（模型按成绩离散程度换算），因此所述幅度与测试成绩研究的口径一致。",
     "basis_zh": "以标准差为单位；判断依据是无效应、小效应或负效应的研究结果（Zhang Y. 2013；Zhang L. 2024；Zhang Z. 等 2025）。没有任何文献给出这些界限；负值不参与抽样。",
     "range_zh": "主扫描中为 0 至 0.15"
   },
@@ -644,9 +644,9 @@
     "value": "0.05",
     "range": "0 to 0.1 in principal sweep",
     "basis": "Standard deviations per episode; same literature and caveat as the pre-entrance tutoring gain. Stress values 0.20 and 0.40 are run in the mechanism tests.",
-    "description": "Gaokao-skill gain per term or holiday tutoring episode.",
+    "description": "Gaokao-skill gain per term or holiday tutoring episode. From Revision 2.2 the gain is measured in standard deviations of the exam score itself (the model scales it by the score spread), so the stated size matches the test-score evidence.",
     "name_zh": "高中阶段一次补习的效果",
-    "description_zh": "每参加一次学期内或假期补习，高考技能的提升幅度。",
+    "description_zh": "每参加一次学期内或假期补习，高考技能的提升幅度。自修订版 2.2 起，该提升以考试成绩本身的标准差衡量（模型按成绩离散程度换算），因此所述幅度与测试成绩研究的口径一致。",
     "basis_zh": "每次补习对应的标准差；文献来源和需要注意之处与中考前补习提分相同。机制检验中还运行了 0.20 和 0.40 两个压力测试值。",
     "range_zh": "主扫描中为 0 至 0.1"
   },

@@ -10,20 +10,20 @@ window.GZ_I18N = {
     modeExplorer: 'Full Explorer & 140 Assumptions',
     skipToExplorer: 'Skip → Full Explorer',
     backToStory: "← Guided story",
-    kicker: "A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.1 DRAFT",
+    kicker: "A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.2 DRAFT",
     heroTitle: "Is Guangzhou’s school system fair to talented children from poorer families?",
     heroLead: "I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?",
     researchersSummary: "For researchers: working paper, code and data",
     storyHint: "New here? The guided story below has nine short steps. Each one explains an idea before it shows a number. Want to test your own ideas? Go to “Set the dials yourself”, just after the story.",
-    heroMethod: "We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 877 that match what surveys observe, and looked at what holds in all of them.",
+    heroMethod: "We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 880 that match what surveys observe, and looked at what holds in all of them.",
     bylineAuthor: 'James W. Menefee III',
-    bylineMeta: 'Revision 1.4 simulation baseline · companion to Revision 2.1 draft · 1 December 2026',
+    bylineMeta: 'Revision 1.4 simulation baseline · companion to Revision 2.2 draft · 1 December 2026',
     badgePrecomputed: 'Results from saved simulations',
     methodsLink: 'How we ran the study',
     mathLink: 'The math and the code',
     heroAnswer: "What we found: the system does find talent. Places go overwhelmingly by ability. But family advantage gets through on top. Among talented pupils, about 62 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families.",
     heroEvidence: "This is a model, not a measurement. It is a tool for thinking and for deciding what data to collect, not a prediction for any real pupil or school. Starting ability is a model construct, not something we can observe directly.",
-    downloadPaper: 'Read the working paper (Revision 2.1 draft)',
+    downloadPaper: 'Read the working paper (Revision 2.2 draft)',
     paper15: 'Revision 1.5 draft (PDF)',
     reassignmentPackage: 'Revised independent-switch analysis package',
     originalPackage: 'Revision 1.4 baseline code and results subset',
@@ -116,7 +116,7 @@ window.GZ_I18N = {
         "paras": [
           "So we built a synthetic city of 40,000 imaginary pupils. Each has an ability, a family, a neighbourhood and a school. We run them through Guangzhou’s 2026 admission rules and see who reaches a selective university.",
           "Many facts are uncertain. How much does tutoring help? How fast do early advantages fade? We do not pick one guess. We run the city thousands of times, each time with different plausible values. That is all “Monte Carlo” means: repeating an experiment many times with random draws.",
-          "We tried 20,480 versions of the city. We kept the 877 that match what surveys observe: tutoring take-up of about 15% to 40% of pupils, depending on the stage, and family background explaining about 12% of the differences in 15-year-olds’ scores in PISA. Then we ask what holds across all 877.",
+          "We tried 20,480 versions of the city. We kept the 880 that match what surveys observe: tutoring take-up of about 15% to 40% of pupils, depending on the stage, and family background explaining about 12% of the differences in 15-year-olds’ scores in PISA. Then we ask what holds across all 880.",
           "Why this way? It is the best approach available here. It lets us ask what follows from each assumption, and it shows which assumptions matter most. It is a tool for thinking and for deciding what data to collect. It is not a measurement of real pupils."
         ],
         "callout": "Monte Carlo in one line: run the same imaginary city again and again with different plausible settings, and report what stays true."
@@ -176,7 +176,7 @@ window.GZ_I18N = {
           ],
           [
             "2 · Same score, same chance?",
-            "Take two pupils with the same zhongkao score, one poorer and one richer. Do they have the same chance of a selective place? Here the system is about even. The richer pupil’s chance divided by the poorer pupil’s chance is 0.94, where 1.00 means equal."
+            "Take two pupils with the same zhongkao score, one poorer and one richer. Do they have the same chance of a selective place? Here the system is about even. The richer pupil’s chance divided by the poorer pupil’s chance is 0.95, where 1.00 means equal."
           ],
           [
             "3 · Same talent, same chance?",
@@ -195,8 +195,8 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "Same entrance score",
-              "value": 0.94,
-              "text": "0.94"
+              "value": 0.95,
+              "text": "0.95"
             },
             {
               "label": "Same score and same talent",
@@ -204,7 +204,7 @@ window.GZ_I18N = {
               "text": "1.26"
             }
           ],
-          "note": "Middle values across the 877 versions. Across versions, the first ranges from 0.76 to 1.14 and the second from 1.10 to 1.47."
+          "note": "Middle values across the 880 versions. Across versions, the first ranges from 0.75 to 1.14 and the second from 1.10 to 1.48."
         }
       },
       {
@@ -220,13 +220,13 @@ window.GZ_I18N = {
         "controlLabel": "Compare sets of versions:",
         "options": [
           {
-            "label": "All 877 versions",
+            "label": "All 880 versions",
             "topic": "fitted",
             "caseId": 1,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "All 877 versions that match the surveys",
-            "caption": "The middle result across all 877 versions: about 62 in 100 poorer pupils and 83 in 100 richer pupils reach a selective place."
+            "pill": "All 880 versions that match the surveys",
+            "caption": "The middle result across all 880 versions: about 62 in 100 poorer pupils and 83 in 100 richer pupils reach a selective place."
           },
           {
             "label": "Home advantage fades slowly",
@@ -234,8 +234,8 @@ window.GZ_I18N = {
             "caseId": 2,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "273 versions where home advantage fades slowly",
-            "caption": "When the advantage from home fades slowly, poorer pupils do a little worse: about 60 in 100, against about 83 in 100 for richer pupils."
+            "pill": "280 versions where home advantage fades slowly",
+            "caption": "When the advantage from home fades slowly, poorer pupils do a little worse: about 60 in 100, against about 84 in 100 for richer pupils."
           },
           {
             "label": "Tutoring helps strong pupils much more",
@@ -243,7 +243,7 @@ window.GZ_I18N = {
             "caseId": 3,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "277 versions where tutoring helps stronger pupils much more",
+            "pill": "278 versions where tutoring helps stronger pupils much more",
             "caption": "Even when tutoring helps strong pupils much more than others, the answer barely moves: about 62 in 100 poorer pupils and 83 in 100 richer pupils."
           }
         ]
@@ -255,8 +255,8 @@ window.GZ_I18N = {
         "lead": "Most of the gap forms before and at the high-school entrance stage. It comes through home and neighbourhood schooling. Tutoring accounts for only a small part.",
         "paras": [
           "We ran each version of the city again with one thing switched off. Cutting the link between family wealth and help at home closed about half of the gap: 11 points of 21. Removing the neighbourhood differences in junior-school teachers closed about 3 points.",
-          "Tutoring accounts for around 8% of the gap, under 2 points. Boarding limits how much family money can add later: if every pupil lived at home, the gap would be about 1.5 points wider.",
-          "What about Double Reduction? For the question asked here, whether talented poorer pupils are pushed out of selective places, a ban on tutoring before high school has no detectable effect. Its other aims, such as reducing the burden on pupils, are outside this question."
+          "Tutoring accounts for around 10% of the gap, about 2 points. Boarding limits how much family money can add later: if every pupil lived at home, the gap would be about 1.5 points wider.",
+          "What about Double Reduction? For the question asked here, whether talented poorer pupils are pushed out of selective places, a ban on tutoring before high school has no detectable effect: in each of the 64 versions we checked on nine cohorts, its estimated effect changed sign from one cohort to the next, so it cannot be told apart from chance variation. Its other aims, such as reducing the burden on pupils, are outside this question."
         ],
         "bars": {
           "title": "How many points of the 21-point gap does each factor account for?",
@@ -264,21 +264,21 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "Family wealth shaping help at home",
-              "value": 11.0,
-              "text": "11.0"
+              "value": 11.4,
+              "text": "11.4"
             },
             {
               "label": "Neighbourhood differences in junior-school teachers",
-              "value": 3.2,
-              "text": "3.2"
+              "value": 3.1,
+              "text": "3.1"
             },
             {
               "label": "The learning effect of tutoring",
-              "value": 1.7,
-              "text": "1.7"
+              "value": 2.0,
+              "text": "2.0"
             }
           ],
-          "note": "The gap is 21.0 points: 83.0 minus 62.2. Each factor is switched off on its own, and they overlap, so they do not add up."
+          "note": "The middle gap is 21.4 points (the two middle rates, 83.2 and 62.1, differ by 21.1 because a middle of differences is not a difference of middles). Each factor is switched off on its own, and they overlap, so they do not add up."
         }
       },
       {
@@ -349,7 +349,7 @@ window.GZ_I18N = {
     ratioScore: "at the same entrance score: about even",
     ratioJoint: "at the same score and the same talent: about a quarter higher",
     ratioMeaning: "A ratio of 1.00 would mean equal chances. 1.26 means richer pupils are about 26% more likely to win a place, not 26 percentage points more.",
-    statNote: "Talented means starting in the top tenth for ability. Poorer and richer mean the lowest and highest 40% of local families by wealth. A selective university place is the model’s top 10% of the cohort, used as a stand-in for selective universities. Figures are middle values across the 877 versions of the simulated city. Across versions, the poorer rate runs from about 52 to 73 in 100 and the richer rate from about 75 to 91.",
+    statNote: "Talented means starting in the top tenth for ability. Poorer and richer mean the lowest and highest 40% of local families by wealth. A selective university place is the model’s top 10% of the cohort, used as a stand-in for selective universities. Figures are middle values across the 880 versions of the simulated city. Across versions, the poorer rate runs from about 52 to 73 in 100 and the richer rate from about 75 to 91.",
     tabFindings: 'Explore results',
     tabAssumptions: 'Assumptions & tinker',
     tabSources: 'Sources, DOI & provenance',
@@ -437,20 +437,20 @@ window.GZ_I18N = {
     modeExplorer: '完整数据浏览器与140项假设',
     skipToExplorer: '跳过导览 → 完整浏览器',
     backToStory: "← 返回故事导览",
-    kicker: "关于招生公平的模拟研究 · 修订版 2.1 草稿",
+    kicker: "关于招生公平的模拟研究 · 修订版 2.2 草稿",
     heroTitle: "广州的教育体系，对家庭较贫困的优秀孩子公平吗？",
     heroLead: "我在广州一所公办高中任教。我的学生住校，一整天都在学校。我问起周末补习，他们说没有。于是我想问一个更大的问题：这套体系能不能发现有天赋的孩子，不论家庭出身，并把他们托举到应有的位置？包括我自己的学生在内，每个孩子都得到公平的机会了吗？",
     researchersSummary: "研究者专区：工作论文、代码与数据",
     storyHint: "初次来访？下面的导览共九个简短步骤，每一步先把一个概念讲清楚，再给出数字。想试试自己的想法？导览之后就是“自己动手调旋钮”。",
-    heroMethod: "我们无法追踪真实学生从中考一路走到高考，因为这类衔接起来的记录并不向研究者开放。所以我们造了一座假想的城市：4 万名虚拟学生，按广州 2026 年的招生规则走一遍。我们尝试了 20,480 组不同的合理假设，只保留与调查观察相符的 877 组，再看哪些结论在所有这些版本里都成立。",
+    heroMethod: "我们无法追踪真实学生从中考一路走到高考，因为这类衔接起来的记录并不向研究者开放。所以我们造了一座假想的城市：4 万名虚拟学生，按广州 2026 年的招生规则走一遍。我们尝试了 20,480 组不同的合理假设，只保留与调查观察相符的 880 组，再看哪些结论在所有这些版本里都成立。",
     bylineAuthor: 'James W. Menefee III',
-    bylineMeta: '修订版 1.4 模拟基线 · 修订版 2.1 草稿交互伴侣 · 2026年12月1日',
+    bylineMeta: '修订版 1.4 模拟基线 · 修订版 2.2 草稿交互伴侣 · 2026年12月1日',
     badgePrecomputed: '展示已保存的模拟结果',
     methodsLink: '研究方法',
     mathLink: '数学公式与代码',
     heroAnswer: "我们的发现：这套体系确实能发现人才，名额绝大部分按能力分配。但在能力之外，家庭优势仍然起作用。在起点能力很高的学生中，家庭较贫困的每 100 人约有 62 人获得重点大学名额，家庭较富裕的约有 83 人。",
     heroEvidence: "这是模型，不是实测。它是帮助我们思考、并判断该去收集哪些数据的工具，不是对任何真实学生或学校的预测。起始能力是模型里的构造，我们无法直接观察。",
-    downloadPaper: '阅读工作论文（修订版 2.1 草稿，英文）',
+    downloadPaper: '阅读工作论文（修订版 2.2 草稿，英文）',
     paper15: '修订版 1.5 草稿（PDF）',
     reassignmentPackage: '修订版独立开关重新分班分析代码包',
     originalPackage: '修订版 1.4 基线代码与结果子集',
@@ -543,7 +543,7 @@ window.GZ_I18N = {
         "paras": [
           "所以我们造了一座合成城市：4 万名虚拟学生，每人有能力、家庭、社区和学校。我们让他们按广州 2026 年的招生规则走一遍，看谁能进入重点大学。",
           "很多事实并不确定：补习到底能提多少分？早期优势消退得有多快？我们不去猜一个答案，而是把这座城市运行成千上万次，每次用不同的合理取值。这就是“蒙特卡洛”的全部含义：用随机抽取的取值，把一个实验重复很多次。",
-          "我们尝试了 20,480 个版本的城市，只保留其中 877 个与调查观察相符的版本：按阶段不同，补习参与率在 15% 至 40% 之间；家庭背景约解释 15 岁学生 PISA 成绩差异的 12%。然后再看，哪些结论在这 877 个版本里都成立。",
+          "我们尝试了 20,480 个版本的城市，只保留其中 880 个与调查观察相符的版本：按阶段不同，补习参与率在 15% 至 40% 之间；家庭背景约解释 15 岁学生 PISA 成绩差异的 12%。然后再看，哪些结论在这 880 个版本里都成立。",
           "为什么这样做？因为在目前条件下，这是最好的办法。它让我们能问：每一个假设会带来什么结果？哪些假设最关键？它是帮助思考、帮助决定该收集哪些数据的工具，不是对真实学生的测量。"
         ],
         "callout": "一句话讲蒙特卡洛：把同一座假想城市，用不同的合理设定反复运行，然后报告始终成立的结论。"
@@ -603,7 +603,7 @@ window.GZ_I18N = {
           ],
           [
             "2 · 分数相同，机会相同吗？",
-            "取两个中考分数相同的学生，一个较贫困，一个较富裕。他们获得重点大学名额的机会一样吗？在这里，体系基本持平：富裕学生的机会除以贫困学生的机会是 0.94，1.00 表示完全相同。"
+            "取两个中考分数相同的学生，一个较贫困，一个较富裕。他们获得重点大学名额的机会一样吗？在这里，体系基本持平：富裕学生的机会除以贫困学生的机会是 0.95，1.00 表示完全相同。"
           ],
           [
             "3 · 能力相同，机会相同吗？",
@@ -622,8 +622,8 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "中考分数相同",
-              "value": 0.94,
-              "text": "0.94"
+              "value": 0.95,
+              "text": "0.95"
             },
             {
               "label": "分数和能力都相同",
@@ -631,7 +631,7 @@ window.GZ_I18N = {
               "text": "1.26"
             }
           ],
-          "note": "877 个版本的中间值。在不同版本之间，前者在 0.76 至 1.14 之间，后者在 1.10 至 1.47 之间。"
+          "note": "880 个版本的中间值。在不同版本之间，前者在 0.75 至 1.14 之间，后者在 1.10 至 1.48 之间。"
         }
       },
       {
@@ -647,13 +647,13 @@ window.GZ_I18N = {
         "controlLabel": "比较不同组别的版本：",
         "options": [
           {
-            "label": "全部 877 个版本",
+            "label": "全部 880 个版本",
             "topic": "fitted",
             "caseId": 1,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "与调查相符的全部 877 个版本",
-            "caption": "877 个版本的中间结果：较贫困学生每 100 人约 62 人、较富裕学生约 83 人获得重点大学名额。"
+            "pill": "与调查相符的全部 880 个版本",
+            "caption": "880 个版本的中间结果：较贫困学生每 100 人约 62 人、较富裕学生约 83 人获得重点大学名额。"
           },
           {
             "label": "家庭优势消退较慢",
@@ -662,7 +662,7 @@ window.GZ_I18N = {
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
             "pill": "273 个家庭优势消退较慢的版本",
-            "caption": "家庭优势消退较慢时，较贫困学生的结果略差：约 60%，较富裕学生约 83%。"
+            "caption": "家庭优势消退较慢时，较贫困学生的结果略差：约 60%，较富裕学生约 84%。"
           },
           {
             "label": "补习对强者帮助大得多",
@@ -682,8 +682,8 @@ window.GZ_I18N = {
         "lead": "差距大部分形成于中考之前和中考入学阶段，来自家庭和所在片区的学校教育，补习只占很小一部分。",
         "paras": [
           "我们把每个版本的城市重新运行一遍，每次关掉一个因素。切断家庭财富与家庭助力之间的联系，差距缩小约一半：21 个百分点中的 11 个。去掉初中师资的片区差异，差距缩小约 3 个百分点。",
-          "补习约占差距的 8%，不到 2 个百分点。住校限制了家庭财力在之后还能增加多少：如果所有学生都走读，差距会再大约 1.5 个百分点。",
-          "那么“双减”呢？就本研究提出的问题，即优秀的贫困学生是否被挤出重点大学名额而言，限制中考前补习没有可检测到的影响。“双减”的其他目标，例如减轻学生负担，不在这个问题的范围之内。"
+          "补习约占差距的 10%，约 2 个百分点。住校限制了家庭财力在之后还能增加多少：如果所有学生都走读，差距会再大约 1.5 个百分点。",
+          "那么“双减”呢？就本研究提出的问题，即优秀的贫困学生是否被挤出重点大学名额而言，限制中考前补习没有可检测到的影响：在以九个队列检查的 64 个版本中，其估计效应的正负号在不同队列之间都发生了变化，因此无法与随机波动区分开。“双减”的其他目标，例如减轻学生负担，不在这个问题的范围之内。"
         ],
         "bars": {
           "title": "这 21 个百分点的差距，每个因素各占多少？",
@@ -691,21 +691,21 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "家庭财富塑造的家庭助力",
-              "value": 11.0,
-              "text": "11.0"
+              "value": 11.4,
+              "text": "11.4"
             },
             {
               "label": "初中师资的片区差异",
-              "value": 3.2,
-              "text": "3.2"
+              "value": 3.1,
+              "text": "3.1"
             },
             {
               "label": "补习带来的学习效果",
-              "value": 1.7,
-              "text": "1.7"
+              "value": 2.0,
+              "text": "2.0"
             }
           ],
-          "note": "差距为 21.0 个百分点：83.0 减去 62.2。每个因素都是单独关掉的，彼此有重叠，所以相加不等于总差距。"
+          "note": "中间差距为 21.4 个百分点（所示两个中间比例 83.2 与 62.1 相差 21.1，因为差值的中位数不等于中位数之差）。每个因素都是单独关掉的，彼此有重叠，所以相加不等于总差距。"
         }
       },
       {
@@ -776,7 +776,7 @@ window.GZ_I18N = {
     ratioScore: "中考分数相同：基本持平",
     ratioJoint: "分数和能力都相同：高出约四分之一",
     ratioMeaning: "比值 1.00 表示机会相同。1.26 表示富裕家庭的学生获得名额的可能性高约 26%，不是高 26 个百分点。",
-    statNote: "“起点能力很高”指起始能力排在前十分之一。“较贫困”和“较富裕”分别指本地家庭财富最低和最高的 40%。重点大学名额指模型中同龄人最终排名的前 10%，用来代替重点大学。数字是 877 个模拟城市版本的中间值；在不同版本之间，较贫困组的比例约为每 100 人 52 至 73 人，较富裕组约为 75 至 91 人。",
+    statNote: "“起点能力很高”指起始能力排在前十分之一。“较贫困”和“较富裕”分别指本地家庭财富最低和最高的 40%。重点大学名额指模型中同龄人最终排名的前 10%，用来代替重点大学。数字是 880 个模拟城市版本的中间值；在不同版本之间，较贫困组的比例约为每 100 人 52 至 73 人，较富裕组约为 75 至 91 人。",
     tabFindings: '探索模拟结果',
     tabAssumptions: '假设清单与页内调试',
     tabSources: '文献、DOI 与数据溯源',
@@ -943,7 +943,7 @@ window.GZ_I18N = {
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
         interval: '各情境内设定的中位数与第5–95百分位区间',
-        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下，富裕与贫困学生的机会之比中位数 0.95；补习使富贫差距变化 +1.9 个百分点（中位数）。"}, {"label": "与调查相符：877 组设定", "caption": "877 组设定。中考前补习占同龄人 15–30%、入学后占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，三项目标都相符。同分数下的机会之比中位数 0.94；补习使富贫差距变化 +1.7 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "273 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 0.97；补习使富贫差距变化 +1.7 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "277 组设定。补习对能力较高学生的帮助远大于能力较低的学生。同分数下的机会之比中位数 0.94；补习使富贫差距变化 +1.9 个百分点（中位数）。"}]
+        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下的机会之比中位数 0.95；补习使富贫差距变化 +2.3 个百分点（中位数）。"}, {"label": "与调查相符：880 组设定", "caption": "880 组设定。中考前补习占同龄人 15–30%、入学后占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，三项目标都相符。同分数下的机会之比中位数 0.95；补习使富贫差距变化 +2.0 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "280 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 0.96；补习使富贫差距变化 +2.0 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "278 组设定。补习对能力较高学生的帮助远大于能力较低的学生。同分数下的机会之比中位数 0.95；补习使富贫差距变化 +2.4 个百分点（中位数）。"}]
       },
       'boarding-home': {
         label: '高中阶段家庭支持是否仍然重要？',
@@ -1007,10 +1007,10 @@ Object.assign(window.GZ_I18N.en, {
   forResearchers: 'For researchers: code name',
   forResearchersNote: 'The name this assumption has in the model code and in the saved data files:',
   assumpSdNote: 'SD = standard deviation, a typical spread between pupils.',
-  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 877 runs that match survey data is 0.94 at the same score and 1.26 at the same score and talent.',
+  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 880 runs that match survey data is 0.95 at the same score and 1.26 at the same score and talent.',
   fairnessJumpFitted: 'See the newer, survey-matched answer',
   fairnessJumpDials: 'Set the dials yourself',
-  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 877 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
+  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 880 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
   citeLead: 'Collection DOI:',
   dlDataLabel: 'All 16 topics and saved cases',
   dlDialsLabel: 'The 20,480 saved runs behind the dials',
@@ -1093,7 +1093,7 @@ Object.assign(window.GZ_I18N.en, {
         'We saved 20,480 runs of the imaginary city, each with its own mix of assumptions. For every dial you set, a run counts for more the closer its value is to yours. It is a bell-shaped weighting: a run whose value is a fifth of the dial’s range away counts about 60% as much. Dials you leave alone are ignored, so those assumptions are averaged over everything we tried.',
         'Each number shown is the weighted median: the middle value of the saved runs after weighting. Tutoring’s share of the gap compares each run with the same run when tutoring is switched off.',
         'The effective number of runs says how many equally weighted runs the answer is worth. When it is small, the answer rests on few runs and can jump around.',
-        'With “only versions that match real survey data” ticked, we use the 877 runs whose tutoring take-up and family-background effects match surveys. Unticked, we use all 20,480.'
+        'With “only versions that match real survey data” ticked, we use the 880 runs whose tutoring take-up and family-background effects match surveys. Unticked, we use all 20,480.'
       ]
     },
     items: {
@@ -1130,10 +1130,10 @@ Object.assign(window.GZ_I18N.zh, {
   forResearchers: '研究者专用：代码名称',
   forResearchersNote: '这项假设在模型代码和已保存数据文件中的名称：',
   assumpSdNote: 'SD 即标准差，指学生之间的典型差距。',
-  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 877 次模拟给出的新答案是：分数相同时 0.94，分数和能力都相同时 1.26。',
+  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 880 次模拟给出的新答案是：分数相同时 0.95，分数和能力都相同时 1.26。',
   fairnessJumpFitted: '查看与调查相符的新答案',
   fairnessJumpDials: '自己动手调旋钮',
-  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 877 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
+  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 880 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
   citeLead: '数据集 DOI：',
   dlDataLabel: '全部 16 个主题与已保存情境',
   dlDialsLabel: '“旋钮”背后的 20,480 次已保存模拟',
@@ -1216,7 +1216,7 @@ Object.assign(window.GZ_I18N.zh, {
         '我们保存了 20,480 次假想城市的模拟，每次的假设组合都不同。你设置的每一个旋钮，都会让取值越接近你设置的模拟占越大的权重。这是一种钟形加权：取值与你的设置相差旋钮范围五分之一的模拟，权重约为 60%。你不动的旋钮会被忽略，也就是对我们试过的所有取值取平均。',
         '页面上的每个数字都是加权中位数，即加权后各次已保存模拟的中间值。“补习在差距中所占的份额”，是把每次模拟与关掉补习的同一次模拟相比得出的。',
         '“有效模拟数”表示这个答案相当于多少次权重相同的模拟。数字很小时，答案只依赖少数几次模拟，可能忽高忽低。',
-        '勾选“只用与真实调查数据相符的版本”时，使用补习参与率和家庭背景影响与调查相符的 877 次模拟；取消勾选则使用全部 20,480 次。'
+        '勾选“只用与真实调查数据相符的版本”时，使用补习参与率和家庭背景影响与调查相符的 880 次模拟；取消勾选则使用全部 20,480 次。'
       ]
     },
     items: {
@@ -1245,7 +1245,7 @@ Object.assign(window.GZ_I18N.en, {
   skipLink: 'Skip to content',
   ariaLanguage: 'Language',
   ariaMode: 'Reading mode',
-  ariaHeadline: 'Headline results from the 877 fitted versions of the simulated city',
+  ariaHeadline: 'Headline results from the 880 fitted versions of the simulated city',
   ariaStorySteps: 'Storyboard steps',
   ariaSections: 'Explorer sections',
   ariaFilterTopics: 'Filter research questions by theme',
@@ -1264,7 +1264,7 @@ Object.assign(window.GZ_I18N.zh, {
   skipLink: '跳到正文',
   ariaLanguage: '语言',
   ariaMode: '阅读方式',
-  ariaHeadline: '与调查相符的 877 个模拟版本得出的主要结果',
+  ariaHeadline: '与调查相符的 880 个模拟版本得出的主要结果',
   ariaStorySteps: '故事步骤',
   ariaSections: '浏览器分区',
   ariaFilterTopics: '按主题筛选研究问题',

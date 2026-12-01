@@ -1,13 +1,13 @@
 """Write public/guangzhou-explorer/dials.json for the "Set the dials yourself" simulator.
 
-Reads draws_fit2.csv (20,480 saved runs; accepted = 1 marks the 877 that match the observed targets) and ranges.json
+Reads draws_fit3.csv (20,480 saved runs, Revision 2.2 design with tutoring effects in exam-score SD units; accepted = 1 marks the 880 that match the observed targets) and ranges.json
 (the published input ranges). Keeps only the twelve dial inputs, the accepted flag and the outcomes the page shows.
 Every number is stored as an integer count of 0.0001 (so "round to 4 decimals" with no decimal point in the file);
 the page divides by `scale`. The two tutoring-effect inputs are folded into one dial, TUT_EFF: the average of
 PRE_EFF and POST_EFF, each taken as its position inside its own range (0 = lowest, 1 = highest).
 
 The page does no simulation. It weights these saved runs by closeness to the dials the reader has set.
-Run after fit_reality_v2.py; then run export_explorer.py to refresh the served hashes (dials.json is listed there).
+Run after fit_reality_v3.py; then run export_explorer.py to refresh the served hashes (dials.json is listed there).
 """
 import csv, json
 from pathlib import Path
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parents[1] / 'public' / 'guangzhou-explorer'
 SCALE = 10000
 
-rows = list(csv.DictReader((ROOT / 'draws_fit2.csv').open()))
+rows = list(csv.DictReader((ROOT / 'draws_fit3.csv').open()))
 col = lambda k: np.array([float(r[k]) for r in rows])
 assert len(rows) == 20480
 published = json.loads((ROOT / 'ranges.json').read_text())
@@ -49,13 +49,13 @@ for k, src in OUT.items():
     cols[k] = np.round(col(src) * SCALE).astype(int).tolist()
 
 acc = col('accepted') == 1
-assert len(rows) == 20480 and int(acc.sum()) == 877
+assert len(rows) == 20480 and int(acc.sum()) == 880
 doc = {
     'about': 'Saved runs for the page\'s dials. Values are integers: divide by scale. TUT_EFF is the mean of PRE_EFF and POST_EFF '
              'taken as positions inside their ranges. Outcomes: poor40 and rich40 are the chance of a selective university '
              'place for talented poorer and richer pupils; S, Sstar and T are rich-to-poor ratios (same score; same score and '
              'talent; same talent); notut_* are the same chances with tutoring effects switched off.',
-    'source': 'research/guangzhou-revision-1.6-home-input/draws_fit2.csv',
+    'source': 'research/guangzhou-revision-1.6-home-input/draws_fit3.csv',
     'scale': SCALE, 'runs': len(rows), 'accepted': int(acc.sum()),
     'dials': DIALS, 'ranges': {k: RANGES[k] for k in DIALS},
     'tut_eff_from': {'PRE_EFF': published['PRE_EFF'], 'POST_EFF': published['POST_EFF']},

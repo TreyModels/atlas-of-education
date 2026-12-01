@@ -94,7 +94,7 @@ add('M4', 'Early tutoring before the zhongkao, and the Double Reduction cut',
     G, [("wr = (np.argsort(np.argsort(logw))", "pre_base = np.clip(p['PRE_SHARE']"), ("pre_p = pre_base", "pre = pre & ~blocked")])
 
 add('M5', 'How much tutoring helps each pupil',
-    'Tutoring adds a fixed gain, but the gain can be scaled up for richer pupils and, newly in Revision 2.1, for abler pupils (an ability multiplier). Both pre-gate and post-gate tutoring use the same multiplier.',
+    'Tutoring adds a fixed gain, but the gain can be scaled up for richer pupils and, newly in Revision 2.1, for abler pupils (an ability multiplier). Both pre-gate and post-gate tutoring use the same multiplier. In Revision 2.2 each gain is also stated in standard deviations of the exam score: it is multiplied by the standard deviation of that exam\u2019s score, measured with every tutoring effect removed from the same cohort (the TUT_STD switch).',
     [r'm_i=\bigl[1+\lambda_w\,(2\,\mathrm{wr}_i-1)\bigr]\cdot\bigl[1+\lambda_\tau\,(2\,\mathrm{tr}_i-1)\bigr]'],
     [(r'\lambda_w', 'extra tutoring gain for richer pupils (0 = none)', 'EFF_SLOPE'),
      (r'\lambda_\tau', 'extra tutoring gain for abler pupils (0 = none)', 'TUT_TAL_SLOPE'),
@@ -103,14 +103,15 @@ add('M5', 'How much tutoring helps each pupil',
 
 add('M6', 'Skill at 15 and the zhongkao score',
     'Skill at 15 is ability plus a head start. The head start has an \u201cother\u201d part (teachers and early tutoring) and a home part (family wealth), kept separate because they fade at different rates later. The zhongkao score adds exam noise.',
-    [r'H^{o}_i=J_i+\phi\,m_i\,\mathrm{pre}_i,\qquad H^{h}_i=\eta\,\ln w_i,\qquad S^{15}_i=\tau_i+H^{o}_i+H^{h}_i,\qquad zk_i=S^{15}_i+\sigma\,\varepsilon_i'],
+    [r'H^{o}_i=J_i+\phi\,\sigma^{zk}\,m_i\,\mathrm{pre}_i,\qquad H^{h}_i=\eta\,\ln w_i,\qquad S^{15}_i=\tau_i+H^{o}_i+H^{h}_i,\qquad zk_i=S^{15}_i+\sigma\,\varepsilon_i'],
     [(r'H^{o}_i', 'teacher and early-tutoring part of the head start', 'head_other'),
      (r'H^{h}_i', 'home part of the head start', 'head_home'),
-     (r'\phi', 'skill gain from early tutoring (in standard deviations)', 'PRE_EFF'),
+     (r'\phi', 'skill gain from early tutoring, in standard deviations of the zhongkao score', 'PRE_EFF'),
+     (r'\sigma^{zk}', 'standard deviation of the zhongkao score with tutoring effects removed, the unit of the gain (1 if TUT_STD is off)', 'sd_zk0, TUT_STD'),
      (r'\eta', 'skill gain per unit of family wealth', 'HOME'),
      (r'\sigma', 'size of exam noise', 'NOISE'),
      (r'zk_i', 'zhongkao score', 'zk')],
-    G, [("head_other = jteach", "zk = skill15")])
+    G, [("head_home = p['HOME'] * logw", "zk = skill15")])
 
 add('M7', 'Public academic seats and the cap on non-local pupils',
     'Pupils are ranked by zhongkao score. Public academic seats go down the ranking, but non-local pupils may fill at most a fixed share of the seats. The last admitted score is the line; non-local pupils who clear the line but were capped out are \u201cshut out\u201d.',
@@ -189,7 +190,7 @@ add('M14', 'Re-banding after senior 1',
     [(r'w_r', 'weight on current performance in the new ranking', 'REBAND_PERF'),
      (r'\mathrm{rk}(\cdot)', 'rank between 0 and 1 across the cohort'),
      (r'T^{(2)}_i, P^{(2)}_i', 'teaching and peer inputs in senior 2', 'hteach2, peer2')],
-    G, [("if p['REBAND']:", "peer2 = band2")])
+    G, [("reassign_class = p['REBAND']", "peer2 = band2")])
 
 add('M15', 'Tutoring demand after the gate: wealth, both tails, fear of falling, boarding time',
     'After the gate, tutoring is most likely for pupils near either end of the skill distribution and for richer families. It also rises when the family is richer than the child is able (fear of falling). Day pupils have evenings free, so their term-time demand is three times that of boarders. Holidays are open to everyone.',
@@ -213,10 +214,11 @@ add('M16', 'Peer escalation and who actually buys',
     G, [("# peer escalation", "pm_t, pm_h ="), ("p_term = np.where", "hol = a_idx & (u_hol")])
 
 add('M17', 'Full-time tutoring, skill at 18 and the gaokao score',
-    'A small group of affordable, weaker academic pupils study full time in an institution, which replaces their school teacher and peer inputs. Everyone else keeps the senior-2 school inputs. Term and holiday tutoring each add a gain scaled by M5. The gaokao score adds exam noise.',
-    [r'S^{18}_i=S^{16}_i+(1-\mathrm{ft}_i)\bigl(T^{(2)}_i+P^{(2)}_i\bigr)+\varphi\,m_i\,\bigl(\mathrm{term}_i+\mathrm{hol}_i\bigr)+\varphi_f\,\mathrm{ft}_i,\qquad gk_i=S^{18}_i+\sigma\,\xi_i',
+    'A small group of affordable, weaker academic pupils study full time in an institution, which replaces their school teacher and peer inputs. Everyone else keeps the senior-2 school inputs. Term and holiday tutoring each add a gain scaled by M5, in standard deviations of the gaokao score among academic pupils (Revision 2.2). The gaokao score adds exam noise.',
+    [r'S^{18}_i=S^{16}_i+(1-\mathrm{ft}_i)\bigl(T^{(2)}_i+P^{(2)}_i\bigr)+\sigma^{gk}\Bigl[\varphi\,m_i\,\bigl(\mathrm{term}_i+\mathrm{hol}_i\bigr)+\varphi_f\,\mathrm{ft}_i\Bigr],\qquad gk_i=S^{18}_i+\sigma\,\xi_i',
      r'\mathrm{ft}\ \text{drawn at random from }\{\mathrm{acad}_i\wedge C_f<0.5\,Y_i\wedge \mathrm{sr}_i<0.5\},\ \text{in number }\lfloor s_f\,n\rfloor'],
-    [(r'\varphi', 'gaokao gain for each tutoring episode (term or holiday)', 'POST_EFF'),
+    [(r'\varphi', 'gaokao gain for each tutoring episode (term or holiday), in standard deviations of the gaokao score', 'POST_EFF'),
+     (r'\sigma^{gk}', 'standard deviation of the gaokao score among academic pupils with tutoring effects removed, the unit of the gain (1 if TUT_STD is off)', 'sd_gk0, TUT_STD'),
      (r'\varphi_f', 'extra gain from full-time study (zero by default)', 'FT_EFF'),
      (r'C_f', 'annual cost of full-time study', 'FT_COST'),
      (r's_f', 'share of the cohort studying full time', 'FT_SHARE'),
@@ -324,7 +326,7 @@ A_ROWS = [
     ['79', 'Peer effects in tutoring demand', m(r'T_i=\alpha+\rho\bar T_{-i}+X_i\'\beta+\varepsilon_i'),
      'A pupil\u2019s probability rises with classmates\u2019 average base take-up.', 'Special case: one round, no fixed point (M16).'],
     ['145', 'Average treatment effect', m(r'\mathrm{ATE}=E[Y(1)-Y(0)]'),
-     'Each setting is rerun on the same cohort with tutoring effects set to zero; the paired difference is the tutoring effect (median extra rich\u2013poor gap in the fitted settings: 1.7 percentage points).', 'Exact counterfactual, because the same random draws are reused.'],
+     'Each setting is rerun on the same cohort with tutoring effects set to zero; the paired difference is the tutoring effect (median extra rich\u2013poor gap in the fitted settings: 2.0 percentage points).', 'Exact counterfactual, because the same random draws are reused.'],
     ['181', 'Intergenerational human capital transmission', m(r'H_{child}=f(H_{parents},S_{child},I_{child})'),
      'Parental wealth raises the child\u2019s ability (a little) and head start; there is one generation and no feedback.', 'M2, M6.'],
 ]
@@ -332,10 +334,10 @@ A_ROWS = [
 B_ROWS = [
     ['20', 'Human capital with one depreciation rate', m(r'H_{t+1}=(1-\delta)H_t+I_t'),
      m(r'S^{16}=\tau(1+g)+(1-\delta)H^{o}+(1-\delta_h)H^{h}+c'),
-     'School and early-tutoring gains fade at \\(\\delta\\); the home advantage at its own rate \\(\\delta_h\\le\\delta\\). Where home fades more slowly, the \u201csame score\u201d ratio S rises by a median 0.022 and the rich\u2013poor gap in the university rate widens by about 1.2 points (S rises in 92.6% of the 877 fitted settings). A single rate hides this.'],
+     'School and early-tutoring gains fade at \\(\\delta\\); the home advantage at its own rate \\(\\delta_h\\le\\delta\\). Where home fades more slowly, the \u201csame score\u201d ratio S rises by a median 0.022 and the rich\u2013poor gap in the university rate widens by about 1.2 points (S rises in 93.5% of the 880 fitted settings). A single rate hides this.'],
     ['71, 73, 74', 'Tutoring raises achievement: \\(A=f(S,T,F,\\theta)\\), \\(\\partial A/\\partial T>0\\)', m(r'A_i=\alpha+\beta T_i+X_i\'\gamma+\varepsilon_i'),
      m(r'\mathrm{uni}_i=\mathrm{acad}_i\wedge\mathbf 1\{gk^{eff}_i\ge gk^{eff}_{(k)}\},\ \sum_i\mathrm{uni}_i=k'),
-     'Admission is a fixed number of places awarded by rank, so tutoring\u2019s effect on admission is displacement: one pupil\u2019s gain is another\u2019s loss. Tutoring explains a modest part of the rich\u2013poor gap in the fitted settings: a median 7.7% (about 1.7 points).'],
+     'Admission is a fixed number of places awarded by rank, so tutoring\u2019s effect on admission is displacement: one pupil\u2019s gain is another\u2019s loss. Tutoring explains a modest part of the rich\u2013poor gap in the fitted settings: a median 9.5% (about 2.0 points).'],
     ['36', 'Linear-in-means peer effects', m(r'A_i=\alpha+\beta X_i+\gamma\bar A_{-i}+\varepsilon_i'),
      m(r'T^{(1)}_i+P^{(1)}_i=\tfrac12(\Delta_T+\Delta_P)\,\mathbf 1\{i\in\mathcal T_s\}'),
      'In a selective system the benefit comes from membership of the top band, a rank position, not from the class average; re-banding in senior 2 lets pupils move in and out, so the premium follows rank changes.'],
@@ -344,10 +346,10 @@ B_ROWS = [
      'Demand is U-shaped in ability (both tails), rises when the family is richer than the child is able (fear of falling), escalates with classmates, and is limited by boarding time (day pupils three times as much in term). The fitted settings reproduce the observed take-up targets (median post-gate share 33%).'],
     ['129', 'Socioeconomic achievement gap', m(r'\mathrm{Gap}_{SES}=E(A\mid\mathrm{High})-E(A\mid\mathrm{Low})'),
      m(r'S=R_{zk},\quad S^{*},\quad T=R_{\tau}\ \ (\text{M20, M21})'),
-     'A raw gap hides what is being compared. We report rich-to-poor admission ratios at the same score (S), same score and ability (S*), and same ability (T). In the fitted settings the medians are 0.94, 1.26 and 1.52: richer pupils are somewhat less likely to be admitted at the same score (S below 1 in 68% of settings), but clearly more likely at the same ability.'],
+     'A raw gap hides what is being compared. We report rich-to-poor admission ratios at the same score (S), same score and ability (S*), and same ability (T). In the fitted settings the medians are 0.95, 1.26 and 1.54: richer pupils are somewhat less likely to be admitted at the same score (S below 1 in 67% of settings), but clearly more likely at the same ability.'],
     ['131', 'Concentration index', m(r'C=\frac{2\operatorname{Cov}(T_i,R_i)}{\bar T}'),
      m(r'\mathrm{excess}(y)=C(y)-C(y^{\mathrm{merit}})'),
-     'Some concentration towards the rich is expected because ability and wealth are linked. Excess concentration subtracts the merit benchmark: 0.12 at the university gate (median; the index itself is 0.28 against a benchmark of 0.16), and above zero in all 877 settings.'],
+     'Some concentration towards the rich is expected because ability and wealth are linked. Excess concentration subtracts the merit benchmark: 0.12 at the university gate (median; the index itself is 0.29 against a benchmark of 0.16), and above zero in all 880 settings.'],
     ['179', 'School seat capacity constraint', m(r'\sum_i x_{is}\le\mathrm{Capacity}_s'),
      m(r'\mathrm{allowed}_t=h_{\sigma(t)}\lor c_t\le\lfloor\chi N_s\rfloor;\ K_j=\operatorname{round}(Q|E\cap j|/|E|)'),
      'Seats are filled by ranking, with a cap on the share open to non-local pupils (hukou) and quota places allocated to junior schools by their eligible pupils. A plain capacity constraint cannot represent who is allowed to fill a seat, so it would miss both the cap and the quota.'],
@@ -465,7 +467,7 @@ def page():
   </section>
   <section id="standard">
     <h2>2. How our system relates to the standard education equations</h2>
-    <p>Economists of education have a standard set of equations for achievement, household choice, tutoring and inequality. Some describe our system as they are, or as a special case. Others do not fit a system where a fixed number of seats is awarded by rank, and we use a different equation. A few should describe the system but are not yet in the model. Numbers below are medians over the 877 fitted settings (settings that reproduce observed tutoring take-up and the weight of family wealth in zhongkao scores). The first column is the equation number in our inventory of standard equations.</p>
+    <p>Economists of education have a standard set of equations for achievement, household choice, tutoring and inequality. Some describe our system as they are, or as a special case. Others do not fit a system where a fixed number of seats is awarded by rank, and we use a different equation. A few should describe the system but are not yet in the model. Numbers below are medians over the 880 fitted settings (settings that reproduce observed tutoring take-up and the weight of family wealth in zhongkao scores). The first column is the equation number in our inventory of standard equations.</p>
     <h3>(a) Standard equations that describe this system</h3>
     @@ta@@
     <h3>(b) Where our system needs a different equation</h3>
@@ -483,7 +485,7 @@ def page():
 <article id="zh" lang="zh-Hans">
   <h2>\u4e2d\u6587\u6458\u8981</h2>
   <p>\u672c\u9875\u628a\u5e7f\u5dde\u6559\u80b2\u673a\u4f1a\u6a21\u62df\u4e2d\u7684\u6bcf\u4e00\u4e2a\u6a21\u578b\u65b9\u7a0b\uff0c\u6309\u5b66\u751f\u7ecf\u5386\u7684\u987a\u5e8f\u9010\u4e00\u5217\u51fa\uff1a\u5bb6\u5ead\u8d22\u5bcc\u4e0e\u5929\u8d4b\u3001\u521d\u4e2d\u6559\u5e08\u3001\u4e2d\u8003\u524d\u8865\u4e60\u4e0e\u201c\u53cc\u51cf\u201d\u3001\u4e2d\u8003\u5206\u6570\u4e0e\u540d\u989d\u5206\u914d\uff08\u542b\u975e\u672c\u5730\u6237\u7c4d\u4e0a\u9650\u3001\u6c11\u529e\u8def\u5f84\u548c\u6307\u6807\u5230\u6821\uff09\u3001\u9ad8\u4e2d\u5206\u914d\u4e0e\u5b66\u6821\u589e\u503c\u3001\u524d\u5217\u73ed\u548c\u91cd\u65b0\u5206\u73ed\u3001\u9ad8\u4e00\u6280\u80fd\uff08\u5bb6\u5ead\u4e0e\u5b66\u6821\u4f18\u52bf\u4ee5\u4e0d\u540c\u901f\u5ea6\u6d88\u9000\uff0c\u5e76\u8003\u8651\u4f4f\u6821\u5bf9\u6301\u7eed\u5bb6\u5ead\u6295\u5165\u7684\u9650\u5236\uff09\u3001\u5206\u6570\u7ebf\u540e\u7684\u8865\u4e60\u9700\u6c42\uff08\u8d22\u5bcc\u3001\u4e24\u7aef\u3001\u6015\u843d\u540e\u3001\u540c\u4f34\u5347\u7ea7\u3001\u4f4f\u6821\u65f6\u95f4\uff09\u3001\u5168\u65e5\u5236\u8865\u4e60\u3001\u827a\u672f\u4e0e\u6e2f\u6fb3\u53f0\u8def\u5f84\u3001\u5927\u5b66\u5f55\u53d6\u7ebf\uff0c\u4ee5\u53ca\u516c\u5e73\u6027\u6307\u6807 S\u3001S*\u3001T \u4e0e\u201c\u8d85\u989d\u96c6\u4e2d\u201d\uff08\u96c6\u4e2d\u6307\u6570\u51cf\u53bb\u80fd\u529b\u57fa\u51c6\uff09\u3002\u6bcf\u4e2a\u65b9\u7a0b\u90fd\u6709\u901a\u4fd7\u8bf4\u660e\u3001\u7b26\u53f7\u6765\u6e90\uff0c\u4ee5\u53ca\u9010\u5b57\u6458\u5f55\u7684\u4ee3\u7801\u548c\u884c\u53f7\u3002</p>
-  <p>\u7b2c 2 \u90e8\u5206\u628a\u6a21\u578b\u4e0e\u6559\u80b2\u7ecf\u6d4e\u5b66\u4e2d\u7684\u6807\u51c6\u65b9\u7a0b\u5bf9\u7167\uff1a\uff08a\uff09\u76f4\u63a5\u9002\u7528\u6216\u4f5c\u4e3a\u7279\u4f8b\u9002\u7528\u7684\u6807\u51c6\u65b9\u7a0b\uff1b\uff08b\uff09\u6807\u51c6\u65b9\u7a0b\u4e0d\u9002\u7528\u3001\u9700\u8981\u66ff\u4ee3\u7684\u65b9\u7a0b\uff0c\u4f8b\u5982\u5bb6\u5ead\u4e0e\u5b66\u6821\u4f18\u52bf\u5206\u5f00\u6d88\u9000\u3001\u540d\u989d\u56fa\u5b9a\u7684\u6392\u540d\u5f55\u53d6\uff08\u8865\u4e60\u5bf9\u5f55\u53d6\u7684\u4f5c\u7528\u662f\u201c\u6324\u5360\u201d\uff09\u3001\u8d85\u989d\u96c6\u4e2d\u6307\u6570\uff1b\uff08c\uff09\u5e94\u8be5\u52a0\u5165\u3001\u4f46\u6a21\u578b\u5c1a\u672a\u5305\u542b\u7684\u65b9\u7a0b\uff0c\u5982\u5b66\u533a\u8d2d\u4e70\u3001\u7ade\u8d5b\u5f0f\u5f55\u53d6\u548c\u8865\u4e60\u5e02\u573a\u5747\u8861\u3002\u6700\u540e\u5217\u51fa\u6211\u4eec\u5efa\u8bae\u91c7\u7528\u7684\u516d\u4e2a\u65b9\u7a0b\u3002\u8868\u4e2d\u6570\u5b57\u4e3a 877 \u7ec4\u62df\u5408\u8bbe\u5b9a\u7684\u4e2d\u4f4d\u6570\uff1a\u540c\u5206\u6570\u6bd4\u7387 S \u4e3a 0.94\uff0c\u8865\u4e60\u5360\u8d2b\u5bcc\u5dee\u8ddd\u7684 7.7%\uff0c\u91cd\u70b9\u5927\u5b66\u8d85\u989d\u96c6\u4e2d 0.12\uff08\u5728\u5168\u90e8 877 \u7ec4\u4e2d\u5747\u5927\u4e8e 0\uff09\u3002</p>
+  <p>\u7b2c 2 \u90e8\u5206\u628a\u6a21\u578b\u4e0e\u6559\u80b2\u7ecf\u6d4e\u5b66\u4e2d\u7684\u6807\u51c6\u65b9\u7a0b\u5bf9\u7167\uff1a\uff08a\uff09\u76f4\u63a5\u9002\u7528\u6216\u4f5c\u4e3a\u7279\u4f8b\u9002\u7528\u7684\u6807\u51c6\u65b9\u7a0b\uff1b\uff08b\uff09\u6807\u51c6\u65b9\u7a0b\u4e0d\u9002\u7528\u3001\u9700\u8981\u66ff\u4ee3\u7684\u65b9\u7a0b\uff0c\u4f8b\u5982\u5bb6\u5ead\u4e0e\u5b66\u6821\u4f18\u52bf\u5206\u5f00\u6d88\u9000\u3001\u540d\u989d\u56fa\u5b9a\u7684\u6392\u540d\u5f55\u53d6\uff08\u8865\u4e60\u5bf9\u5f55\u53d6\u7684\u4f5c\u7528\u662f\u201c\u6324\u5360\u201d\uff09\u3001\u8d85\u989d\u96c6\u4e2d\u6307\u6570\uff1b\uff08c\uff09\u5e94\u8be5\u52a0\u5165\u3001\u4f46\u6a21\u578b\u5c1a\u672a\u5305\u542b\u7684\u65b9\u7a0b\uff0c\u5982\u5b66\u533a\u8d2d\u4e70\u3001\u7ade\u8d5b\u5f0f\u5f55\u53d6\u548c\u8865\u4e60\u5e02\u573a\u5747\u8861\u3002\u6700\u540e\u5217\u51fa\u6211\u4eec\u5efa\u8bae\u91c7\u7528\u7684\u516d\u4e2a\u65b9\u7a0b\u3002\u8868\u4e2d\u6570\u5b57\u4e3a 880 \u7ec4\u62df\u5408\u8bbe\u5b9a\u7684\u4e2d\u4f4d\u6570\uff1a\u540c\u5206\u6570\u6bd4\u7387 S \u4e3a 0.95\uff0c\u8865\u4e60\u5360\u8d2b\u5bcc\u5dee\u8ddd\u7684 9.5%\uff0c\u91cd\u70b9\u5927\u5b66\u8d85\u989d\u96c6\u4e2d 0.12\uff08\u5728\u5168\u90e8 880 \u7ec4\u4e2d\u5747\u5927\u4e8e 0\uff09\u3002\u4fee\u8ba2\u7248 2.2 \u8d77\uff0c\u8865\u4e60\u6548\u5e94\u4ee5\u76f8\u5e94\u8003\u8bd5\u5206\u6570\u7684\u6807\u51c6\u5dee\u8ba1\u91cf\u3002</p>
   <p><a href="./">\u8fd4\u56de\u63a2\u7d22\u5668</a> \u00b7 <a href="methods.html">\u65b9\u6cd5\u9875</a> \u00b7 <a href="paper.html">\u5de5\u4f5c\u8bba\u6587\uff08\u82f1\u6587\uff09</a></p>
 </article>
 </main>

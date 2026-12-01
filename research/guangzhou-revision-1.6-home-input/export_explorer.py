@@ -1,9 +1,10 @@
-"""Write the Revision 1.6 and 2.1-draft results into the Guangzhou explorer's data.json and provenance.json.
+"""Write the Revision 1.6 and 2.2-draft results into the Guangzhou explorer's data.json and provenance.json.
 
 Reads draws_home.csv and boarding_contrast.json (this folder) for the 'boarding-home' topic, and
-draws_fit2.csv for the 'fitted' topic (fit to observed targets, Revision 2.1 design; see fit_reality_v2.py);
-refreshes the served and source hashes (including summary_fit2.json and draws_fit2.csv). Run after sweep_home.py,
-boarding_contrast.py, fit_reality_v2.py and summarize_fit2.py, and after editing assumptions.json.
+draws_fit3.csv for the 'fitted' topic (fit to observed targets, Revision 2.2 design with tutoring effects in exam-score SD units;
+see fit_reality_v3.py); refreshes the served and source hashes (including summary_fit3.json and draws_fit3.csv). Run after
+sweep_home.py, boarding_contrast.py, fit_reality_v3.py, contrasts_v3.py, summarize_fit3.py and export_dials.py, and after editing
+assumptions.json. The Chinese case labels and captions of the 'fitted' topic live in i18n.js.
 """
 import csv, hashlib, json
 from pathlib import Path
@@ -53,16 +54,17 @@ data_path = SITE / 'data.json'
 data = json.loads(data_path.read_text())
 data['boarding-home'] = topic
 
-# ---- 'fitted' topic: draws_fit2.csv (20,480 settings, 877 accepted against three observed targets; Revision 2.1 design
-# with differential decay, no non-local ability shift and tutoring-ability complementarity; see fit_reality_v2.py)
-frows = list(csv.DictReader((ROOT / 'draws_fit2.csv').open()))
+# ---- 'fitted' topic: draws_fit3.csv (20,480 settings, 880 accepted against three observed targets; Revision 2.1 design
+# with differential decay, no non-local ability shift and tutoring-ability complementarity, and Revision 2.2 tutoring effects
+# in exam-score SD units; see fit_reality_v3.py)
+frows = list(csv.DictReader((ROOT / 'draws_fit3.csv').open()))
 fc = lambda k: np.array([float(r[k]) for r in frows])
 acc = fc('accepted') == 1
-assert len(frows) == 20480 and int(acc.sum()) == 877
+assert len(frows) == 20480 and int(acc.sum()) == 880
 gap_eff = 100 * ((fc('fit_rich40') - fc('fit_poor40')) - (fc('notut_rich40') - fc('notut_poor40')))
 subsets = [
     ('All 20,480 settings', np.ones(len(frows), bool), 'Every setting drawn, accepted or not.'),
-    ('Fitted: the 877 settings that match the targets', acc,
+    ('Fitted: the 880 settings that match the targets', acc,
      'Settings matching pre-gate tutoring 15–30% of the cohort, post-gate 20–40% of academic pupils, and family wealth '
      'explaining 8–17% of zhongkao variance.'),
     ('Fitted, home advantage fades slowly', acc & (fc('HOME_FADE_RATIO') < 1 / 3),
@@ -91,11 +93,12 @@ data_path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 prov_path = SITE / 'provenance.json'
 prov = json.loads(prov_path.read_text())
-prov['release'] = 'Guangzhou Education Explorer and working paper, Revision 2.1 draft, 1 December 2026'
+prov['release'] = 'Guangzhou Education Explorer and working paper, Revision 2.2 draft, 1 December 2026'
 prov['family_input'] = ('Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing '
                         'senior-high family input and boarding (research/guangzhou-revision-1.6-home-input).')
 for name in ('draws_home.csv', 'summary_home.json', 'boarding_contrast.json', 'summary_fit.json', 'draws_fit.csv',
-             'summary_fit2.json', 'draws_fit2.csv'):
+             'summary_fit2.json', 'draws_fit2.csv', 'summary_fit3.json', 'summary_fit3_paper.json', 'draws_fit3.csv', 'contrasts_v3.csv',
+             'contrasts_v3_seeds.csv', 'inequality_indices_v3.csv', 'fitted_contrasts_v3.csv', 'second_gate_v3.csv', 'PARAMETERS.md'):
     prov['source_hashes'][name] = sha(ROOT / name)
 prov['served_hashes'].setdefault('dials.json', '')  # written by export_dials.py
 for name in list(prov['served_hashes']):
