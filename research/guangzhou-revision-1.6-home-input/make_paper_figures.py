@@ -1,6 +1,7 @@
-"""Fitted-design figures for the Revision 2.2 working paper.
+"""Fitted-design figures for the Revision 2.3 working paper (figure numbers follow reading order: 1 and 2 in Section 6.1 and 6.2, 3 in 6.3;
+the phase diagram, Figure 4, is drawn by phase_map.py).
 
-Reads draws_fit3.csv (accepted settings only, accepted == 1; columns fit_*) and writes three
+Reads draws_fit4.csv (accepted settings only, accepted == 1; columns fit_*) and writes three
 PNGs (1600 px wide, 200 dpi) to public/guangzhou-explorer/paper-figures/.
 Prints every plotted number so it can be checked against the paper.
 """
@@ -25,10 +26,10 @@ plt.rcParams.update({
 })
 W, DPI = 8.0, 200  # 8 in x 200 dpi = 1600 px
 
-with open(os.path.join(HERE, "draws_fit3.csv"), newline="") as f:
+with open(os.path.join(HERE, "draws_fit4.csv"), newline="") as f:
     rows = [r for r in csv.DictReader(f) if r["accepted"] == "1"]
 N = len(rows)
-assert N == 880, N
+assert N == 735, N
 
 
 def col(name):
@@ -80,17 +81,20 @@ fig.text(0.02, 0.885, f"Median and 5th to 95th percentile, {N} fitted settings",
 fig.subplots_adjust(left=0.24, right=0.94, top=0.80, bottom=0.17)
 save(fig, "fitted-figure-1.png")
 
-# ---- Figure 2: S, S*, T
+# ---- Figure 2: S by thirds of DYN_COMP, S*, T
 S, SS, T = col("fit_S"), col("fit_Sstar"), col("fit_T")
-ratios = [("S: equal score", S), ("S*: equal score\nand ability", SS), ("T: equal ability", T)]
-print(f"\nFigure 2 (n={N}): median [5th, 95th]")
+DC = col("DYN_COMP"); cut = np.quantile(DC, [1 / 3, 2 / 3])
+th = np.digitize(DC, cut)  # 0 bottom, 1 middle, 2 top third of DYN_COMP
+ratios = [("S, bottom third\nof DYN_COMP", S[th == 0]), ("S, middle third", S[th == 1]), ("S, top third", S[th == 2]),
+          ("S*: equal score\nand ability", SS), ("T: equal ability", T)]
+print(f"\nFigure 2 (n={N}): median [5th, 95th]; DYN_COMP thirds cut at {cut[0]:.4f}, {cut[1]:.4f}")
 for lab, x in ratios:
     m, lo, hi = q(x)
-    print(f"  {lab:28s} {m:.3f} [{lo:.3f}, {hi:.3f}]")
-print(f"  share of settings with S < 1:  {np.mean(S < 1):.4f}")
+    print(f"  {lab.replace(chr(10), ' '):28s} n={len(x):3d} {m:.3f} [{lo:.3f}, {hi:.3f}]  share>1: {np.mean(x > 1):.3f}")
+print(f"  share of all settings with S < 1:  {np.mean(S < 1):.4f}")
 print(f"  share of settings with S* > 1: {np.mean(SS > 1):.4f} ({int((SS > 1).sum())} of {N})")
 print(f"  share of settings with T > 1:  {np.mean(T > 1):.4f}")
-fig, ax = plt.subplots(figsize=(W, 4.8))
+fig, ax = plt.subplots(figsize=(W, 5.8))
 ax.axvline(1, color="#555", lw=2, ls=(0, (5, 4)), zorder=1)
 for i, (lab, x) in enumerate(ratios):
     m, lo, hi = q(x)
@@ -103,14 +107,15 @@ for i, (lab, x) in enumerate(ratios):
     ax.text(m, y + .28, f"{m:.2f}", ha="center", va="bottom", fontsize=17, fontweight="bold", color=colr,
             bbox=dict(fc="white", ec="none", pad=1.5), zorder=6)
 ax.set_yticks(range(len(ratios)))
-ax.set_yticklabels([r[0].replace(": ", ":\n", 1) for r in ratios][::-1], fontsize=15)
-ax.set_xlim(0.6, 2.0); ax.set_ylim(-.6, len(ratios) - .3)
+ax.set_yticklabels([r[0] for r in ratios][::-1], fontsize=14)
+ax.set_xlim(0.6, 2.4); ax.set_ylim(-.6, len(ratios) - .3)
 ax.text(1.01, -.55, "1 = parity", fontsize=13, color="#555", ha="left", va="bottom")
 ax.set_xlabel("Rich-to-poor ratio of selective-proxy rates", fontsize=16, labelpad=8)
 style(ax)
 fig.suptitle("Rich-to-poor ratios by what is held equal", fontsize=18, fontweight="bold", x=0.02, ha="left", y=0.97)
-fig.text(0.02, 0.865, f"Median and 5th to 95th percentile, {N} fitted settings", fontsize=14, color="#4a5a66", ha="left")
-fig.subplots_adjust(left=0.26, right=0.95, top=0.78, bottom=0.19)
+fig.text(0.02, 0.895, f"Median and 5th to 95th percentile, {N} fitted settings", fontsize=14, color="#4a5a66", ha="left")
+fig.text(0.02, 0.855, "S is shown by thirds of DYN_COMP (how much early skill compounds)", fontsize=14, color="#4a5a66", ha="left")
+fig.subplots_adjust(left=0.26, right=0.95, top=0.80, bottom=0.17)
 save(fig, "fitted-figure-2.png")
 
 # ---- Figure 3: rates by DECAY band

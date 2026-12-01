@@ -1,13 +1,13 @@
 """Write public/guangzhou-explorer/dials.json for the "Set the dials yourself" simulator.
 
-Reads draws_fit3.csv (20,480 saved runs, Revision 2.2 design with tutoring effects in exam-score SD units; accepted = 1 marks the 880 that match the observed targets) and ranges.json
-(the published input ranges). Keeps only the twelve dial inputs, the accepted flag and the outcomes the page shows.
+Reads draws_fit4.csv (20,480 saved runs, Revision 2.3 design: tutoring effects in exam-score SD units, boarding and route-bonus corrections, GROW and DYN_COMP swept; accepted = 1 marks the 735 that match the observed targets) and ranges.json
+(the published input ranges, plus GROW and DYN_COMP). Keeps only the fourteen dial inputs, the accepted flag and the outcomes the page shows.
 Every number is stored as an integer count of 0.0001 (so "round to 4 decimals" with no decimal point in the file);
 the page divides by `scale`. The two tutoring-effect inputs are folded into one dial, TUT_EFF: the average of
 PRE_EFF and POST_EFF, each taken as its position inside its own range (0 = lowest, 1 = highest).
 
 The page does no simulation. It weights these saved runs by closeness to the dials the reader has set.
-Run after fit_reality_v3.py; then run export_explorer.py to refresh the served hashes (dials.json is listed there).
+Run after fit_reality_v4.py; then run export_explorer.py to refresh the served hashes (dials.json is listed there).
 """
 import csv, json
 from pathlib import Path
@@ -17,19 +17,19 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parents[1] / 'public' / 'guangzhou-explorer'
 SCALE = 10000
 
-rows = list(csv.DictReader((ROOT / 'draws_fit3.csv').open()))
+rows = list(csv.DictReader((ROOT / 'draws_fit4.csv').open()))
 col = lambda k: np.array([float(r[k]) for r in rows])
 assert len(rows) == 20480
 published = json.loads((ROOT / 'ranges.json').read_text())
 
-# input -> (min, max); the last four are the Revision 1.6 and 2.1 additions
+# input -> (min, max); the Revision 1.6, 2.1 and 2.3 additions are given explicitly
 RANGES = {k: published[k] for k in ('DECAY', 'HOME', 'TEACH_SD', 'TEACH_ZONE', 'NOISE')}
-RANGES.update({'HOME_FADE_RATIO': [0.0, 1.0], 'TUT_TAL_SLOPE': [0.0, 1.0], 'BOARD_HOME': [0.0, 0.5]})
+RANGES.update({'HOME_FADE_RATIO': [0.0, 1.0], 'TUT_TAL_SLOPE': [0.0, 1.0], 'BOARD_HOME': [0.0, 0.5], 'DYN_COMP': [0.0, 1.0], 'GROW': [0.25, 0.75]})
 for k in ('BAN_RED', 'NONHUKOU', 'ART_SHARE'):
     RANGES[k] = published[k]
 RANGES['TUT_EFF'] = [0.0, 1.0]
-DIALS = ['DECAY', 'HOME', 'HOME_FADE_RATIO', 'TEACH_SD', 'TEACH_ZONE', 'NOISE',
-         'TUT_EFF', 'TUT_TAL_SLOPE', 'BOARD_HOME', 'BAN_RED', 'NONHUKOU', 'ART_SHARE']
+DIALS = ['DECAY', 'DYN_COMP', 'HOME', 'HOME_FADE_RATIO', 'TEACH_SD', 'TEACH_ZONE', 'NOISE',
+         'TUT_EFF', 'TUT_TAL_SLOPE', 'GROW', 'BOARD_HOME', 'BAN_RED', 'NONHUKOU', 'ART_SHARE']
 
 pre_lo, pre_hi = published['PRE_EFF']
 post_lo, post_hi = published['POST_EFF']
@@ -49,13 +49,13 @@ for k, src in OUT.items():
     cols[k] = np.round(col(src) * SCALE).astype(int).tolist()
 
 acc = col('accepted') == 1
-assert len(rows) == 20480 and int(acc.sum()) == 880
+assert len(rows) == 20480 and int(acc.sum()) == 735
 doc = {
-    'about': 'Saved runs for the page\'s dials. Values are integers: divide by scale. TUT_EFF is the mean of PRE_EFF and POST_EFF '
+    'about': 'Saved runs for the page\'s dials (Revision 2.3 design). Values are integers: divide by scale. DYN_COMP is how much early skill compounds in later growth; GROW is the pace of talent growth after 15. TUT_EFF is the mean of PRE_EFF and POST_EFF '
              'taken as positions inside their ranges. Outcomes: poor40 and rich40 are the chance of a selective university '
              'place for talented poorer and richer pupils; S, Sstar and T are rich-to-poor ratios (same score; same score and '
              'talent; same talent); notut_* are the same chances with tutoring effects switched off.',
-    'source': 'research/guangzhou-revision-1.6-home-input/draws_fit3.csv',
+    'source': 'research/guangzhou-revision-1.6-home-input/draws_fit4.csv',
     'scale': SCALE, 'runs': len(rows), 'accepted': int(acc.sum()),
     'dials': DIALS, 'ranges': {k: RANGES[k] for k in DIALS},
     'tut_eff_from': {'PRE_EFF': published['PRE_EFF'], 'POST_EFF': published['POST_EFF']},

@@ -12,6 +12,7 @@
   /* Plain-English copy lives in i18n.js (dials block). Code names below are only data keys. */
   const DEFS = [
     { key: 'DECAY', group: 'main', unit: { scale: 100, dec: 0 } },
+    { key: 'DYN_COMP', group: 'main', unit: { scale: 100, dec: 0 } },
     { key: 'HOME', group: 'main' },
     { key: 'HOME_FADE_RATIO', group: 'main', unit: { scale: 100, dec: 0 } },
     { key: 'TEACH_SD', group: 'main' },
@@ -19,6 +20,7 @@
     { key: 'NOISE', group: 'main' },
     { key: 'TUT_EFF', group: 'ask' },
     { key: 'TUT_TAL_SLOPE', group: 'ask' },
+    { key: 'GROW', group: 'ask' },
     { key: 'BOARD_HOME', group: 'ask', unit: { scale: 100, dec: 0 } },
     { key: 'BAN_RED', group: 'ask', unit: { scale: 100, dec: 0 } },
     { key: 'NONHUKOU', group: 'ask', unit: { scale: 100, dec: 0 } },
@@ -36,14 +38,16 @@
   const PRESETS = {
     tutoring: { TUT_EFF: 0.9 },
     family: { DECAY: 0.2, HOME_FADE_RATIO: 0.15, HOME: 0.75 },
-    luck: { NOISE: 0.95 }
+    luck: { NOISE: 0.95 },
+    compound: { DYN_COMP: 0.9 },
+    fade: { DYN_COMP: 0.1, DECAY: 0.8 }
   };
 
   /* Shareable scenarios: the dials ride in the URL hash as  #dials=decay:0.2,home:0.75,fit:0
      Each value is the dial position from 0 (low end) to 1 (high end). fit:0 means "all runs"; leaving fit out
      keeps the default "only versions that match real survey data". Unknown keys and out-of-range values are ignored. */
   const URL_KEYS = {
-    DECAY: 'decay', HOME: 'home', HOME_FADE_RATIO: 'fade', TEACH_SD: 'teachers', TEACH_ZONE: 'zone', NOISE: 'luck',
+    DECAY: 'decay', DYN_COMP: 'comp', GROW: 'grow', HOME: 'home', HOME_FADE_RATIO: 'fade', TEACH_SD: 'teachers', TEACH_ZONE: 'zone', NOISE: 'luck',
     TUT_EFF: 'tutor', TUT_TAL_SLOPE: 'skew', BOARD_HOME: 'boarders', BAN_RED: 'ban', NONHUKOU: 'nonlocal', ART_SHARE: 'art'
   };
   const KEY_BY_URL = Object.fromEntries(Object.entries(URL_KEYS).map(([k, v]) => [v, k]));
@@ -274,7 +278,7 @@
     refs.toggle = cb;
     left.append(tg);
     const hint = el('p', 'fine dials-toggle-hint');
-    hint.textContent = d.toggleHint(data ? data.nAcc : 880, data ? data.N : 20480);
+    hint.textContent = d.toggleHint(data ? data.nAcc : 735, data ? data.N : 20480);
     left.append(hint);
 
     // share

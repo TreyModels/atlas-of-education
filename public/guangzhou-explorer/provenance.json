@@ -1,5 +1,5 @@
 {
-  "release": "Guangzhou Education Explorer and working paper, Revision 2.2 draft, 1 December 2026",
+  "release": "Guangzhou Education Explorer and working paper, Revision 2.3 draft, 1 December 2026",
   "saved_simulation_baseline": "Revision 1.4 model and saved cases, 28 November 2026",
   "atlas_collection_doi": "10.5281/zenodo.24369167",
   "original": "1,024 settings, 40,000 pupils each. Other original experiments are labeled by their own scope.",
@@ -36,14 +36,30 @@
     "inequality_indices_v3.csv": "02a9b59feeb3d9497cfff65826003dddfb0974795dd8ebb9e10165957a0c87a2",
     "fitted_contrasts_v3.csv": "fa98f11f4a40eccf4ea93a5c873056bc9a17fe6f0eb8462613538e62bb45b663",
     "second_gate_v3.csv": "35a855670789a4d95be4c12efce4f35a5d9827d71b12fa3151129e3f2fb23e01",
-    "PARAMETERS.md": "7188ee415b013557d1136235e0b2771e1963170da42e00b15d71f595da1352f2"
+    "PARAMETERS.md": "4f3ef0573b5f6dbcf4c6e684a4da5092e5f5271e57dd94709100cdc19647deaa",
+    "summary_fit4.json": "ff4af53946090b20cfba3ac79498968f1ee3d7db4f0796fa0bfb2047107dafd8",
+    "draws_fit4.csv": "65ff1fa3920902c7403ac5e7c71f263abc155d41ef0a7e40d21c2b0596ebd9c0",
+    "contrasts_v4.csv": "59590375027405dc29f8285d17f6800fe38f910738b9436d7c00284b553c156d",
+    "contrasts_v4_seeds.csv": "6d70f1ab146eab3c8e01c5294cf621b7038c45e904d9bba79524d9df5a6dc73f",
+    "inequality_indices_v4.csv": "be9d5706b5ba184c6086b6652c92a7ffb7816c1b8b5c34b9c836110c7366b7e2",
+    "fitted_contrasts_v4.csv": "4d008ccaf1630319d209c8adf5449c952ddd71a60e39a8fd36ad9994133bd1d9",
+    "second_gate_v4.csv": "8987f0f57486b36c8894c82c97e1c58905cd2d8c63f09edfaece52a4384de8f4",
+    "bugfix_effects_v4.csv": "cc1e8f31fb5f8a2741f8e171a7c2d4003c3f0370e5180b214dd3383cf5e710b3",
+    "analytic_summary.json": "373b83d344a1861cb835fe3f4fb9c192f3a4625e82d9b6bee369f0e6ebe2412a",
+    "analytic_settings.csv": "c565f97f7a1b645c830c4dcc5468687e016f2d118cd10f4c8388779608c68e21",
+    "analytic_grid.csv": "391341d85a8794e4abf648d60b9339a3f62f911883875b9d86736c11352b95d5",
+    "phase_map.csv": "90a96bb331f08c25e5a138db0491343b84b660d842d71079aafbfc6d080bf98f",
+    "naive_vs_true.csv": "9e1653cef5c2311644040624eb96c05e0e0b738240d5d5ce4e1cd03c58f2828e",
+    "naive_vs_true_summary.json": "bd32c5b7d9195f4390dda957355d6a61057b8c9e1b00503448b608a8bbe9e5c5",
+    "paper_numbers.json": "1137183220d4336a1b4407264319944c490a77a493589507d80250e5421a7159",
+    "ANALYTIC.md": "886f802fc36776f91e3bc207d467ff24f521b7c66281d728344036a18dcfd3cf"
   },
   "served_hashes": {
-    "data.json": "63e75aefc2cb918e1237336a601dd5946cd12bf086447cedfa9b9a305eb6a37b",
-    "assumptions.json": "f27549914f8e5fc12f978fd9ea60486dc41ae9e8d923563de4f8bd24609977af",
+    "data.json": "c85f58662f993647ab6794e6af9587024df20ec434432c3c9dcd357e6f847543",
+    "assumptions.json": "0e843a40c87b15c29d86141083c38c7fc2a184c9ea6d37ab94a1f269342582e2",
     "story_paths.json": "be098697004dd84ffbb0149d721d6dfa46a2a8d547996fee2d361abbe16fcd03",
     "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1",
-    "dials.json": "5cc614324daaa26f2b689f925f6326d1e74831d6c0c91fa2fc4bc51fabacd5e8"
+    "dials.json": "ec7ce2eed2761a8861ae0db11f343b06a4682e28858562137607f28805f87c1f"
   },
   "family_input": "Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing senior-high family input and boarding (research/guangzhou-revision-1.6-home-input)."
 }

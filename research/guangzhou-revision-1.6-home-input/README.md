@@ -8,4 +8,10 @@ This folder adds continuing family input in senior high, cut back for boarders.
 - `boarding_contrast.py`: full continuing home input with boarders cut off, versus everyone as day pupils. Output `boarding_contrast.json`.
 
 Requires Python 3 and NumPy (`sweep.py` and `ranges.json` are the published Revision 1.4 files). Each script runs in under a minute on four cores.
-- `export_dials.py`: writes `public/guangzhou-explorer/dials.json` from `draws_fit3.csv` (the 20,480 fitted-design runs of Revision 2.2, with tutoring effects in exam-score SD units, 880 accepted): twelve dial inputs, the accepted flag and the outcomes, as integers in units of 0.0001. The explorer's "Set the dials yourself" section weights these saved runs by closeness to the dials a reader sets; it runs no simulation. Run `export_explorer.py` afterwards to refresh the served hashes.
+- `export_dials.py`: writes `public/guangzhou-explorer/dials.json` from `draws_fit4.csv` (the 20,480 fitted-design runs of Revision 2.3, with tutoring effects in exam-score SD units and the boarding and route-bonus corrections, 735 accepted): fourteen dial inputs (including DYN_COMP and GROW), the accepted flag and the outcomes, as integers in units of 0.0001. The explorer's "Set the dials yourself" section weights these saved runs by closeness to the dials a reader sets; it runs no simulation. Run `export_explorer.py` afterwards to refresh the served hashes.
+
+Revision 2.3 analyses (Python 3, NumPy, pandas, matplotlib; each reads `draws_fit4.csv` and runs in a few minutes):
+- `analytic_benchmark.py` with `ANALYTIC.md`: the linear-Gaussian condition for when richer pupils are ahead at equal scores, checked against a minimal linear simulator (`analytic_grid.csv`) and against the 735 accepted settings of the full model (`analytic_settings.csv`, `analytic_summary.json`).
+- `phase_map.py`: the DECAY by DYN_COMP phase diagram (`phase_map.csv`, `phase_boundary.json`, `paper-figures/fitted-figure-4-phase.png`).
+- `naive_vs_true.py`: naive tutoring regressions on the synthetic pupils against the model's true effect (`naive_vs_true.csv`, `naive_vs_true_summary.json`).
+- `paper_numbers.py`: the remaining numbers quoted in the paper (`paper_numbers.json`). `make_paper_figures.py` draws paper Figures 1 to 3.
