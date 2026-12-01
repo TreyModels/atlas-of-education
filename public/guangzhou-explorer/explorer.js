@@ -967,7 +967,7 @@ async function start() {
     });
 
     $('copy-bib').addEventListener('click', async () => {
-      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 2.0 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
+      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 2.1 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         $('cite-status').textContent = T().bibCopied;

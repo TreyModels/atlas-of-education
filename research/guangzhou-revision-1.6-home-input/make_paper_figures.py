@@ -1,6 +1,6 @@
-"""Fitted-design figures for the Revision 2.0 working paper.
+"""Fitted-design figures for the Revision 2.1 working paper.
 
-Reads draws_fit.csv (accepted settings only, accepted == 1) and writes three
+Reads draws_fit2.csv (accepted settings only, accepted == 1; columns fit_*) and writes three
 PNGs (1600 px wide, 200 dpi) to public/guangzhou-explorer/paper-figures/.
 Prints every plotted number so it can be checked against the paper.
 """
@@ -25,10 +25,10 @@ plt.rcParams.update({
 })
 W, DPI = 8.0, 200  # 8 in x 200 dpi = 1600 px
 
-with open(os.path.join(HERE, "draws_fit.csv"), newline="") as f:
+with open(os.path.join(HERE, "draws_fit2.csv"), newline="") as f:
     rows = [r for r in csv.DictReader(f) if r["accepted"] == "1"]
 N = len(rows)
-assert N == 193, N
+assert N == 877, N
 
 
 def col(name):

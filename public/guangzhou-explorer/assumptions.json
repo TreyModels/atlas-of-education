@@ -237,7 +237,17 @@
     "value": "50%",
     "range": "0% to 90% in principal sweep",
     "basis": "Fraction; unmeasured and flagged as highly influential.",
-    "description": "Fraction of the pre-gate “head start” that fades by the later high-school stage. One common fade rate applies to home, junior-school teacher, and pre-gate tutoring components."
+    "description": "Fraction of the pre-gate “head start” that fades by the later high-school stage. In the principal model one common fade rate applies to home, junior-school teacher, and pre-gate tutoring components; in the Revision 2.1 fitted design the home component fades at its own rate (DECAY_HOME)."
+  },
+  {
+    "id": "DECAY_HOME",
+    "name": "Fade rate of the home advantage (via HOME_FADE_RATIO)",
+    "group": "School learning",
+    "model": "Original Guangzhou model",
+    "value": "Same as DECAY (principal model)",
+    "range": "DECAY × HOME_FADE_RATIO, with HOME_FADE_RATIO from 0 to 1 in the Revision 2.1 fitted design (median among fitted settings 0.53)",
+    "basis": "Assumed; no estimate for Guangzhou. Home advantage is more like a stock (parental education, expectations, study habits) than a teacher-induced gain, so it should fade no faster. A ratio of 1 reproduces the single decay rate exactly.",
+    "description": "Share of the home part of the head start lost by senior high. Teacher and early-tutoring parts still fade at DECAY. Each fitted setting is paired with a single-decay arm to isolate the effect."
   },
   {
     "id": "REBAND",
@@ -278,6 +288,16 @@
     "range": "-0.6 to 0 in principal sweep",
     "basis": "Wealth-index units; assumed.",
     "description": "Additive mean wealth shift for non-hukou families."
+  },
+  {
+    "id": "NH_TALENT",
+    "name": "Whether non-local families’ lower wealth lowers their children’s starting ability",
+    "group": "Population and household resources",
+    "model": "Original Guangzhou model",
+    "value": "On (principal model); off in the Revision 2.1 fitted design",
+    "range": "Switch; not swept",
+    "basis": "Modeling choice; no evidence either way. With the switch on, the wealth shift for non-hukou families also lowered their children’s drawn ability whenever TAL_WEALTH is above zero.",
+    "description": "When off, the NH_WEALTH shift lowers non-local families’ tutoring purchases and home input but not their children’s starting ability."
   },
   {
     "id": "MINBAN_PEN",
@@ -628,6 +648,16 @@
     "range": "0 or 0.50 in the effectiveness grid",
     "basis": "Assumed sensitivity",
     "description": "Tutoring effects are multiplied by 1 + slope × (2 × wealth rank − 1). Positive slope gives richer pupils larger returns."
+  },
+  {
+    "id": "TUT_TAL_SLOPE",
+    "name": "Change in tutoring gains with starting ability",
+    "group": "Tutoring and household choices",
+    "model": "Original Guangzhou model",
+    "value": "0 (principal model)",
+    "range": "0 to 1 in the Revision 2.1 fitted design (median among fitted settings 0.49)",
+    "basis": "Direction from studies finding larger tutoring benefits for students in stronger standing or better-resourced schools (Zhang Y. 2013; Zhang Z. et al. 2025; Kang and Park, n.d.); the size is unmeasured.",
+    "description": "Tutoring effects are multiplied by 1 + slope × (2 × starting-ability rank − 1). A positive slope gives abler pupils larger returns and never makes the effect negative."
   },
   {
     "id": "BAN_TARGET",
