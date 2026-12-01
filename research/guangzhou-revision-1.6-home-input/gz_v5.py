@@ -67,7 +67,11 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 1.7 extensions (defaults reproduce Revision 1.6 exactly)
          DECAY_HOME=None,   # fade of the home part of the head start in senior 1; None = DECAY
          NH_TALENT=True,    # True: talent uses log wealth incl. the NH_WEALTH shift; False: talent ignores the shift
-         TUT_TAL_SLOPE=0.0) # tutoring-effect multiplier 1 + slope*(2*talent rank - 1); >0 favours abler pupils
+         TUT_TAL_SLOPE=0.0, # tutoring-effect multiplier 1 + slope*(2*talent rank - 1); >0 favours abler pupils
+         # Revision 2.2 extensions (defaults reproduce Revision 1.7 exactly)
+         TUT_STD=False,     # True: PRE_EFF is in SD of zhongkao score zk, POST_EFF and FT_EFF in SD of gaokao score gk among
+                            #   academic pupils, each measured in the no-tutoring version of the same cohort
+         REASSIGN_CLASS=None, TEACHER_PERSIST=None) # Revision 1.5 switches; None = follow REBAND (see REASSIGNMENT_SWITCHES.md)
 
 
 def run(**kw):
@@ -114,11 +118,16 @@ def run(**kw):
     pre = pre & ~blocked
     eff_mult = (1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)) * mult_tal
     dh = p['DECAY'] if p['DECAY_HOME'] is None else p['DECAY_HOME']
-    head_other = jteach + p['PRE_EFF'] * pre * eff_mult
     head_home = p['HOME'] * logw
+    # SD of zk with no tutoring effect, from the same draws (noise is drawn once, below, from rng_zk)
+    eps_zk = rng_zk.normal(size=n)
+    sd_zk0 = float(np.std(tal + jteach + p['HOME'] * logw + p['NOISE'] * eps_zk))
+    s_pre = sd_zk0 if p['TUT_STD'] else 1.0
+    pre_term = p['PRE_EFF'] * pre * eff_mult * s_pre
+    head_other = jteach + pre_term
     head = head_other + head_home
     skill15 = tal + head
-    zk = skill15 + p['NOISE'] * rng_zk.normal(size=n)
+    zk = skill15 + p['NOISE'] * eps_zk
 
     # --- gate: academic seats; elite seats half by open ranking, half by each junior school's quota (zhibiao)
     seats = int(p['ACAD'] * n); order = np.argsort(-zk); nh = ~hukou[order]
@@ -197,14 +206,16 @@ def run(**kw):
             for c, part in enumerate(np.array_split(idx, max(1, idx.size // p['HS_CLASS']))): cls[part] = s * 1000 + c
         return band, cls
     band1, cls1 = band_and_class(zk)
-    def teacher_effects(rng, cls):
+    def teacher_table(rng):
         # Fixed (school, class) table: a class keeps its draw even if class counts elsewhere change.
-        table = p['HS_TEACH_SD'] * rng.normal(size=(H + n_priv, 1000))
+        return p['HS_TEACH_SD'] * rng.normal(size=(H + n_priv, 1000))
+    def teacher_effects(table, cls):
         assert (cls % 1000).max() < 1000
         return np.where(cls >= 0, table[np.maximum(cls, 0) // 1000, np.maximum(cls, 0) % 1000], 0.0)
     # Half the cumulative top-band premium is applied at each stage.
     e16 = rng_hs1.normal(size=n)
-    hteach1 = teacher_effects(rng_hs1, cls1) + band1 * (0.5 * p['TOP_TEACH'])
+    teacher1 = teacher_table(rng_hs1)
+    hteach1 = teacher_effects(teacher1, cls1) + band1 * (0.5 * p['TOP_TEACH'])
     peer1 = band1 * (0.5 * p['PEER'])
     # Revision 1.6: boarding status from its own stream so Revision 1.4 draws are unchanged.
     rng_board = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(9)[8])
@@ -214,13 +225,18 @@ def run(**kw):
     home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
     skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * tal + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
     obs16 = skill16 + p['NOISE'] * e16
-    if p['REBAND']:
+    reassign_class = p['REBAND'] if p['REASSIGN_CLASS'] is None else p['REASSIGN_CLASS']
+    persist_teacher = (not p['REBAND']) if p['TEACHER_PERSIST'] is None else p['TEACHER_PERSIST']
+    if reassign_class:
         # Composite ranking preserves each school’s top-band size
         r16 = (np.argsort(np.argsort(obs16)) + .5) / n; r15 = (np.argsort(np.argsort(zk)) + .5) / n
         band2, cls2 = band_and_class(p['REBAND_PERF'] * r16 + (1 - p['REBAND_PERF']) * r15)
-        hteach2 = teacher_effects(rng_hs2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
+        teacher2 = teacher1 if persist_teacher else teacher_table(rng_hs2)
+        hteach2 = teacher_effects(teacher2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
     else:
-        band2, cls2, hteach2 = band1, cls1, hteach1
+        band2, cls2 = band1, cls1
+        teacher2 = teacher1 if persist_teacher else teacher_table(rng_hs2)
+        hteach2 = teacher_effects(teacher2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
     peer2 = band2 * (0.5 * p['PEER'])
     # post-gate tutoring: both tails of the academic skill distribution, wealth-weighted
     a_idx = acad
@@ -260,8 +276,13 @@ def run(**kw):
     # Blocking removes only the blocked families' own purchases; other pupils keep their draws.
     term, hol, ft = term & ~blocked, hol & ~blocked, ft & ~blocked
     in_school = np.where(ft, 0.0, hteach2 + peer2)
-    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult + ft * p['FT_EFF']
-    gk = skill18 + p['NOISE'] * rng_gk.normal(size=n)
+    eps_gk = rng_gk.normal(size=n)
+    # SD of gk among academic pupils with every tutoring term removed (pre-gate carry-over, term/holiday, full-time)
+    gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school + p['NOISE'] * eps_gk
+    sd_gk0 = float(np.std(gk0[acad]))
+    s_post = sd_gk0 if p['TUT_STD'] else 1.0
+    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * s_post + ft * p['FT_EFF'] * s_post
+    gk = skill18 + p['NOISE'] * eps_gk
     # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
     # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.
     hkr = np.zeros(n, bool)
@@ -278,6 +299,6 @@ def run(**kw):
     uni = gk_acad >= np.sort(gk_acad)[::-1][int(.10 * n) - 1]
     sub = (np.where(hukou, 19_600, 5_000) * 6 + np.where(hukou, 32_100, 6_000) * 3
            + np.where(public, 41_500, np.where(private | exitp, 0, 38_400)) * 3.0)
-    return dict(boarder_hs=boarder_hs, home_hs=home_hs, blocked=blocked, pre_p=pre_p, pre_base=pre_base, p_term=p_term, p_hol=p_hol, ncog=ncog, art=art, hkr=hkr, gk_eff=gk_eff, wr=wr, sr=sr, pre=pre, term=term, hol=hol, ft=ft, ft_cand=cand, hukou=hukou, public=public, private=private, exitp=exitp, income=income, subsidy=sub, zhib=zhib, p=p, tal=tal, logw=logw, zone=zone_j[jr], jr=jr, jteach=jteach, head=head, skill15=skill15, zk=zk,
+    return dict(sd_zk0=sd_zk0, sd_gk0=sd_gk0, boarder_hs=boarder_hs, home_hs=home_hs, blocked=blocked, pre_p=pre_p, pre_base=pre_base, p_term=p_term, p_hol=p_hol, ncog=ncog, art=art, hkr=hkr, gk_eff=gk_eff, wr=wr, sr=sr, pre=pre, term=term, hol=hol, ft=ft, ft_cand=cand, hukou=hukou, public=public, private=private, exitp=exitp, income=income, subsidy=sub, zhib=zhib, p=p, tal=tal, logw=logw, zone=zone_j[jr], jr=jr, jteach=jteach, head=head, skill15=skill15, zk=zk,
                 acad=acad, elite=elite, hs=hs, school_va=school_va, band1=band1, cls1=cls1, band2=band2, cls2=cls2,
-                hteach2=hteach2, peer2=peer2, skill18=skill18, gk=gk, uni=uni, n_elite_hs=n_elite_hs)
+                hteach1=hteach1, hteach2=hteach2, peer2=peer2, skill18=skill18, gk=gk, uni=uni, n_elite_hs=n_elite_hs)

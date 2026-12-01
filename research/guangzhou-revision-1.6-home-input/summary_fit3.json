@@ -1,0 +1,1346 @@
+{
+ "settings": 20480,
+ "accepted": 880,
+ "format": "[median, p05, p95] across settings (5th-95th are not confidence intervals)",
+ "targets": {
+  "pre_share": [
+   0.15,
+   0.3
+  ],
+  "post_share": [
+   0.2,
+   0.4
+  ],
+  "R2zk": [
+   0.08,
+   0.17
+  ]
+ },
+ "design": "fit_reality_v3.py: fit_reality_v2 draws with TUT_STD=True (effects in SD of zk pre-gate, SD of gk among academic pupils post-gate)",
+ "all": {
+  "poor40": [
+   0.6319,
+   0.5061,
+   0.7466
+  ],
+  "rich40": [
+   0.8343,
+   0.7546,
+   0.9106
+  ],
+  "poor10": [
+   0.5416,
+   0.3492,
+   0.7089
+  ],
+  "rich10": [
+   0.8877,
+   0.7918,
+   0.9633
+  ],
+  "S": [
+   0.9515,
+   0.7635,
+   1.1282
+  ],
+  "Sstar": [
+   1.2526,
+   1.0991,
+   1.4825
+  ],
+  "T": [
+   1.5001,
+   1.1774,
+   2.0502
+  ],
+  "support": [
+   0.9876,
+   0.9233,
+   1.0
+  ],
+  "pre_share": [
+   0.2877,
+   0.146,
+   0.49
+  ],
+  "post_share": [
+   0.558,
+   0.2514,
+   0.7428
+  ],
+  "R2zk": [
+   0.1101,
+   0.0233,
+   0.2363
+  ],
+  "R2gk": [
+   0.0646,
+   0.0099,
+   0.161
+  ],
+  "gap": [
+   0.1989,
+   0.0834,
+   0.3424
+  ],
+  "S_below_1": 0.6735,
+  "Sstar_above_1": 0.9997,
+  "tutoring_effect_gap_pp": [
+   2.3483,
+   -1.1006,
+   6.4524
+  ],
+  "tutoring_effect_poor_pp": [
+   -0.9524,
+   -4.0487,
+   1.6492
+  ],
+  "tutoring_share_of_gap": [
+   0.1171,
+   -0.0734,
+   0.3689
+  ],
+  "scaling_SD_zk_no_tutoring": [
+   1.1696,
+   1.0966,
+   1.2552
+  ],
+  "scaling_SD_gk_no_tutoring_academic": [
+   1.3751,
+   1.2136,
+   1.578
+  ]
+ },
+ "fitted": {
+  "poor40": [
+   0.6212,
+   0.5178,
+   0.7287
+  ],
+  "rich40": [
+   0.8325,
+   0.7541,
+   0.9059
+  ],
+  "poor10": [
+   0.5215,
+   0.3805,
+   0.6813
+  ],
+  "rich10": [
+   0.8886,
+   0.798,
+   0.9607
+  ],
+  "S": [
+   0.947,
+   0.7532,
+   1.1383
+  ],
+  "Sstar": [
+   1.2643,
+   1.1025,
+   1.4761
+  ],
+  "T": [
+   1.5373,
+   1.1898,
+   1.9689
+  ],
+  "support": [
+   0.9854,
+   0.937,
+   0.9983
+  ],
+  "pre_share": [
+   0.2298,
+   0.1612,
+   0.2936
+  ],
+  "post_share": [
+   0.3325,
+   0.2259,
+   0.393
+  ],
+  "R2zk": [
+   0.1242,
+   0.0843,
+   0.1636
+  ],
+  "R2gk": [
+   0.0725,
+   0.034,
+   0.119
+  ],
+  "gap": [
+   0.2137,
+   0.1032,
+   0.3156
+  ],
+  "S_below_1": 0.6727,
+  "Sstar_above_1": 1.0,
+  "tutoring_effect_gap_pp": [
+   2.0273,
+   -1.3599,
+   5.562
+  ],
+  "tutoring_effect_poor_pp": [
+   -0.9552,
+   -3.6581,
+   1.691
+  ],
+  "tutoring_share_of_gap": [
+   0.0954,
+   -0.0801,
+   0.2804
+  ],
+  "scaling_SD_zk_no_tutoring": [
+   1.1784,
+   1.1142,
+   1.2473
+  ],
+  "scaling_SD_gk_no_tutoring_academic": [
+   1.3761,
+   1.2296,
+   1.583
+  ]
+ },
+ "differential_decay": {
+  "S_fit_minus_same": [
+   0.022,
+   0.0,
+   0.1308
+  ],
+  "poor40_fit_minus_same": [
+   -0.0088,
+   -0.061,
+   0.0
+  ],
+  "rich40_fit_minus_same": [
+   0.0033,
+   0.0,
+   0.0238
+  ],
+  "gap_fit_minus_same": [
+   0.0125,
+   0.0,
+   0.0858
+  ],
+  "share_S_rises": 0.9352,
+  "same_arm_S": [
+   0.9125,
+   0.6932,
+   1.1249
+  ],
+  "same_arm_gap": [
+   0.1832,
+   0.0902,
+   0.2963
+  ]
+ },
+ "contrasts_accepted": {
+  "n": 880,
+  "format": "[median, p05, p95] paired differences A minus B; poor40/rich40/gap in percentage points; S, T in ratio units",
+  "level_medians": {
+   "base": {
+    "poor40": 0.6212,
+    "rich40": 0.8325,
+    "gap": 0.2137,
+    "S": 0.947,
+    "T": 1.5373
+   },
+   "nored": {
+    "poor40": 0.6193,
+    "rich40": 0.8337,
+    "gap": 0.2148,
+    "S": 0.9441,
+    "T": 1.5436
+   },
+   "grad0": {
+    "poor40": 0.623,
+    "rich40": 0.831,
+    "gap": 0.2076,
+    "S": 0.9523,
+    "T": 1.5305
+   },
+   "grad1": {
+    "poor40": 0.6194,
+    "rich40": 0.8339,
+    "gap": 0.2131,
+    "S": 0.9428,
+    "T": 1.5463
+   },
+   "ra_on": {
+    "poor40": 0.6212,
+    "rich40": 0.8325,
+    "gap": 0.2137,
+    "S": 0.947,
+    "T": 1.5373
+   },
+   "ra_off": {
+    "poor40": 0.6102,
+    "rich40": 0.8303,
+    "gap": 0.2221,
+    "S": 0.9516,
+    "T": 1.5725
+   },
+   "eff50": {
+    "poor40": 0.6117,
+    "rich40": 0.8383,
+    "gap": 0.2261,
+    "S": 0.954,
+    "T": 1.5837
+   },
+   "eff75": {
+    "poor40": 0.6068,
+    "rich40": 0.8413,
+    "gap": 0.2338,
+    "S": 0.958,
+    "T": 1.6169
+   },
+   "notut": {
+    "poor40": 0.6306,
+    "rich40": 0.8214,
+    "gap": 0.1904,
+    "S": 0.9512,
+    "T": 1.4713
+   }
+  },
+  "restriction_as_drawn_minus_BAN_RED0": {
+   "poor40_pp": [
+    0.1537,
+    -1.8388,
+    2.5534
+   ],
+   "rich40_pp": [
+    -0.0709,
+    -1.3372,
+    1.132
+   ],
+   "gap_pp": [
+    -0.2126,
+    -3.0883,
+    2.1422
+   ],
+   "S": [
+    0.001,
+    -0.0368,
+    0.0439
+   ],
+   "T": [
+    -0.0044,
+    -0.0782,
+    0.0597
+   ],
+   "share_poor40_negative": 0.417,
+   "share_gap_negative": 0.5761
+  },
+  "BAN_GRAD1_minus_BAN_GRAD0_at_BAN_RED_0.4": {
+   "poor40_pp": [
+    -0.3288,
+    -2.5648,
+    1.665
+   ],
+   "rich40_pp": [
+    0.1651,
+    -1.022,
+    1.4435
+   ],
+   "gap_pp": [
+    0.4513,
+    -1.771,
+    3.348
+   ],
+   "S": [
+    -0.0081,
+    -0.05,
+    0.025
+   ],
+   "T": [
+    0.0146,
+    -0.042,
+    0.0894
+   ],
+   "share_poor40_negative": 0.583,
+   "share_gap_negative": 0.3727
+  },
+  "BAN_RED0.4_grad0_minus_BAN_RED0": {
+   "poor40_pp": [
+    0.3847,
+    -1.8944,
+    2.7415
+   ],
+   "rich40_pp": [
+    -0.1346,
+    -1.5999,
+    1.1828
+   ],
+   "gap_pp": [
+    -0.5401,
+    -3.4413,
+    2.3372
+   ],
+   "S": [
+    0.0067,
+    -0.0344,
+    0.0517
+   ],
+   "T": [
+    -0.0133,
+    -0.0936,
+    0.0537
+   ],
+   "share_poor40_negative": 0.3943,
+   "share_gap_negative": 0.6239
+  },
+  "BAN_RED0.4_grad1_minus_BAN_RED0": {
+   "poor40_pp": [
+    0.0,
+    -2.18,
+    1.9579
+   ],
+   "rich40_pp": [
+    0.0,
+    -1.0987,
+    1.1775
+   ],
+   "gap_pp": [
+    0.0246,
+    -2.4225,
+    2.4697
+   ],
+   "S": [
+    -0.0029,
+    -0.0413,
+    0.0374
+   ],
+   "T": [
+    0.0026,
+    -0.0617,
+    0.0676
+   ],
+   "share_poor40_negative": 0.4545,
+   "share_gap_negative": 0.4909
+  },
+  "restriction_seed_robustness": {
+   "settings": 64,
+   "cohort_seeds_per_setting": 9,
+   "definition": "effect = as drawn minus BAN_RED=0; sign flip = the 9 cohort seeds (setting seed + 8 extra) do not all share one sign",
+   "poor40": {
+    "settings_with_sign_flip": 64,
+    "main_seed_sign_differs_from_9seed_mean_sign": 26,
+    "median_across_seed_SD": 0.0111,
+    "median_of_9seed_mean_effect": 0.0015,
+    "mean_effect_negative_settings": 22
+   },
+   "gap": {
+    "settings_with_sign_flip": 64,
+    "main_seed_sign_differs_from_9seed_mean_sign": 24,
+    "median_across_seed_SD": 0.0133,
+    "median_of_9seed_mean_effect": -0.0018,
+    "mean_effect_negative_settings": 43
+   },
+   "S": {
+    "settings_with_sign_flip": 64,
+    "main_seed_sign_differs_from_9seed_mean_sign": 21,
+    "median_across_seed_SD": 0.0196,
+    "median_of_9seed_mean_effect": 0.0014,
+    "mean_effect_negative_settings": 26
+   },
+   "T": {
+    "settings_with_sign_flip": 63,
+    "main_seed_sign_differs_from_9seed_mean_sign": 19,
+    "median_across_seed_SD": 0.0349,
+    "median_of_9seed_mean_effect": -0.0046,
+    "mean_effect_negative_settings": 41
+   }
+  },
+  "reassignment_on_minus_off_TEACHER_PERSIST_False": {
+   "poor40_pp": [
+    1.1454,
+    -1.1285,
+    3.5689
+   ],
+   "rich40_pp": [
+    0.23,
+    -1.147,
+    1.7283
+   ],
+   "gap_pp": [
+    -0.8672,
+    -3.6251,
+    1.7837
+   ],
+   "S": [
+    -0.005,
+    -0.0409,
+    0.0343
+   ],
+   "T": [
+    -0.0311,
+    -0.1079,
+    0.0335
+   ],
+   "share_poor40_negative": 0.1784,
+   "share_gap_negative": 0.7216
+  },
+  "intensive_margin": {
+   "EFF_SLOPE_0": {
+    "gap": [
+     21.3704,
+     10.3213,
+     31.5612
+    ],
+    "gap_without_tutoring_effect": [
+     19.0445,
+     9.2559,
+     29.1725
+    ],
+    "tutoring_contribution_pp": [
+     2.0273,
+     -1.3599,
+     5.562
+    ],
+    "tutoring_share_of_gap": [
+     0.0954,
+     -0.0801,
+     0.2804
+    ],
+    "share_of_gap_ratio_of_medians": 0.0949,
+    "poor40_effect_pp": [
+     -0.9552,
+     -3.6581,
+     1.691
+    ],
+    "rich40_effect_pp": [
+     1.032,
+     -0.6185,
+     2.9357
+    ],
+    "S": [
+     0.947,
+     0.7532,
+     1.1383
+    ],
+    "share_contribution_negative": 0.1591
+   },
+   "EFF_SLOPE_0.5": {
+    "gap": [
+     22.6099,
+     11.6306,
+     33.0944
+    ],
+    "gap_without_tutoring_effect": [
+     19.0445,
+     9.2559,
+     29.1725
+    ],
+    "tutoring_contribution_pp": [
+     3.3696,
+     -0.4318,
+     7.6698
+    ],
+    "tutoring_share_of_gap": [
+     0.1496,
+     -0.0257,
+     0.3635
+    ],
+    "share_of_gap_ratio_of_medians": 0.149,
+    "poor40_effect_pp": [
+     -1.921,
+     -5.2137,
+     0.9407
+    ],
+    "rich40_effect_pp": [
+     1.4132,
+     -0.2568,
+     3.5422
+    ],
+    "S": [
+     0.954,
+     0.7558,
+     1.1587
+    ],
+    "share_contribution_negative": 0.0727
+   },
+   "EFF_SLOPE_0.75": {
+    "gap": [
+     23.3796,
+     12.4443,
+     34.0708
+    ],
+    "gap_without_tutoring_effect": [
+     19.0445,
+     9.2559,
+     29.1725
+    ],
+    "tutoring_contribution_pp": [
+     4.0305,
+     0.0129,
+     8.6523
+    ],
+    "tutoring_share_of_gap": [
+     0.1818,
+     0.0011,
+     0.3769
+    ],
+    "share_of_gap_ratio_of_medians": 0.1724,
+    "poor40_effect_pp": [
+     -2.3783,
+     -5.7831,
+     0.6076
+    ],
+    "rich40_effect_pp": [
+     1.6512,
+     -0.1589,
+     3.8918
+    ],
+    "S": [
+     0.958,
+     0.76,
+     1.1649
+    ],
+    "share_contribution_negative": 0.05
+   }
+  }
+ },
+ "nonlocal": {
+  "format": "[median, p05, p95] across accepted settings; capture = share of cohort-wide top-10% ability pupils reaching university",
+  "capture_local": [
+   0.7477,
+   0.6762,
+   0.8213
+  ],
+  "n_able_local": [
+   3000.0,
+   2461.0,
+   3526.0
+  ],
+  "capture_nonlocal": [
+   0.651,
+   0.5566,
+   0.7463
+  ],
+  "n_able_nonlocal": [
+   1000.0,
+   474.0,
+   1539.0
+  ],
+  "capture_nl_poorhalf": [
+   0.546,
+   0.4242,
+   0.6719
+  ],
+  "n_able_nl_poorhalf": [
+   381.0,
+   178.0,
+   631.05
+  ],
+  "capture_nl_richhalf": [
+   0.7216,
+   0.631,
+   0.8096
+  ],
+  "n_able_nl_richhalf": [
+   614.5,
+   277.0,
+   966.05
+  ],
+  "capture_local_poorhalf": [
+   0.6423,
+   0.5495,
+   0.7431
+  ],
+  "n_able_local_poorhalf": [
+   1149.0,
+   848.0,
+   1550.05
+  ],
+  "capture_local_richhalf": [
+   0.8187,
+   0.7424,
+   0.8904
+  ],
+  "n_able_local_richhalf": [
+   1813.5,
+   1426.95,
+   2287.1
+  ],
+  "capture_nonlocal_over_local": [
+   0.8756,
+   0.7589,
+   0.9754
+  ],
+  "hukou_gap_local_over_nonlocal_admission_ratio": [
+   1.1847,
+   1.0316,
+   1.4233
+  ],
+  "nh_public": [
+   0.3271,
+   0.1525,
+   0.573
+  ],
+  "nh_private": [
+   0.1115,
+   0.0,
+   0.2761
+  ],
+  "nh_exit": [
+   0.1506,
+   0.0,
+   0.3803
+  ],
+  "nh_vocational": [
+   0.3993,
+   0.1554,
+   0.5722
+  ]
+ },
+ "inequality_indices": {
+  "n_settings": 880,
+  "format": "[median, p05, p95]",
+  "conventions": "concentration index C by local wealth rank (loc) or whole-cohort wealth rank (all); Cmerit = same positions awarded by talent; excess = C - Cmerit",
+  "acad_loc": {
+   "mean": [
+    0.6634,
+    0.506,
+    0.8735
+   ],
+   "C": [
+    0.1064,
+    0.0449,
+    0.1643
+   ],
+   "Cmerit": [
+    0.0539,
+    0.0119,
+    0.1104
+   ],
+   "excess": [
+    0.0486,
+    -0.008,
+    0.1122
+   ],
+   "Cn": [
+    0.3319,
+    0.2698,
+    0.3912
+   ],
+   "Cmeritn": [
+    0.1469,
+    0.031,
+    0.2626
+   ],
+   "excessn": [
+    0.19,
+    0.064,
+    0.2959
+   ],
+   "Cability": [
+    0.2884,
+    0.1126,
+    0.419
+   ]
+  },
+  "acad_all": {
+   "mean": [
+    0.6148,
+    0.4856,
+    0.7468
+   ],
+   "C": [
+    0.151,
+    0.1042,
+    0.2064
+   ],
+   "Cmerit": [
+    0.0538,
+    0.0115,
+    0.1095
+   ],
+   "excess": [
+    0.0961,
+    0.0375,
+    0.1532
+   ],
+   "Cn": [
+    0.3884,
+    0.279,
+    0.5682
+   ],
+   "Cmeritn": [
+    0.1448,
+    0.0287,
+    0.2591
+   ],
+   "excessn": [
+    0.2534,
+    0.0874,
+    0.4401
+   ],
+   "Cability": [
+    0.3089,
+    0.1512,
+    0.4296
+   ]
+  },
+  "elite_loc": {
+   "mean": [
+    0.1151,
+    0.1033,
+    0.1414
+   ],
+   "C": [
+    0.323,
+    0.2653,
+    0.377
+   ],
+   "Cmerit": [
+    0.1587,
+    0.0304,
+    0.2798
+   ],
+   "excess": [
+    0.1696,
+    0.0388,
+    0.2819
+   ],
+   "Cn": [
+    0.3661,
+    0.3014,
+    0.4241
+   ],
+   "Cmeritn": [
+    0.1763,
+    0.0338,
+    0.3115
+   ],
+   "excessn": [
+    0.1952,
+    0.0524,
+    0.3186
+   ],
+   "Cability": [
+    0.7933,
+    0.7491,
+    0.8365
+   ]
+  },
+  "elite_all": {
+   "mean": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "C": [
+    0.3432,
+    0.2843,
+    0.3986
+   ],
+   "Cmerit": [
+    0.1558,
+    0.0297,
+    0.2769
+   ],
+   "excess": [
+    0.1929,
+    0.0627,
+    0.2996
+   ],
+   "Cn": [
+    0.3813,
+    0.3159,
+    0.4429
+   ],
+   "Cmeritn": [
+    0.1731,
+    0.033,
+    0.3076
+   ],
+   "excessn": [
+    0.2144,
+    0.0696,
+    0.3329
+   ],
+   "Cability": [
+    0.8047,
+    0.7648,
+    0.8437
+   ]
+  },
+  "uni_loc": {
+   "mean": [
+    0.1055,
+    0.1008,
+    0.1148
+   ],
+   "C": [
+    0.2852,
+    0.1991,
+    0.3586
+   ],
+   "Cmerit": [
+    0.1587,
+    0.0304,
+    0.2798
+   ],
+   "excess": [
+    0.1249,
+    0.0377,
+    0.2153
+   ],
+   "Cn": [
+    0.3184,
+    0.222,
+    0.4011
+   ],
+   "Cmeritn": [
+    0.1763,
+    0.0338,
+    0.3115
+   ],
+   "excessn": [
+    0.1409,
+    0.0433,
+    0.2415
+   ],
+   "Cability": [
+    0.8369,
+    0.8018,
+    0.8634
+   ]
+  },
+  "uni_all": {
+   "mean": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "C": [
+    0.2913,
+    0.2028,
+    0.3668
+   ],
+   "Cmerit": [
+    0.1558,
+    0.0297,
+    0.2769
+   ],
+   "excess": [
+    0.1336,
+    0.0466,
+    0.2205
+   ],
+   "Cn": [
+    0.3237,
+    0.2253,
+    0.4076
+   ],
+   "Cmeritn": [
+    0.1731,
+    0.033,
+    0.3076
+   ],
+   "excessn": [
+    0.1484,
+    0.0518,
+    0.245
+   ],
+   "Cability": [
+    0.8436,
+    0.8106,
+    0.8686
+   ]
+  },
+  "share_uni_excess_gt0_local": 1.0,
+  "share_elite_excess_gt0_local": 0.9966,
+  "share_uni_excess_gt0_all": 1.0,
+  "share_elite_excess_gt0_all": 1.0,
+  "slope_zk_wealth": [
+   0.3379,
+   0.2785,
+   0.3891
+  ],
+  "slope_gk_wealth": [
+   0.3083,
+   0.224,
+   0.3824
+  ],
+  "gini_uni": [
+   0.2575,
+   0.2109,
+   0.3118
+  ],
+  "gini_elite": [
+   0.2923,
+   0.2355,
+   0.3533
+  ],
+  "capture_all_local": [
+   0.7477,
+   0.6762,
+   0.8213
+  ]
+ },
+ "input_median_all_vs_fitted": {
+  "HOL_SHARE": [
+   0.3265,
+   0.1282
+  ],
+  "PRE_SHARE": [
+   0.401,
+   0.3262
+  ],
+  "RHO_DEMAND": [
+   0.4973,
+   0.3193
+  ],
+  "BAN_RED": [
+   0.3018,
+   0.3789
+  ],
+  "INSURE": [
+   1.0057,
+   0.8043
+  ],
+  "HOME": [
+   0.1499,
+   0.1717
+  ],
+  "TERM_SHARE": [
+   0.0852,
+   0.0787
+  ],
+  "TAL_WEALTH": [
+   0.1495,
+   0.1604
+  ],
+  "BAN_GRAD": [
+   0.4984,
+   0.4624
+  ],
+  "HK_BONUS": [
+   1.001,
+   1.0261
+  ],
+  "HOME_FADE_RATIO": [
+   0.4999,
+   0.5235
+  ],
+  "MINBAN_PEN": [
+   0.1506,
+   0.1576
+  ],
+  "TEACH_SD": [
+   0.2997,
+   0.3063
+  ],
+  "TEACH_ZONE": [
+   0.1257,
+   0.1312
+  ],
+  "FT_EFF": [
+   0.0512,
+   0.0402
+  ],
+  "BOARD_HOME": [
+   0.2477,
+   0.2585
+  ],
+  "FT_SHARE": [
+   0.0251,
+   0.0261
+  ],
+  "ACAD": [
+   0.5752,
+   0.58
+  ],
+  "POST_EFF": [
+   0.0504,
+   0.0487
+  ],
+  "QUOTA": [
+   0.1402,
+   0.1422
+  ],
+  "TOP_TEACH": [
+   0.2238,
+   0.2277
+  ],
+  "PEER": [
+   0.2261,
+   0.2225
+  ],
+  "ZB_FLOOR": [
+   0.2999,
+   0.3025
+  ],
+  "DECAY": [
+   0.4491,
+   0.4604
+  ],
+  "NOISE": [
+   0.3748,
+   0.3774
+  ],
+  "HOME_HS": [
+   0.5,
+   0.4913
+  ],
+  "ART_SHARE": [
+   0.0299,
+   0.0294
+  ],
+  "ZHIBIAO": [
+   0.4508,
+   0.4533
+  ],
+  "REBAND_PERF": [
+   0.2507,
+   0.2481
+  ],
+  "HK_SHARE": [
+   0.01,
+   0.0099
+  ],
+  "TUT_TAL_SLOPE": [
+   0.4966,
+   0.4919
+  ],
+  "SCHOOL_VA": [
+   0.25,
+   0.2485
+  ],
+  "ART_BONUS": [
+   0.7522,
+   0.7545
+  ],
+  "NONHUKOU": [
+   0.2514,
+   0.2508
+  ],
+  "NH_WEALTH": [
+   -0.3038,
+   -0.3043
+  ],
+  "PRE_EFF": [
+   0.0755,
+   0.0754
+  ]
+ },
+ "side_by_side_v2_vs_v3_fitted": {
+  "poor40": {
+   "v2": [
+    0.6217,
+    0.5179,
+    0.7266
+   ],
+   "v3": [
+    0.6212,
+    0.5178,
+    0.7287
+   ]
+  },
+  "rich40": {
+   "v2": [
+    0.8301,
+    0.7535,
+    0.9062
+   ],
+   "v3": [
+    0.8325,
+    0.7541,
+    0.9059
+   ]
+  },
+  "poor10": {
+   "v2": [
+    0.5263,
+    0.385,
+    0.6861
+   ],
+   "v3": [
+    0.5215,
+    0.3805,
+    0.6813
+   ]
+  },
+  "rich10": {
+   "v2": [
+    0.8861,
+    0.7991,
+    0.9605
+   ],
+   "v3": [
+    0.8886,
+    0.798,
+    0.9607
+   ]
+  },
+  "gap": {
+   "v2": [
+    0.2098,
+    0.1043,
+    0.3093
+   ],
+   "v3": [
+    0.2137,
+    0.1032,
+    0.3156
+   ]
+  },
+  "S": {
+   "v2": [
+    0.9426,
+    0.7553,
+    1.138
+   ],
+   "v3": [
+    0.947,
+    0.7532,
+    1.1383
+   ]
+  },
+  "Sstar": {
+   "v2": [
+    1.2552,
+    1.1025,
+    1.4743
+   ],
+   "v3": [
+    1.2643,
+    1.1025,
+    1.4761
+   ]
+  },
+  "T": {
+   "v2": [
+    1.523,
+    1.1908,
+    1.9447
+   ],
+   "v3": [
+    1.5373,
+    1.1898,
+    1.9689
+   ]
+  },
+  "R2zk": {
+   "v2": [
+    0.1238,
+    0.0848,
+    0.1633
+   ],
+   "v3": [
+    0.1242,
+    0.0843,
+    0.1636
+   ]
+  },
+  "R2gk": {
+   "v2": [
+    0.0726,
+    0.0344,
+    0.1186
+   ],
+   "v3": [
+    0.0725,
+    0.034,
+    0.119
+   ]
+  },
+  "pre_share": {
+   "v2": [
+    0.23,
+    0.1611,
+    0.2934
+   ],
+   "v3": [
+    0.2298,
+    0.1612,
+    0.2936
+   ]
+  },
+  "post_share": {
+   "v2": [
+    0.3315,
+    0.2248,
+    0.393
+   ],
+   "v3": [
+    0.3325,
+    0.2259,
+    0.393
+   ]
+  },
+  "support": {
+   "v2": [
+    0.9857,
+    0.9376,
+    0.9983
+   ],
+   "v3": [
+    0.9854,
+    0.937,
+    0.9983
+   ]
+  },
+  "tutoring_effect_gap_pp": {
+   "v2": [
+    1.6798,
+    -1.4795,
+    4.8966
+   ],
+   "v3": [
+    2.0273,
+    -1.3599,
+    5.562
+   ]
+  },
+  "tutoring_effect_poor_pp": {
+   "v2": [
+    -0.779,
+    -3.306,
+    1.7236
+   ],
+   "v3": [
+    -0.9552,
+    -3.6581,
+    1.691
+   ]
+  },
+  "tutoring_share_of_gap": {
+   "v2": [
+    0.0765,
+    -0.0862,
+    0.2549
+   ],
+   "v3": [
+    0.0954,
+    -0.0801,
+    0.2804
+   ]
+  },
+  "S_below_1": {
+   "v2": 0.6842,
+   "v3": 0.6727
+  },
+  "accepted": {
+   "v2": 877,
+   "v3": 880
+  },
+  "differential_decay_S_fit_minus_same": {
+   "v2": [
+    0.0217,
+    0.0,
+    0.1307
+   ],
+   "v3": [
+    0.022,
+    0.0,
+    0.1308
+   ]
+  }
+ }
+}
