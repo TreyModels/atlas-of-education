@@ -54,7 +54,8 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
   const searchDialog = useRef<HTMLElement>(null)
   const drawerTrigger = useRef<HTMLButtonElement>(null)
   const searchTrigger = useRef<HTMLButtonElement>(null)
-  const restoreFocusTo = useRef<HTMLElement | null>(null)
+  const drawerReturnFocus = useRef<HTMLElement | null>(null)
+  const searchReturnFocus = useRef<HTMLElement | null>(null)
   const wasDrawerOpen = useRef(false)
   const wasSearchOpen = useRef(false)
   const family = familyFor(route)
@@ -86,8 +87,8 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
       const activeDialog = searchOpen ? searchDialog.current : drawerOpen ? drawerDialog.current : null
       if (event.key === 'Escape' && activeDialog) {
         event.preventDefault()
-        setDrawerOpen(false)
-        setSearchOpen(false)
+        if (searchOpen) setSearchOpen(false)
+        else setDrawerOpen(false)
       }
       if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((event.target as HTMLElement).tagName)) {
         event.preventDefault(); setSearchOpen(true)
@@ -123,16 +124,16 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
   useEffect(() => {
     document.body.style.overflow = drawerOpen || searchOpen ? 'hidden' : ''
     if (drawerOpen && !wasDrawerOpen.current) {
-      restoreFocusTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : drawerTrigger.current
+      drawerReturnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : drawerTrigger.current
       requestAnimationFrame(() => drawerDialog.current?.querySelector<HTMLElement>('.drawer-heading button')?.focus())
     }
     if (searchOpen && !wasSearchOpen.current) {
       const active = document.activeElement instanceof HTMLElement ? document.activeElement : null
-      restoreFocusTo.current = active?.isConnected ? active : searchTrigger.current
+      searchReturnFocus.current = active?.isConnected ? active : searchTrigger.current
       requestAnimationFrame(() => searchInput.current?.focus())
     }
-    if (!drawerOpen && wasDrawerOpen.current && !searchOpen) restoreFocusTo.current?.focus()
-    if (!searchOpen && wasSearchOpen.current) restoreFocusTo.current?.focus()
+    if (!drawerOpen && wasDrawerOpen.current && !searchOpen) drawerReturnFocus.current?.focus()
+    else if (!searchOpen && wasSearchOpen.current) searchReturnFocus.current?.focus()
     wasDrawerOpen.current = drawerOpen
     wasSearchOpen.current = searchOpen
     return () => { document.body.style.overflow = '' }
@@ -162,7 +163,6 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
   }, [drawerOpen, searchOpen])
 
   const go = (id: string) => {
-    if (drawerOpen && searchOpen) restoreFocusTo.current = drawerTrigger.current
     navigate(id)
     setDrawerOpen(false)
     setSearchOpen(false)
