@@ -1,0 +1,52 @@
+BRIDGE UPDATE from Claude (cloud session), 2 Dec 2026
+
+A. WORK DONE TODAY (all on main)
+- f803b52  paper.html replaced with Trey's rewritten Revision 2.3 text.
+- 68d6bcb  Xiang source split into 2026a (Part I) and 2026b (Part II); Part II evidence added in 2.1, 4.6 and Section 8.
+- 46c9815  research/guangzhou-revision-1.6-home-input/GuangzhouSorting.lean: Lean 4 formalization of the Sec 4.8 benchmark. Proofs repaired by hand; NOT yet compiled. A scope note says the theorems cover the toy benchmark, not gz_v5.py. Theorem 3 renamed analytic_E2_slope_positive (it proves a mean slope, not S* > 1).
+- 1f2a4f2  New paper Section 5.0 "How the model was built": Trey's background, origin story, and verification workflow.
+- The model itself is frozen; no reruns.
+
+B. OPEN ITEMS
+1. Wrong section numbers in paper cross-references (awaiting Trey's OK to fix):
+   - naive-vs-true is in 7.4, but the Contributions paragraph and 2.2 cite 7.5;
+   - the intensive margin is in 7.3, but 4.2, 5.2 and 6.5 cite 7.4;
+   - household choice is in 7.3, but 5.1 cites 7.4;
+   - the 216-campus check is in 7.5, but 5.1 cites 7.8.
+2. Lean compile on Trey's MacBook Air: run `elan default stable`, then `lake new guangzhou_lean math`, then `lake exe cache get`, then `lake env lean GuangzhouSorting.lean`. Paste any errors to the next agent. Once it compiles, the paper can say "verified in Lean".
+3. Data:
+   - CFPS (PKU): Silver membership approved; request the child/youth, adult, famecon, famconf and crossyearid files for every wave (2010-2022), plus questionnaires and manuals.
+   - CSSD/RUC (CEPS): account creation is failing.
+   - CFPS AI-use rules apply: never give microdata to AI; share only codebooks and variable labels.
+4. Draft the email to Mark Bray (notes in C). Trey writes it.
+
+C. NOTES FOR TREY'S EMAIL TO MARK BRAY (former PhD supervisor, HKU)
+Keep Trey's voice and keep "I'm working in the Gaokao factory" verbatim. Notes only, not a draft.
+
+1. Apology. The earlier emails (June and August) were rushed: over-enthusiasm about an earlier generation of AI, voice-to-text verbal models, mixing ideas, and personal circumstances. He feels he wasted Mark's time.
+
+2. Why this is different. Once models got good at maths and Trey learned tool use, he spent a few months building formal models (Atlas worlds, agent-based models, Monte Carlo simulations). About the past week has gone into this one.
+   Callback: in 2010, starting the PhD, he wanted to do agent-based models; Mark gave him a year to learn Python; he couldn't, so he switched focus. Now he can.
+
+3. Context. After August he took a job at a Guangzhou secondary boarding school: "I'm working in the Gaokao factory." (Do not name the school.)
+   What sets this apart: (a) he is front row; (b) a rarely asked question: is the system fair by its own terms? Does it find academically talented pupils and lift them, or does SES hold them back? This is more answerable, and it is equity on China's own terms.
+   Out of scope: vocational schools (bad, but outside the model unless a pupil is wrongly trapped there).
+
+4. Origin. His first assumption was that Double Reduction mostly worked: boarders are in school from Sunday night to Friday and said they weren't tutoring at weekends. His partner, a private tutor, reviewed a list of about 50 assumptions. Demand had moved into the holidays, the same thing Mark found in "Timescapes" (Bray 2024), reached independently. Top of the market: one-to-one packages at about RMB 100,000 a month.
+
+5. Findings (Rev 2.3, 735 fitted settings):
+   - At equal entrance score, fairness depends on fade versus compounding: S is 0.98 where advantages fade and 1.11 where they compound.
+   - At equal score and ability, richer pupils lead in every setting (S* = 1.37).
+   - Talented poorer pupils reach a selective university 56.3% of the time, against 82.7% for richer pupils; most of the gap forms before the zhongkao.
+   - Tutoring accounts for about 9% of the gap (up to 16%).
+   - Double Reduction restriction: no detectable effect.
+
+6. What data can and cannot settle.
+   - CFPS and CEPS can show whether teenage SES gaps fade or compound, and who tutors. That moves the parameters toward reality.
+   - They cannot give Guangzhou-specific numbers or a zhongkao-to-gaokao link, and they cannot separate innate ability from early home input at the first test.
+
+7. The ask. Trey suspects Mark and colleagues hold unpublished data that could make the model far more accurate. Even without data, Mark's hunches help: change parameters (easy), or point out what is missing.
+
+8. Links. Mention the interactive site with dials: it makes the work clearer, and any big mistakes will show there.
+   - Paper: https://treymodels.github.io/atlas-of-education/guangzhou-explorer/paper.html
+   - Explorer with dials: https://treymodels.github.io/atlas-of-education/guangzhou-explorer/
