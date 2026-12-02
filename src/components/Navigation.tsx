@@ -50,6 +50,13 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
   const [allTagsOpen, setAllTagsOpen] = useState(false)
   const searchInput = useRef<HTMLInputElement>(null)
   const tagsPanel = useRef<HTMLDivElement>(null)
+  const drawerDialog = useRef<HTMLElement>(null)
+  const searchDialog = useRef<HTMLElement>(null)
+  const drawerTrigger = useRef<HTMLButtonElement>(null)
+  const searchTrigger = useRef<HTMLButtonElement>(null)
+  const restoreFocusTo = useRef<HTMLElement | null>(null)
+  const wasDrawerOpen = useRef(false)
+  const wasSearchOpen = useRef(false)
   const family = familyFor(route)
   const activeWorld = worlds.find(world => world.id === route)
 
@@ -76,14 +83,31 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setDrawerOpen(false); setSearchOpen(false) }
+      const activeDialog = searchOpen ? searchDialog.current : drawerOpen ? drawerDialog.current : null
+      if (event.key === 'Escape' && activeDialog) {
+        event.preventDefault()
+        setDrawerOpen(false)
+        setSearchOpen(false)
+      }
       if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes((event.target as HTMLElement).tagName)) {
         event.preventDefault(); setSearchOpen(true)
+      }
+      if (event.key === 'Tab' && activeDialog) {
+        const focusable = [...activeDialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter(element => element.getAttribute('aria-hidden') !== 'true' && element.offsetParent !== null)
+        if (!focusable.length) { event.preventDefault(); activeDialog.focus(); return }
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
+          event.preventDefault(); last.focus()
+        } else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+          event.preventDefault(); first.focus()
+        }
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [drawerOpen, searchOpen])
 
   // Cards and the workbench header open the Find-a-model modal with a #tag query.
   useEffect(() => {
@@ -98,11 +122,51 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen || searchOpen ? 'hidden' : ''
-    if (searchOpen) requestAnimationFrame(() => searchInput.current?.focus())
+    if (drawerOpen && !wasDrawerOpen.current) {
+      restoreFocusTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : drawerTrigger.current
+      requestAnimationFrame(() => drawerDialog.current?.querySelector<HTMLElement>('.drawer-heading button')?.focus())
+    }
+    if (searchOpen && !wasSearchOpen.current) {
+      const active = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      restoreFocusTo.current = active?.isConnected ? active : searchTrigger.current
+      requestAnimationFrame(() => searchInput.current?.focus())
+    }
+    if (!drawerOpen && wasDrawerOpen.current && !searchOpen) restoreFocusTo.current?.focus()
+    if (!searchOpen && wasSearchOpen.current) restoreFocusTo.current?.focus()
+    wasDrawerOpen.current = drawerOpen
+    wasSearchOpen.current = searchOpen
     return () => { document.body.style.overflow = '' }
   }, [drawerOpen, searchOpen])
 
-  const go = (id: string) => { navigate(id); setDrawerOpen(false); setSearchOpen(false) }
+  // Keep the content behind the topmost modal out of both keyboard and screen-reader navigation.
+  useEffect(() => {
+    const layer = searchOpen
+      ? document.querySelector<HTMLElement>('.search-layer')
+      : drawerOpen ? document.querySelector<HTMLElement>('.drawer-layer') : null
+    if (!layer) return
+
+    const previous: Array<[HTMLElement, boolean]> = []
+    let branch: HTMLElement = layer
+    while (branch.parentElement) {
+      const parent = branch.parentElement
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling !== branch && sibling instanceof HTMLElement) {
+          previous.push([sibling, sibling.inert])
+          sibling.inert = true
+        }
+      }
+      if (parent === document.body) break
+      branch = parent
+    }
+    return () => { for (const [element, inert] of previous) element.inert = inert }
+  }, [drawerOpen, searchOpen])
+
+  const go = (id: string) => {
+    if (drawerOpen && searchOpen) restoreFocusTo.current = drawerTrigger.current
+    navigate(id)
+    setDrawerOpen(false)
+    setSearchOpen(false)
+  }
   const primary = [
     { id: 'story-education', label: familyInfo.education.short, icon: GraduationCap, family: 'education' },
     { id: 'story-systems', label: familyInfo.systems.short, icon: Network, family: 'systems' },
@@ -139,7 +203,7 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
         })}
       </div>)}
     </nav>
-    <button className="all-models-link" onClick={() => { setDrawerOpen(false); setSearchOpen(true) }}><Search size={17} /><span>{t('Find a model')}</span><span className="model-total">{catalogue.length}</span></button>
+    <button className="all-models-link" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-expanded={searchOpen}><Search size={17} /><span>{t('Find a model')}</span><span className="model-total">{catalogue.length}</span></button>
     <div className="nav-resources">
       <p className="nav-label">{t('Resources')}</p>
       <button className={route === 'sector' ? 'active' : ''} aria-current={route === 'sector' ? 'page' : undefined} onClick={() => go('sector')}><Columns2 size={17} /><span>{t('Scenario Theatre')} · {t('Experimental')}</span></button>
@@ -169,14 +233,14 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
       <div className="mobile-brand"><Brand onClick={() => go('')} t={t} /></div>
       <div className="header-context"><span>{t(family === 'home' ? 'Model library' : primary.find(item => item.family === family)?.label || 'Research catalogue')}</span>{activeWorld && <><span className="context-slash">/</span><strong>{t(activeWorld.nav)}</strong></>}</div>
       <div className="header-actions">
-        <button className="search-trigger" onClick={() => setSearchOpen(true)}><Search size={17} /><span>{t('Find a model')}</span><kbd>/</kbd></button>
+        <button ref={searchTrigger} className="search-trigger" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-expanded={searchOpen}><Search size={17} /><span>{t('Find a model')}</span><kbd>/</kbd></button>
         <LanguagePicker language={language} setLanguage={setLanguage} />
-        <button className="mobile-menu-button" onClick={() => setDrawerOpen(true)} aria-label={t('Open navigation')} aria-expanded={drawerOpen}><Menu size={22} /></button>
+        <button ref={drawerTrigger} className="mobile-menu-button" onClick={() => setDrawerOpen(true)} aria-label={t('Open navigation')} aria-haspopup="dialog" aria-expanded={drawerOpen}><Menu size={22} /></button>
       </div>
     </header>
 
     {drawerOpen && <div className="drawer-layer" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setDrawerOpen(false) }}>
-      <section className="mobile-drawer" role="dialog" aria-modal="true" aria-label={t('Navigation menu')}>
+      <section ref={drawerDialog} className="mobile-drawer" role="dialog" aria-modal="true" aria-label={t('Navigation menu')} tabIndex={-1}>
         <div className="drawer-heading"><Brand onClick={() => go('')} t={t} /><button className="icon-button" onClick={() => setDrawerOpen(false)} aria-label={t('Close navigation')}><X size={22} /></button></div>
         <div className="drawer-scroll">{navContent}</div>
         <div className="drawer-language"><span>{t('Language')}</span><LanguagePicker language={language} setLanguage={setLanguage} /></div>
@@ -184,7 +248,7 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
     </div>}
 
     {searchOpen && <div className="search-layer" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSearchOpen(false) }}>
-      <section className="model-search" role="dialog" aria-modal="true" aria-label={t('Find a model')}>
+      <section ref={searchDialog} className="model-search" role="dialog" aria-modal="true" aria-label={t('Find a model')} tabIndex={-1}>
         <div className="model-search-input"><Search size={21} /><input ref={searchInput} type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('Search models, questions, or #tags')} aria-label={t('Search models')} /><button className="icon-button" onClick={() => setSearchOpen(false)} aria-label={t('Close search')}><X size={20} /></button></div>
         <div className="search-tags" ref={tagsPanel}>
           {activeTags.length > 0 && <div className="search-tag-row" aria-label={t('Active tags')}>{activeTags.map(tag => <button key={tag} className="tag-chip tag-chip-active" aria-pressed="true" onClick={() => setQuery(removeTag(query, tag))}>#{tag}<span aria-hidden="true"> ×</span></button>)}</div>}
@@ -210,7 +274,7 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
               </div>
             : suggestedTags.length > 0 && <div className="search-tag-row" aria-label={t('Suggested tags')}><span className="tag-row-label">{t('Suggested tags')}</span>{suggestedTags.map(tag => <button key={tag} className="tag-chip" onClick={() => setQuery(addTag(query, tag))}>#{tag}</button>)}</div>}
         </div>
-        <div className="search-meta"><span>{hasQuery(query) ? t('Matching models') : t('All interactive models')}</span><span>{results.length}</span></div>
+        <div className="search-meta" role="status" aria-live="polite" aria-atomic="true"><span>{hasQuery(query) ? t('Matching models') : t('All interactive models')}</span><span>{results.length}</span></div>
         <div className="search-results">
           {results.map(model => {
             const content = <><span><small>{t(familyInfo[model.family].short)} · {t(model.format)}</small><strong>{t(model.title)}</strong><span>{t(model.question)}</span><span className="search-result-tags">{model.tags.slice(0, 4).map(tag => <span key={tag} className="tag-chip tag-chip-static">#{tag}</span>)}</span></span>{model.href ? <ArrowUpRight size={19} /> : <ArrowRight size={19} />}</>
@@ -226,7 +290,7 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
 
     <nav className="mobile-bottom-nav" aria-label={t('Quick navigation')}>
       <button className={family === 'home' ? 'active' : ''} onClick={() => go('')}><Home size={20} /><span>{t('Home')}</span></button>
-      <button onClick={() => setSearchOpen(true)}><Search size={20} /><span>{t('Models')}</span></button>
+      <button onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-expanded={searchOpen}><Search size={20} /><span>{t('Models')}</span></button>
       <button className={family === 'planning' ? 'active' : ''} onClick={() => go('home/planning-lab')}><FlaskConical size={20} /><span>{t('Planning')}</span></button>
       <button onClick={() => setDrawerOpen(true)}><Menu size={20} /><span>{t('Menu')}</span></button>
     </nav>
