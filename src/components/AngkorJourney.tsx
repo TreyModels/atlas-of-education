@@ -77,7 +77,10 @@ export function AngkorJourney({ t, navigate, journey = angkorJourney }: { t: Tra
             onClick={event => {
               event.preventDefault()
               setActive(c.id)
-              document.getElementById(`ch-${c.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              document.getElementById(`ch-${c.id}`)?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                block: 'start',
+              })
             }}
           >
             <span className="journey-nav-kicker">{t(c.kicker)}</span>
