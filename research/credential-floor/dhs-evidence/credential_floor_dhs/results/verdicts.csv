@@ -1,0 +1,4 @@
+model,p5,median,p95,observed_low,observed_high,median_minus_observed_high,verdict
+human capital,45.1,64.6,98.5,46.6,58.3,6.3,CONSISTENT: observed range overlaps the model's 90% band
+positional,48.7,82.7,100.0,46.6,58.3,24.4,CONSISTENT: observed range overlaps the model's 90% band
+relational,65.6,98.1,100.0,46.6,58.3,39.8,REJECTED: every observed value is below the model's 5th percentile

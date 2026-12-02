@@ -1,0 +1,90 @@
+{
+  "note": "Repaired food-price run. World-price path is a supplied input assumption, not independently verified observed data. breakeven excludes full costs and wage. Rising/falling regression is descriptive on the simulated endogenous path, not an empirically estimated causal pass-through; combined rising/falling SE is not propagated. Political counterfactual is gamma=1, budget_share=0 (ZERO subsidy allowance); it is not a welfare planner and not an unlimited-budget planner.",
+  "baseline_params": {
+    "n": 800,
+    "urban0": 0.48,
+    "gamma": 1.6,
+    "budget_share": 0.02,
+    "margin": 40.0,
+    "cost": 850.0,
+    "theta": 0.45,
+    "seed": 3,
+    "subst": 0.3,
+    "p_world": 340.0,
+    "pop_growth": 0.016,
+    "exit_line": 0.02,
+    "exit_patience": 3
+  },
+  "seed": 3,
+  "seed_source": "CLI --seed (default 3, matching original fig8 run)",
+  "years": [
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "counterfactual": {
+    "name": "political_counterfactual",
+    "gamma": 1.0,
+    "budget_share": 0.0,
+    "label": "ZERO subsidy allowance; not welfare, not unlimited budget"
+  },
+  "source_sha256": {
+    "core": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/03_code/04_food_price/foodprice.py",
+      "sha256": "3ee09cf3c9483c6d22751bfd28ae50c916d7065bb84671e342145c0b2f346766"
+    },
+    "runner": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/run_foodprice.py",
+      "sha256": "305734ef179b247ddf495fbf960ed7946e988a7652a3ff44433766db7c21b139"
+    }
+  },
+  "runtime_seconds": 3.3068432807922363,
+  "python": "3.11.17 (main, Oct  1 2026, 00:48:48) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "artifacts": {
+    "fig8_dilemma.png": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/food-price/fig8_dilemma.png",
+      "sha256": "72207fa89c9252ef9fbb2558a69d849e01b8d51984be9e36cca2f90e0954745a",
+      "bytes": 108189
+    },
+    "baseline_annual.csv": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/food-price/baseline_annual.csv",
+      "sha256": "fb41c7520d864091819fa55e2bc20648e35e8ec8151bbceb1d4b136df02100a8",
+      "bytes": 4957
+    },
+    "counterfactual_annual.csv": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/food-price/counterfactual_annual.csv",
+      "sha256": "9e89a85c42024ae7eda7f0cd40087808ac04aa5fafbd3a264b8ed61fc392de23",
+      "bytes": 4162
+    },
+    "assumed_input_price.csv": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/food-price/assumed_input_price.csv",
+      "sha256": "37d1f11b5564d6edb48a015771152162a84dc24314aaf466388b468b692d2ff8",
+      "bytes": 649
+    },
+    "ols_coefficients.csv": {
+      "path": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/food-price/ols_coefficients.csv",
+      "sha256": "bd9b9d7065715909a41a8b252f6214478e0d30be0daf189f76f235c266acfb2c",
+      "bytes": 433
+    }
+  }
+}

@@ -1,0 +1,16 @@
+experiment,arm,schools,districts,households,families,applications,cash_poor_applications,instructors_lost,attendance_rate_pct,attendance_including_makeup_pct,cash_poor_attendance_including_makeup_pct,cash_rich_attendance_including_makeup_pct,completion_rate_pct,later_return_pct,mean_school_shortfall,usable_seats,retained_teachers,students_meeting_learning_threshold,learning_rate_pct,rejected_pupils,placements,net_new_jobs,neighbor_applications,distant_families,learning,fee_receipts,replacement_and_base_grants,total_program_cash,baseline_fee_receipts,lost_receipts_replaced,outside_harvest_attendance_pct,program_budget,program_spending,sibling_applications,distant_applications,available_seats,vacancies,room_spending,salary_spending,total_spending,staffed_usable_seats
+1_fee_ledger,fees_retained,24,,,,1838,340,1,82.8,,,,58.8,,24.5,,,,,,,,,,,25732.0,10268.0,36000.0,25732.0,0,,,,,,,,,,,
+1_fee_ledger,abolished_full_replacement,24,,,,2130,632,1,83.8,,,,59.5,,24.5,,,,,,,,,,,0.0,36000.0,36000.0,25732.0,25732.0,,,,,,,,,,,
+1_fee_ledger,abolished_delayed_replacement,24,,,,2130,632,48,56.9,,,,26.4,,536.1,,,,,,,,,,,0.0,23134.0,23134.0,25732.0,12866.0,,,,,,,,,,,
+1_fee_ledger,abolished_zero_replacement,24,,,,2130,632,96,28.5,,,,6.5,,1072.2,,,,,,,,,,,0.0,10268.0,10268.0,25732.0,0.0,,,,,,,,,,,
+2_child_work_calendar,rigid_terms,,,2400,,,,,,46.6,32.1,56.4,,84.7,,,,,,,,,,,,,,,,,0.0,240000,240000,,,,,,,,
+2_child_work_calendar,flexible_terms,,,2400,,,,,,84.7,81.1,87.1,,90.9,,,,,,,,,,,,,,,,,38.1,240000,240000,,,,,,,,
+2_child_work_calendar,equal_cost_cash_transfer,,,2400,,,,,,48.9,38.6,55.8,,87.6,,,,,,,,,,,,,,,,,0.0,240000,240000,,,,,,,,
+3_alumni_vs_opportunity,control,,,,3000,1004,,,,,,,,,,,,,,104,360,0,411,,,,,,,,,,,192,401,900,0,,,,
+3_alumni_vs_opportunity,truthful_information_only,,,,3000,1206,,,,,,,,,,,,,,306,360,0,507,,,,,,,,,,,266,433,900,0,,,,
+3_alumni_vs_opportunity,employer_opening_only,,,,3000,1004,,,,,,,,,,,,,,104,480,120,411,,,,,,,,,,,192,401,900,0,,,,
+3_alumni_vs_opportunity,information_plus_opening,,,,3000,1405,,,,,,,,,,,,,,505,480,120,604,,,,,,,,,,,334,467,900,0,,,,
+4_classrooms_vs_teachers,buildings_only,,30,,,,,,12.1,,,,,,,14400,0,2533,7.0,,,,,,,,,,,,,120,,,,,,120,0,120,5400
+4_classrooms_vs_teachers,teacher_salaries_only,,30,,,,,,20.3,,,,,,,9000,270,5262,14.6,,,,,,,,,,,,,120,,,,,,0,120,120,9000
+4_classrooms_vs_teachers,buildings_and_salaries,,30,,,,,,20.4,,,,,,,11700,120,4729,13.1,,,,,,,,,,,,,120,,,,,,60,60,120,9000
+4_classrooms_vs_teachers,buildings_and_salaries_high_rural_retention,,30,,,,,,22.3,,,,,,,11700,150,5295,14.7,,,,,,,,,,,,,120,,,,,,60,60,120,9900

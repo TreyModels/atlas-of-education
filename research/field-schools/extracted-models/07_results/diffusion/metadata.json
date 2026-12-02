@@ -1,0 +1,171 @@
+{
+  "status": "illustrative_quick",
+  "quick": true,
+  "output_dir": "/Users/treymenefee/Documents/Codex/2026-11-19/okay/work/crisis-machine-fix.nosync/07_results/diffusion",
+  "seed_count_override": null,
+  "source_hashes": {
+    "run_diffusion.py": "61bdadda09037ff79e14083f5111057f50bbe70cef70135bc7db509cd3877ce0",
+    "03_code/03_diffusion/diffusion.py": "048c59cf6b73503cd6f5b5e335f66c3676db31933f86df86493be799bd9cfd6f"
+  },
+  "python": "3.11.17",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.2",
+  "runtime_seconds": 5.287,
+  "figures": {
+    "fig4": {
+      "figure": "fig4_cliff.png",
+      "tables": [
+        "fig4_runs.csv",
+        "fig4_aggregate.csv"
+      ],
+      "grid": {
+        "tenant_share": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001,
+          0.7000000000000001
+        ],
+        "wedge": 0.15,
+        "seeds": 4
+      }
+    },
+    "fig5": {
+      "figure": "fig5_phase.png",
+      "tables": [
+        "fig5_runs.csv",
+        "fig5_grid.csv"
+      ],
+      "grid": {
+        "tenant_share": [
+          0.0,
+          0.13999999999999999,
+          0.27999999999999997,
+          0.41999999999999993,
+          0.5599999999999999,
+          0.7
+        ],
+        "wedge": [
+          0.0,
+          0.09,
+          0.18,
+          0.27,
+          0.36,
+          0.45
+        ],
+        "seeds": 2
+      }
+    },
+    "fig6": {
+      "figure": "fig6_paths.png",
+      "tables": [
+        "fig6_left_runs.csv",
+        "fig6_left_aggregate.csv",
+        "fig6_right_runs.csv",
+        "fig6_right_aggregate.csv"
+      ],
+      "grid": {
+        "left_tenant_share": [
+          0.05,
+          0.2,
+          0.35000000000000003,
+          0.5000000000000001
+        ],
+        "left_wedge": 0.15,
+        "left_price": 300.0,
+        "left_seeds": 4,
+        "right_years": [
+          2004,
+          2008,
+          2012,
+          2016,
+          2020,
+          2024,
+          2028,
+          2032
+        ],
+        "right_price0": 320.0,
+        "right_decline": 0.024,
+        "right_tenant_share": 0.3,
+        "right_wedge": 0.15,
+        "right_seed": 5
+      },
+      "note": "right panel uses independent static villages per price, not longitudinal switching"
+    },
+    "fig7": {
+      "figure": "fig7_tenure.png",
+      "tables": [
+        "fig7_runs.csv",
+        "fig7_aggregate.csv"
+      ],
+      "grid": {
+        "share": [
+          0.0,
+          0.1,
+          0.2,
+          0.30000000000000004,
+          0.4,
+          0.5,
+          0.6000000000000001
+        ],
+        "seeds": 4,
+        "tenant_share": 1.0,
+        "frac_lease": 0.0,
+        "price": 340.0,
+        "dy": 0.3,
+        "cost": 70.0,
+        "wedge": 0.13
+      },
+      "note": "The 25% marker is an ILLUSTRATIVE proportional gross output share, not a statutory rent. RA 3844's 25% cap concerns net normal harvest after deductions; PD 27 ownership/amortization does not justify the current marginal gross share; no rent-law mechanism is implemented here."
+    },
+    "site_comparison": {
+      "table": "site_comparison.txt",
+      "tables": [
+        "site_comparison_runs.csv",
+        "site_comparison_summary.csv"
+      ],
+      "sites": [
+        "PH",
+        "KE"
+      ],
+      "rewiring": [
+        0.0,
+        0.05,
+        0.2
+      ],
+      "seeds": 12
+    }
+  },
+  "notes": [
+    "p10-p90 band is the central 80% of the SIMULATION range, not a confidence interval and not parameter uncertainty.",
+    "Tenancy 0.41 is a scenario-specific reference for the default grid, not a universal percolation threshold; liquidity, leaseholding and finite horizons matter.",
+    "The tenure cliff is a parameter-induced conditional result.",
+    "fig6 right panel uses independent static villages per price, not longitudinal switching.",
+    "fig7's 25% marker is an ILLUSTRATIVE proportional gross output share, not a statutory rent. RA 3844's 25% cap concerns net normal harvest after deductions; PD 27 ownership/amortization does not justify the current marginal gross share; no rent-law mechanism is implemented.",
+    "Site comparison uses actual computed affordability, not hardcoded 0.",
+    "Outputs are illustrative; no new empirical claim is made."
+  ],
+  "original_vs_revised": {
+    "original": [
+      "fig4/fig6/fig7 scripts hardcoded sys.path.insert(0, '.')",
+      "figs2.py hardcoded /var/minis/workspace/cm",
+      "final.py printed hardcoded 0 for affordability",
+      "fig4/figs2 labelled 0.41 as 'site percolation threshold'",
+      "fig6 right panel implied longitudinal switching",
+      "fig7 labelled 25% as 'PD 27 leasehold (statutory rent)'"
+    ],
+    "revised": [
+      "root run_diffusion.py with portable paths and --quick/--output-dir",
+      "affordability computed from Village.afford",
+      "0.41 labelled as scenario-specific reference, not universal",
+      "fig6 right panel explicitly static villages per price",
+      "fig7 25% labelled as illustrative proportional gross output share",
+      "p10-p90 labelled as central 80% of simulation range",
+      "figures written under <output-dir>/figures, never overwriting 04_figures or 06_archive"
+    ]
+  }
+}

@@ -1,0 +1,354 @@
+[
+  {
+    "path": "03_code/01_treadmill_economy/config.py",
+    "sha256": "b273915dcdaf562d31bbc898b9ad92091b590e53b516aba240e6c3a62b22e92c"
+  },
+  {
+    "path": "03_code/01_treadmill_economy/experiments2.py",
+    "sha256": "df08d5958a4bd21ebf4a78a6ec4badeb7572db6c35194733f0b39462731f7cf2"
+  },
+  {
+    "path": "03_code/01_treadmill_economy/figs.py",
+    "sha256": "35eb82f868172dfa71525c16da40ee8569f6396445401b7ea147477e23dc2c5a"
+  },
+  {
+    "path": "03_code/01_treadmill_economy/model.py",
+    "sha256": "84d78305091391a9559b7faef52b08fb3905b09e0dc10e8dc116ecf8f8f6fe4d"
+  },
+  {
+    "path": "03_code/01_treadmill_economy/test_run.py",
+    "sha256": "9c9987cce3328b1ca188266e8b6d4704b1dbfaa459fa37f0597c42e853a52097"
+  },
+  {
+    "path": "03_code/02_price_tag/config2.py",
+    "sha256": "0df0419e08b1e902720b17e593fd7a8ebf969fc3a8aea2999c2e771c28b02907"
+  },
+  {
+    "path": "03_code/02_price_tag/model2.py",
+    "sha256": "f9b4d7555f1814d5d83eb5fb8efcbc147380900f4c56814207523419febe5a0c"
+  },
+  {
+    "path": "03_code/03_diffusion/diffusion.py",
+    "sha256": "048c59cf6b73503cd6f5b5e335f66c3676db31933f86df86493be799bd9cfd6f"
+  },
+  {
+    "path": "03_code/03_diffusion/fig4.py",
+    "sha256": "4e4ff26173f201b9e380f39d3973b2c9202090ca1b4944d19d55a4bc9618bb07"
+  },
+  {
+    "path": "03_code/03_diffusion/fig6.py",
+    "sha256": "96035c88dba7d902b836d9e7da9769fb143bb5ab599363f212a638ca90f62822"
+  },
+  {
+    "path": "03_code/03_diffusion/fig7.py",
+    "sha256": "da422acd604a95152098d163e0deadeac51313b33b80ea51d19e7744a2b1b661"
+  },
+  {
+    "path": "03_code/03_diffusion/figs2.py",
+    "sha256": "b0d5910339861da9972f70e7f19046a8950311cc8cfdb01698595a5ce3aec4a1"
+  },
+  {
+    "path": "03_code/03_diffusion/final.py",
+    "sha256": "167b2a7a38ce5670762f99079a546c5538476eae22cc22d16e9eab596cc9213c"
+  },
+  {
+    "path": "03_code/03_diffusion/t3.py",
+    "sha256": "d7f2c5cd74625d850635868b604c2d1fc345bf7f007880a54305d62d83302bfd"
+  },
+  {
+    "path": "03_code/04_food_price/fig8.py",
+    "sha256": "e5c5abd4cc6d1806680675d9821a9e72e3805a602a377776679f8fb2c666dc30"
+  },
+  {
+    "path": "03_code/04_food_price/foodprice.py",
+    "sha256": "3ee09cf3c9483c6d22751bfd28ae50c916d7065bb84671e342145c0b2f346766"
+  },
+  {
+    "path": "03_code/04_food_price/tests/test_foodprice.py",
+    "sha256": "ba4d8455bc5a0c94dc8efcbd3c744d6cbbbd5cd4315457a51a749bb768a82d4d"
+  },
+  {
+    "path": "03_code/04_food_price/tfp.py",
+    "sha256": "ba3cf86c69fe98933103b930b938dd32945ab1799816d0f3cfde98fdc5b984b9"
+  },
+  {
+    "path": "06_archive/original_code/01_treadmill_economy/config.py",
+    "sha256": "b273915dcdaf562d31bbc898b9ad92091b590e53b516aba240e6c3a62b22e92c"
+  },
+  {
+    "path": "06_archive/original_code/01_treadmill_economy/experiments2.py",
+    "sha256": "df08d5958a4bd21ebf4a78a6ec4badeb7572db6c35194733f0b39462731f7cf2"
+  },
+  {
+    "path": "06_archive/original_code/01_treadmill_economy/figs.py",
+    "sha256": "35eb82f868172dfa71525c16da40ee8569f6396445401b7ea147477e23dc2c5a"
+  },
+  {
+    "path": "06_archive/original_code/01_treadmill_economy/model.py",
+    "sha256": "84d78305091391a9559b7faef52b08fb3905b09e0dc10e8dc116ecf8f8f6fe4d"
+  },
+  {
+    "path": "06_archive/original_code/01_treadmill_economy/test_run.py",
+    "sha256": "9c9987cce3328b1ca188266e8b6d4704b1dbfaa459fa37f0597c42e853a52097"
+  },
+  {
+    "path": "06_archive/original_code/02_price_tag/config2.py",
+    "sha256": "0df0419e08b1e902720b17e593fd7a8ebf969fc3a8aea2999c2e771c28b02907"
+  },
+  {
+    "path": "06_archive/original_code/02_price_tag/model2.py",
+    "sha256": "f9b4d7555f1814d5d83eb5fb8efcbc147380900f4c56814207523419febe5a0c"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/diffusion.py",
+    "sha256": "e2de52fca388a60625383d6f4fe48b93c74f979e918cd61be6985450ae466766"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/fig4.py",
+    "sha256": "2f68d00f2f6fa04fd7c155461f6e584d32b15248b8c5a259e20b5f231df42c09"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/fig6.py",
+    "sha256": "2db8fc0971a41a21bc73394e8eeb2dacbc159fb8d098c6b68d09ec93b93d0bb5"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/fig7.py",
+    "sha256": "699716850ce1e6a8591fdae9ac8e3f71af1265a3143cefce2727735dfc5fe00c"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/figs2.py",
+    "sha256": "136b2cb9fe24dbc24a2907a9fd5632a6c3f64c619a85d665b959d64ff8dbc4d8"
+  },
+  {
+    "path": "06_archive/original_code/03_diffusion/final.py",
+    "sha256": "368842f537376a349fe919e4d65463e6e61fbab255687eaa7bb8aeaf9fc5e437"
+  },
+  {
+    "path": "06_archive/original_code/04_food_price/fig8.py",
+    "sha256": "64cb2abb4cdf5bc1b886e955d4b8ca592fc318933f945e602c4f6c23b7a11687"
+  },
+  {
+    "path": "06_archive/original_code/04_food_price/foodprice.py",
+    "sha256": "2387182b7d652236ae43c249a8ce612970d0feb68d07fba11892288cbe7786e6"
+  },
+  {
+    "path": "06_archive/original_code/04_food_price/tfp.py",
+    "sha256": "2441b1a6fb6aea2c8c47cee69307bf095f1155370dc69a9313c38757b2bf6cf1"
+  },
+  {
+    "path": "07_results/checks/checks.json",
+    "sha256": "1b8c768e34fc4082e0c8d60d5084872b2ad8a64247e4374ef7a0eb2c2036124f"
+  },
+  {
+    "path": "07_results/checks/diffusion.log",
+    "sha256": "5e1b7ecfd989d59bfdfcdba44f1950cfe78e656a71dc80d697480e600d2287e4"
+  },
+  {
+    "path": "07_results/checks/food-price.log",
+    "sha256": "3891f1a7882cf7bb17147341beea7a67167532e5cb53754c07dc2ea933bbc4e7"
+  },
+  {
+    "path": "07_results/diffusion/fig4_aggregate.csv",
+    "sha256": "b05016609d194f861d1b2e7246f68fcd8194f37446dcd0cbddc6b6e20cee9195"
+  },
+  {
+    "path": "07_results/diffusion/fig4_runs.csv",
+    "sha256": "53dbca49fca6f52747c66cc2151600b2c063843e6e8ed8ba916826dda6ae3286"
+  },
+  {
+    "path": "07_results/diffusion/fig5_grid.csv",
+    "sha256": "e59af4983e94b99d3829977ed72adc666a1790d6724651586b5d907945b09abb"
+  },
+  {
+    "path": "07_results/diffusion/fig5_runs.csv",
+    "sha256": "d993359151745dff0e5b99784bb419a9d1a75b6e0a6888ff46a67dba708e024a"
+  },
+  {
+    "path": "07_results/diffusion/fig6_left_aggregate.csv",
+    "sha256": "cb30b9a63e90be3383fcf51092dec503282ffc8a146a2d715892d7943071c079"
+  },
+  {
+    "path": "07_results/diffusion/fig6_left_runs.csv",
+    "sha256": "c132ed63724bfa43ffcb99fd626a3b382d8a8fb861ee5683d94f6aebbec19aed"
+  },
+  {
+    "path": "07_results/diffusion/fig6_right_aggregate.csv",
+    "sha256": "38805bfef2bda013d4567d876503886a141bf272b76613ce80554af73db165f0"
+  },
+  {
+    "path": "07_results/diffusion/fig6_right_runs.csv",
+    "sha256": "3bcbba4ca4b14b633e1c2a6e1d8b2ef04acc765667913543d4360715340361fb"
+  },
+  {
+    "path": "07_results/diffusion/fig7_aggregate.csv",
+    "sha256": "cd6ea98246f9e11ce97aad1fb272ffbf238a414c4030aa140df242123baf29d5"
+  },
+  {
+    "path": "07_results/diffusion/fig7_runs.csv",
+    "sha256": "d8b34ac8c6643add715d882c3b20ac805a2c16ae19661431aa4bf869e08ba7a7"
+  },
+  {
+    "path": "07_results/diffusion/figures/fig4_cliff.png",
+    "sha256": "ec4782b3661c126c722f5864a91e99e072b702713dc67a691ed16b078a19f9d1"
+  },
+  {
+    "path": "07_results/diffusion/figures/fig5_phase.png",
+    "sha256": "8ad8240eefc771879480fbec35fbad78df7455e7c8468cb0567ec35226f65dc5"
+  },
+  {
+    "path": "07_results/diffusion/figures/fig6_paths.png",
+    "sha256": "9046e07e9b7d1a13c57ae669d27a0bb75cd93588717ca2c84b68b29eea294af6"
+  },
+  {
+    "path": "07_results/diffusion/figures/fig7_tenure.png",
+    "sha256": "bfcac09011466507cceac2797fe5f42854b697f2e8fe928508d43f1fdf718216"
+  },
+  {
+    "path": "07_results/diffusion/metadata.json",
+    "sha256": "176e41bd2db097c0d94d3de375a2fc1897420d581a12f42396a890b497c383ab"
+  },
+  {
+    "path": "07_results/diffusion/site_comparison.txt",
+    "sha256": "519258f5f3e10a2e3ef644852c078d245423f65a990fba98fb2a7bc757771a4c"
+  },
+  {
+    "path": "07_results/diffusion/site_comparison_runs.csv",
+    "sha256": "b196b782a357f490e995adf80937aa8de59bfb5ae4f959e41a4100635aa5fd23"
+  },
+  {
+    "path": "07_results/diffusion/site_comparison_summary.csv",
+    "sha256": "c342ac4687f54d8c7a540c76a5f38e974ef0c407373d1fcfc431aaa9738c2adb"
+  },
+  {
+    "path": "07_results/diffusion-full/fig4_aggregate.csv",
+    "sha256": "d30b912e68e74b1a8fb093b3c55119da6bc2cebec1e1a8d9800f0636f08ecc98"
+  },
+  {
+    "path": "07_results/diffusion-full/fig4_runs.csv",
+    "sha256": "211d8cf9d7ddd7f4591094480eab1f2dc36d7d695e81f994471de2dd349b2c30"
+  },
+  {
+    "path": "07_results/diffusion-full/fig5_grid.csv",
+    "sha256": "ad161e1937320d157443f388baa219f2179dc56abf2038be5a6682860ce6c91d"
+  },
+  {
+    "path": "07_results/diffusion-full/fig5_runs.csv",
+    "sha256": "5b5ff8f13deb826d1b4b2f7082882b4d78c7457fcb38e89aeace3e57b99c5bff"
+  },
+  {
+    "path": "07_results/diffusion-full/fig6_left_aggregate.csv",
+    "sha256": "586b4b20cff7b794ecb76b499f5f31a18548da493db7962a5c38f05fbacdbd17"
+  },
+  {
+    "path": "07_results/diffusion-full/fig6_left_runs.csv",
+    "sha256": "0e548626f539c4192c1a8a43e296ec8cb20a71f05892b3e55e8fc9be55ae3415"
+  },
+  {
+    "path": "07_results/diffusion-full/fig6_right_aggregate.csv",
+    "sha256": "b4cb33026f3fcda26923220022362733cdce8f9b2689c7de711dea835dec9207"
+  },
+  {
+    "path": "07_results/diffusion-full/fig6_right_runs.csv",
+    "sha256": "4c325f717a23dd4cb4a8298ee13004400b34d0a1e4938a26ca044630fe4536e0"
+  },
+  {
+    "path": "07_results/diffusion-full/fig7_aggregate.csv",
+    "sha256": "1efcd14bfffcd8b00eefa4b2c112aa5bd572f33e70d5d2fc0ff5c86354d7b0f0"
+  },
+  {
+    "path": "07_results/diffusion-full/fig7_runs.csv",
+    "sha256": "ef4316f9506680386d3d71b6c9467b5717326ff5ec617df01752404f8454f3d6"
+  },
+  {
+    "path": "07_results/diffusion-full/figures/fig4_cliff.png",
+    "sha256": "9346c50ecf62b7b0aef8714179e652b9d80f06106d2e8563d20aef8572060c7d"
+  },
+  {
+    "path": "07_results/diffusion-full/figures/fig5_phase.png",
+    "sha256": "be73c58e803137f89b3b30d8de5dda399e5afd0a197586870f9150d3b068f32c"
+  },
+  {
+    "path": "07_results/diffusion-full/figures/fig6_paths.png",
+    "sha256": "cfa3d00e1493be26d57db3f3dbf4f0cd9172cc9457d2ea6efe57e3c8315a953c"
+  },
+  {
+    "path": "07_results/diffusion-full/figures/fig7_tenure.png",
+    "sha256": "2e5b3e0a89564975953676ce66856ea0d0dd5d21278a8f61f1a1a37f0ca5568e"
+  },
+  {
+    "path": "07_results/diffusion-full/metadata.json",
+    "sha256": "cd69a1824f7bdab2fcd6d3baa534b49ccdca63f3c42362c1f987b7510153fa2e"
+  },
+  {
+    "path": "07_results/diffusion-full/site_comparison.txt",
+    "sha256": "519258f5f3e10a2e3ef644852c078d245423f65a990fba98fb2a7bc757771a4c"
+  },
+  {
+    "path": "07_results/diffusion-full/site_comparison_runs.csv",
+    "sha256": "b196b782a357f490e995adf80937aa8de59bfb5ae4f959e41a4100635aa5fd23"
+  },
+  {
+    "path": "07_results/diffusion-full/site_comparison_summary.csv",
+    "sha256": "c342ac4687f54d8c7a540c76a5f38e974ef0c407373d1fcfc431aaa9738c2adb"
+  },
+  {
+    "path": "07_results/food-price/assumed_input_price.csv",
+    "sha256": "37d1f11b5564d6edb48a015771152162a84dc24314aaf466388b468b692d2ff8"
+  },
+  {
+    "path": "07_results/food-price/baseline_annual.csv",
+    "sha256": "fb41c7520d864091819fa55e2bc20648e35e8ec8151bbceb1d4b136df02100a8"
+  },
+  {
+    "path": "07_results/food-price/baseline_regression_check.json",
+    "sha256": "ff55efcdc093e4e661ac941fea02a4341472d5c0a0589232225dd0761fa5e26b"
+  },
+  {
+    "path": "07_results/food-price/counterfactual_annual.csv",
+    "sha256": "9e89a85c42024ae7eda7f0cd40087808ac04aa5fafbd3a264b8ed61fc392de23"
+  },
+  {
+    "path": "07_results/food-price/fig8_dilemma.png",
+    "sha256": "72207fa89c9252ef9fbb2558a69d849e01b8d51984be9e36cca2f90e0954745a"
+  },
+  {
+    "path": "07_results/food-price/metadata.json",
+    "sha256": "ad7c827484331ba1cd8b682f940ecd756b10ee2b25b5ef0c964bb80a6e97475b"
+  },
+  {
+    "path": "07_results/food-price/ols_coefficients.csv",
+    "sha256": "bd9b9d7065715909a41a8b252f6214478e0d30be0daf189f76f235c266acfb2c"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "93231cf53b76fec53d13e1e8b481d3e5851a4650f72def3afee26a6d5f48eff8"
+  },
+  {
+    "path": "README.md",
+    "sha256": "41086925607b89856dc839f16edd472cc3e4e5441e4a013b2f909606649cdb49"
+  },
+  {
+    "path": "VALIDATION.md",
+    "sha256": "7586ca7bb762ccf2cec1eb7c30b4f49486d6fbfc971e11d0c9266c191adfcc4f"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "6d4cdf924e8b6fe2cf827f647ca740148e2e8b4c44ea31578dbea46cbd403417"
+  },
+  {
+    "path": "run_diffusion.py",
+    "sha256": "61bdadda09037ff79e14083f5111057f50bbe70cef70135bc7db509cd3877ce0"
+  },
+  {
+    "path": "run_foodprice.py",
+    "sha256": "305734ef179b247ddf495fbf960ed7946e988a7652a3ff44433766db7c21b139"
+  },
+  {
+    "path": "run_models.py",
+    "sha256": "15b5e3f55e2e01e95d24d64a90ad1a0528f202cfd642a92e4ea801a2c06a81a8"
+  },
+  {
+    "path": "tests/test_diffusion.py",
+    "sha256": "ad7b3e1e1d7c14028d0d067e633b50168edc01850a8637b87070f5f722447ff3"
+  }
+]

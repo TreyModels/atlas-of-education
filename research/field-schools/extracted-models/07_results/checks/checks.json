@@ -1,0 +1,30 @@
+[
+  {
+    "check": "diffusion",
+    "returncode": 0,
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_diffusion.py",
+      "-v"
+    ]
+  },
+  {
+    "check": "food-price",
+    "returncode": 0,
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "03_code/04_food_price/tests",
+      "-v"
+    ]
+  }
+]

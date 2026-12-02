@@ -1,0 +1,23 @@
+test_alias_counterfactual_identity (test_foodprice.TestAlias.test_alias_counterfactual_identity) ... ok
+test_planner_emits_deprecation_warning (test_foodprice.TestAlias.test_planner_emits_deprecation_warning) ... ok
+test_cohorts_reconcile_Q (test_foodprice.TestCohorts.test_cohorts_reconcile_Q) ... ok
+test_forced_exit_reconciles_Q (test_foodprice.TestCohorts.test_forced_exit_reconciles_Q) ... ok
+test_deficit_constraint_selected_price (test_foodprice.TestDeficitConstraint.test_deficit_constraint_selected_price) ... ok
+test_deterministic_replay (test_foodprice.TestDeterminism.test_deterministic_replay) ... ok
+test_invalid_budget_nonfinite_rejected (test_foodprice.TestInfeasibleAndInvalid.test_invalid_budget_nonfinite_rejected) ... ok
+test_invalid_budget_rejected (test_foodprice.TestInfeasibleAndInvalid.test_invalid_budget_rejected) ... ok
+test_invalid_params_rejected (test_foodprice.TestInfeasibleAndInvalid.test_invalid_params_rejected) ... ok
+test_invalid_world_rejected (test_foodprice.TestInfeasibleAndInvalid.test_invalid_world_rejected) ... ok
+test_no_feasible_raises_constrained_grid_synthetic (test_foodprice.TestInfeasibleAndInvalid.test_no_feasible_raises_constrained_grid_synthetic) ... ok
+test_no_feasible_zero_budget_is_feasible_at_world (test_foodprice.TestInfeasibleAndInvalid.test_no_feasible_zero_budget_is_feasible_at_world) ... ok
+test_no_feasible_zero_budget_with_imports_is_feasible (test_foodprice.TestInfeasibleAndInvalid.test_no_feasible_zero_budget_with_imports_is_feasible) ... ok
+test_nonfinite_params_rejected (test_foodprice.TestInfeasibleAndInvalid.test_nonfinite_params_rejected) ... ok
+test_kopt_controls_clipping (test_foodprice.TestKFOC.test_kopt_controls_clipping) ... ok
+test_kopt_interior_foc (test_foodprice.TestKFOC.test_kopt_interior_foc) ... ok
+test_no_tfp_accumulation (test_foodprice.TestNoTFP.test_no_tfp_accumulation) ... ok
+test_operating_breakeven_zero_profit_at_chosen_k (test_foodprice.TestOperatingBreakeven.test_operating_breakeven_zero_profit_at_chosen_k) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.719s
+
+OK

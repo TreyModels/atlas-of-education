@@ -1,0 +1,6 @@
+term,estimate,std_error,note
+intercept,0.02140878523297577,0.01624495973749853,OLS descriptive
+dlw,0.5701793607139933,0.2182481899015829,OLS descriptive
+up_x_dlw,-0.18469760336064944,0.2784490745268713,OLS descriptive
+falling_passthrough,0.5701793607139933,0.2182481899015829,OLS descriptive; point estimate
+rising_passthrough,0.3854817573533439,,OLS descriptive; point estimate only, combined SE not propagated (covariance omitted)

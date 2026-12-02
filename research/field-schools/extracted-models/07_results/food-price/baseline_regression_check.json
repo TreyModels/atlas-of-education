@@ -1,0 +1,13 @@
+{
+  "seed": 3,
+  "unchanged_fields": {
+    "pd": true,
+    "pc": true,
+    "Q": true,
+    "D": true,
+    "imports": true,
+    "deficit": true,
+    "farmers": true
+  },
+  "note": "Exact original/repaired baseline paths, reporting fixes excluded."
+}

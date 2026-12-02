@@ -6,6 +6,34 @@ Research experiments, literature and contribution guidance are in [research/READ
 
 DOI: [10.5281/zenodo.24369167](https://doi.org/10.5281/zenodo.24369167) (concept DOI; always resolves to the latest release).
 
+## Find the projects
+
+This repository contains several education research projects, rather than one model. The [education project index](research/PROJECTS.md) links their code, research records, and public tools.
+
+| Project | Start here |
+| --- | --- |
+| Massification and credentials | [Credential-floor research](research/credential-floor/README.md) and [massification workbench](public/research/massification/index.html) |
+| Education and work | [China youth-unemployment forecast ledger](research/china-forecast-ledger/README.md) |
+| Shadow education | [Tutoring research](research/shadow-education/README.md) |
+| School systems and education planning | [Comparative cases](docs/engine/comparative_cases/README.md) and [education planning tools](public/reference/education/index.html) |
+| Farmer field schools | [Field-school research](public/research/field-schools/) |
+| Statistical battery | [Research record and results](research/statistical-battery/PROJECT_INDEX.md) |
+| DHS education analysis | [Survey-experiment record](https://github.com/TreyModels/atlas-of-education/tree/9a5e8009ab633dd7f4483cac9e6649ba73cdc42c/experiments/dhs_v1) |
+
+### Independent projects
+
+The historical Atlas Worlds site still includes these projects while their independent homes are being prepared. The four new repositories are private during preparation; their existing public pages and downloads remain available through Atlas.
+
+| Project | Repository | Current public material |
+| --- | --- | --- |
+| Angkor historical systems | [Angkor research](https://github.com/TreyModels/angkor-research) (private) | [Original Angkor Atlas](public/reference/angkor/index.html) |
+| CCP bus | [CCP bus](https://github.com/TreyModels/ccp-bus) (private) | [Archived model downloads](public/research/ccp-bus/) |
+| Fertility and family formation | [Fertility research](https://github.com/TreyModels/fertility-family-research) (private) | [Fertility lab](public/research/fertility.html) |
+| Marriage intentions | [Marriage intentions](https://github.com/TreyModels/marriage-intentions) (private) | [Original research record](research/marriage-gap/README.md) |
+| Human dispersal | [Out of Africa](https://github.com/TreyModels/ooa-coast-vs-herds) | [Research page](public/research/out-of-africa.html) |
+
+Guangzhou remains in its existing location. A project, a model, an experiment, and a downloadable bundle are not interchangeable units.
+
 ## Current public release
 
 The default branch, [`main`](https://github.com/TreyModels/atlas-of-education/tree/main), is the source for the public GitHub Pages build. Branches and open pull requests contain work in progress or historical experiments.
