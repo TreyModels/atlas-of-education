@@ -20,7 +20,19 @@ This repository contains several education research projects, rather than one mo
 | Statistical battery | [Research record and results](research/statistical-battery/PROJECT_INDEX.md) |
 | DHS education analysis | [Survey-experiment record](https://github.com/TreyModels/atlas-of-education/tree/9a5e8009ab633dd7f4483cac9e6649ba73cdc42c/experiments/dhs_v1) |
 
-The historical Atlas Worlds site still includes other projects while their materials are being organized; the separate [Out of Africa repository](https://github.com/TreyModels/ooa-coast-vs-herds) already exists. Existing public links and the Guangzhou project remain in place. A project, a model, an experiment, and a downloadable bundle are not interchangeable units.
+### Independent projects
+
+The historical Atlas Worlds site still includes these projects while their independent homes are being prepared. The four new repositories are private during preparation; their existing public pages and downloads remain available through Atlas.
+
+| Project | Repository | Current public material |
+| --- | --- | --- |
+| Angkor historical systems | [Angkor research](https://github.com/TreyModels/angkor-research) (private) | [Original Angkor Atlas](public/reference/angkor/index.html) |
+| CCP bus | [CCP bus](https://github.com/TreyModels/ccp-bus) (private) | [Archived model downloads](public/research/ccp-bus/) |
+| Fertility and family formation | [Fertility research](https://github.com/TreyModels/fertility-family-research) (private) | [Fertility lab](public/research/fertility.html) |
+| Marriage intentions | [Marriage intentions](https://github.com/TreyModels/marriage-intentions) (private) | [Original research record](research/marriage-gap/README.md) |
+| Human dispersal | [Out of Africa](https://github.com/TreyModels/ooa-coast-vs-herds) | [Research page](public/research/out-of-africa.html) |
+
+Guangzhou remains in its existing location. A project, a model, an experiment, and a downloadable bundle are not interchangeable units.
 
 ## Current public release
 
