@@ -13,7 +13,7 @@ This repository contains several education research projects, rather than one mo
 | Project | Start here |
 | --- | --- |
 | Massification and credentials | [Massification project](https://github.com/TreyModels/education-massification) (private); [workbench](public/research/massification/index.html); [credential-floor research](research/credential-floor/README.md) |
-| Education and work | [China youth-unemployment forecast ledger](research/china-forecast-ledger/README.md) |
+| Education and work | [China youth labour research](https://github.com/TreyModels/china-youth-labour) (private); [forecast ledger](research/china-forecast-ledger/README.md) |
 | Shadow education | [Tutoring research](research/shadow-education/README.md) |
 | School systems and education planning | [Comparative cases](docs/engine/comparative_cases/README.md) and [education planning tools](public/reference/education/index.html) |
 | Farmer field schools | [Field-school research](public/research/field-schools/) |
