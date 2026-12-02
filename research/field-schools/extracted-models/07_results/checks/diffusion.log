@@ -1,0 +1,22 @@
+test_fast_quiet_then_success (test_diffusion.TestQuietRoundNotAbsorption.test_fast_quiet_then_success) ... ok
+test_slow_quiet_then_success (test_diffusion.TestQuietRoundNotAbsorption.test_slow_quiet_then_success) ... ok
+test_price0_clears_eligibility (test_diffusion.TestRecompute.test_price0_clears_eligibility) ... ok
+test_price_change_refreshes_margins (test_diffusion.TestRecompute.test_price_change_refreshes_margins) ... ok
+test_fixed_seed_replay (test_diffusion.TestReplay.test_fixed_seed_replay) ... ok
+test_run_once_smoke (test_diffusion.TestReplay.test_run_once_smoke) ... ok
+test_no_selfloops (test_diffusion.TestRewiring.test_no_selfloops) ... ok
+test_rewiring_preserves_node_set (test_diffusion.TestRewiring.test_rewiring_preserves_node_set) ... ok
+test_invalid_risk_rejected (test_diffusion.TestRisk.test_invalid_risk_rejected) ... ok
+test_lower_reliability_changes_eligibility (test_diffusion.TestRisk.test_lower_reliability_changes_eligibility) ... ok
+test_risk0p5_known_answer_positive_and_flips_eligibility (test_diffusion.TestRisk.test_risk0p5_known_answer_positive_and_flips_eligibility) ... ok
+test_risk1_baseline_algebra (test_diffusion.TestRisk.test_risk1_baseline_algebra) ... ok
+test_risk_enters_expected_margin_linearly (test_diffusion.TestRisk.test_risk_enters_expected_margin_linearly) ... ok
+test_disconnected_eligible_component_unreached (test_diffusion.TestTauExtremes.test_disconnected_eligible_component_unreached) ... ok
+test_horizon_limits_spread (test_diffusion.TestTauExtremes.test_horizon_limits_spread) ... ok
+test_tau0_stops_after_seed (test_diffusion.TestTauExtremes.test_tau0_stops_after_seed) ... ok
+test_tau1_reaches_connected_eligible_component (test_diffusion.TestTauExtremes.test_tau1_reaches_connected_eligible_component) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.186s
+
+OK

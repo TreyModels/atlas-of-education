@@ -1,0 +1,19 @@
+**In-memory toy test** — eight villages form a complete 2×2×2 design: low/high wealth × near/far from town × low/high opening cost. Each has 1,000 people, no initial village school, and one identical town school nearby. Each rule opens four schools, each adding 100 seats, with one school-equivalent per opening.
+
+Rules were defined by fixed scores, with tied scores broken by village label:
+
+- **Fiscal expansion:** prioritize lower wealth, then proximity, while penalizing higher cost: `2×(1−wealth) + (1−distance) − cost`.
+- **Fee-paying viability:** prioritize higher wealth and proximity, while penalizing higher cost: `2×wealth + (1−distance) − cost`.
+- **Prestige imitation:** prefer villages nearer the urban school: `1−distance`.
+
+**Opening order through the fourth school:**
+
+- Fiscal: `W0D0C0 → W0D0C1 → W0D1C0 → W0D1C1`
+- Fee-paying: `W1D0C0 → W1D0C1 → W1D1C0 → W0D0C0`
+- Prestige: `W0D0C0 → W0D0C1 → W1D0C0 → W1D0C1`
+
+Here `0/1` means low/high for the corresponding attribute. Full-ranking Spearman correlations were fiscal–fee `−0.357`, fiscal–prestige `0.810`, and fee–prestige `0.214`. The first four openings overlap in `1/4`, `2/4`, and `3/4` villages, respectively. Among selected villages, mean wealth/distance/cost codes were fiscal `0.00/0.50/0.50`, fee `0.75/0.25/0.25`, and prestige `0.50/0.00/0.50`.
+
+**Interpretation:** in this deliberately orthogonal setup, the opening sequence differs across the specified rules, so wealth, distance, and cost correlation alone cannot explain these differences. Fiscal expansion and prestige imitation are especially hard to distinguish by rank correlation here; their top-four sets overlap by half.
+
+**Limits:** scores and tie-breaking are illustrative assumptions, not estimated behavior. “Prestige imitation” is represented only as proximity to the town school; the model has no peer influence, changing demand, uncertainty, travel network, staffing, or repeated budget decisions. These outputs show that the rules *can* yield distinct orders under controls, not that observed opening order identifies the true rule.

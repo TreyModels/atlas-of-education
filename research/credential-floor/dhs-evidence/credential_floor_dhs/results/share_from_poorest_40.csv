@@ -1,0 +1,9 @@
+measure,child_weights,share_from_poorest_40pct
+not in secondary (100 - NAR),equal,46.6
+not in secondary (100 - NAR),mild skew (lowest 1.25x highest),50.0
+not in secondary (100 - NAR),strong skew (lowest 1.5x highest),52.5
+not in secondary (100 - NAR),very strong skew (lowest 2x highest),56.4
+not in secondary (100 - GAR),equal,48.7
+not in secondary (100 - GAR),mild skew (lowest 1.25x highest),52.1
+not in secondary (100 - GAR),strong skew (lowest 1.5x highest),54.6
+not in secondary (100 - GAR),very strong skew (lowest 2x highest),58.3
