@@ -22,7 +22,7 @@ This repository contains several education research projects, rather than one mo
 
 ### Independent projects
 
-The historical Atlas Worlds site still includes these projects while their independent homes are being prepared. The four new repositories are private during preparation; their existing public pages and downloads remain available through Atlas.
+The historical Atlas Worlds site still includes these projects while their independent homes are being prepared. The new repositories are private during preparation; their existing public pages and downloads remain available through Atlas.
 
 | Project | Repository | Current public material |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ The historical Atlas Worlds site still includes these projects while their indep
 | CCP bus | [CCP bus](https://github.com/TreyModels/ccp-bus) (private) | [Archived model downloads](public/research/ccp-bus/) |
 | Fertility and family formation | [Fertility research](https://github.com/TreyModels/fertility-family-research) (private) | [Fertility lab](public/research/fertility.html) |
 | Marriage intentions | [Marriage intentions](https://github.com/TreyModels/marriage-intentions) (private) | [Original research record](research/marriage-gap/README.md) |
+| Farmer field schools and food politics | [Farmer field schools](https://github.com/TreyModels/farmer-field-schools) (private; public subset) | [Field-school research](public/research/field-schools/) |
 | Human dispersal | [Out of Africa](https://github.com/TreyModels/ooa-coast-vs-herds) | [Research page](public/research/out-of-africa.html) |
 
 Guangzhou remains in its existing location. A project, a model, an experiment, and a downloadable bundle are not interchangeable units.
