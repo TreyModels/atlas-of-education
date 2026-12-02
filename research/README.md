@@ -1,5 +1,7 @@
 # Research workbench
 
+[Browse education projects and research records](PROJECTS.md).
+
 This collection contains toy models for exploring social mechanisms, descriptive planning tools, and retrospective empirical checks. A contribution can be a counterexample, a clearer mechanism, a better observation equation, or evidence that a proposed explanation fails. A useful theoretical model can remain small.
 
 The revision adds executable designs for eight families. **No production experiment results accompany it.** Historical results remain available as versioned records. Code tests and small execution checks do not validate a model against a social system.
