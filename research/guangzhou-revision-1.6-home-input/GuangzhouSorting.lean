@@ -11,7 +11,8 @@ from *Does the Sorting Machine Find Talent? (Revision 2.3)*:
      boarding status, tutoring take-up, and alternative-route access.
   2. Structural skill production across the zhongkao (age 15) and gaokao (age 18)
      gates with split fade-out, dynamic compounding, and boarding-limited home input.
-  3. Proofs (checked by hand, not yet compiled) of:
+  3. Machine-checked proofs (compiled 2 Dec 2026 with Lean 4 stable and Mathlib
+     v4.36.0: no errors, two deprecation warnings) of:
      - Analytic equal-score tipping condition (E1)
      - Impossibility of rich-favoring equal-score sorting under perfect exam reliability
      - Positive wealth slope at equal score and equal talent (E2; the paper's

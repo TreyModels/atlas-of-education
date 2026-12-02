@@ -3,6 +3,7 @@ BRIDGE UPDATE from Claude (cloud session), 2 Dec 2026
 A. WORK DONE TODAY (all on main)
 - f803b52  paper.html replaced with Trey's rewritten Revision 2.3 text.
 - 68d6bcb  Xiang source split into 2026a (Part I) and 2026b (Part II); Part II evidence added in 2.1, 4.6 and Section 8.
+- LEAN UPDATE: GuangzhouSorting.lean COMPILES on Trey's MacBook Air (Lean 4 stable, Mathlib v4.36.0): zero errors, only two deprecation warnings (import Mathlib.Data.Real.Basic; push_neg). All 7 theorems are machine-checked. They cover the Sec 4.8 linear benchmark only, not gz_v5.py. Paper Section 5.0 now says 'machine-checked in Lean'.
 - 46c9815  research/guangzhou-revision-1.6-home-input/GuangzhouSorting.lean: Lean 4 formalization of the Sec 4.8 benchmark. Proofs repaired by hand; NOT yet compiled. A scope note says the theorems cover the toy benchmark, not gz_v5.py. Theorem 3 renamed analytic_E2_slope_positive (it proves a mean slope, not S* > 1).
 - 1f2a4f2  New paper Section 5.0 "How the model was built": Trey's background, origin story, and verification workflow.
 - The model itself is frozen; no reruns.
@@ -13,7 +14,7 @@ B. OPEN ITEMS
    - the intensive margin is in 7.3, but 4.2, 5.2 and 6.5 cite 7.4;
    - household choice is in 7.3, but 5.1 cites 7.4;
    - the 216-campus check is in 7.5, but 5.1 cites 7.8.
-2. Lean compile on Trey's MacBook Air: run `elan default stable`, then `lake new guangzhou_lean math`, then `lake exe cache get`, then `lake env lean GuangzhouSorting.lean`. Paste any errors to the next agent. Once it compiles, the paper can say "verified in Lean".
+2. Lean: DONE (compiled cleanly). Optional: silence the two deprecation warnings.
 3. Data:
    - CFPS (PKU): Silver membership approved; request the child/youth, adult, famecon, famconf and crossyearid files for every wave (2010-2022), plus questionnaires and manuals.
    - CSSD/RUC (CEPS): account creation is failing.
