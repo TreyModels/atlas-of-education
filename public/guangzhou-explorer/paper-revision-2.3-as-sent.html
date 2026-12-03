@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the Sorting Machine Find Talent? · Working paper</title>
+<meta name="description" content="Working paper, Revision 2.3 draft: a simulation study of whether Guangzhou's two admission gates find talented pupils, and how family background, private tutoring and boarding change the answer.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+  .paper-main figure { margin: 1.6rem 0; }
+  .paper-main figure img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #d5e2e0; border-radius: 6px; }
+  .paper-main figcaption { font-size: .84rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
+  .paper-main p { line-height: 1.62; }
+  .paper-main table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 1rem 0; }
+  .paper-main th, .paper-main td { border-bottom: 1px solid #d5e2e0; padding: .45rem .5rem; text-align: right; }
+  .paper-main th:first-child, .paper-main td:first-child { text-align: left; }
+  .table-wrap { overflow-x: auto; }
+  .revision-note { background: #fff; border: 1px solid #d5e2e0; border-radius: 6px; padding: .8rem 1rem; font-size: .9rem; }
+  .references p { padding-left: 1.6rem; text-indent: -1.6rem; font-size: .9rem; overflow-wrap: anywhere; }
+  /* additions for the 2.0 draft: equations, text tables, subsections */
+  .eq { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 1rem 0; padding: .2rem 0; }
+  .paper-main table.text-table th, .paper-main table.text-table td { text-align: left; vertical-align: top; }
+  .paper-main table.text-table { font-size: .84rem; }
+  .paper-main h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+  .paper-main .table-caption { font-size: .88rem; font-weight: 650; margin: 1.2rem 0 0; }
+  .paper-main .table-note { font-size: .82rem; color: var(--muted); margin-top: -.4rem; }
+  .paper-main .eq-entry { margin: 1.4rem 0; }
+  .paper-main table.text-table, .paper-main .references p, .paper-main p { overflow-wrap: anywhere; }
+  .paper-main table.text-table { display: block; overflow-x: auto; }
+  .paper-main .eq { max-width: 100%; overflow-x: auto; }
+  .paper-main > article > section:nth-of-type(n+2) { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+</style>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], tags: 'none' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous"></script>
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": { "href_matches": ["./*", "*.html"] },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+</head>
+<body class="methods-page">
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+  <a class="atlas" href="./">← Guangzhou Explorer</a>
+  <nav class="masthead-links" aria-label="Related pages"><a href="methods.html">How we ran the study</a></nav>
+</header>
+<main id="content" class="methods-main paper-main">
+<article>
+  <header class="methods-hero">
+    <h1>Does the Sorting Machine Find Talent? Family Background, Private Tutoring and Boarding in Guangzhou’s School System</h1>
+    <p class="lead">James W. Menefee III</p>
+    <p>Working paper · Revision 2.3 (rewritten draft) · 2 December 2026</p>
+  </header>
+
+  <p class="revision-note"><strong>Revision 2.3 · 2 December 2026.</strong> Model code and simulation runs are frozen at the 1 December 2026 Revision 2.3 state (735 accepted settings of 20,480 draws) pending adolescent panel data and external review. Revision 2.3 corrected two code inconsistencies identified in review (per-pupil boarding alignment in post-gate term tutoring and gaokao-SD scaling for alternative route bonuses), introduced dynamic compounding (<code>DYN_COMP</code>), and swept senior-high talent growth (<code>GROW</code>). This text rewrite tightens the exposition throughout, adds an explicit prior-to-posterior identification table (Table 5), flags the fit-induced −0.73 correlation between <code>HOME</code> and <code>TAL_WEALTH</code> in Table 10 alongside unfiltered comparisons, documents boundary and edge cases in Sections 6.2, 6.5, and 6.6, integrates qualitative evidence from Xiang (2026a, 2026b), and reconciles all cross-references and citations. Archived drafts remain available: <a href="paper-revision-2.2.html">2.2</a>, <a href="paper-revision-2.1.html">2.1</a>, <a href="paper-revision-2.0.html">2.0</a>, and <a href="paper-revision-1.6.html">1.6</a>.</p>
+
+  <section>
+    <h2>Abstract</h2>
+    <p>Chinese secondary education relies on two high-stakes examinations—the high-school entrance exam (<em>zhongkao</em>) and the university entrance exam (<em>gaokao</em>)—designed to sort students impersonally by score. Using a stylized simulation of Guangzhou’s two-gate system, this paper asks whether those gates actually find academically talented pupils from poorer households, and how family background, private tutoring, boarding, and hukou restrictions shape the outcome. Because linked zhongkao-to-gaokao microdata are unavailable, the model is treated as an instrument for mapping how answers depend on unmeasured assumptions rather than as an empirical estimate of Guangzhou.</p>
+    <p>I filter 20,480 parameter draws against three observed benchmarks—pre-gate tutoring take-up, post-gate take-up, and the family-wealth share of zhongkao score variance—yielding 735 accepted settings (3.6%). The fit disciplines tutoring demand (cutting the spread of holiday demand by 63%) but leaves the core structural parameters essentially untouched. Consequently, the paper’s central finding on score-based fairness is conditional. Whether richer and poorer pupils with identical zhongkao scores fare equally well at the gaokao depends on whether early family advantages fade or compound during senior high—a parameter no existing Chinese dataset pins down. Where early skill barely compounds (lowest third of <code>DYN_COMP</code>), poorer pupils slightly outperform richer peers at equal entrance scores (median rich-to-poor ratio \(S = 0.98\), above 1 in 43% of settings). Where early skill compounds strongly (highest third), richer pupils pull ahead (\(S = 1.11\), above 1 in 83%). Hold both entrance score and starting ability equal, however, and the ambiguity vanishes: richer pupils lead in every single fitted setting (median joint ratio \(S^* = 1.37\), 5th to 95th percentile 1.15 to 1.68). A closed-form linear-Gaussian benchmark explains both regimes: exam noise lets an early head start masquerade as talent, tipping the balance toward richer pupils whenever survival plus compounding outweighs the growth of understated latent ability.</p>
+    <p>Across the full fitted set—a secondary summary conditioned on uniform priors—56.3% of poorer local pupils in the top tenth of starting ability reach the selective-university proxy, against 82.7% of richer peers (median gap 26.3 percentage points). Most of that gap forms before the zhongkao: removing the wealth–home input link cuts it by 14.1 points, whereas modeled tutoring accounts for a median 8.9% of the gap (rising to 16.2% under a 7:1 wealth tilt in tutoring efficacy). Naive post-gate OLS regressions on synthetic pupils frequently flip sign (median −0.010 SD against a true +0.064 SD effect, zero or negative in 58% of settings) purely from skill-based selection into tutoring. Boarding trims the gap by 2.1 points by limiting continuing weekday family input, non-local hukou status cuts top-decile talent capture from 0.72 to 0.61, and a pre-gate tutoring restriction produces no signal distinguishable from cohort-to-cohort noise. Settling whether Guangzhou’s sorting machine passes its own test requires longitudinal panels that link adolescent test scores across waves.</p>
+  </section>
+
+  <section>
+    <h2>1. Introduction</h2>
+    <p>Take an academically talented fifteen-year-old in Guangzhou. Does the city’s examination machinery recognize her talent and carry her to a selective university, or do family wealth, private tutoring, and institutional gates quietly tilt the odds against her?</p>
+    <p>On paper, China’s secondary system is built for impersonal meritocracy. Scores rank students at the <em>zhongkao</em> (grade 9) and again at the <em>gaokao</em> (grade 12). Yet an examination that is blind to family background at the moment of grading can still reproduce inequality through two distinct channels—what Boudon (1974) separated into <em>primary effects</em> (family resources shaping the score itself before the gate) and <em>secondary effects</em> (advantages that diverge even among pupils with identical scores). In Guangzhou, four institutional features make the interplay between those channels unusually sharp: public academic high-school seats are capped for non-local <em>hukou</em> applicants, pushing shut-out families toward fee-paying private schools (Guangzhou Admissions Office, 2026a, 2026c); at least half of elite public seats are allocated through school-level quotas (<em>zhibiao</em>) intended to widen access across junior schools; roughly 84.6% of planned public academic places come with boarding beds, potentially insulating weekday study from home disparities; and the July 2021 Double Reduction policy restricted compulsory-stage tutoring while leaving senior-high tutoring under looser enforcement (General Office of the CPC Central Committee &amp; General Office of the State Council, 2021; Liu et al., 2024).</p>
+    <p>The motivating intuition came from teaching at a Guangzhou boarding school, where long, regimented days appeared to compress both the time and the need for outside tutoring. Personal observation is not evidence, however, and linked administrative records following Guangzhou pupils from junior high to the gaokao are not publicly available. I therefore build a formal simulation—not to manufacture empirical estimates for Guangzhou, but to map exactly which mechanisms move the answer, how strongly each assumption binds, and which missing measurements would settle the debate. Every numerical result in this paper is a statement about this model under its stated assumptions.</p>
+
+    <h3>Fair by its own standards: a conditional verdict</h3>
+    <p>I test the system against a narrow benchmark I call <em>fair by its own standards</em>: do two pupils who earn the same zhongkao score face the same odds of reaching a selective university regardless of family wealth? The test statistic is the score-standardized rich-to-poor ratio \(S\) (Section 4.7). A value near 1 means the gate is neutral conditional on entrance score.</p>
+    <p>In the model, \(S\) does not have a single sign. It pivots on an unresolved empirical question: do early family advantages fade during senior high, or do they compound because skill already acquired at age 15 accelerates subsequent learning? When early advantages mostly fade, poorer pupils at a given entrance score actually have higher latent ability than richer peers whose scores were buoyed by a head start, so poorer pupils catch up (\(S \approx 0.98\)). When early skill compounds, that same head start feeds into senior-high growth and richer pupils pull ahead (\(S \approx 1.11\)). Because no available Chinese dataset identifies the balance between fade-out and compounding across grades 9 to 12, the system neither clearly passes nor clearly fails its own score-based test. Hold both entrance score <em>and</em> starting ability equal, however, and the conditional ambiguity disappears: richer pupils reach the selective proxy at 1.37 times the rate of poorer peers (\(S^* &gt; 1\) in all 735 fitted settings).</p>
+
+    <h3>Contributions</h3>
+    <p>The paper makes five contributions. First, it formalizes Guangzhou’s two admission gates—including hukou caps, zhibiao quotas, banded senior-high classes, boarding-limited family input, ability-weighted tutoring gains, and dynamic compounding (Section 4 and Appendix A). Second, it derives a closed-form linear-Gaussian tipping condition for \(S\) and \(S^*\), verifies it against a linear simulator, and diagnoses why the full model shifts toward richer pupils (Sections 4.8 and 6.3). Third, it calibrates the model via rejection sampling against three observed benchmarks and quantifies—in Table 5—exactly which parameters the fit constrains and which remain prior-driven, while exposing a strong fit-induced collider between home input and talent–wealth correlation in one-way sensitivity checks (Sections 5.3 and 7.1). Fourth, it demonstrates inside the synthetic data how skill-based selection into tutoring can make naive observational regressions turn zero or negative even when the true effect is strictly positive (Section 7.4). Finally, it specifies the institutional boundaries of the model (Section 8) and the exact panel datasets needed to replace its guesses with measurements (Section 9).</p>
+  </section>
+
+  <section>
+    <h2>2. Literature</h2>
+
+    <h3>2.1 Shadow education and inequality</h3>
+    <p>Private supplementary tutoring—shadow education—tracks formal curricula and persistently resists equalizing school reforms (Bray, 2007, 2017; Baker et al., 2001). In South Korea, Kim and Lee (2010) estimated an income elasticity of tutoring demand near 0.5, interpreting tutoring as a market response to school equalization: when formal schools are homogenized and seats are rationed by rule, affluent families buy differentiation outside school. In Shanghai, Zhang and Bray (2018) documented how tutorial firms recreated hidden tracking and entrance signals after the state banned compulsory-stage entrance exams, while Zhang and Bray (2021) mapped tutoring’s spatial concentration in dense urban markets. Bray (2024) further highlighted the temporal geography of tutoring—how demand shifts across evenings, weekends, and holidays when term-time access is constrained, including commercial centers that run their own boarding facilities.</p>
+    <p>China’s 2021 Double Reduction crackdown reshaped rather than eliminated this demand. Liu and Bray (2025) showed that parental heuristics sustained demand through the policy, and Liu et al. (2024) found at a Guangzhou school that academic tutoring participation fell mainly among lower-SES families while affluent households shifted toward pricier one-to-one instruction. Qualitative accounts corroborate this informal migration: Xiang (2026a) describes parents coordinating through WeChat groups to pool funds, hire school teachers directly in private homes, or rent blocks of hotel rooms during holidays and rotate venues every two or three days to evade enforcement. In the companion interview, Xiang (2026b) adds that rural-origin parents who settle in cities often treat heavy spending on private schools, tutoring, and holiday camps as symbolic devotion and a way to redeem their own pasts rather than a pure calculation of score returns—helping explain why demand persists even when estimated test-score gains are small or null.</p>
+
+    <h3>2.2 Tutoring and learning in China</h3>
+    <p>Who buys tutoring is a separate question from whether tutoring raises scores. Using the 2010 China Family Panel Studies (CFPS), Zhang and Xie (2016) found no significant mathematics gain from tutoring once family background was controlled, though verbal scores remained positively associated with spending. In Jinan, Zhang, Y. (2013) reported mixed gaokao effects that were positive mainly among students at better-resourced schools. A meta-analysis of 21 Chinese studies (242,601 participants) by Zhang, L. (2024) found a weak positive correlation that vanished after trim-and-fill correction for publication bias, while Zhang, Z. et al. (2025), applying two-stage least squares to the China Education Panel Survey (CEPS), estimated negative effects concentrated in lower-ranked schools under heavy homework loads. South Korean quasi-experimental studies report modest positive gains—around 0.03 SD per 10% expenditure increase in Ryu and Kang (2013), without ruling out zero nonparametrically—and Kang and Park (n.d.) show gains accrue disproportionately to higher-achieving pupils rather than struggling ones.</p>
+    <p>Taken together, the East Asian evidence spans negative, null, and small positive effects, heavily confounded by remedial selection. The model therefore sweeps small non-negative effect ranges (up to 0.15 SD before the gate and 0.10 SD per episode after it), allows tutoring efficacy to rise with starting ability (<code>TUT_TAL_SLOPE</code>), and tests directly in Section 7.4 how remedial selection can bias observational regressions downward.</p>
+
+    <h3>2.3 Fade-out and dynamic compounding</h3>
+    <p>Early test-score advantages do not automatically persist. In US data, Jacob et al. (2010) found that three-quarters or more of teacher-induced learning gains fade within a single year, and Bailey et al. (2017) documented widespread fade-out across child and adolescent interventions alongside two mechanisms that preserve early edges: <em>foot-in-the-door</em> boosts that carry a pupil over a timely gate, and <em>sustaining environments</em> that lock in gains once inside. Guangzhou’s two-gate structure formalizes both: a transient pre-gate boost that clears the elite high-school cutoff buys lasting access to school value added and top-band peers even when <code>DECAY</code> is high. Because home advantage reflects a durable stock of parental education and study habits rather than a one-year classroom shock, the model lets home inputs fade more slowly than teacher and tutoring gains (<code>HOME_FADE_RATIO</code>).</p>
+    <p>The opposing force is skill compounding. Cunha and Heckman (2007) and Cunha et al. (2010) model human capital formation through <em>self-productivity</em> (skill at one stage raises skill at the next) and <em>dynamic complementarity</em> (higher prior skill raises the return to subsequent investment). Where compounding is strong, an age-15 advantage grows rather than decays. Because no empirical estimate of adolescent compounding exists between the zhongkao and gaokao, the model introduces a reduced-form compounding weight (<code>DYN_COMP</code>) swept from 0 to 1 and treats the fade-versus-compound balance as the paper’s central structural unknown.</p>
+
+    <h3>2.4 Formal simulation models of educational sorting</h3>
+    <p>Boudon (1974) and Breen and Goldthorpe (1997) formalized how social origin operates both through achievement and through risk-averse choices at equal achievement. Methodologically, this study sits closest to Reardon et al. (2016), who used agent-based simulation to decompose socioeconomic sorting in US college admissions—highlighting that application strategy and information, not test scores alone, drive sorting. Guangzhou’s sequential admission batches create a parallel secondary effect that the present model omits. For simulation design and reporting discipline, I follow Morris et al. (2019), explicitly separating the data-generating mechanism, estimands, calibration targets, and Monte Carlo variability.</p>
+  </section>
+
+  <section>
+    <h2>3. Guangzhou’s two gates and how the model represents them</h2>
+    <p>Pupils cross two sequential thresholds. At age 15, the <em>zhongkao</em> sorts the cohort into public academic high schools, fee-paying private academic schools, or non-academic tracks. Within public academic seats, an elite tier (10% of the cohort in the stylized model) is filled through a combination of school-level quotas (<em>zhibiao</em>) for local-hukou pupils and open score ranking. Three years later, the <em>gaokao</em> allocates selective university seats—modeled here as a fixed-capacity proxy equal to the top 10% of the entire cohort among academic-track students. Vocational pathways, labor-market earnings, and post-secondary welfare lie outside the scope.</p>
+    <p class="table-caption">Table 1. Guangzhou 2026 admission rules and their representation in the model</p>
+    <div class="table-wrap">
+      <table class="text-table">
+        <thead>
+          <tr><th>Rule</th><th>What the rule says</th><th>In the model</th><th>Left out</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Eligibility</td><td>Depends on candidate status, hukou, junior-school enrollment, and district scope. Quota places require local hukou and three years at the same junior school, with exceptions.</td><td>Local and non-local status; junior-school pools.</td><td>District checks; individual enrollment histories.</td></tr>
+          <tr><td>Batches and preferences</td><td>Special plans first, quota places in batch 2, remaining plans later. An early offer removes a candidate from subsequent batches.</td><td>Simplified sequential assignment.</td><td>Ranked pupil preferences; supplementary rounds.</td></tr>
+          <tr><td>Public and private lines</td><td>Distinct access rules and score cutoffs; public seats for eligible non-local applicants are capped.</td><td>School ownership, non-local cap, and income-gated private route.</td><td>School-specific cutoffs; household school choice.</td></tr>
+          <tr><td>School-specific quotas</td><td>Eligible public schools allocate at least 50% of plans to junior schools via district/school shares, computer lottery, and score floors.</td><td>Reserved seats proportional to eligible local counts, with a minimum score floor.</td><td>District lotteries; observed school-level cutoffs.</td></tr>
+          <tr><td>Internal class reassignment</td><td>Post-admission class placement or reshuffling within schools.</td><td>Senior-2 re-banding mixing entrance rank and year-1 performance.</td><td>School-specific tracking practices (modeled as a scenario).</td></tr>
+          <tr><td>University admission</td><td>Provincial process governed by subject tracks, preference lists, and program quotas (Guangdong Education Examination Authority, 2026a).</td><td>Fixed-capacity top-10%-of-cohort selective proxy.</td><td>Provincial quotas, subject combinations, and major choice.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Sources: Guangzhou Admissions Office (2026a, 2026b, 2026c, 2026d) and Guangdong Education Examination Authority (2026a).</p>
+    <p>Inside academic high schools, elite campuses deliver twice the value added of regular public schools, and a top-band class (one-eighth of each school) receives teaching and peer premiums. Boarding is assigned randomly at the compiled 2026 beds-per-place ratio (84.6%) and limits both weekday continuing family input and term-time tutoring access. Art and Hong Kong/Macau/Taiwan joint-exam pathways enter as gaokao-SD score bonuses concentrated among wealthier pupils.</p>
+  </section>
+
+  <section>
+    <h2>4. The model, formally</h2>
+
+    <h3>4.1 Notation and structure</h3>
+    <p>Each simulated cohort contains \(n = 40{,}000\) pupils indexed by \(i\), with local-hukou indicator \(h_i = 1\) and mid-rank transform \(\mathrm{rk}(x) = (\text{rank} - \tfrac{1}{2})/N\). Capitalized names match the code in <code>gz_v5.py</code>. Complete equations N1–N19 and all 79 inputs appear in Appendix A; this section traces the core mechanics in chronological order.</p>
+
+    <h3>4.2 Wealth, talent, and skill at age 15</h3>
+    <p>Family log wealth is sorted across 300 junior-school zones with correlation \(\mathrm{SEG} = 0.6\) and shifted by \(\mathrm{NH\_WEALTH}\) for non-local families. Latent starting ability \(\tau_i\) correlates with wealth at \(a = \mathrm{TAL\_WEALTH}\), excluding the non-local wealth shift (<code>NH_TALENT = 0</code>) so migration status lowers resources without lowering innate ability:</p>
+    <div class="eq">\[\log w_i = \mathrm{SEG}\,z_{j(i)} + \sqrt{1-\mathrm{SEG}^2}\,\epsilon_i + \mathrm{NH\_WEALTH}\,(1-h_i), \qquad \tau_i = a\,\widetilde{\log w}_i + \sqrt{1-a^2}\,e_i \tag{N1}\]</div>
+    <p>Skill at age 15 adds a two-part head start \(H_i = H^o_i + H^h_i\) to ability: an institutional/tutoring part \(H^o_i\) (junior teacher quality plus pre-gate tutoring) and a home part \(H^h_i = \mathrm{HOME}\log w_i\). The zhongkao score adds Gaussian exam noise:</p>
+    <div class="eq">\[S^{15}_i = \tau_i + \underbrace{\mathrm{jteach}_i + \mathrm{PRE\_EFF}\,\sigma^{zk}\,m_i\,\mathrm{pre}_i}_{H^o_i} + \underbrace{\mathrm{HOME}\,\log w_i}_{H^h_i}, \qquad zk_i = S^{15}_i + \mathrm{NOISE}\,\varepsilon_i \tag{N4}\]</div>
+    <p>Pre-gate tutoring probability rises linearly with wealth rank and is reduced by any policy restriction (N3). The efficacy multiplier \(m_i = [1 + \mathrm{EFF\_SLOPE}(2wr_i - 1)][1 + \mathrm{TUT\_TAL\_SLOPE}(2\,\mathrm{rk}(\tau_i) - 1)]\) stays non-negative; <code>EFF_SLOPE</code> is zero in the main fit and varied in Section 7.3, while <code>TUT_TAL_SLOPE</code> lets tutoring benefit abler pupils up to twice as much. Scaling by \(\sigma^{zk}\) (the cohort’s tutoring-free zhongkao SD, median 1.18) ensures <code>PRE_EFF</code> is measured strictly in exam-score standard deviations.</p>
+
+    <h3>4.3 The first gate: public seats, hukou caps, and quotas</h3>
+    <p>Ordering pupils descending by \(zk\), public academic seats \(N_s = \lfloor\mathrm{ACAD}\,n\rfloor\) admit local pupils freely and non-local pupils up to the cap \(\lfloor\mathrm{QUOTA}\,N_s\rfloor\) (N5). Shut-out non-local pupils who clear the score line enter private academic schools if affordable (N6). Within elite seats (\(n_E = 0.10\,n\)), a share <code>ZHIBIAO</code> is reserved proportionally for eligible local pupils at each junior school above a score floor (N7); remaining elite seats fill by score subject to the same non-local cap (N8). Elite schools confer twice the value added of regular public schools (N9), and the top eighth of each school receives top-band teaching and peer premiums (N10).</p>
+
+    <h3>4.4 Senior-high skill: split fade-out, compounding, and boarding</h3>
+    <p>Between grades 9 and 12, teacher and early-tutoring gains fade at rate <code>DECAY</code>, while home advantage fades no faster, at \(\mathrm{DECAY\_HOME} = \mathrm{DECAY} \times \mathrm{HOME\_FADE\_RATIO}\). Continuing senior-high home input restores a share <code>HOME_HS</code> of the faded home advantage for day pupils, scaled down by <code>BOARD_HOME</code> for boarders (\(d_i = 1\)). Senior-high growth occurs at rate <code>GROW</code> off a blend of innate talent \(\tau_i\) and standardized age-15 skill \(z^{15}_i\), governed by <code>DYN_COMP</code>:</p>
+    <div class="eq">\[\mathrm{homeHS}_i = \mathrm{HOME\_HS} \cdot \mathrm{DECAY\_HOME} \cdot \mathrm{HOME}\,\log w_i \cdot \big[d_i\,\mathrm{BOARD\_HOME} + (1-d_i)\big] \tag{N11a}\]</div>
+    <div class="eq">\[S^{16}_i = \mathrm{homeHS}_i + \tau_i + \mathrm{GROW}\big[(1-\mathrm{DYN\_COMP})\,\tau_i + \mathrm{DYN\_COMP}\,z^{15}_i\big] + (1-\mathrm{DECAY})H^o_i + (1-\mathrm{DECAY\_HOME})H^h_i + v_i + \mathrm{hteach}^{(1)}_i + \mathrm{peer}^{(1)}_i \tag{N11b}\]</div>
+    <p>At <code>DYN_COMP = 0</code>, only innate talent grows; at <code>DYN_COMP = 1</code>, any head start embedded in age-15 skill compounds through senior high. Notice that this reduced-form blend captures self-productivity (skill begetting skill) rather than an explicit interaction between prior skill and senior-high school or tutoring investments.</p>
+
+    <h3>4.5 Re-banding and post-gate tutoring</h3>
+    <p>After senior year 1, schools re-band classes using a weighted composite of noisy year-1 performance and entrance rank (N12). Post-gate tutoring demand rises with wealth rank \(wr_i\), concentrates in the top and bottom skill fifths (weights 2 vs. 0.5 in the middle), and increases with "fear of falling" \(g_i = \max(wr_i - sr_i, 0)\) scaled by <code>INSURE</code>:</p>
+    <div class="eq">\[\tilde p^{term}_i = \mathrm{clip}_{[0,1]}\Big[\kappa_i\,\frac{t_i}{\bar t_{acad}} + \mathrm{INSURE}\,\kappa_i\,g_i\Big], \qquad \kappa_i = \mathrm{TERM\_SHARE} \cdot \big(\mathbf{1}\{\text{boarder}\} + 3 \cdot \mathbf{1}\{\text{day}\} \big) \tag{N13}\]</div>
+    <p>Holiday demand takes the same form with <code>HOL_SHARE</code>, followed by one round of classmate peer escalation (<code>RHO_DEMAND</code>, N14). A small share of wealthy lower-ranked pupils substitute full-time outside institutions for year-2 school inputs (N15). Final skill adds post-gate tutoring scaled by the tutoring-free academic gaokao SD \(\sigma^{gk}\) (median 1.38):</p>
+    <div class="eq">\[S^{18}_i = S^{16}_i + (1-\mathrm{ft}_i)\big(\mathrm{hteach}^{(2)}_i + \mathrm{peer}^{(2)}_i\big) + \sigma^{gk}\big[\mathrm{POST\_EFF}\,m_i\,(\mathrm{term}_i + \mathrm{hol}_i) + \mathrm{FT\_EFF}\,\mathrm{ft}_i\big] \tag{N15}\]</div>
+
+    <h3>4.6 The second gate</h3>
+    <p>Gaokao scores add exam noise to \(S^{18}_i\). Wealth-tilted art and Hong Kong/Macau/Taiwan joint-exam routes add score bonuses in gaokao-SD units (N16). The top 10% of the total cohort by effective score among academic-track pupils earn the selective-university proxy (N17). Because capacity is fixed, admissions are strictly zero-sum—mirroring China’s broader positional scarcity, where a sixfold expansion in higher-education enrollment between 1999 and 2020 still intensified competition as social validation narrowed onto a tiny elite tier (Xiang, 2026b).</p>
+
+    <h3>4.7 Estimands</h3>
+    <p>Comparing the upper 40% ("rich") and lower 40% ("poor") of local-hukou log wealth within the top fifth of a conditioning variable \(x\) (divided into ten equal-count bins \(\beta\)), the standardized ratio is:</p>
+    <div class="eq">\[R_x = \frac{\frac{1}{10}\sum_\beta \Pr(\mathrm{uni} \mid \mathcal{U}_x, \mathcal{L}, \text{rich}, \beta)}{\frac{1}{10}\sum_\beta \Pr(\mathrm{uni} \mid \mathcal{U}_x, \mathcal{L}, \text{poor}, \beta)}, \qquad S = R_{zk}, \quad T = R_\tau \tag{N18}\]</div>
+    <p>Thus \(S\) compares equally scoring pupils, \(T\) compares equally able pupils, and the joint ratio \(S^*\) standardizes simultaneously on a \(5 \times 5\) grid of score and ability quintiles (retaining cells with at least 5 pupils per group). Absolute rates track the share of local pupils in the top tenth of starting ability who reach the selective proxy. Each fitted setting runs three paired arms on the same cohort seed: as drawn, single decay (<code>DECAY_HOME = DECAY</code>), and zero tutoring effects (purchases held fixed).</p>
+
+    <h3>4.8 An analytic benchmark</h3>
+    <p>A stripped-down linear-Gaussian version clarifies why \(S\) can flip sign while \(S^*\) never does. Let standardized wealth \(w\), unit-variance talent \(\tau\) (slope \(\rho\) on \(w\)), and exam noise \(\varepsilon \sim N(0, \sigma^2)\) generate \(S^{15} = \tau + h\,w\), \(zk = S^{15} + \varepsilon\), and \(S^{18} = (1+g)\tau + (1-\delta)h\,w + \gamma S^{15} + \eta\). Letting \(\lambda = \mathrm{Var}(\tau \mid w) / (\mathrm{Var}(\tau \mid w) + \sigma^2)\) denote within-wealth exam reliability, Gaussian updating gives:</p>
+    <div class="eq">\[\frac{\partial E[S^{18} \mid zk, w]}{\partial w} = h\Big[(1-\delta) + \gamma(1-\lambda) - (1+g)\lambda\Big] + \rho(1-\lambda)(1+g+\gamma) \tag{E1}\]</div>
+    <p>When \(\rho = 0\), richer pupils pull ahead at equal entrance scores if and only if \((1-\delta) + \gamma(1-\lambda) &gt; (1+g)\lambda\). At an equal score, a richer pupil carries more head start and less latent talent. Talent grows at \(1+g\) (pulling toward the poorer pupil in proportion to reliability \(\lambda\)), while the head start survives at \(1-\delta\) and compounds via \(\gamma\) on the noisy slice \(1-\lambda\). Under a perfectly reliable exam (\(\lambda = 1\)), richer pupils could never lead because \(1-\delta &gt; 1+g\) is impossible; exam noise is what lets a head start pass for talent. A positive talent–wealth slope \(\rho\) pushes further toward richer pupils via shrinkage toward group means.</p>
+    <p>Conditioning on both score and talent eliminates the inference problem, leaving:</p>
+    <div class="eq">\[\frac{\partial E[S^{18} \mid zk, \tau, w]}{\partial w} = h\big[(1-\delta) + \gamma\big] \ge 0 \tag{E2}\]</div>
+    <p>Whenever any head start survives (\(\delta &lt; 1\)) or compounds (\(\gamma &gt; 0\)), richer pupils lead at equal score and equal talent—unconditionally.</p>
+    <p>Against an 864-cell linear simulator, (E1) and (E2) match simulated coefficients to within 0.001 and predict the sign of \(S - 1\) in 98% of all cells (100% where \(|\text{E1}| &gt; 0.02\)). Mapped onto the 735 full-model settings (Table 2), (E1) ranks outcomes closely (Spearman 0.86 with \(\log S\)) but matches the sign in only 59.2% of settings. Crucially, all 300 disagreements run one way: the full model favors richer pupils more than the linear benchmark predicts. Stripping second-gate tutoring, full-time study, and art/HK route bonuses lifts agreement from 59.2% to 83.4% (and cuts the share of settings with \(S &gt; 1\) from 64.5% to 40.0%), pinpointing wealth-bought route bonuses as the primary omission in the toy benchmark. Equation (E2) holds in 100% of fitted settings.</p>
+    <p class="table-caption">Table 2. Share of the 735 fitted settings where the sign of (E1) matches the sign of S − 1 in the full model</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mapping from full model to benchmark</th><th>Full model</th><th>No tutoring effects</th><th>No tutoring, FT study, or routes</th><th>Also no school VA, quotas, or hukou</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Literal parameters, \(\rho = 0\)</td><td>35.5%</td><td>35.9%</td><td>60.0%</td><td>58.6%</td></tr>
+          <tr><td>Reduced form, \(\rho = 0\)</td><td>42.6%</td><td>43.0%</td><td>67.1%</td><td>65.7%</td></tr>
+          <tr><td>Reduced form, with realized \(\rho\)</td><td>59.2%</td><td>59.6%</td><td>83.4%</td><td>81.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">In the full model, S exceeds 1 in 64.5% of fitted settings; the reduced-form derivative with \(\rho\) is positive in 23.7% (Spearman correlation 0.86 with \(\log S\)).</p>
+  </section>
+
+  <section>
+    <h2>5. Calibration: what each assumption rests on</h2>
+
+    <h3>5.0 How the model was built</h3>
+    <p>The model began as a verbal theory, not a set of equations. I hold a PhD in comparative education, supervised by Mark Bray at the University of Hong Kong, where I was in regular contact with shadow education researchers passing through the university. Before the PhD, I spent four years working in Shenzhen, in both higher education and primary schools. For the past year I have worked at a secondary boarding school in Guangzhou.</p>
+    <p>For some time I have been experimenting with formal models: simulated “Atlas” worlds, agent-based models and Monte Carlo simulations. The method is the same each time: take a verbal theory, map it to the literature, and map it to whatever public data exist. Here I applied that method to the system in front of me. I started from my own assumptions, and my first belief was that Double Reduction had largely worked. Compulsory-stage tutoring had been cut off almost entirely, and nearly all the pupils I taught boarded from Sunday night to Friday evening, with no time for tutoring during the week. When I asked them about weekends, they said they were not tutoring. Talking to private tutors changed the picture. Demand had moved into the school holidays, the same shift Bray (2024) documents in “Timescapes,” which I reached independently. Those conversations also revealed the top of the market: one-to-one packages costing around ¥100,000 a month. I wrote down about fifty assumptions about who buys tutoring, when, at what price and with what expected return. Those assumptions became the pipeline in Section 3, the pipeline became code, and the code was written out as the equations in Section 4 and Appendix A.</p>
+    <p>I do not have the mathematical training to verify the equations myself, and I used AI systems to translate the verbal model into code and equations. The workflow was therefore designed so that correctness did not depend on my reading the mathematics. Every number reported comes from a saved output file. Code and outputs were reviewed by more than one AI system, and those reviews caught unit errors, an inconsistent boarding flag and mis-scaled route bonuses, all corrected in Revision 2.3. Each new mechanism defaults to reproducing the previous revision exactly, and its effect is measured as a paired before-and-after on the same simulated cohorts. The closed-form benchmark in Section 4.8 was checked against a separate linear simulator, and its algebra and main theorems (the tipping condition E1, the equal-score-and-talent result E2, and the boarding and split-decay results) have been machine-checked in the Lean proof assistant (<code>GuangzhouSorting.lean</code>); the Lean results cover the linear benchmark, not the full simulation. All code and data are public. These checks establish that the code does what the equations say. They do not establish that the assumptions are right: as Table 5 shows, the most consequential assumptions remain unmeasured, and the mathematics still needs review by a specialist.</p>
+
+    <h3>5.1 Designs and Revision 2.3 updates</h3>
+    <p>Nearly all results in Sections 6 and 7 come from the <strong>fitted design</strong>: 20,480 independent draws across 38 swept inputs, filtered to 735 accepted settings. Two legacy designs—not rerun for Revision 2.3—appear only where explicitly labeled: the <strong>principal 1.4 design</strong> (1,024 settings, supplying column 1 of Table 7, the uncalibrated 216-campus check in Section 7.5, and Figure 6) and the <strong>household-choice follow-up</strong> (supplying Figure 5 and the package-choice numbers in Section 7.3).</p>
+    <p>Revision 2.3 resolved two code inconsistencies caught in external review and added two structural sweeps (Table 3): (1) aligning post-gate term tutoring demand with the per-pupil boarding flag rather than a global switch raised post-gate take-up by 2.2 points without moving headline rates; (2) scaling art and Hong Kong route bonuses into gaokao-SD units (matching Revision 2.2’s tutoring-unit fix) lifted their share of selective places by 2.05 points, cut the poorer rate by 1.04 points, and nudged \(S\) up by 0.017; (3) adding <code>DYN_COMP</code> moved the results most, cutting the poorer rate by 3.84 points and raising \(S\) by 0.070; and (4) sweeping <code>GROW</code> from 0.25 to 0.75 barely shifted \(S\).</p>
+    <p class="table-caption">Table 3. Paired effects of Revision 2.3 changes across the 735 fitted settings (medians, with 5th to 95th percentiles)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Change</th><th>S</th><th>Poorer 40% (pp)</th><th>Richer 40% (pp)</th><th>Gap (pp)</th><th>Other</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Boarding flag consistency (on minus off)</td><td>+0.001 (−0.004 to +0.009)</td><td>0.00 (−0.36 to +0.27)</td><td>+0.05 (−0.13 to +0.31)</td><td>+0.06 (−0.27 to +0.56)</td><td>Post-gate take-up +2.2 pp (+0.6 to +4.7)</td></tr>
+          <tr><td>Route bonuses in gaokao-SD units (on minus off)</td><td>+0.017 (+0.002 to +0.059)</td><td>−1.04 (−3.09 to −0.17)</td><td>−0.54 (−1.83 to −0.06)</td><td>+0.47 (−0.22 to +1.59)</td><td>Route share of places +2.05 pp (+0.55 to +5.38)</td></tr>
+          <tr><td>Dynamic compounding (<code>DYN_COMP</code> drawn minus 0)</td><td>+0.070 (+0.005 to +0.201)</td><td>−3.84 (−9.89 to −0.33)</td><td>0.00 (−1.33 to +1.23)</td><td>+3.70 (+0.26 to +10.24)</td><td>T +0.141 (+0.012 to +0.447)</td></tr>
+          <tr><td>Talent growth swept (<code>GROW</code>, low vs. high third)</td><td>1.07 to 1.05</td><td>54.1% to 57.2%</td><td>81.2% to 84.0%</td><td>27.4 to 26.3</td><td>Rank corr(S, GROW) = −0.07</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">First three rows are paired per-cohort differences; last row compares median levels across the lowest and highest thirds of GROW (245 settings each).</p>
+
+    <h3>5.2 Evidence strength by assumption</h3>
+    <p>Table 4 summarizes what backs each swept range and where the model relies on guesses. Three structural choices also remain fixed without empirical measurement: (a) boarding is assigned randomly at 84.6% (beds per planned place), ignoring core-district day schools and rented off-campus study housing (<em>peidu</em>); (b) the 3× day-pupil term-tutoring multiplier and 2/0.5 tail weights in N13 are stylized; and (c) take-up is binary (extensive margin only), omitting the sharp intensive-margin concentration documented in Wei (2026), where the top 10% of spenders account for 75.8% of total tutoring expenditure. Section 7.3 bounds that omission by tilting tutoring efficacy with family wealth.</p>
+    <p class="table-caption">Table 4. Calibration summary: swept ranges, evidence strength, and unmeasured guesses</p>
+    <div class="table-wrap">
+      <table class="text-table">
+        <thead>
+          <tr><th>Assumption</th><th>Swept range</th><th>Evidence strength</th><th>Where it is a guess</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fade-out (<code>DECAY</code>)</td><td>0 to 0.9</td><td>Proxy (US teacher/intervention gains)</td><td>Mapping 1–2 year US estimates to 3 Chinese senior-high years</td></tr>
+          <tr><td>Compounding (<code>DYN_COMP</code>)</td><td>0 to 1</td><td>Direction only (US skill-formation theory)</td><td>Entire range; no Chinese adolescent estimate</td></tr>
+          <tr><td>Talent growth (<code>GROW</code>)</td><td>0.25 to 0.75</td><td>None</td><td>Entire range</td></tr>
+          <tr><td>Home fade ratio (<code>HOME_FADE_RATIO</code>)</td><td>0 to 1</td><td>None (stock-persistence rationale)</td><td>Entire range; excludes home fading faster than teacher gains</td></tr>
+          <tr><td>Home input &amp; talent–wealth (<code>HOME</code>, <code>TAL_WEALTH</code>)</td><td>0 to 0.3 each</td><td>Proxy (PISA 2018 B-S-J-Z gradient, 12.6%)</td><td>Split between home input, innate correlation, and teacher gradient</td></tr>
+          <tr><td>Teacher spread &amp; gradient (<code>TEACH_SD</code>, <code>TEACH_ZONE</code>)</td><td>0.15–0.45; 0–0.25</td><td>Weak / none for Guangzhou</td><td>Both ranges</td></tr>
+          <tr><td>Tutoring effects (<code>PRE_EFF</code>, <code>POST_EFF</code>)</td><td>0–0.15; 0–0.10 SD</td><td>Direct for China/Korea; mixed signs</td><td>Upper bound; excludes negative crowd-out effects</td></tr>
+          <tr><td>Tutoring–ability slope (<code>TUT_TAL_SLOPE</code>)</td><td>0 to 1</td><td>Direction only (Kang &amp; Park; Zhang, Y.)</td><td>Magnitude</td></tr>
+          <tr><td>Holiday tutoring demand (<code>HOL_SHARE</code>)</td><td>0.05 to 0.6</td><td>Fitted to survey targets</td><td>Demand functional form; differing survey denominators</td></tr>
+          <tr><td>Exam noise (<code>NOISE</code>)</td><td>0.25 to 0.5</td><td>None</td><td>No published zhongkao/gaokao reliability coefficient</td></tr>
+          <tr><td>School, peer, &amp; re-banding effects</td><td>0–0.5; 0.1–0.35</td><td>Mixed Chinese RD literature</td><td>Exact magnitudes</td></tr>
+          <tr><td>Non-local share &amp; cap (<code>NONHUKOU</code>, <code>QUOTA</code>)</td><td>0.1–0.4; 0.08–0.2</td><td>Cap official (2026); share unknown</td><td>Candidate share without local hukou</td></tr>
+          <tr><td>Alternative routes (<code>ART_SHARE</code>, <code>HK_SHARE</code>)</td><td>0–0.06; 0–0.02</td><td>None</td><td>Both shares and bonus magnitudes</td></tr>
+          <tr><td>Boarding &amp; continuing input (<code>HOME_HS</code>, <code>BOARD_HOME</code>)</td><td>Fixed 0.846; 0–1; 0–0.5</td><td>Beds/plan official; input unmeasured</td><td>Equating beds with boarders; random assignment; input ranges</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.3 Fitting to observed targets—and what the fit fails to identify</h3>
+    <p>Each of the 20,480 draws is accepted via rejection sampling (a simple approximate Bayesian computation filter) only if all three targets hold simultaneously in its base arm:</p>
+    <ul>
+      <li><strong>Pre-gate tutoring share of cohort, 15% to 30%</strong>—bracketing post-Double Reduction academic participation of 19.75% at a Guangzhou school (Liu et al., 2024) and 20.1% nationally in 2025 (Wei, 2026).</li>
+      <li><strong>Post-gate tutoring share of academic pupils, 20% to 40%</strong>—using Wei’s (2024) 39.6% pre-policy first-tier senior-high figure as a ceiling.</li>
+      <li><strong>Wealth share of zhongkao variance, 8% to 17%</strong>—bracketing the 12.6% SES variance share in PISA 2018 reading for B-S-J-Z (OECD, 2019).</li>
+    </ul>
+    <p>These bounds are judgmental plausibility windows rather than statistical tolerances. Exactly 735 of 20,480 settings (3.6%) pass all three, yielding fitted medians of 23.0% pre-gate take-up, 33.3% post-gate take-up, and 12.4% zhongkao variance share (down from unfitted medians of 28.8%, 56.9%, and 11.0%). Intervals reported below are 5th to 95th percentiles across these 735 accepted settings—descriptions of the surviving parameter cube, not confidence intervals for Guangzhou.</p>
+    <p>Table 5 exposes the central calibration limit of this paper. Comparing the 735 accepted settings against all 20,480 draws via posterior-to-prior standard deviation ratios and two-sample Kolmogorov–Smirnov (KS) statistics shows that <strong>only one assumption—holiday tutoring demand (<code>HOL_SHARE</code>)—is tightly pinned down</strong> (SD ratio 0.37, KS shift 0.60), alongside modest shifts in five related demand inputs. The structural parameters that govern fairness at equal scores—<code>DECAY</code>, <code>DYN_COMP</code>, <code>GROW</code>, <code>HOME_FADE_RATIO</code>, <code>NOISE</code>, <code>PRE_EFF</code>, and <code>POST_EFF</code>—retain 97% to 103% of their prior spread. Aggregate take-up and age-15 score gradients simply cannot separate fast fade-out from compounding or large home inputs from correlated talent.</p>
+    <p class="table-caption">Table 5. Prior-to-posterior identification across the 735 fitted settings vs. all 20,480 draws</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Input</th><th>Meaning</th><th>All 20,480 median</th><th>Fitted 735 median</th><th>SD ratio (fitted / all)</th><th>KS shift</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>HOL_SHARE</code></td><td>Holiday tutoring demand</td><td>0.326</td><td>0.127</td><td>0.37</td><td>0.60</td></tr>
+          <tr><td><code>PRE_SHARE</code></td><td>Pre-gate tutoring demand</td><td>0.401</td><td>0.326</td><td>0.76</td><td>0.29</td></tr>
+          <tr><td><code>RHO_DEMAND</code></td><td>Peer escalation multiplier</td><td>0.497</td><td>0.260</td><td>0.89</td><td>0.25</td></tr>
+          <tr><td><code>TERM_SHARE</code></td><td>Term tutoring demand</td><td>0.085</td><td>0.067</td><td>0.93</td><td>0.16</td></tr>
+          <tr><td><code>BAN_RED</code></td><td>Pre-gate restriction cut</td><td>0.302</td><td>0.379</td><td>0.96</td><td>0.15</td></tr>
+          <tr><td><code>INSURE</code></td><td>Fear-of-falling weight</td><td>1.006</td><td>0.749</td><td>1.00</td><td>0.13</td></tr>
+          <tr><td><code>HOME</code></td><td>Home input before 15</td><td>0.150</td><td>0.175</td><td>0.92</td><td>0.10</td></tr>
+          <tr><td><code>TAL_WEALTH</code></td><td>Talent–wealth correlation</td><td>0.149</td><td>0.158</td><td>0.90</td><td>0.10</td></tr>
+          <tr><td><code>DYN_COMP</code></td><td>Compounding weight</td><td>0.502</td><td>0.530</td><td>0.97</td><td>0.06</td></tr>
+          <tr><td><code>TEACH_SD</code></td><td>Teacher effect spread</td><td>0.300</td><td>0.309</td><td>1.00</td><td>0.05</td></tr>
+          <tr><td><code>HOME_FADE_RATIO</code></td><td>Home fade-out ratio</td><td>0.500</td><td>0.522</td><td>1.03</td><td>0.04</td></tr>
+          <tr><td><code>NOISE</code></td><td>Exam noise SD</td><td>0.375</td><td>0.376</td><td>1.03</td><td>0.04</td></tr>
+          <tr><td><code>PRE_EFF</code></td><td>Pre-gate tutoring effect</td><td>0.076</td><td>0.075</td><td>0.98</td><td>0.03</td></tr>
+          <tr><td><code>POST_EFF</code></td><td>Post-gate tutoring effect</td><td>0.050</td><td>0.049</td><td>0.99</td><td>0.03</td></tr>
+          <tr><td><code>DECAY</code></td><td>Early-advantage fade-out</td><td>0.449</td><td>0.453</td><td>1.02</td><td>0.02</td></tr>
+          <tr><td><code>GROW</code></td><td>Senior-high talent growth</td><td>0.499</td><td>0.494</td><td>1.00</td><td>0.02</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">SD ratio = standard deviation in the 735 accepted settings divided by standard deviation in all 20,480 draws; values near 1 indicate no variance reduction. KS shift is the two-sample Kolmogorov–Smirnov statistic (0 = identical, 1 = disjoint).</p>
+  </section>
+
+  <section>
+    <h2>6. Results under the fitted design</h2>
+
+    <h3>6.1 The conditional headline: fade-out versus compounding</h3>
+    <p>Table 6 splits the 735 fitted settings into equal thirds of <code>DYN_COMP</code> (245 settings each). Where early skill barely compounds (0.00 to 0.37), poorer pupils slightly edge out richer peers at equal zhongkao scores (median \(S = 0.98\), above 1 in 43% of settings), and top-decile ability capture stands at 59.7% vs. 82.3% (gap 22.7 points). Where early skill compounds strongly (0.67 to 1.00), richer pupils pull decisively ahead at equal entrance scores (median \(S = 1.11\), above 1 in 83%), pushing the poorer high-ability rate down to 53.4% while the richer rate holds flat at 82.4% (gap 28.8 points).</p>
+    <p class="table-caption">Table 6. Headline results by third of DYN_COMP (735 fitted settings; medians, with 5th to 95th percentile of S)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Third of <code>DYN_COMP</code></th><th>Range</th><th>Poorer 40%</th><th>Richer 40%</th><th>Gap (pp)</th><th>S</th><th>S &gt; 1</th><th>S*</th><th>T</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lowest third (advantages fade)</td><td>0.00 to 0.37</td><td>59.7%</td><td>82.3%</td><td>22.7</td><td>0.98 (0.79 to 1.18)</td><td>43%</td><td>1.31</td><td>1.60</td></tr>
+          <tr><td>Middle third</td><td>0.37 to 0.67</td><td>55.7%</td><td>83.4%</td><td>26.7</td><td>1.06 (0.85 to 1.26)</td><td>68%</td><td>1.36</td><td>1.74</td></tr>
+          <tr><td>Highest third (skill compounds)</td><td>0.67 to 1.00</td><td>53.4%</td><td>82.4%</td><td>28.8</td><td>1.11 (0.92 to 1.30)</td><td>83%</td><td>1.42</td><td>1.85</td></tr>
+          <tr><td><strong>All 735 fitted settings (secondary)</strong></td><td>0 to 1</td><td>56.3%</td><td>82.7%</td><td>26.3</td><td>1.05 (0.84 to 1.26)</td><td>64.5%</td><td>1.37</td><td>1.73</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Rates cover local-hukou pupils in the top tenth of starting ability. Gap is the median of per-setting differences, which differs slightly from the difference of medians.</p>
+    <p>The pooled bottom row is strictly a secondary summary because it averages over an uncalibrated \(U(0,1)\) prior on <code>DYN_COMP</code>. Table 7 tracks how revisions moved these pooled medians—mostly between Revisions 2.2 and 2.3 once compounding and gaokao-SD route bonuses entered—and Table 8 details the full fitted distribution alongside all 20,480 draws. At the wealth extremes (Figure 1), top-decile talent capture ranges from 44.2% in the poorest tenth to 89.1% in the richest tenth.</p>
+    <p class="table-caption">Table 7. Headline medians across model revisions</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Quantity</th><th>Rev 1.4 (1,024)</th><th>Rev 2.0 (193)</th><th>Rev 2.1 (877)</th><th>Rev 2.2 (880)</th><th>Rev 2.3 (735)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Poorer 40%, top ability tenth</td><td>65.8%</td><td>64.1%</td><td>62.2%</td><td>62.1%</td><td>56.3%</td></tr>
+          <tr><td>Richer 40%, top ability tenth</td><td>81.8%</td><td>82.5%</td><td>83.0%</td><td>83.2%</td><td>82.7%</td></tr>
+          <tr><td>Rich–poor gap (pp)</td><td>—</td><td>17.2</td><td>21.0</td><td>21.4</td><td>26.3</td></tr>
+          <tr><td>Score-standardized ratio (S)</td><td>0.91</td><td>0.92</td><td>0.94</td><td>0.95</td><td>1.05</td></tr>
+          <tr><td>Joint ratio (S*)</td><td>1.17</td><td>1.19</td><td>1.26</td><td>1.26</td><td>1.37</td></tr>
+          <tr><td>Ability-standardized ratio (T)</td><td>1.37</td><td>1.42</td><td>1.52</td><td>1.54</td><td>1.73</td></tr>
+          <tr><td>Settings with S below 1</td><td>75.0%</td><td>70.5%</td><td>68.4%</td><td>67.3%</td><td>35.5%</td></tr>
+          <tr><td>Tutoring’s share of gap</td><td>—</td><td>7.4%</td><td>7.7%</td><td>9.5%</td><td>8.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure>
+<img alt="Selective university proxy rates for local pupils in the top tenth of starting ability: poorest 10%, poorer 40%, richer 40% and richest 10% by wealth, with medians and 5th to 95th percentile bars across 735 fitted settings." decoding="async" height="1000" loading="lazy" src="paper-figures/fitted-figure-1.png" width="1600"/>
+<figcaption>Figure 1. Selective-university proxy rates for local-hukou pupils in the top tenth of starting ability, by wealth group. Dots mark medians and bars span the 5th to 95th percentiles across the 735 fitted settings.</figcaption>
+</figure>
+    <p class="table-caption">Table 8. Fitted-design distributions (735 accepted settings vs. all 20,480 draws)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Quantity</th><th>Fitted median</th><th>5th to 95th percentile</th><th>All 20,480 median</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Poorer 40%, top ability tenth</td><td>56.3%</td><td>44.1% to 68.9%</td><td>57.8%</td></tr>
+          <tr><td>Richer 40%, top ability tenth</td><td>82.7%</td><td>73.3% to 90.3%</td><td>82.8%</td></tr>
+          <tr><td>Poorest tenth, top ability tenth</td><td>44.2%</td><td>27.9% to 63.9%</td><td>46.8%</td></tr>
+          <tr><td>Richest tenth, top ability tenth</td><td>89.1%</td><td>79.4% to 96.4%</td><td>89.1%</td></tr>
+          <tr><td>Gap, richer minus poorer (pp)</td><td>26.3</td><td>12.9 to 38.2</td><td>24.5</td></tr>
+          <tr><td>S</td><td>1.05</td><td>0.84 to 1.26</td><td>1.05</td></tr>
+          <tr><td>S*</td><td>1.37</td><td>1.15 to 1.68</td><td>1.34</td></tr>
+          <tr><td>T</td><td>1.73</td><td>1.27 to 2.37</td><td>1.67</td></tr>
+          <tr><td>Wealth share of zhongkao variance (target)</td><td>12.4%</td><td>8.4% to 16.3%</td><td>11.0%</td></tr>
+          <tr><td>Wealth share of gaokao variance</td><td>9.0%</td><td>4.7% to 13.8%</td><td>8.0%</td></tr>
+          <tr><td>Pre-gate tutoring share of cohort (target)</td><td>23.0%</td><td>16.1% to 29.4%</td><td>28.8%</td></tr>
+          <tr><td>Post-gate tutoring share of academic track (target)</td><td>33.3%</td><td>22.1% to 39.3%</td><td>56.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.2 Fair at equal score? It depends. At equal score and ability, never.</h3>
+    <p>Comparing \(S\), \(S^*\), and \(T\) reconciles how an exam gate can appear neutral on one metric while remaining steeply unequal on another (Figure 2). Conditioning on entrance score alone mixes latent ability with a head start, so \(S\) straddles 1 depending on fade-out versus compounding. Conditioning on both score and starting ability removes that offset: \(S^*\) has a median of 1.37 (1.15 to 1.68) and exceeds 1 in all 735 settings (minimum 1.036). Matched cells retain a median 98.5% of the top-score sample (5th to 95th percentile 93.6% to 99.8%, dipping to a minimum of 83.1% in extreme settings), so dropped cells are usually minor though non-random and can reach nearly a sixth of the sample in the tails. Conditioning on ability alone gives \(T = 1.73\), reflecting the full cumulative advantage built before age 15.</p>
+    <figure>
+<img alt="Rich-to-poor selective proxy ratios: S by lowest, middle and highest third of DYN_COMP, then S* (score and ability held equal) and T (ability held equal); medians with 5th to 95th percentile bars across 735 fitted settings and a reference line at 1." decoding="async" height="1160" loading="lazy" src="paper-figures/fitted-figure-2.png" width="1600"/>
+<figcaption>Figure 2. Rich-to-poor ratios of selective-proxy rates: score-standardized S across thirds of DYN_COMP (245 settings each), followed by the joint ratio S* and ability-standardized ratio T across all 735 fitted settings. Dashed line marks parity.</figcaption>
+</figure>
+
+    <h3>6.3 Mapping the tipping boundary</h3>
+    <p>Two parameters dominate \(S\) in opposite directions: partial rank correlations across the 735 settings are −0.69 for <code>DECAY</code> and +0.68 for <code>DYN_COMP</code>, ahead of <code>NOISE</code> (+0.62), <code>ART_SHARE</code> (+0.50), and <code>HOME_FADE_RATIO</code> (−0.44). Splitting by <code>DECAY</code> alone (Figure 3) moves the poorer rate from 52.5% to 59.6% and pulls \(S\) from 1.11 down to 0.97.</p>
+    <figure>
+<img alt="Selective proxy rates for poorer and richer 40% of local pupils in the top tenth of ability, by DECAY band (below 0.3, 0.3 to 0.6, 0.6 or above), with medians and 5th to 95th percentile bars across 735 fitted settings and the number of settings per band." decoding="async" height="1120" loading="lazy" src="paper-figures/fitted-figure-3.png" width="1600"/>
+<figcaption>Figure 3. Selective-proxy rates for the poorer 40% and richer 40% of local pupils in the top tenth of ability, grouped by early-advantage fade-out (DECAY). Dots mark medians and bars span the 5th to 95th percentiles (n = 255, 230, and 250).</figcaption>
+</figure>
+    <p>Figure 4 maps <code>DECAY</code> and <code>DYN_COMP</code> jointly across six-by-six bins (11 to 36 settings per cell). Median \(S\) spans 0.86 in the fast-fade, low-compounding corner to 1.20 in the slow-fade, high-compounding corner. Splitting at <code>DECAY = 0.45</code> and <code>DYN_COMP = 0.50</code>, the lower-right quadrant (180 settings) yields median \(S = 0.93\) (above 1 in 28%), while the upper-left quadrant (210 settings) yields \(S = 1.12\) (above 1 in 92%). The dashed analytic boundary (E1) tracks the same slope but sits above and to the left of the simulated contour because it omits wealth-bought second-gate routes and tutoring.</p>
+    <figure>
+<img alt="Heat map of the median score-standardized ratio S in six-by-six bins of DECAY (horizontal) and DYN_COMP (vertical) across 735 fitted settings, with the S = 1 boundary and the analytic boundary drawn as lines; S is below 1 where most of the early advantage fades and little compounds, and above 1 elsewhere." decoding="async" height="1320" loading="lazy" src="paper-figures/fitted-figure-4-phase.png" width="1600"/>
+<figcaption>Figure 4. The tipping map across DECAY and DYN_COMP. Cell colors and numbers give median S in six-by-six bins of the 735 fitted settings (teal: poorer pupils ahead at equal score; orange: richer pupils ahead). Solid curve marks the smoothed simulated S = 1 contour; dashed line marks the analytic condition (E1) at central fitted values.</figcaption>
+</figure>
+
+    <h3>6.4 Where the gap forms</h3>
+    <p>Most of the rich–poor gap is already baked into age-15 scores before the first gate. Switching off the wealth–home channel (<code>HOME = 0</code>) across all 735 fitted cohorts raises the poorer high-ability rate by 10.0 points (1.1 to 19.2) and cuts the gap by 14.1 points (1.9 to 26.0)—more than half the 26.3-point median gap. Removing the neighborhood junior-teacher gradient (<code>TEACH_ZONE = 0</code>) cuts the gap by 4.2 points (−0.7 to 11.3), whereas removing pre-gate tutoring (<code>PRE_EFF = 0</code>) cuts it by just 1.2 points (−2.2 to 5.0). Still, the second gate is far from neutral: removing post-gate tutoring, full-time institutions, and art/HK routes together eliminates 35% of the excess above parity in \(S^*\) (cutting it from 1.37 to 1.23) and 22% in \(T\) (1.73 to 1.56).</p>
+    <p>The wealth share of score variance drops from 12.4% at the zhongkao to 9.0% at the gaokao in 96.6% of fitted settings (710 of 735). That decline is a structural implication of persistent talent growth combined with head-start decay—not an independent finding, but a sharp testable prediction for linked administrative data.</p>
+
+    <h3>6.5 Tutoring’s learning effect on the gap</h3>
+    <p>Comparing each fitted setting against its paired zero-tutoring arm (purchases held fixed) yields a modest learning effect on the gap: a median contribution of +2.4 percentage points (−1.3 to +6.0), or 8.9% of the gap (−6.2% to +24.5%). Because university capacity is fixed, tutoring’s gain for richer buyers translates into a −1.3-point median displacement for poorer high-ability pupils. In 13.6% of fitted settings (100 of 735), turning tutoring on slightly narrows the gap; these negative draws occur when <code>PRE_EFF</code> and <code>POST_EFF</code> sit near zero and reflect finite-cohort rank swaps rather than an equalizing effect.</p>
+    <p>That 8.9% share reflects the assumed binary take-up and modest effect bounds. As Wei (2026) documents, national academic tutoring participation fell from 38.1% in 2017 to 20.1% in 2025 while per-student spending fell only 11.8%, with the top 10% of spenders accounting for 75.8% of total expenditure and regular senior-high participants spending ¥17,540 annually (with 25% also using digital products that bypass boarding limits). Section 7.3 tests how much an intensive-margin wealth tilt widens tutoring’s share.</p>
+
+    <h3>6.6 Inequality indices: concentration beyond merit</h3>
+    <p>To summarize sorting across the full wealth distribution rather than two groups, Table 9 reports the standard wealth concentration index \(C = 2\,\mathrm{cov}(y, r)/\bar y\) (equation 131, Appendix B), the purely meritocratic benchmark \(C_{\text{merit}}\) (allocating the same seats strictly by starting ability), and the <strong>excess concentration</strong> \(C - C_{\text{merit}}\) due to family advantage beyond talent. Table 9 also reports the Wagstaff-normalized excess (dividing by \(1 - \bar y\) to compare gates of differing scarcity).</p>
+    <p class="table-caption">Table 9. Wealth concentration of selective places across the 735 fitted settings (medians; 5th to 95th percentile for excess)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Gate and population</th><th>C</th><th>C<sub>merit</sub></th><th>Excess (C − C<sub>merit</sub>)</th><th>Normalized excess</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Academic high school, local hukou</td><td>0.107</td><td>0.053</td><td>0.049 (−0.008 to 0.112)</td><td>0.19<sup>†</sup></td></tr>
+          <tr><td>Academic high school, whole cohort</td><td>0.150</td><td>0.053</td><td>0.098 (0.038 to 0.154)</td><td>0.26</td></tr>
+          <tr><td>Elite high school, local hukou</td><td>0.323</td><td>0.157</td><td>0.171 (0.039 to 0.281)</td><td>0.20</td></tr>
+          <tr><td>Elite high school, whole cohort</td><td>0.344</td><td>0.155</td><td>0.194 (0.064 to 0.298)</td><td>0.22</td></tr>
+          <tr><td>Selective university, local hukou</td><td>0.324</td><td>0.157</td><td>0.164 (0.060 to 0.271)</td><td>0.18</td></tr>
+          <tr><td>Selective university, whole cohort</td><td>0.329</td><td>0.155</td><td>0.173 (0.070 to 0.280)</td><td>0.19</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><sup>†</sup>Computed over 733 of 735 settings: in two boundary draws (5127 and 17658, where high <code>ACAD</code>, high <code>NONHUKOU</code>, and low <code>QUOTA</code> reserve enough public seats to cover every local pupil), 100% of local pupils enter academic high school (impossible in Guangzhou), causing division by zero in Wagstaff normalization. Excluding those two draws leaves every rounded median in Table 9 unchanged.</p>
+    <p>Roughly half of selective-university wealth concentration (0.157 of 0.324) reflects the modeled talent–wealth link; the remaining 0.164 is excess concentration, which is strictly positive in all 735 settings (and in 731 at the elite high-school gate, where most of the excess forms). Ability-rank Wagstaff concentration is high—0.86 at academic high school, 0.90 at elite high school, and 0.92 at university—while intergenerational rank-rank slopes on wealth rank sit at 0.34 for both zhongkao and final rank, and the Gini of selective places across the 300 junior-school zones is 0.28.</p>
+
+    <h3>6.7 Non-local pupils</h3>
+    <p>In the median fitted setting, non-local pupils form a quarter of the cohort and share the same starting-ability distribution as local pupils (<code>NH_TALENT = 0</code>), yet face lower mean wealth (<code>NH_WEALTH</code> median −0.30), a minban junior-teacher penalty, and the public-seat cap. Top-decile talent capture drops from 0.72 for local pupils to 0.61 for non-local pupils (ratio 0.85; 0.48 for the poorer non-local half against 0.81 for the richer local half). Conditional on starting ability within the academic track, local pupils are 1.23 times as likely (1.05 to 1.52) to secure a selective place. Across the non-local cohort, median destinations are 32.4% public academic, 11.4% private academic, 15.4% shut out by the cap despite clearing the public line, and 39.7% below the line. Including non-local pupils doubles excess concentration at the academic gate (0.098 vs. 0.049 in Table 9).</p>
+  </section>
+
+  <section>
+    <h2>7. Sensitivity, selection bias, and policy contrasts</h2>
+
+    <h3>7.1 Reading Table 10—and a fit-induced collider warning</h3>
+    <p>Table 10 compares median outcomes between the lowest and highest thirds of each swept input across the 735 fitted settings. Because rejection sampling conditions on functions of multiple inputs simultaneously, accepted inputs are no longer independent. Bounding zhongkao wealth variance between 8% and 17% induces a steep negative correlation between <code>HOME</code> and <code>TAL_WEALTH</code> (<em>r</em> = −0.73, vs. +0.002 across all 20,480 draws), while the take-up targets induce correlations between <code>PRE_SHARE</code> and <code>BAN_RED</code> (+0.63) and between <code>HOL_SHARE</code> and <code>RHO_DEMAND</code> (−0.46).</p>
+    <p><strong>Rows for correlated inputs cannot be read one at a time.</strong> Most dramatically, the collider reverses the sign of <code>TAL_WEALTH</code>: across all 20,480 unfiltered draws, higher <code>TAL_WEALTH</code> lowers the poorer high-ability rate (59.9% to 55.4%) and leaves \(T\) flat (1.67 to 1.67); inside the fitted set, high <code>TAL_WEALTH</code> forces <code>HOME</code> down, making a stronger talent–wealth link look beneficial to poorer pupils (53.1% to 59.6%, \(T\) falling from 2.02 to 1.49). The same collider amplifies <code>HOME</code>’s downward pull on \(S\). Both rows are flagged below with unfiltered benchmarks in the note.</p>
+    <p class="table-caption">Table 10. Median outcomes from lowest to highest third of each input (735 fitted settings)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Input (range)</th><th>Poorer 40% (%)</th><th>Richer 40% (%)</th><th>S</th><th>T</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>DECAY</code> (0 to 0.9)</td><td>52.5 to 59.8</td><td>82.2 to 82.7</td><td>1.12 to 0.97</td><td>1.86 to 1.57</td></tr>
+          <tr><td><code>DYN_COMP</code> (0 to 1)</td><td>59.7 to 53.4</td><td>82.3 to 82.4</td><td>0.98 to 1.11</td><td>1.60 to 1.85</td></tr>
+          <tr><td><code>GROW</code> (0.25 to 0.75)</td><td>54.1 to 57.2</td><td>81.2 to 84.0</td><td>1.07 to 1.05</td><td>1.76 to 1.73</td></tr>
+          <tr><td><code>HOME_FADE_RATIO</code> (0 to 1)</td><td>54.6 to 57.9</td><td>83.1 to 82.1</td><td>1.09 to 1.02</td><td>1.80 to 1.65</td></tr>
+          <tr><td><code>HOME</code> (0 to 0.3)<sup>†</sup></td><td>60.9 to 51.6</td><td>81.4 to 84.1</td><td>1.10 to 1.01</td><td>1.45 to 2.04</td></tr>
+          <tr><td><code>TEACH_SD</code> (0.15 to 0.45)</td><td>59.9 to 52.2</td><td>86.9 to 77.5</td><td>1.03 to 1.08</td><td>1.76 to 1.69</td></tr>
+          <tr><td><code>TEACH_ZONE</code> (0 to 0.25)</td><td>57.5 to 55.8</td><td>82.2 to 82.9</td><td>1.10 to 1.01</td><td>1.69 to 1.75</td></tr>
+          <tr><td><code>TAL_WEALTH</code> (0 to 0.3)<sup>†</sup></td><td>53.1 to 59.6</td><td>84.6 to 80.8</td><td>1.00 to 1.12</td><td>2.02 to 1.49</td></tr>
+          <tr><td><code>NOISE</code> (0.25 to 0.5)</td><td>58.0 to 53.2</td><td>84.6 to 81.5</td><td>1.00 to 1.11</td><td>1.71 to 1.76</td></tr>
+          <tr><td><code>NONHUKOU</code> (0.1 to 0.4)</td><td>55.0 to 58.7</td><td>82.0 to 84.0</td><td>1.07 to 1.04</td><td>1.76 to 1.70</td></tr>
+          <tr><td><code>TUT_TAL_SLOPE</code> (0 to 1)</td><td>56.4 to 55.6</td><td>82.4 to 82.9</td><td>1.07 to 1.05</td><td>1.74 to 1.75</td></tr>
+          <tr><td><code>PRE_EFF</code> (0 to 0.15)</td><td>56.1 to 57.5</td><td>83.0 to 82.4</td><td>1.05 to 1.05</td><td>1.75 to 1.69</td></tr>
+          <tr><td><code>POST_EFF</code> (0 to 0.1)</td><td>56.3 to 55.6</td><td>82.4 to 82.9</td><td>1.05 to 1.05</td><td>1.74 to 1.76</td></tr>
+          <tr><td><code>HOME_HS</code> (0 to 1)</td><td>57.2 to 55.8</td><td>82.9 to 82.4</td><td>1.03 to 1.07</td><td>1.69 to 1.72</td></tr>
+          <tr><td><code>BOARD_HOME</code> (0 to 0.5)</td><td>55.8 to 56.1</td><td>82.4 to 83.2</td><td>1.05 to 1.06</td><td>1.74 to 1.74</td></tr>
+          <tr><td><code>SCHOOL_VA</code> (0 to 0.5)</td><td>55.6 to 57.2</td><td>81.1 to 84.1</td><td>1.05 to 1.04</td><td>1.68 to 1.77</td></tr>
+          <tr><td><code>ART_SHARE</code> (0 to 0.06)</td><td>57.8 to 54.2</td><td>83.4 to 81.7</td><td>1.01 to 1.10</td><td>1.69 to 1.78</td></tr>
+          <tr><td><code>REBAND_PERF</code> (0 to 0.5)</td><td>56.5 to 55.9</td><td>82.2 to 82.5</td><td>1.06 to 1.06</td><td>1.74 to 1.71</td></tr>
+          <tr><td><code>PEER</code> (0.1 to 0.35)</td><td>55.9 to 56.4</td><td>82.9 to 82.7</td><td>1.05 to 1.07</td><td>1.72 to 1.72</td></tr>
+          <tr><td><code>TOP_TEACH</code> (0.1 to 0.35)</td><td>55.3 to 56.5</td><td>82.5 to 83.0</td><td>1.06 to 1.04</td><td>1.74 to 1.74</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note"><sup>†</sup>Fit-induced collider (<em>r</em> = −0.73 between <code>HOME</code> and <code>TAL_WEALTH</code>). Across all 20,480 unfiltered draws (<em>r</em> = +0.002), <code>TAL_WEALTH</code> moves poorer 40% from 59.9% to 55.4%, richer 40% from 83.3% to 82.2%, S from 1.01 to 1.09, and T from 1.67 to 1.67; <code>HOME</code> moves poorer 40% from 64.1% to 51.1%, richer 40% from 80.8% to 84.7%, S from 1.08 to 1.01, and T from 1.39 to 2.04.</p>
+
+    <h3>7.2 Fade-out, differential decay, and teacher noise</h3>
+    <p>Restricting the fitted set to the 333 settings consistent with US fade-out evidence (<code>DECAY</code> at least 0.5) lifts the poorer rate to 59.5% and pulls \(S\) down to 0.98—yet leaves the compounding split intact (\(S = 0.93\) when <code>DYN_COMP</code> is below 0.5 vs. 1.03 when 0.5 or above). Allowing home advantage to fade more slowly than teacher gains (paired against the single-decay arm) raises \(S\) by a median +0.025 (increasing \(S\) in 94.2% of settings) and widens the gap by +1.2 points (+2.8 points in the lowest third of <code>HOME_FADE_RATIO</code>). Larger random teacher spread (<code>TEACH_SD</code>) drags down <em>both</em> poorer (59.9% to 52.2%) and richer (86.9% to 77.5%) high-ability rates roughly symmetrically, acting as noise that blurs talent identification across all groups.</p>
+
+    <h3>7.3 Tutoring efficacy, complementarity, and intensive-margin bounds</h3>
+    <p>Even among the 72 fitted settings at the upper corner of assumed tutoring gains (<code>PRE_EFF</code> ≥ 0.10 SD and <code>POST_EFF</code> ≥ 0.066 SD), tutoring’s gap contribution rises only from +2.4 to +3.6 points (\(S = 1.06\)). Allowing ability complementarity (<code>TUT_TAL_SLOPE</code> above two-thirds) lifts tutoring’s share from 8.9% to 11.3%. To bound the omitted intensive margin—where richer families buy more hours or 1:1 instruction—Table 11 reruns all 735 fitted cohorts with tutoring efficacy tilted 3:1 (<code>EFF_SLOPE = 0.5</code>, matching Wei’s 3.2× quartile spending gap) and 7:1 (<code>EFF_SLOPE = 0.75</code>). Tutoring’s share of the gap rises to 13.6% and 16.2%, pushing the median gap to 28.5 points, yet still leaving over four-fifths of the gap to non-tutoring channels.</p>
+    <p class="table-caption">Table 11. Tutoring’s contribution to the gap under wealth-tilted efficacy (735 fitted settings; medians, 5th to 95th percentiles)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Efficacy ratio (richest vs. poorest)</th><th>Gap (pp)</th><th>Tutoring contribution (pp)</th><th>Share of gap</th><th>Poorer Δ (pp)</th><th>Richer Δ (pp)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1:1 (fitted baseline, <code>EFF_SLOPE = 0</code>)</td><td>26.3</td><td>+2.4 (−1.3 to +6.0)</td><td>8.9% (−6.2% to +24.5%)</td><td>−1.3</td><td>+1.0</td></tr>
+          <tr><td>3:1 (<code>EFF_SLOPE = 0.5</code>)</td><td>27.7</td><td>+3.7 (−0.1 to +8.2)</td><td>13.6% (−0.4% to +33.5%)</td><td>−2.3</td><td>+1.5</td></tr>
+          <tr><td>7:1 (<code>EFF_SLOPE = 0.75</code>)</td><td>28.5</td><td>+4.4 (+0.3 to +9.4)</td><td>16.2% (+1.1% to +36.4%)</td><td>−2.8</td><td>+1.6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the separate household-choice follow-up (not rerun for Revision 2.3; Figure 5), replacing reduced-form probabilities with annual package choice yields Grade 9 and Grade 11 participation of 24.3% and 29.5%, with fixed-placement rank displacement among poorer high-ability pupils at 3.0% in the central case and 9.8% under an upper-quantile Korean sensitivity input (0.39 SD).</p>
+    <figure>
+<img alt="Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth, by assumed tutoring gain." decoding="async" height="825" loading="lazy" src="paper-figures/figure-4.jpg" width="1906"/>
+<figcaption>Figure 5. Fixed-placement rank displacement among poorer local pupils in the top ability tenth across assumed tutoring gains (household-choice follow-up design, not rerun for Revision 2.3; 8 matched seeds per point).</figcaption>
+</figure>
+
+    <h3>7.4 Why naive observational regressions of tutoring turn null or negative</h3>
+    <p>Because Chinese empirical studies frequently estimate null or negative tutoring effects (Section 2.2), Table 12 runs standard OLS regressions on the synthetic pupils across all 735 fitted settings—where the true added effect is strictly positive in every setting (+0.064 SD post-gate, +0.078 SD pre-gate). While the pre-gate regression recovers the truth (+0.077 SD) because pre-gate demand depends only on wealth, the post-gate regression with wealth and zhongkao controls yields a median coefficient of <strong>−0.010 SD</strong> (bias −0.073 SD) and is zero or negative in <strong>58% of settings</strong>.</p>
+    <p class="table-caption">Table 12. Naive OLS tutoring estimates vs. true modeled effects (735 fitted settings; SD of exam score)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Regression specification</th><th>True effect</th><th>Naive OLS</th><th>Median bias</th><th>Share ≤ 0</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>(i) Gaokao on post-gate tutoring (controls: wealth, zhongkao)</td><td>+0.064 (+0.007 to +0.124)</td><td>−0.010 (−0.099 to +0.069)</td><td>−0.073</td><td>58%</td></tr>
+          <tr><td>(ii) Same without zhongkao control</td><td>+0.064 (+0.007 to +0.124)</td><td>+0.044 (−0.182 to +0.239)</td><td>−0.029</td><td>41%</td></tr>
+          <tr><td>(iii) Zhongkao on pre-gate tutoring (control: wealth)</td><td>+0.078 (+0.009 to +0.148)</td><td>+0.077 (+0.008 to +0.149)</td><td>−0.001</td><td>2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The culprit is post-gate selection on senior-1 skill: 71% of tutored pupils come from the top or bottom skill fifths, and fear-of-falling demand (<code>INSURE</code>) selects pupils performing below what their wealth and zhongkao score predict. Rank correlation between OLS bias and <code>INSURE</code> reaches −0.66 in specification (i) and −0.95 in (ii); switching off both <code>INSURE</code> and tail weights restores unbiased recovery (+0.059 and +0.067 vs. true +0.062). Controlling for a prior exam score does not fix selection on subsequent performance shocks.</p>
+
+    <h3>7.5 Boarding, class reassignment, school detail, and Double Reduction</h3>
+    <p><strong>Boarding.</strong> Comparing full continuing day-pupil input with boarders cut off (<code>HOME_HS = 1, BOARD_HOME = 0</code>) against an all-day-pupil counterfactual (<code>BOARD_SHARE = 0</code>, which also triples term-time tutoring demand) widens the rich–poor gap by a median +2.10 points (0.05 to 8.87), drops the poorer rate by 1.36 points, and lifts \(S\) by +0.040. Boarding acts as a modest brake on post-gate family divergence—provided it actually limits weekday family input.</p>
+    <p><strong>Class reassignment and campus detail.</strong> Turning senior-2 class reassignment on (holding fresh year-2 teacher draws constant in both arms; Table 13) nudges the poorer rate up by +0.78 points (−1.44 to +2.92) and narrows the gap by −0.43 points (−3.00 to +1.94), closely matching the controlled comparison from the principal 1.4 design (Figure 6). An uncalibrated 216-campus check using compiled school plans and cutoffs (not rerun for Revision 2.3) produced rates within two points of the stylized 60-school structure (66.0%/80.0% vs. 65.8%/81.8%).</p>
+    <figure>
+<img alt="Class reassignment on minus off, in percentage points, for poorer and richer high-ability local pupils under the bundled and controlled comparisons." decoding="async" height="390" loading="lazy" src="paper-figures/figure-5.jpg" width="1200"/>
+<figcaption>Figure 6. Effect of senior-2 class reassignment on selective-proxy rates under bundled vs. controlled teacher-draw comparisons (principal 1.4 design, 150 settings, retained for comparison with Table 13).</figcaption>
+</figure>
+    <p><strong>Double Reduction and cohort noise.</strong> Comparing each fitted setting (median pre-gate cut <code>BAN_RED = 0.38</code>) against no restriction produces a median change of +0.14 points for poorer pupils and −0.24 points on the gap, with 5th–95th intervals straddling zero (Table 13). Even a 40% cut borne equally moves the gap by only −0.52 points, while a regressive cut falling on poorer families yields +0.02 points. Rerunning 64 fitted settings across nine independent 40,000-pupil cohort seeds reveals that the sign of the restriction’s effect flips across cohorts in <strong>63 of 64 settings</strong> (64 of 64 for \(S\)), with a cohort-to-cohort SD of 1.2 points against a mean effect of +0.13 points. Under binary take-up and small learning gains, a pre-gate restriction leaves no detectable displacement signal above cohort noise. Household financial relief and student workload lie outside this test.</p>
+    <p class="table-caption">Table 13. Paired policy and mechanism contrasts across the 735 fitted settings (same cohort; medians, 5th to 95th percentiles)</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Contrast (A minus B)</th><th>Poorer 40% (pp)</th><th>Richer 40% (pp)</th><th>Gap (pp)</th><th>S</th><th>T</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pre-gate restriction as drawn minus none</td><td>+0.14 (−1.89 to +2.39)</td><td>−0.06 (−1.37 to +1.18)</td><td>−0.24 (−3.00 to +2.29)</td><td>+0.002 (−0.042 to +0.052)</td><td>−0.005 (−0.095 to +0.070)</td></tr>
+          <tr><td>40% equal cut (<code>BAN_GRAD = 0</code>) minus none</td><td>+0.51 (−1.88 to +2.83)</td><td>−0.16 (−1.63 to +1.28)</td><td>−0.52 (−3.54 to +2.20)</td><td>+0.005 (−0.043 to +0.058)</td><td>−0.018 (−0.116 to +0.067)</td></tr>
+          <tr><td>40% regressive cut (<code>BAN_GRAD = 1</code>) minus none</td><td>0.00 (−2.16 to +2.13)</td><td>0.00 (−1.21 to +1.28)</td><td>+0.02 (−2.55 to +2.82)</td><td>−0.002 (−0.044 to +0.046)</td><td>+0.004 (−0.078 to +0.084)</td></tr>
+          <tr><td>Class reassignment on minus off (fresh year-2 teachers)</td><td>+0.78 (−1.44 to +2.92)</td><td>+0.28 (−1.15 to +1.76)</td><td>−0.43 (−3.00 to +1.94)</td><td>+0.001 (−0.038 to +0.045)</td><td>−0.021 (−0.101 to +0.051)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Model boundaries</h2>
+    <p>Four structural omissions limit how far these results travel toward Guangzhou’s actual admissions system—and most likely cause the model to understate socioeconomic sorting:</p>
+    <ul>
+      <li><strong>Endogenous residential sorting, <em>peidu</em>, and blurred home–school boundaries.</strong> Zone wealth and hukou status are both exogenous: families in the model cannot buy urban homes to secure local residency and district public-school access—a primary upward-mobility strategy among rural-origin parents in cities (Xiang, 2026b)—nor buy into junior-school catchments with favorable <em>zhibiao</em> odds, likely making quotas look more equalizing here than in reality. Boarding is assigned randomly at 84.6%, ignoring core-district day schools and affluent families renting apartments near key schools (<em>peidu</em>). Moreover, Xiang (2026a) highlights how daily teacher–parent WeChat groups, parent committees, and parent-organized holiday tutoring pools blur the boundary between school and home, suggesting boarding insulates pupils from family resources less cleanly than <code>BOARD_HOME</code> assumes.</li>
+      <li><strong>Contest demand and spending intensity.</strong> Tutoring demand is reduced-form and binary: families do not ramp up spending near admission cutoffs, preventing arms-race dynamics, nor does the model capture the intensive-margin divergence in Wei (2026). The Double Reduction null in Section 7.5 holds strictly under these exclusions.</li>
+      <li><strong>School–tutoring complementarity and fatigue.</strong> Efficacy scales with starting ability (<code>TUT_TAL_SLOPE</code>) but not with school tier, and non-negative bounds rule out time-crowd-out or homework fatigue (Bray, 2024; Zhang, Z. et al., 2025).</li>
+      <li><strong>Strategic families, school recruitment loops, and preference opacity.</strong> Families do not strategically time hukou transfers or school choices, and tutoring prices do not clear a market. Two further institutional pressures noted by Xiang (2026a) sit outside the model: high schools prioritize recruiting top incoming cohorts because one weak gaokao year degrades freshman intake over subsequent cycles (a dynamic feedback absent from fixed <code>SCHOOL_VA</code>), and employers often screen on undergraduate tier and even secondary school—reinforcing "step-locked" trajectories and raising the stakes of opaque university and major choices (illustrated by the rise of commercial choice consultants like Zhang Xuefeng). That information gap is a classic Boudon secondary effect omitted from both gates.</li>
+    </ul>
+    <p>Appendix B maps all 183 equations of an economics-and-sociology-of-education inventory against this model; executable equations and source code are documented on the <a href="math.html">math and code page</a>.</p>
+  </section>
+
+  <section>
+    <h2>9. What data would settle it</h2>
+    <p>Because aggregate take-up and age-15 variance shares leave <code>DECAY</code>, <code>DYN_COMP</code>, <code>HOME</code>, and <code>TEACH_SD</code> unconstrained (Table 5), further simulation sweeps cannot resolve whether Guangzhou’s system passes its own score-based test. Table 14 specifies the empirical measurements required.</p>
+    <p class="table-caption">Table 14. Empirical data required to replace the model’s uncalibrated assumptions</p>
+    <div class="table-wrap">
+      <table class="text-table">
+        <thead>
+          <tr><th>Assumption</th><th>What would settle it</th><th>Target data</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fade-out (<code>DECAY</code>, <code>HOME_FADE_RATIO</code>)</td><td>Separate 3-year persistence rates for teacher, tutoring, and home inputs from grade 9 to 12</td><td>Multi-wave pupil panel tracking tutoring and family inputs across secondary school</td></tr>
+          <tr><td>Compounding (<code>DYN_COMP</code>, <code>GROW</code>)</td><td>Whether adolescent score growth rises with prior skill after correcting for measurement error</td><td>Repeated cognitive-test panels: CFPS (Xie &amp; Hu, 2014) and CEPS grades 7–9</td></tr>
+          <tr><td>Home vs. talent split</td><td>Decomposition of the age-15 SES gradient across home, talent, and junior-teacher channels</td><td>Linked exam scores, parental education/income, and classroom teacher links</td></tr>
+          <tr><td>Zhongkao-to-gaokao gradient</td><td>Whether family wealth’s variance share shrinks, holds, or widens between exams</td><td>Linked municipal zhongkao–gaokao administrative records with hukou and SES</td></tr>
+          <tr><td>Tutoring efficacy &amp; intensity</td><td>Selection-corrected causal effects by pupil ability and spending tier</td><td>Expenditure diaries linked to achievement with quasi-experimental variation</td></tr>
+          <tr><td>Boarding &amp; seasonal schedules</td><td>True boarder share, weekday family contact, and holiday vs. term time use</td><td>School-level boarding counts, weekly time-use diaries, and tutoring prices</td></tr>
+          <tr><td>Exam reliability (<code>NOISE</code>)</td><td>Reliability coefficients of zhongkao and gaokao scores</td><td>Exam-authority technical reports or repeat-sitting data</td></tr>
+          <tr><td>Quotas, non-local share, &amp; routes</td><td>Exact non-local registrant shares, quota cutoffs, and art/HK route wealth profiles</td><td>Guangzhou Admissions Office and provincial exam-authority tables</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The single most feasible near-term test does not require linked municipal exam records. Repeated cognitive waves in the China Family Panel Studies (Xie &amp; Hu, 2014) and standardized grade 7–9 tests in the China Education Panel Survey (used by Zhang, Z. et al., 2025) can test the junior-high analogue of <code>DYN_COMP</code>—provided an instrumental variable or second test score corrects for baseline reliability \(\lambda\) so mean reversion is not mistaken for fade-out. Pinning down adolescent persistence and compounding is what will locate Guangzhou on Figure 4.</p>
+  </section>
+
+  <section>
+    <h2>10. Conclusion</h2>
+    <p>Does Guangzhou’s sorting machine find talent? Inside this model, the answer splits into a conditional verdict and an unconditional one. Conditioned on entrance score alone, fairness hinges on whether early family advantages fade or compound during senior high: across the 735 fitted settings, the score-standardized ratio \(S\) sits at 0.98 where little compounds and 1.11 where skill compounds strongly. As the closed-form benchmark shows, exam noise is the hinge that lets an age-15 head start pass for latent ability. Conditioned on both score and starting talent, however, richer pupils lead in every single setting (median \(S^* = 1.37\)).</p>
+    <p>Before the zhongkao is even sat, family home inputs and neighborhood teacher gradients generate most of the 26.3-point gap in top-decile talent capture (56.3% poorer vs. 82.7% richer), leaving modeled tutoring’s learning effect at a modest 8.9% of the gap (up to 16.2% under a 7:1 wealth-efficacy tilt) and rendering pre-gate tutoring bans indistinguishable from cohort noise under binary take-up. Meanwhile, excess wealth concentration at the selective-university gate is positive in all 735 settings (median 0.164), and non-local hukou status cuts top-decile capture from 0.72 to 0.61. Until longitudinal panels pin down adolescent fade-out and compounding—and replace the 37 unconstrained priors exposed in Table 5—policy conclusions should wait for the data. The paper’s primary value is defining exactly which measurements will decide the question.</p>
+  </section>
+
+  <section>
+    <h2>Statement on AI assistance</h2>
+    <p>AI systems were used to write and verify simulation code, audit experiments, and assist in drafting and revising the manuscript; Section 5.0 describes how the work was checked. All code, datasets, and outputs are public and reproducible; the author bears sole responsibility for interpretation.</p>
+  </section>
+
+  <section>
+    <h2>Data and code availability</h2>
+    <p>All code and Revision 2.3 datasets are archived in the Atlas of Education repository at <a href="https://github.com/TreyModels/atlas-of-education">github.com/TreyModels/atlas-of-education</a> (<a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-revision-1.6-home-input">research/guangzhou-revision-1.6-home-input</a> and <a href="https://github.com/TreyModels/atlas-of-education/tree/main/public/guangzhou-explorer/research">public/guangzhou-explorer/research</a>; collection DOI: 10.5281/zenodo.24369167). Core model logic resides in <code>gz_v5.py</code>; the 20,480-setting fitted sweep is generated by <code>fit_reality_v4.py</code> (<code>draws_fit4.csv</code>, summarized in <code>summary_fit4.json</code>); paired contrasts and inequality indices by <code>contrasts_v4.py</code>, <code>fitted_contrasts_v4.py</code>, <code>second_gate_v4.py</code>, <code>bugfix_effects_v4.py</code>, and <code>inequality_indices.py</code>; and the Revision 2.3 analytical additions by <code>analytic_benchmark.py</code> (with <code>ANALYTIC.md</code>), <code>phase_map.py</code>, and <code>naive_vs_true.py</code>.</p>
+  </section>
+
+  <section class="references">
+    <h2>References</h2>
+    <p>Bailey, D., Duncan, G. J., Odgers, C. L., &amp; Yu, W. (2017). Persistence and fadeout in the impacts of child and adolescent interventions. <em>Journal of Research on Educational Effectiveness, 10</em>(1), 7–39. <a href="https://doi.org/10.1080/19345747.2016.1232459">doi.org/10.1080/19345747.2016.1232459</a></p>
+    <p>Baker, D. P., Akiba, M., LeTendre, G. K., &amp; Wiseman, A. W. (2001). Worldwide shadow education: Outside-school learning, institutional quality of schooling, and cross-national mathematics achievement. <em>Educational Evaluation and Policy Analysis, 23</em>(1), 1–17.</p>
+    <p>Boudon, R. (1974). <em>Education, opportunity, and social inequality: Changing prospects in Western society</em>. Wiley.</p>
+    <p>Bray, M. (2007). <em>The shadow education system: Private tutoring and its implications for planners</em> (2nd ed.). UNESCO International Institute for Educational Planning. etico.iiep.unesco.org/sites/default/files/2017-09/118486e.pdf</p>
+    <p>Bray, M. (2017). Schooling and its supplements: Changing global patterns and implications for comparative education. <em>Comparative Education Review, 61</em>(3), 469–491. <a href="https://doi.org/10.1086/692709">doi.org/10.1086/692709</a></p>
+    <p>Bray, M. (2024). Timescapes of shadow education: Patterns and forces in the temporal features of private supplementary tutoring. <em>Globalisation, Societies and Education, 22</em>(5), 890–903. <a href="https://doi.org/10.1080/14767724.2022.2143330">doi.org/10.1080/14767724.2022.2143330</a></p>
+    <p>Breen, R., &amp; Goldthorpe, J. H. (1997). Explaining educational differentials: Towards a formal rational action theory. <em>Rationality and Society, 9</em>(3), 275–305. <a href="https://doi.org/10.1177/104346397009003002">doi.org/10.1177/104346397009003002</a></p>
+    <p>Cunha, F., &amp; Heckman, J. J. (2007). The technology of skill formation. <em>American Economic Review, 97</em>(2), 31–47. <a href="https://doi.org/10.1257/aer.97.2.31">doi.org/10.1257/aer.97.2.31</a></p>
+    <p>Cunha, F., Heckman, J. J., &amp; Schennach, S. M. (2010). Estimating the technology of cognitive and noncognitive skill formation. <em>Econometrica, 78</em>(3), 883–931. <a href="https://doi.org/10.3982/ECTA6551">doi.org/10.3982/ECTA6551</a></p>
+    <p>Dee, T., &amp; Lan, X. (2015). The achievement and course-taking effects of magnet schools: Regression-discontinuity evidence from urban China. <em>Economics of Education Review, 47</em>, 128–142.</p>
+    <p>General Office of the CPC Central Committee &amp; General Office of the State Council. (2021). Opinions on further reducing the burden of homework and off-campus training for students in compulsory education [关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见].</p>
+    <p>Guangdong Education Examination Authority. (2026a). 2026 regulations for admission to ordinary universities in Guangdong [In Chinese]. szeb.sz.gov.cn/attachment/1/1713/1713627/12781791.pdf</p>
+    <p>Guangzhou Admissions Office. (2026a). Notice on quota allocation for ordinary senior high schools in 2026 [In Chinese]. jyj.gz.gov.cn/gk/zfxxgkml/ywgz/zsks/content/post_10788402.html</p>
+    <p>Guangzhou Admissions Office. (2026b, May 12). Results of the 2026 quota allocation lottery [In Chinese]. gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post_10809606.html</p>
+    <p>Guangzhou Admissions Office. (2026c, May 18). 2026 guide to senior secondary school applications [In Chinese]. gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post_10816550.html</p>
+    <p>Guangzhou Admissions Office. (2026d, May 14). 2026 Guangzhou senior-high-school application and admission Q&amp;A [In Chinese]. gzzk.gz.gov.cn/zwgk/tzwj/content/post_10811630.html</p>
+    <p>Jacob, B. A., Lefgren, L., &amp; Sims, D. P. (2010). The persistence of teacher-induced learning. <em>Journal of Human Resources, 45</em>(4), 915–943. <a href="https://doi.org/10.3368/jhr.45.4.915">doi.org/10.3368/jhr.45.4.915</a></p>
+    <p>Kang, C., &amp; Park, Y. S. (n.d.). To whom does money matter? Distributional effects of private tutoring expenditures on student performance. Korea Development Institute. www.kdi.re.kr/upload/10152/Paper_9.pdf</p>
+    <p>Kim, S., &amp; Lee, J.-H. (2010). Private tutoring and demand for education in South Korea. <em>Economic Development and Cultural Change, 58</em>(2), 259–296. <a href="https://doi.org/10.1086/648186">doi.org/10.1086/648186</a></p>
+    <p>Liu, D., Morgan, W. J., Zhang, X., &amp; Wu, W. (2024). Private tutoring before and after the “double-reduction” policy in China: Choices and rationale. <em>SAGE Open, 14</em>(2), 1–14. <a href="https://doi.org/10.1177/21582440241255864">doi.org/10.1177/21582440241255864</a></p>
+    <p>Liu, J., &amp; Bray, M. (2025). Parental heuristics and demand for private tutoring: Continuities amidst changes brought by China’s double-reduction policy. <em>International Journal of Educational Development, 119</em>, Article 103451. <a href="https://doi.org/10.1016/j.ijedudev.2025.103451">doi.org/10.1016/j.ijedudev.2025.103451</a></p>
+    <p>Morris, T. P., White, I. R., &amp; Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine, 38</em>(11), 2074–2102. <a href="https://doi.org/10.1002/sim.8086">doi.org/10.1002/sim.8086</a></p>
+    <p>OECD. (2019). <em>PISA 2018 results (Volume II): Where all students can succeed</em>. OECD Publishing.</p>
+    <p>Park, A., Shi, X., Hsieh, C.-T., &amp; An, X. (2015). Magnet high schools and academic performance in China: A regression discontinuity design. <em>Journal of Comparative Economics, 43</em>(4), 825–843.</p>
+    <p>Reardon, S. F., Kasman, M., Klasik, D., &amp; Baker, R. (2016). Agent-based simulation models of the college sorting process. <em>Journal of Artificial Societies and Social Simulation, 19</em>(1), 8.</p>
+    <p>Ryu, D., &amp; Kang, C. (2013). Do private tutoring expenditures raise academic performance? Evidence from middle school students in South Korea. <em>Asian Economic Journal, 27</em>(1), 59–83. <a href="https://doi.org/10.1111/asej.12002">doi.org/10.1111/asej.12002</a></p>
+    <p>Wei, Y. (2024). Household expenditure on education in China: Key findings from the China Institute for Educational Finance Research-Household Surveys. <em>ECNU Review of Education, 7</em>(3). <a href="https://doi.org/10.1177/20965311241243389">doi.org/10.1177/20965311241243389</a></p>
+    <p>Wei, Y. (2026). Off-campus tutoring participation, household investment, and structural change among primary and secondary students, 2017–2025. China Institute for Educational Finance Research, Peking University. ciefr.pku.edu.cn/xwdt/bsdt/a811110264e04d5fa3caca9ce6f960d9.htm</p>
+    <p>Wu, J., Wei, X., Zhang, H., &amp; Zhou, X. (2019). Elite schools, magnet classes, and academic performances: Regression-discontinuity evidence from China. <em>China Economic Review, 55</em>, 143–167.</p>
+    <p>Xiang, B. (2026a, December 1). School life in China and the “schoolification” of society [Interview by A. Liu, Part I]. <em>US-China Perception Monitor</em>. <a href="https://uscnpm.substack.com/p/school-life-in-china-and-the-schoolification">uscnpm.substack.com/p/school-life-in-china-and-the-schoolification</a></p>
+    <p>Xiang, B. (2026b, November 26). School life in China and the “schoolification” of society: Step-locked lives and the good-student mentality [Interview by A. Liu, Part II]. <em>US-China Perception Monitor</em>. <a href="https://uscnpm.org/interviews/school-life-in-china-and-the-schoolification-of-society-w-xiang-biao-part-ii/">uscnpm.org/interviews/school-life-in-china-and-the-schoolification-of-society-w-xiang-biao-part-ii/</a></p>
+    <p>Xie, Y., &amp; Hu, J. (2014). An introduction to the China Family Panel Studies (CFPS). <em>Chinese Sociological Review, 47</em>(1), 3–29. <a href="https://doi.org/10.2753/CSA2162-0555470101">doi.org/10.2753/CSA2162-0555470101</a></p>
+    <p>Zhang, L. (2024). Can private tutoring improve academic performance? A meta-analysis based on 21 empirical studies. <em>Frontiers of Education in China, 19</em>(3), 335–353. <a href="https://doi.org/10.3868/s110-010-024-0018-8">doi.org/10.3868/s110-010-024-0018-8</a></p>
+    <p>Zhang, W., &amp; Bray, M. (2018). Equalising schooling, unequalising private supplementary tutoring: Access and tracking through shadow education in China. <em>Oxford Review of Education, 44</em>(2), 221–238. <a href="https://doi.org/10.1080/03054985.2017.1389710">doi.org/10.1080/03054985.2017.1389710</a></p>
+    <p>Zhang, W., &amp; Bray, M. (2021). A changing environment of urban education: Historical and spatial analysis of private supplementary tutoring in China. <em>Environment and Urbanization, 33</em>(1), 43–62. <a href="https://doi.org/10.1177/0956247820981820">doi.org/10.1177/0956247820981820</a></p>
+    <p>Zhang, Y. (2013). Does private tutoring improve students’ National College Entrance Exam performance? A case study from Jinan, China. <em>Economics of Education Review, 32</em>, 1–28.</p>
+    <p>Zhang, Y., &amp; Xie, Y. (2016). Family background, private tutoring, and children’s educational performance in contemporary China. <em>Chinese Sociological Review, 48</em>(1), 64–82. <a href="https://doi.org/10.1080/21620555.2015.1096193">doi.org/10.1080/21620555.2015.1096193</a></p>
+    <p>Zhang, Z., An, N., &amp; Chen, J. (2025). More is worse: The impact of private supplementary tutoring on middle school students’ academic achievement. <em>Applied Economics, 57</em>(1), 106–119.</p>
+  </section>
+
+  <section id="appendix-a">
+<h2>Appendix A. Model equations N1 to N19 and the parameter table</h2>
+<p>Notation: \(i\) indexes pupils, \(n\) is cohort size, \(\mathrm{rk}(x)\) is the mid-rank \((\text{rank}-\tfrac12)/N\), and \(h_i=1\) if the pupil has local hukou. Parameter names are the capitalized names in the model code (<code>gz_v5.py</code>); line numbers in brackets refer to that file, to <code>sweep.py</code> and to the household-choice code <code>choice.py</code>. Line numbers are approximate: they are those of earlier revisions of the file and may have shifted by up to about forty lines. Revision 2.1 adds three inputs, each with a default that reproduces the earlier results exactly: DECAY_HOME (default DECAY, N11), NH_TALENT (default 1, N1) and TUT_TAL_SLOPE (default 0, N4). Revision 2.2 adds TUT_STD (default off, which reproduces Revision 2.1 exactly; on in the fitted design, N4 and N15) and two switches for the reassignment contrast, REASSIGN_CLASS and TEACHER_PERSIST. Revision 2.3 adds DYN_COMP (default 0, N11), BOARD_LINK (default off, N13) and ROUTE_STD (default off, N16), each with a default that reproduces Revision 2.2 exactly, and sweeps GROW (N11). The code also holds a non-cognitive extension (N_WEIGHT, CN_CORR, N_WEALTH) whose weight is zero in every design reported here. It is inert, so it is left out of the equations and listed in Table A1. All random draws use separate seeded streams, which matters only for paired runs. Each entry ends with its purpose. Table A1 at the end of this appendix lists every input of the model.</p>
+<div class="eq-entry"><p><strong>N1. Population (L84-92).</strong> Zone wealth, family wealth, income and talent, with the Revision 2.1 switch NH_TALENT:
+</p><div class="eq">\[z_j\sim N(0,1),\quad \log w_i=\mathrm{SEG}\,z_{j(i)}+\sqrt{1-\mathrm{SEG}^2}\,\epsilon_i+\mathrm{NH\_WEALTH}\,(1-h_i),\quad Y_i=\mathrm{MED\_INCOME}\,e^{0.7\log w_i},\]</div><div class="eq">\[\widetilde{\log w}_i=\log w_i-(1-\mathrm{NH\_TALENT})\,\mathrm{NH\_WEALTH}\,(1-h_i),\quad \tau_i=a\,\widetilde{\log w}_i+\sqrt{1-a^2}\,e_i,\ a=\mathrm{TAL\_WEALTH},\quad wr_i=\mathrm{rk}(\log w_i).\]</div><p>
+Purpose: wealth sorted by junior-school zone, hukou wealth penalty, weak talent-wealth correlation. With NH_TALENT = 1 the nonlocal shift also lowers starting ability (Revision 2.0); with NH_TALENT = 0 (Revision 2.1 main design) it lowers only wealth, and so income, purchases and home input. Wealth rank and income still use \(\log w_i\).</p></div>
+<div class="eq-entry"><p><strong>N2. Junior teacher quality (L88-90).</strong>
+</p><div class="eq">\[q_{jc}=\mathrm{TEACH\_ZONE}\,z_j+\mathrm{TEACH\_SD}\,\eta_{jc},\qquad \mathrm{jteach}_i=h_i\,q_{j(i)c(i)}+(1-h_i)\big(-\mathrm{MINBAN\_PEN}+\mathrm{TEACH\_SD}\,\eta_i\big).\]</div><p>
+Purpose: random class assignment within zone school; non-hukou pupils sit in purchased (minban) places with a penalty.</p></div>
+<div class="eq-entry"><p><strong>N3. Pre-gate tutoring take-up with ban (L92-108).</strong>
+</p><div class="eq">\[\pi_i=\min\{1,\,2\,\mathrm{PRE\_SHARE}\,wr_i\},\quad b_i=\mathrm{clip}_{[0,1]}\!\big[\mathrm{BAN\_RED}\,(1+\mathrm{BAN\_GRAD}(1-2wr_i))\big],\quad \Pr(\mathrm{pre}_i=1)=\pi_i(1-b_i)\,(1-B_i),\]</div><div class="eq">\[B_i=\mathbf 1\{\log w_i\ge Q_{\mathrm{BLOCK\_ABOVE}}(\log w\mid h=1)\}.\]</div><p>
+If BAN_TARGET is set, \(b_i=\mathrm{clip}[k\,s_i]\) with \(s_i=\max\{0,1+\mathrm{BAN\_GRAD}(1-2wr_i)\}\) and \(k\) solving \(\sum_i\pi_i\,\mathrm{clip}[k s_i]/\sum_i\pi_i=\mathrm{BAN\_TARGET}\). Purpose: wealth-weighted pre-gate demand and a ban whose effective cut falls by wealth.</p></div>
+<div class="eq-entry"><p><strong>N4. Head start, skill at 15 and zhongkao score (L121-130).</strong>
+</p><div class="eq">\[m_i=\big[1+\mathrm{EFF\_SLOPE}(2wr_i-1)\big]\big[1+\mathrm{TUT\_TAL\_SLOPE}\,(2\,\mathrm{rk}(\tau_i)-1)\big],\quad H^{o}_i=\mathrm{jteach}_i+\mathrm{PRE\_EFF}\,\sigma^{zk}\,m_i\,\mathrm{pre}_i,\quad H^{h}_i=\mathrm{HOME}\log w_i,\]</div><div class="eq">\[H_i=H^{o}_i+H^{h}_i,\quad S^{15}_i=\tau_i+H_i,\quad zk_i=S^{15}_i+\mathrm{NOISE}\,\varepsilon_i.\]</div><p>
+Purpose: pre-gate production and the gate score. The ability multiplier makes a tutoring episode worth up to \(1+\mathrm{TUT\_TAL\_SLOPE}\) times its stated effect for the most able pupil and \(1-\mathrm{TUT\_TAL\_SLOPE}\) times for the least able; \(m_i\) also scales POST_EFF in N15. The scale \(\sigma^{zk}=\mathrm{SD}\big(\tau_i+\mathrm{jteach}_i+\mathrm{HOME}\log w_i+\mathrm{NOISE}\,\varepsilon_i\big)\) is the standard deviation of the zhongkao score of the same cohort with no tutoring effect, so PRE_EFF is in SD of the zhongkao score (TUT_STD; \(\sigma^{zk}=1\) when TUT_STD is off, as in Revisions 1.4 to 2.1).</p></div>
+<div class="eq-entry"><p><strong>N5. Public seat allocation with hukou cap (L114-119).</strong> Let \(\sigma\) order pupils by \(zk\) descending, \(N_s=\lfloor \mathrm{ACAD}\,n\rfloor\), \(c_t=\sum_{u\le t}(1-h_{\sigma(u)})\).
+</p><div class="eq">\[\mathrm{allowed}_{\sigma(t)}=h_{\sigma(t)}\ \lor\ c_t\le\lfloor \mathrm{QUOTA}\,N_s\rfloor,\qquad \mathrm{public}=\text{first }N_s\text{ allowed pupils in }\sigma,\]</div><p>(QUOTA is the non-hukou cap, distinct from zhibiao quota allocation in N7.)</p><div class="eq">\[\ell=\min_{\mathrm{public}}zk,\quad \mathrm{shut}_i=(1-h_i)(1-\mathrm{public}_i)\mathbf 1\{zk_i\ge\ell\}.\]</div><p>
+Purpose: score-ordered admission to public academic places with a cap on non-hukou share.</p></div>
+<div class="eq-entry"><p><strong>N6. Private route and exit (L119, L131; calibrated variant L120-130).</strong>
+</p><div class="eq">\[\mathrm{private}_i=\mathrm{shut}_i\,\mathbf 1\{\mathrm{PRIVATE\_COST}&lt;\mathrm{AFFORD}\,Y_i\},\quad \mathrm{exit}_i=\mathrm{shut}_i(1-\mathrm{private}_i),\quad \mathrm{acad}_i=\mathrm{public}_i\lor\mathrm{private}_i.\]</div><p>
+With real school plans: \(N_s=\mathrm{round}\big(\sum_{\text{public}}\mathrm{plan}\cdot\mathrm{scale}\big)\), and private places, \(\mathrm{round}(\sum_{\text{private}}\mathrm{plan}\cdot\mathrm{scale}\cdot\mathrm{PRIV\_FILL})\), go to the highest-scoring pupils (any hukou) who can pay. Purpose: non-hukou pupils who clear the line but are shut out may buy a private place; others exit.</p></div>
+<div class="eq-entry"><p><strong>N7. Quota (zhibiao) places per junior school (L136-146).</strong> With \(n_E=\lfloor \mathrm{ELITE}\,n\rfloor\), \(Q=\lfloor \mathrm{ZHIBIAO}\,n_E\rfloor\), floor score \(f=Q_{1-\mathrm{ZB\_FLOOR}}(zk)\), eligible \(E=\mathrm{acad}\land h\):
+</p><div class="eq">\[K_j=\mathrm{round}\!\Big(Q\,\frac{|E\cap j|}{|E|}\Big),\qquad \mathrm{zhib}=\bigcup_j\ \text{top }K_j\text{ of }\{i\in E\cap j:\ zk_i\ge f\}\ \text{by }zk.\]</div><p>
+Purpose: elite seats allocated to junior schools in proportion to eligible pupils, with a minimum score.</p></div>
+<div class="eq-entry"><p><strong>N8. Open elite admission with non-hukou cap (L147-153).</strong> (QUOTA here is again the non-hukou cap, not the zhibiao allocation of N7.)
+</p><div class="eq">\[\text{rank } i\in \mathrm{acad}\setminus\mathrm{elite}\ \text{by}\ zk_i+\mathrm{ZONE\_ADMIT}\,z_{j(i)},\quad \text{admit while}\ \#\text{non-hukou}\le \lfloor\mathrm{QUOTA}\,n_E\rfloor-\#\text{non-hukou in zhibiao},\ \ \text{until } n_E\text{ seats filled}.\]</div><p>
+The ELITE_BUY option first gives \(\lfloor\mathrm{ELITE\_BUY}\,n_E\rfloor\) seats to the wealthiest academic pupils. Purpose: remaining elite seats by score (or neighbourhood-weighted), with the non-hukou cap.</p></div>
+<div class="eq-entry"><p><strong>N9. School assignment and value added (L155-177).</strong> Elite pupils fill the first \(n_E^{HS}=\max\{1,\mathrm{round}(N_{HS}\,\mathrm{ELITE}/\mathrm{ACAD})\}\) schools in equal blocks by score; other public pupils the remaining schools; private pupils \(N_{PRIV}\) extra schools. With real plans, block sizes are proportional to plan and schools are ordered by cutoff.
+</p><div class="eq">\[v_i=\mathrm{SCHOOL\_VA}\cdot\big(2\cdot\mathbf 1\{s(i)&lt;n_E^{HS}\}+\mathbf 1\{n_E^{HS}\le s(i)&lt;N_{HS}\}\big),\quad v_i=0\ \text{(private)}.\]</div><p>
+Purpose: school sorting by score and fixed school value added, elite schools twice.</p></div>
+<div class="eq-entry"><p><strong>N10. Top band, classes, teacher effects (L179-198).</strong> Within school \(s\), order by score \(r\); top band \(T_s=\mathrm{top}\ \max\{1,\mathrm{round}(\mathrm{TOP\_BAND}\,n_s)\}\) pupils; classes are \(\lfloor n_s/\mathrm{HS\_CLASS}\rfloor\) equal blocks by \(r\).
+</p><div class="eq">\[\theta_{sc}=\mathrm{HS\_TEACH\_SD}\,\eta_{sc},\quad \mathrm{hteach}^{(1)}_i=\theta_{s(i)c(i)}+\tfrac12\mathrm{TOP\_TEACH}\,\mathbf 1\{i\in T_s\},\quad \mathrm{peer}^{(1)}_i=\tfrac12\mathrm{PEER}\,\mathbf 1\{i\in T_s\}.\]</div><p>
+Purpose: top-band teaching and peer premiums (half in each stage).</p></div>
+<div class="eq-entry"><p><strong>N11. Senior-1 skill with split decay and boarding-limited home input (L225-226).</strong> Boarder \(d_i\sim\mathrm{Bern}(\mathrm{BOARD\_SHARE})\); the home part fades at \(\mathrm{DECAY\_HOME}=\mathrm{DECAY}\times\mathrm{HOME\_FADE\_RATIO}\) (equal to DECAY when no ratio is set):
+</p><div class="eq">\[\mathrm{homeHS}_i=\mathrm{HOME\_HS}\cdot\mathrm{DECAY\_HOME}\cdot\mathrm{HOME}\,\log w_i\cdot\big[d_i\,\mathrm{BOARD\_HOME}+(1-d_i)\big],\]</div><div class="eq">\[z^{15}_i=\bar\tau+\mathrm{sd}(\tau)\,\frac{S^{15}_i-\overline{S^{15}}}{\mathrm{sd}(S^{15})},\]</div><div class="eq">\[S^{16}_i=\mathrm{homeHS}_i+\tau_i+\mathrm{GROW}\big[(1-\mathrm{DYN\_COMP})\,\tau_i+\mathrm{DYN\_COMP}\,z^{15}_i\big]+(1-\mathrm{DECAY})H^{o}_i+(1-\mathrm{DECAY\_HOME})H^{h}_i+v_i+\mathrm{hteach}^{(1)}_i+\mathrm{peer}^{(1)}_i,\quad \mathrm{obs}_i=S^{16}_i+\mathrm{NOISE}\,e_i,\]</div><p>
+Purpose: teacher and early-tutoring parts of the head start fade at DECAY and the home part at DECAY_HOME; HOME_HS restores the faded home part for day pupils, partly for boarders. Talent grows at rate GROW (swept 0.25 to 0.75) from a base that mixes talent and skill at 15 with weight DYN_COMP (swept 0 to 1; 0 is the Revision 2.2 model, in which only talent grows). The standardized skill \(z^{15}\) is computed over the whole cohort. See Table A1.</p></div>
+<div class="eq-entry"><p><strong>N12. Re-banding by composite rank (L207-214).</strong>
+</p><div class="eq">\[c_i=\mathrm{REBAND\_PERF}\,\mathrm{rk}(\mathrm{obs}_i)+(1-\mathrm{REBAND\_PERF})\,\mathrm{rk}(zk_i),\]</div><p>
+bands and classes are re-formed within each school by \(c_i\) keeping the same top-band size; \(\mathrm{hteach}^{(2)}_i=\theta^{(2)}_{s c}+\tfrac12\mathrm{TOP\_TEACH}\,\mathbf 1\{i\in T^{(2)}_s\}\), \(\mathrm{peer}^{(2)}_i=\tfrac12\mathrm{PEER}\,\mathbf 1\{i\in T^{(2)}_s\}\). Without re-banding stage 1 is reused. Purpose: senior-2 mobility into and out of the top band.</p></div>
+<div class="eq-entry"><p><strong>N13. Post-gate tutoring base demand with fear of falling (L215-228).</strong> \(sr_i=\mathrm{rk}(S^{16}_i)\) among academic pupils.
+</p><div class="eq">\[\omega_i=\begin{cases}2&amp;sr_i&lt;0.2\ \text{or}\ sr_i&gt;0.8\\0.5&amp;\text{otherwise}\end{cases},\quad t_i=\omega_i(0.5+wr_i),\quad g_i=\max(wr_i-sr_i,0),\]</div><div class="eq">\[\tilde p^{term}_i=\mathrm{clip}_{[0,1]}\!\Big[\kappa_i\,\frac{t_i}{\bar t_{acad}}+\mathrm{INSURE}\,\kappa_i\,g_i\Big],\ \ \kappa_i=\mathrm{TERM\_SHARE}\cdot\big(\mathbf 1\{\text{boarder}\}+3\cdot\mathbf 1\{\text{day}\}\big),\]</div><p>
+(with BOARD_LINK off, \(\kappa^{term}\) instead uses the global switch, \(\mathrm{TERM\_SHARE}\cdot3^{\mathbf 1\{\neg\mathrm{BOARD}\}}\), as in Revision 2.2; with BOARD_LINK on, the boarder flag \(d_i\) of N11 is the same one that limits continuing home input), and holiday demand \(\tilde p^{hol}_i\) identical with \(\kappa=\mathrm{HOL\_SHARE}\). Purpose: take-up falls in the middle, rises with wealth, and rises when the family is richer than the child is able (fear of falling); day pupils tutor in term three times as often.</p></div>
+<div class="eq-entry"><p><strong>N14. One-round peer escalation (L229-244).</strong> Let \(\bar p^{x}_{c(i)}\) be the class-\(c\) mean of \(\tilde p^x\) among academic pupils in the senior-2 class:
+</p><div class="eq">\[p^{x}_i=\mathrm{clip}_{[0,1]}\!\Big[\tilde p^x_i\Big(1+\mathrm{RHO\_DEMAND}\,\frac{\bar p^x_{c(i)}}{\kappa^x_i}\Big)\Big]\,(1-\mathrm{POST\_RED}_x)\,(1-B_i),\quad x\in\{term,hol\},\quad \Pr(x_i=1)=p^x_i.\]</div><p>
+Purpose: classmates' base take-up raises one's own; no fixed point.</p></div>
+<div class="eq-entry"><p><strong>N15. Full-time institution replaces school inputs (L272-285).</strong>
+</p><div class="eq">\[\mathrm{ftcand}_i=\mathrm{acad}_i\,\mathbf 1\{\mathrm{FT\_COST}&lt;0.5\,Y_i\}\,\mathbf 1\{sr_i&lt;0.5\},\ \ \mathrm{ft}=\text{random }\lfloor\mathrm{FT\_SHARE}\,n\rfloor\text{ of ftcand, excluding }B_i,\]</div><div class="eq">\[S^{18}_i=S^{16}_i+(1-\mathrm{ft}_i)\big(\mathrm{hteach}^{(2)}_i+\mathrm{peer}^{(2)}_i\big)+\sigma^{gk}\big[\mathrm{POST\_EFF}\,m_i\,(\mathrm{term}_i+\mathrm{hol}_i)+\mathrm{FT\_EFF}\,\mathrm{ft}_i\big],\]</div><p>
+and term, holiday and full-time purchases are zeroed for blocked families (\(B_i=1\), L251). Here \(m_i\) is the multiplier of N4, including the ability term, and \(\sigma^{gk}\) is the standard deviation of the gaokao score among academic pupils in the same cohort with every tutoring effect removed (the carry-over of pre-gate tutoring, term and holiday tutoring, and full-time study), so POST_EFF and FT_EFF are in SD of the gaokao score (\(\sigma^{gk}=1\) when TUT_STD is off). Purpose: full-time study replaces teacher and peer inputs; FT_EFF is swept from −0.2 to 0.3.</p></div>
+<div class="eq-entry"><p><strong>N16. Alternative routes (L255-266).</strong> HK route: random \(\lfloor\mathrm{HK\_SHARE}\,n\rfloor\) of \(\{\mathrm{acad},wr&gt;0.7\}\). Art route: sample without replacement \(\lfloor\mathrm{ART\_SHARE}\,n\rfloor\) with weights
+</p><div class="eq">\[w^{art}_i=\mathbf 1\{\mathrm{acad}_i\land\neg\mathrm{hk}_i\}\;wr_i^2\,(1.5-sr_i),\qquad gk_i=S^{18}_i+\mathrm{NOISE}\,\xi_i,\quad gk^{eff}_i=gk_i+\sigma^{gk}\big[\mathrm{ART\_BONUS}\,\mathrm{art}_i+\mathrm{HK\_BONUS}\,\mathrm{hk}_i\big].\]</div><p>
+Purpose: wealth-bought score bonuses, in SD of the gaokao score (\(\sigma^{gk}=1\), the Revision 2.2 raw-unit bonuses, when ROUTE_STD is off); the two routes are exclusive.</p></div>
+<div class="eq-entry"><p><strong>N17. University selection threshold (L267-268).</strong>
+</p><div class="eq">\[\mathrm{uni}_i=\mathrm{acad}_i\ \land\ \mathbf 1\{gk^{eff}_i\ge gk^{eff}_{(k)}\},\quad k=\lfloor 0.10\,n\rfloor,\]</div><p>
+where \(gk^{eff}_{(k)}\) is the \(k\)-th largest value among academic pupils. Purpose: a fixed top-10%-of-cohort quota applied to academic pupils only.</p></div>
+<div class="eq-entry"><p><strong>N18. Estimands (sweep.py L20-79, <code>rates</code>, <code>joint_ratio</code>, <code>floor_rates</code>).</strong> With local pupils \(\mathcal L\), rich \(\{\log w\ge Q_{.6}\}\), poor \(\{\log w\le Q_{.4}\}\) (quantiles among \(\mathcal L\)), top set \(\mathcal U_x=\{x\ge Q_{.8}(x)\}\) and ten equal-count bins \(\beta\) of \(x\) within \(\mathcal U_x\):
+</p><div class="eq">\[R_x=\frac{\frac1{10}\sum_\beta \Pr(\mathrm{uni}\mid\mathcal U_x,\mathcal L,\text{rich},\beta)}{\frac1{10}\sum_\beta \Pr(\mathrm{uni}\mid\mathcal U_x,\mathcal L,\text{poor},\beta)},\quad x\in\{zk\ (S),\ \tau\ (T)\}.\]</div><p>
+Joint ratio \(S^*\): on a \(5\times5\) grid of quintiles of \(zk\) and \(\tau\) within \(\mathcal U_{zk}\) with cell weights \(\omega_c=n^{rich}_c+n^{poor}_c\) (cells with fewer than 5 of either group dropped),
+</p><div class="eq">\[R_{S^*}=\frac{\sum_c\omega_c\,a^{rich}_c/n^{rich}_c}{\sum_c\omega_c\,a^{poor}_c/n^{poor}_c}.\]</div><p>
+Floor rates: \(F^{(q)}_g=\Pr(\mathrm{uni}\mid h=1,\ \tau\ge Q_{1-q}(\tau),\ g)\) for \(q\in\{5,10,20\}\%\) and \(g\in\{\text{poor 40/10},\text{rich 40/10}\}\). Purpose: whether talented poor pupils are found, conditional on score, ability, or both.</p></div>
+<div class="eq-entry"><p><strong>N19. Household tutoring-package choice (choice.py L99-195).</strong> Annual budget \(\mathrm{bud}_i=\mathrm{budget\_share}\,Y_i\) and, for each feasible contract \((k,u)\) with seasons \(u\subseteq\{term,summer,winter\}\), weekly hours \(\omega_k\) (\(2\) group, \(1.5\) individual), total hours \(h_{ku}=\omega_k\sum_{s\in u}W_s\) (\(W=36,6,2\)), cost \(c_{ku}=h_{ku}\,\mathrm{part\_price}\,\rho_k\) (\(\rho=110,250\)), dose \(\delta_{ku}=\min\{1.5,\,h_{ku}/88\}\):
+</p><div class="eq">\[U_{iku}=\mathrm{base}_i+4\big(\hat g_{i}\,\mathrm{qual}_k\,\delta_{ku}-\mathbf 1_{FT}\,\mathrm{sch}_i/\mathrm{scale}\big)-4\,\frac{c_{ku}}{Y_i}-0.0015\,h_{ku}+\sum_{s\in u}\mu_{is}+\epsilon_{ik}-\epsilon_{i0},\]</div><div class="eq">\[\mathrm{base}_i=0.25\cdot2|r_i-\tfrac12|+0.14\max(wr_i-r_i,0)+\mathrm{ses\_coef}\,(wr_i-\tfrac12),\ \ \hat g_i=\max\{0,0.7\,\mathrm{signal}+0.3\cdot0.08+b_i\},\]</div><p>
+\(\epsilon\sim\) Gumbel(0.55), \(r_i\) the noisy prior-rank. Buy the maximum-utility feasible option if \(\max U+\mathrm{intercept}&gt;0\); grade 11 also offers full-time small-group (\(c=140000\), time cost \(0.25\)) and premium 1:1 (\(c=1.2\text{m}\), cost \(0.40\), offered with prob. \(0.2\cdot\mathrm{access}\)), which replace school inputs. Realised gain \(G_i=g\,\mathrm{scale}\,\delta\,\mathrm{qual}\,e^{0.3\varsigma_i-0.045}\) with an unseen shock \(\varsigma_i\). Purpose: replaces the reduced-form take-up N13-N14 in the follow-up model.</p></div>
+<!-- parameter-table:start -->
+    <p class="table-caption">Table A1. Every input of the model in the fitted design (Revision 2.3): plain meaning, value and basis</p>
+    <div class="table-wrap">
+      <table class="text-table">
+        <thead><tr><th>Input</th><th>Meaning</th><th>Value in the fitted design</th><th>Source or basis</th></tr></thead>
+        <tbody>
+          <tr><td><code>n</code></td><td>Synthetic pupils in the cohort</td><td>40000</td><td>computational design choice (the zhongkao cohort is about 151,000; 40,000 is a scaled-down sample)</td></tr>
+          <tr><td><code>seed</code></td><td>Random seed of the cohort (population, teachers, noise and tutoring draws)</td><td>per-setting cohort seed</td><td>per-setting cohort seed from SeedSequence([1122026, i]); design choice</td></tr>
+          <tr><td><code>TAL_WEALTH</code></td><td>Correlation of latent talent with log wealth</td><td>swept U(0, 0.3)</td><td>assumption (range 0-0.3)</td></tr>
+          <tr><td><code>SEG</code></td><td>Correlation of a family's wealth with the wealth of its junior-school zone (residential sorting)</td><td>fixed 0.6</td><td>assumption</td></tr>
+          <tr><td><code>HOME</code></td><td>Home-input contribution to initial skill, SD of skill per SD of log wealth</td><td>swept U(0, 0.3)</td><td>assumption; flagged as a key driver</td></tr>
+          <tr><td><code>N_JUNIOR</code></td><td>Number of junior schools (zones)</td><td>fixed 300</td><td>stylised design choice</td></tr>
+          <tr><td><code>JR_CLASSES</code></td><td>Classes (teachers) per junior school; pupils assigned at random within school</td><td>fixed 6</td><td>stylised design choice (balanced-class rule)</td></tr>
+          <tr><td><code>TEACH_SD</code></td><td>SD of junior-teacher effects (SD units of model skill)</td><td>swept U(0.15, 0.45)</td><td>literature range for teacher effects roughly 0.17-0.50 SD, narrowed to 0.15-0.45 (ASSUMPTIONS.md)</td></tr>
+          <tr><td><code>TEACH_ZONE</code></td><td>Junior teacher-quality gradient per SD of zone wealth</td><td>swept U(0, 0.25)</td><td>assumption</td></tr>
+          <tr><td><code>ACAD</code></td><td>Initial share of the cohort given a public academic-track place</td><td>swept U(0.45, 0.7)</td><td>informant estimate of about 50%, earlier reports of 60-70% (ASSUMPTIONS.md); range widened to 0.45-0.70</td></tr>
+          <tr><td><code>ELITE</code></td><td>Share of the cohort in elite-school seats (top decile)</td><td>fixed 0.1</td><td>assumption</td></tr>
+          <tr><td><code>ZHIBIAO</code></td><td>Share of elite seats allocated by school-based quota (zhibiao) to local-hukou pupils</td><td>swept U(0.3, 0.6)</td><td>2026 rule: at least 50% (official); range 0.3-0.6 deliberately straddles it</td></tr>
+          <tr><td><code>N_HS</code></td><td>Number of public academic high schools (first round(N_HS*ELITE/ACAD) are elite)</td><td>fixed 60</td><td>stylised design choice</td></tr>
+          <tr><td><code>HS_CLASS</code></td><td>Target high-school class size</td><td>fixed 50</td><td>stylised design choice</td></tr>
+          <tr><td><code>SCHOOL_VA</code></td><td>School value added per regular high school; elite schools get twice this (SD)</td><td>swept U(0, 0.5)</td><td>literature 0-0.20 SD (Park et al. 2015; Dee and Lan 2015), widened to 0-0.5; assumption</td></tr>
+          <tr><td><code>TOP_BAND</code></td><td>Share of each high school in the top (key) class band</td><td>fixed 0.125</td><td>assumption (1/8); structural</td></tr>
+          <tr><td><code>TOP_TEACH</code></td><td>Cumulative teacher premium of the top band (half applied at each of two stages)</td><td>swept U(0.1, 0.35)</td><td>Wu et al. 2019 magnet-class effect 0.435 SD with teacher share ~29/71; range is a sensitivity choice</td></tr>
+          <tr><td><code>PEER</code></td><td>Cumulative peer premium of the top band (half per stage)</td><td>swept U(0.1, 0.35)</td><td>Wu et al. 2019 (peer share of 0.435 SD); range is a sensitivity choice</td></tr>
+          <tr><td><code>HS_TEACH_SD</code></td><td>SD of senior-high class-teacher effects</td><td>= TEACH_SD</td><td>tied to TEACH_SD in every setting</td></tr>
+          <tr><td><code>GROW</code></td><td>Senior-high learning growth per unit of the growth base (talent, or the DYN_COMP blend of talent and skill at 15)</td><td>swept U(0.25, 0.75) in Revision 2.3 (fixed 0.5 in Revision 2.2)</td><td>assumption; swept from Revision 2.3</td></tr>
+          <tr><td><code>DECAY</code></td><td>Fraction of the teacher and pre-gate-tutoring parts of the head start that fades by senior high</td><td>swept U(0, 0.9)</td><td>unmeasured; flagged as highly influential; assumption</td></tr>
+          <tr><td><code>REBAND</code></td><td>Senior-2 class reshuffle on a composite ranking (and fresh year-2 teacher table) on/off</td><td>fixed True</td><td>informant evidence that classes are reshuffled; structural switch</td></tr>
+          <tr><td><code>NOISE</code></td><td>SD of exam noise (zhongkao, interim, gaokao)</td><td>swept U(0.25, 0.5)</td><td>assumption (same magnitude reused)</td></tr>
+          <tr><td><code>NONHUKOU</code></td><td>Share of the cohort without Guangzhou hukou</td><td>swept U(0.1, 0.4)</td><td>author saw 10-20% non-locals in an elite school; range assumption</td></tr>
+          <tr><td><code>NH_WEALTH</code></td><td>Mean log-wealth shift of non-hukou families</td><td>swept U(-0.6, 0)</td><td>assumption</td></tr>
+          <tr><td><code>MINBAN_PEN</code></td><td>Junior-teacher-quality penalty for non-hukou pupils (minban / purchased places)</td><td>swept U(0, 0.3)</td><td>assumption</td></tr>
+          <tr><td><code>QUOTA</code></td><td>Maximum share of public academic seats (and of elite seats) open to non-hukou pupils</td><td>swept U(0.08, 0.2)</td><td>2026 rules: 8-15% core districts, 8-18% outer, 8-20% from 2027 (official)</td></tr>
+          <tr><td><code>PRIVATE_COST</code></td><td>Annual private-school place cost in yuan</td><td>fixed 75000</td><td>assumption</td></tr>
+          <tr><td><code>AFFORD</code></td><td>Share of family income a family will spend on a private place</td><td>fixed 0.4</td><td>assumption</td></tr>
+          <tr><td><code>MED_INCOME</code></td><td>Median family income scale (yuan/yr); income = MED_INCOME*exp(0.7*logw)</td><td>fixed 200000</td><td>assumption</td></tr>
+          <tr><td><code>N_PRIV</code></td><td>Number of private high-school groups</td><td>fixed 12</td><td>stylised design choice</td></tr>
+          <tr><td><code>ZB_FLOOR</code></td><td>Minimum score for zhibiao eligibility, as top share of the cohort</td><td>swept U(0.2, 0.4)</td><td>2026 rules require a floor; level is assumption</td></tr>
+          <tr><td><code>PRE_SHARE</code></td><td>Wealth-weighted share of families buying pre-gate tutoring with no restriction</td><td>swept U(0.2, 0.6)</td><td>informant evidence; CIEFR 2017 survey 36%</td></tr>
+          <tr><td><code>BAN_RED</code></td><td>Central effective reduction in pre-gate tutoring from the Double Reduction restriction</td><td>swept U(0, 0.6); contrast (a) uses 0 and 0.4</td><td>sensitivity assumption; not identified by household data</td></tr>
+          <tr><td><code>BAN_GRAD</code></td><td>Wealth gradient in the effective reduction (&gt;0: poorer families comply more)</td><td>swept U(0, 1)</td><td>assumption motivated by Liu et al. 2024, Liu and Bray 2025, Yang 2026; not estimated</td></tr>
+          <tr><td><code>PRE_EFF</code></td><td>Pre-gate tutoring gain per taker. Under TUT_STD=True, in SD of zhongkao score</td><td>swept U(0, 0.15)</td><td>Chinese tutoring estimates mostly small/null/negative; 0-0.15 SD is the literature-motivated range</td></tr>
+          <tr><td><code>REBAND_PERF</code></td><td>Weight on senior-1 performance (vs zhongkao rank) in senior-2 class assignment</td><td>swept U(0, 0.5)</td><td>informant evidence</td></tr>
+          <tr><td><code>BOARD</code></td><td>Boarding regime: True = term tutoring only at weekends; False triples term demand</td><td>fixed True (ignored when BOARD_LINK=True)</td><td>structural scenario switch; True for Guangzhou</td></tr>
+          <tr><td><code>TERM_SHARE</code></td><td>Term-time tutoring take-up scale among academic pupils when boarding</td><td>swept U(0.02, 0.15)</td><td>informant and author observation; uncertain</td></tr>
+          <tr><td><code>HOL_SHARE</code></td><td>Holiday tutoring take-up scale among academic pupils</td><td>swept U(0.05, 0.6)</td><td>Wei 2024 first-tier senior high 39.6% (pre-policy ceiling); range widened to 0.05-0.6 in Revision 2.1</td></tr>
+          <tr><td><code>POST_EFF</code></td><td>Gaokao gain per term or holiday tutoring episode. Under TUT_STD=True, in SD of gaokao score among academic pupils</td><td>swept U(0, 0.1)</td><td>literature mixed, near zero in meta-analysis; 0-0.1 SD</td></tr>
+          <tr><td><code>FT_SHARE</code></td><td>Share of cohort in full-time institution study (keeps school place)</td><td>swept U(0, 0.05)</td><td>practitioner estimate ~5% (denominator unconfirmed); assumption</td></tr>
+          <tr><td><code>FT_COST</code></td><td>Annual cost of full-time institution study (yuan)</td><td>fixed 140000</td><td>assumption: 60-80k yuan/semester per informants</td></tr>
+          <tr><td><code>FT_EFF</code></td><td>Gaokao effect of full-time institution study (instead of in-school teacher/peer effects). Under TUT_STD=True, in SD of gk</td><td>swept U(-0.2, 0.3)</td><td>sign unknown; assumption</td></tr>
+          <tr><td><code>INSURE</code></td><td>Strength of "fear of falling": take-up rises with (family wealth rank - child skill rank)</td><td>swept U(0, 2)</td><td>assumption (informant mechanism)</td></tr>
+          <tr><td><code>RHO_DEMAND</code></td><td>Peer escalation: take-up rises with classmates' take-up</td><td>swept U(0, 1)</td><td>assumption</td></tr>
+          <tr><td><code>ART_SHARE</code></td><td>Share of cohort on the art-exam route (wealth-weighted, weaker academically)</td><td>swept U(0, 0.06)</td><td>informant evidence</td></tr>
+          <tr><td><code>ART_BONUS</code></td><td>SD by which (gaokao-score SD when ROUTE_STD=True: multiplied by sd_gk0, median 1.38 among accepted settings; raw SD when False) the art route lowers the gaokao score needed for the same university</td><td>swept U(0.3, 1.2)</td><td>informant description; assumed scale</td></tr>
+          <tr><td><code>HK_SHARE</code></td><td>Share of cohort sitting as Hong Kong/Macau/Taiwan residents (wealth top 30%)</td><td>swept U(0, 0.02)</td><td>informant evidence</td></tr>
+          <tr><td><code>HK_BONUS</code></td><td>SD advantage (gaokao-score SD when ROUTE_STD=True; multiplied by sd_gk0) of the Hong Kong/Macau/Taiwan joint-exam route</td><td>swept U(0.5, 1.5)</td><td>informant description; assumed scale</td></tr>
+          <tr><td><code>ELITE_BUY</code></td><td>Share of elite seats bought (Hong Kong-style regime lever)</td><td>fixed 0.0</td><td>not used (0) in Guangzhou scenarios</td></tr>
+          <tr><td><code>ZONE_ADMIT</code></td><td>Weight of neighbourhood in elite admission ranking (Hong Kong-style lever)</td><td>fixed 0.0</td><td>not used (0)</td></tr>
+          <tr><td><code>CN_CORR</code></td><td>Correlation of cognitive and non-cognitive skill</td><td>fixed 0.25</td><td>assumption; inert because N_WEIGHT=0</td></tr>
+          <tr><td><code>N_WEALTH</code></td><td>Correlation of non-cognitive skill with log wealth</td><td>fixed 0.15</td><td>assumption; inert because N_WEIGHT=0</td></tr>
+          <tr><td><code>N_WEIGHT</code></td><td>Senior-high learning gain per SD of non-cognitive skill</td><td>fixed 0.0</td><td>0 = extension switched off</td></tr>
+          <tr><td><code>SCHOOLS</code></td><td>Real school-structure dict (plans, beds, cutoffs); None = stylised 60 + 12 schools</td><td>fixed None</td><td>None in the Revision 2.2 and 2.3 designs (stylised schools)</td></tr>
+          <tr><td><code>COHORT</code></td><td>Zhongkao candidates 2026 (rescales real plans)</td><td>fixed 151000</td><td>official figure; used only if SCHOOLS is set</td></tr>
+          <tr><td><code>ACAD_PLAN</code></td><td>Reported academic-track places</td><td>fixed 101720</td><td>official figure; used only if SCHOOLS is set</td></tr>
+          <tr><td><code>BLOCK_ABOVE</code></td><td>Wealth quantile above which families buy no tutoring (policy counterfactual)</td><td>fixed None</td><td>None: not used</td></tr>
+          <tr><td><code>EFF_SLOPE</code></td><td>Tutoring-effect multiplier 1 + EFF_SLOPE*(2*wealth rank - 1); &gt;0 favours the rich (intensive margin)</td><td>0 in the fit; 0, 0.5, 0.75 in contrast (c)</td><td>0 in the fit; 0.5 and 0.75 in contrasts. 0.5 gives 3:1 effect ratio, close to Wei 2026 spending gap of 3.2x</td></tr>
+          <tr><td><code>BAN_TARGET</code></td><td>Alternative way to set the restriction by a target cut in take-up</td><td>fixed None</td><td>None: not used</td></tr>
+          <tr><td><code>POST_RED_TERM</code></td><td>Proportional cut in term-time take-up</td><td>fixed 0.0</td><td>0: not used</td></tr>
+          <tr><td><code>POST_RED_HOL</code></td><td>Proportional cut in holiday take-up</td><td>fixed 0.0</td><td>0: not used</td></tr>
+          <tr><td><code>BED_SCALE</code></td><td>Multiplier on school boarding rates (only with SCHOOLS)</td><td>fixed 1.0</td><td>1: not used</td></tr>
+          <tr><td><code>PRIV_FILL</code></td><td>Share of private places filled (only with SCHOOLS)</td><td>fixed 0.8</td><td>2025 completion reported 60.4%; 0.8 assumed; not used</td></tr>
+          <tr><td><code>HOME_HS</code></td><td>Share of the faded home advantage restored by continuing family input in senior high (day pupils)</td><td>swept U(0, 1)</td><td>assumption; Revision 1.6 extension</td></tr>
+          <tr><td><code>BOARD_HOME</code></td><td>Boarders' continuing home input as a fraction of day pupils'</td><td>swept U(0, 0.5)</td><td>assumption</td></tr>
+          <tr><td><code>BOARD_SHARE</code></td><td>Share of academic pupils boarding</td><td>fixed 0.846</td><td>2026 public inventory beds / plan = 0.846 (official)</td></tr>
+          <tr><td><code>DECAY_HOME</code></td><td>Fade of the home part of the head start; set to DECAY * HOME_FADE_RATIO</td><td>= DECAY * HOME_FADE_RATIO</td><td>derived; Revision 1.7 extension (None = DECAY)</td></tr>
+          <tr><td><code>NH_TALENT</code></td><td>Whether non-local families' lower wealth also lowers their children's talent</td><td>False (fixed)</td><td>False in the Revision 2.1 to 2.3 designs: assumption</td></tr>
+          <tr><td><code>TUT_TAL_SLOPE</code></td><td>Tutoring-effect multiplier 1 + slope*(2*talent rank - 1); &gt;0 favours abler pupils (complementarity)</td><td>swept U(0, 1)</td><td>assumption</td></tr>
+          <tr><td><code>TUT_STD</code></td><td>Tutoring effects in SD of the exam score (zk pre-gate; gk among academic pupils post-gate)</td><td>True (fixed)</td><td>Revision 2.2 unit fix; True in the Revision 2.2 design</td></tr>
+          <tr><td><code>REASSIGN_CLASS</code></td><td>Recompute senior-2 bands/classes (None = follow REBAND)</td><td>fixed None (follows REBAND=True); contrast (b) sets explicitly</td><td>Revision 1.5 switch; contrast (b) sets True/False</td></tr>
+          <tr><td><code>TEACHER_PERSIST</code></td><td>Reuse the year-1 teacher table in year 2 (None = not REBAND)</td><td>fixed None (follows REBAND=True); contrast (b) sets explicitly</td><td>Revision 1.5 switch; contrast (b) uses False in both arms</td></tr>
+          <tr><td><code>BOARD_LINK</code></td><td>True (with SCHOOLS None): post-gate term-tutoring demand uses the per-pupil boarder flag boarder_hs (drawn from BOARD_SHARE on its own random stream, for every pupil): TERM_SHARE x1 for boarders, x3 for day pupils, instead of the global BOARD switch</td><td>True in Revision 2.3 (default False)</td><td>Revision 2.3 fix; structural</td></tr>
+          <tr><td><code>ROUTE_STD</code></td><td>ART_BONUS and HK_BONUS are multiplied by sd_gk0, the gaokao-score SD used for post-gate tutoring, so they are in gaokao-SD units</td><td>True in Revision 2.3 (default False; intended with TUT_STD=True)</td><td>Revision 2.3 fix</td></tr>
+          <tr><td><code>DYN_COMP</code></td><td>Dynamic complementarity / self-productivity (Cunha and Heckman): senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 (skill15, before exam noise) standardized to the mean and SD of tal in the cohort. w = 0 is the old talent-only growth</td><td>swept U(0, 1) in Revision 2.3 (default 0)</td><td>assumption; Revision 2.3 extension</td></tr>
+          <tr><td><code>HOME_FADE_RATIO</code> (design variable, not an input of <code>run()</code>)</td><td>Ratio of home fade to DECAY: DECAY_HOME = DECAY * HOME_FADE_RATIO</td><td>swept U(0, 1)</td><td>assumption (Revision 1.7)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- parameter-table:end -->
+</section>
+
+  <section id="appendix-b">
+<h2>Appendix B. The inventory mapping in summary</h2>
+<p>To see what the model includes and what it omits, I mapped it onto an inventory of 183 equations from the economics and sociology of education and classified each into one of four classes. Of the 183, 26 are implemented in the model (class A), 68 can be produced or tested on synthetic data (class B), 11 are needed but missing (class C), and 78 are not relevant (class D), mostly because the model ends at university admission and produces no wages. The implemented equations cluster in household investment, production and shadow education, and in each case the model’s version is simpler than the textbook form: production is additive and linear, tutoring has a non-negative marginal product that is constant apart from the ability multiplier, and peer effects are a top-band premium. The tables below give the full taxonomy and counts by section. The mapping is an agenda. Of the analyses it proposes, Section 7.4 carries out the naive-versus-true tutoring regression comparison, and Section 6.6 computes both the wealth concentration index for selective places (equation 131) and the intergenerational rank-rank slope (equation 133). The equations of the model itself, with the code that runs them, are on the <a href="math.html">math and code page</a>, and Section 8 states the model’s boundaries.</p>
+<p>Class A means the model implements the equation or a direct special case. Class B means the equation can be produced or tested on the model’s synthetic data. Class C means it is needed but missing. Class D means it is not relevant to a model that ends at university admission.</p>
+<p class="table-caption">Table B1. Inventory counts by section and class</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Inventory section (equations)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>1. Access and measurement (1–10)</td><td>1</td><td>4</td><td>0</td><td>5</td></tr>
+<tr><td>2. Household investment (11–25)</td><td>6</td><td>2</td><td>1</td><td>6</td></tr>
+<tr><td>3. Production (26–41)</td><td>9</td><td>2</td><td>4</td><td>1</td></tr>
+<tr><td>4. Returns and wages (42–56)</td><td>0</td><td>0</td><td>0</td><td>15</td></tr>
+<tr><td>5. Shadow education (57–86)</td><td>6</td><td>17</td><td>4</td><td>3</td></tr>
+<tr><td>6. Growth and development (87–105)</td><td>0</td><td>0</td><td>0</td><td>19</td></tr>
+<tr><td>7. Finance and cost-benefit (106–122)</td><td>1</td><td>5</td><td>0</td><td>11</td></tr>
+<tr><td>8. Inequality and mobility (123–137)</td><td>0</td><td>15</td><td>0</td><td>0</td></tr>
+<tr><td>9. Econometrics (138–167)</td><td>1</td><td>22</td><td>0</td><td>7</td></tr>
+<tr><td>10. Additional (168–183)</td><td>2</td><td>1</td><td>2</td><td>11</td></tr>
+<tr><td><strong>Total (183)</strong></td><td><strong>26</strong></td><td><strong>68</strong></td><td><strong>11</strong></td><td><strong>78</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>Class A equations, by inventory number: 10, 12, 19, 20, 21, 23, 24, 26, 27, 29, 33, 34, 35, 36, 38, 39, 57, 70, 71, 73, 75, 79, 119, 145, 179 and 181.</p>
+<p class="table-caption">Table B2. Five most useful class B additions</p>
+<div class="table-wrap">
+<table class="text-table">
+<thead><tr><th>#</th><th>Equation</th><th>What it would show on synthetic data</th></tr></thead>
+<tbody>
+<tr><td>135</td><td>Twofold Oaxaca-Blinder decomposition</td><td>The rich-poor gap in the proxy rate split into talent, teacher, home, tutoring and school components</td></tr>
+<tr><td>133</td><td>Intergenerational rank-rank mobility</td><td>The rank-rank slope of gaokao rank on wealth rank, and top-decile persistence</td></tr>
+<tr><td>151</td><td>Sharp regression discontinuity</td><td>The jump in school value added and top-band access at the zhongkao cutoff</td></tr>
+<tr><td>131</td><td>Income-related concentration of tutoring</td><td>The concentration of purchases on wealth rank</td></tr>
+<tr><td>74</td><td>Baseline tutoring-achievement regression</td><td>The naive estimate compared with the true effect (with 155–157); done for tutoring in Section 7.4</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-caption">Table B3. Class C equations, ranked</p>
+<div class="table-wrap">
+<table class="text-table">
+<thead><tr><th>Rank</th><th>#</th><th>Equation</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>178</td><td>Endogenous residential sorting</td><td>Zone wealth is exogenous, so quotas may equalize more in the model than in practice</td></tr>
+<tr><td>2</td><td>81</td><td>Contest-success admission probability</td><td>Would make demand depend on closeness to the cutoff and produce an arms race</td></tr>
+<tr><td>3</td><td>82</td><td>Household tutoring choice with admission value</td><td>Would link take-up to the stakes of an elite place</td></tr>
+<tr><td>4</td><td>31</td><td>Complementarity of tutoring with school quality or ability</td><td>Revision 2.1 lets the gain rise with ability (TUT_TAL_SLOPE); school quality is still additive</td></tr>
+<tr><td>5</td><td>30</td><td>Constant-elasticity school-tutoring production</td><td>Diminishing returns matter for large take-up</td></tr>
+<tr><td>6</td><td>80</td><td>Tutoring and school quality interaction</td><td>Tutoring at a weak school compared with a strong one</td></tr>
+<tr><td>7</td><td>40</td><td>Dynamic complementarity</td><td>Early advantages could compound when later inputs are good; Revision 2.3 adds a reduced-form version (DYN_COMP)</td></tr>
+<tr><td>8</td><td>83</td><td>Tutoring market equilibrium</td><td>Price and capacity responses to a restriction</td></tr>
+<tr><td>9</td><td>13</td><td>Lifetime earnings value of admission</td><td>Needed to turn admission gaps into welfare loss</td></tr>
+<tr><td>10</td><td>28</td><td>Cobb-Douglas production</td><td>Robustness to the additive form</td></tr>
+<tr><td>11</td><td>171</td><td>Endogenous hukou or migration status</td><td>Nonlocal status is exogenous in the model</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</article>
+</main>
+</body>
+</html>
+
