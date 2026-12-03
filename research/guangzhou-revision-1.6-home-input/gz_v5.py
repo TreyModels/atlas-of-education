@@ -75,7 +75,11 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 2.3 extensions (defaults reproduce Revision 2.2 exactly)
          BOARD_LINK=False,  # True (SCHOOLS None): term-tutoring demand follows each pupil's boarder flag (boarder_hs): x1 boarders, x3 day pupils
          ROUTE_STD=False,   # True: ART_BONUS and HK_BONUS are in gaokao-SD units (multiplied by sd_gk0, the SD used for post-gate tutoring)
-         DYN_COMP=0.0)      # w in [0,1]: senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 standardized to tal's mean and SD
+         DYN_COMP=0.0,      # w in [0,1]: senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 standardized to tal's mean and SD
+         # Revision 2.4 full-run extensions (defaults reproduce Revision 2.3 exactly; none of them draws random numbers)
+         TUT_FLOOR=None,    # minimum tutoring-effect multiplier: no tutored pupil gets less than TUT_FLOOR x the standard gain
+         BOARD_TAL=0.0,     # extra senior-1 gain for academic boarders: BOARD_TAL*(2*talent rank - 1)
+         COMP_INV=0.0)      # senior-2 school inputs and post-gate tutoring scaled by 1 + COMP_INV*clip(z, -2, 2), z = standardized skill at 15 among academic pupils
 
 
 def run(**kw):
@@ -121,6 +125,8 @@ def run(**kw):
                else logw >= np.quantile(logw[hukou], p['BLOCK_ABOVE']))
     pre = pre & ~blocked
     eff_mult = (1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)) * mult_tal
+    if p['TUT_FLOOR'] is not None:
+        eff_mult = np.maximum(eff_mult, p['TUT_FLOOR'])
     dh = p['DECAY'] if p['DECAY_HOME'] is None else p['DECAY_HOME']
     head_home = p['HOME'] * logw
     # SD of zk with no tutoring effect, from the same draws (noise is drawn once, below, from rng_zk)
@@ -235,6 +241,8 @@ def run(**kw):
     # Teacher and early-tutoring components of the head start still fade at DECAY.
     home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
     skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    if p['BOARD_TAL'] != 0.0:
+        skill16 = skill16 + p['BOARD_TAL'] * (boarder_hs & acad) * (2.0 * tr - 1.0)
     obs16 = skill16 + p['NOISE'] * e16
     reassign_class = p['REBAND'] if p['REASSIGN_CLASS'] is None else p['REASSIGN_CLASS']
     persist_teacher = (not p['REBAND']) if p['TEACHER_PERSIST'] is None else p['TEACHER_PERSIST']
@@ -289,12 +297,18 @@ def run(**kw):
     # Blocking removes only the blocked families' own purchases; other pupils keep their draws.
     term, hol, ft = term & ~blocked, hol & ~blocked, ft & ~blocked
     in_school = np.where(ft, 0.0, hteach2 + peer2)
+    if p['COMP_INV'] != 0.0:
+        z_inv = (skill15 - skill15[acad].mean()) / skill15[acad].std()
+        comp_mult = np.clip(1.0 + p['COMP_INV'] * np.clip(z_inv, -2.0, 2.0), 0.0, None)
+    else:
+        comp_mult = 1.0
+    in_school = in_school * comp_mult
     eps_gk = rng_gk.normal(size=n)
     # SD of gk among academic pupils with every tutoring term removed (pre-gate carry-over, term/holiday, full-time)
     gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school + p['NOISE'] * eps_gk
     sd_gk0 = float(np.std(gk0[acad]))
     s_post = sd_gk0 if p['TUT_STD'] else 1.0
-    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * s_post + ft * p['FT_EFF'] * s_post
+    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * comp_mult * s_post + ft * p['FT_EFF'] * s_post
     gk = skill18 + p['NOISE'] * eps_gk
     # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
     # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.
