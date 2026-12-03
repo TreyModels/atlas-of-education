@@ -6,8 +6,10 @@ Those switches stay in `gz_v5.py`, off, and are not used here.
 
 ## New switches in `gz_v5.py` (off by default; no random numbers; Revision 2.3 reproduces exactly)
 - `QF_CUT`, `QF_BASIS`: **quality floor** (Loyalka & Zakharov 2016). Post-gate term and holiday tutoring gives **zero** gain to
-  pupils whose quality index is below `QF_CUT`. Index = wealth rank (`'wealth'`, a spend/tier proxy) or talent rank (`'talent'`,
+  pupils whose quality index is below `QF_CUT` (benefit removed; harm from negative `POST_EFF` is kept, so it never raises skill). Index = wealth rank (`'wealth'`, a spend/tier proxy) or talent rank (`'talent'`,
   low achievers). Never raises a gain. Pre-gate and full-time tutoring are unchanged. Range drawn: `QF_CUT ~ U(0, 0.4)`.
+  Note: `qf_talent` changes little at low cuts, because most low-talent pupils are not on the academic track and so take no
+  post-gate tutoring. Read it as informative mainly near the top of the range.
 - `BOARD_LAG`: **boarding × ability, lagged** (Behaghel, de Chaisemartin & Gurgand 2017). Nothing in senior 1. Academic boarders
   gain `BOARD_LAG * max(0, 2*talent rank - 1) * (1 - wealth rank)` by the gaokao: able, less wealthy boarders gain most; weaker
   pupils lose nothing. Kept out of the no-tutoring gaokao scale so tutoring and route units are unchanged. Range: `U(0, 0.15)`.

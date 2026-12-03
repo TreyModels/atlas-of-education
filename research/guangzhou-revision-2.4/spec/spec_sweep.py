@@ -43,7 +43,9 @@ if __name__ == '__main__':
         with path.open() as g:
             fields = next(csv.reader(g))
     else:
-        fields = list(one(start).keys())
+        first = one(start)
+        assert not first['error'], 'first draw failed, cannot build header: ' + first['error'][:500]
+        fields = list(first.keys())
     with ProcessPoolExecutor(workers) as pool, path.open('a', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, restval='')
         if not done:

@@ -82,7 +82,7 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          COMP_INV=0.0,      # dynamic complementarity: senior-2 school inputs and post-gate tutoring scaled by 1 + COMP_INV*clip(z, -2, 2), z = standardized skill at 15 among academic pupils
                             #   (distinct from DYN_COMP, which is self-productivity: skill at 15 feeding its own growth)
          # Revision 2.4 spec switches (Trey's spec, bridge d77ea0c6; defaults reproduce Revision 2.3 exactly; none draws random numbers)
-         QF_CUT=None,       # quality floor (Loyalka & Zakharov 2016): post-gate term/holiday tutoring gives ZERO gain to pupils whose
+         QF_CUT=None,       # quality floor (Loyalka & Zakharov 2016): post-gate term/holiday tutoring gives NO BENEFIT (harm kept) to pupils whose
          QF_BASIS='wealth', #   quality index (wealth rank 'wealth' = spend/tier proxy, or talent rank 'talent' = low achievers) is below QF_CUT
          BOARD_LAG=0.0)     # lagged boarding x ability (Behaghel et al. 2017): senior-2/3 gain for academic boarders,
                             #   BOARD_LAG * max(0, 2*talent rank - 1) * (1 - wealth rank); nothing in senior 1, no loss for weaker pupils
@@ -312,18 +312,20 @@ def run(**kw):
     # Revision 2.4 spec: lagged boarding gain in senior 2/3. Kept out of gk0 so it does not rescale tutoring or route units (TUT_STD, ROUTE_STD).
     board_lag = (p['BOARD_LAG'] * (boarder_hs & acad) * np.maximum(0.0, 2.0 * tr - 1.0) * (1.0 - wr)
                  if p['BOARD_LAG'] != 0.0 else 0.0)
-    # Revision 2.4 spec: quality floor zeroes post-gate term/holiday tutoring gains below the cut; it never raises a gain.
-    if p['QF_CUT'] is None:
-        qf_mask = 1.0
-    else:
+    # Revision 2.4 spec: quality floor. Below the cut, post-gate term/holiday tutoring gives no benefit; any harm
+    # (POST_EFF < 0: fatigue, "waiting time") is kept, so the floor never raises anyone's skill.
+    if p['QF_CUT'] is not None:
         assert p['QF_BASIS'] in ('wealth', 'talent'), 'QF_BASIS must be wealth or talent'
-        qf_mask = ((wr if p['QF_BASIS'] == 'wealth' else tr) >= p['QF_CUT']).astype(float)
+        qf_low = (wr if p['QF_BASIS'] == 'wealth' else tr) < p['QF_CUT']
     eps_gk = rng_gk.normal(size=n)
     # SD of gk among academic pupils with every tutoring term removed (pre-gate carry-over, term/holiday, full-time)
     gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school + p['NOISE'] * eps_gk
     sd_gk0 = float(np.std(gk0[acad]))
     s_post = sd_gk0 if p['TUT_STD'] else 1.0
-    skill18 = skill16 + in_school + board_lag + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * qf_mask * comp_mult * s_post + ft * p['FT_EFF'] * s_post
+    post_gain = p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * comp_mult * s_post
+    if p['QF_CUT'] is not None:
+        post_gain = np.where(qf_low, np.minimum(post_gain, 0.0), post_gain)
+    skill18 = skill16 + in_school + board_lag + post_gain + ft * p['FT_EFF'] * s_post
     gk = skill18 + p['NOISE'] * eps_gk
     # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
     # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.

@@ -9,7 +9,8 @@ from spec_common import HERE, OUTCOMES
 ARMS = ('baseline', 'v24', 'qf_wealth', 'qf_talent', 'boardlag', 'compinv', 'spec_full')
 rows = list(csv.DictReader((HERE / 'spec_results.csv').open()))
 f = lambda r, k: float(r[k]) if r[k] not in ('', 'nan') else np.nan
-q = lambda x: {'median': float(np.nanmedian(x)), 'p05': float(np.nanpercentile(x, 5)), 'p95': float(np.nanpercentile(x, 95)), 'n': int(np.isfinite(x).sum())}
+q = lambda x: ({'median': None, 'p05': None, 'p95': None, 'n': 0} if not np.isfinite(x).any() else
+               {'median': float(np.nanmedian(x)), 'p05': float(np.nanpercentile(x, 5)), 'p95': float(np.nanpercentile(x, 95)), 'n': int(np.isfinite(x).sum())})
 out = {'n_draws': len(rows), 'nonfinite': {}, 'by_screen': {}}
 for a in ARMS:
     for m in OUTCOMES:
@@ -24,7 +25,8 @@ for thr in (0.85, 0.90, 0.95, 1.01):
         d['paired_change_among_baseline_accepted'][a] = {m: q(np.array([f(r, f'{a}_{m}') - f(r, 'baseline_' + m) for r in base_acc])) for m in OUTCOMES}
     for a in ARMS:
         acc = [r for r in sc if r[a + '_accepted'] == '1']
-        d['share_Sstar_above_1'][a] = float(np.mean([f(r, a + '_Sstar') > 1 for r in acc])) if acc else None
+        v = np.array([f(r, a + '_Sstar') for r in acc]); v = v[np.isfinite(v)]
+        d['share_Sstar_above_1'][a] = float(np.mean(v > 1)) if v.size else None
     out['by_screen'][str(thr)] = d
 out['repeat'] = {}
 for path in sorted(glob.glob(str(HERE / 'repeat_spec_K*_N*.csv'))):
