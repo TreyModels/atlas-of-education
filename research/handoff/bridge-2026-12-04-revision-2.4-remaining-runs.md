@@ -23,6 +23,7 @@ Neither change moved the main results. But most of what was planned for 2.4 neve
 | D | The gaokao scaling check on all 735 accepted settings, not just 64 | `scaling_check_all.py` |
 | E | Which assumptions drive the results most? | done inside `summarize_full.py` |
 | F | Fact checks on claims in the methodology draft | by hand, step 8 |
+| Big | Make the results sturdier: 50 groups of pupils per setting, real cohort size, ten times as many settings, a formal ranking of what matters | step 11, only after steps 2–10 pass |
 
 **The three new ideas** were built and tested on 4 December. When switched off, they reproduce Revision 2.3 exactly.
 
@@ -205,6 +206,106 @@ git push -u origin research/guangzhou-revision-2.4-full
 If `full_results.csv` or `repeat_results.csv` is over 90 MB, do **not** commit it. Compress it with `gzip -k`, commit the `.gz` file instead, and say so in the report.
 
 Then add a short status note at `research/handoff/bridge-update-<today's date>.txt`. Include: what ran, the gate results, the branch name, the commit hash and the report path. Commit and push it to the same branch.
+
+---
+
+## 11. BIG SERVER SECTION (do this only after steps 2–10 have passed and been pushed)
+
+Why: the standard job is small. It rests on about 700 accepted settings, each run on a handful of groups of 40,000 pupils. This section uses the server to make the results much sturdier. There are four parts. Run them in this order; each one is independent of the others, so if one fails, record it and move on to the next.
+
+Estimated cost, measured on 4 December at about 0.07 seconds per run (0.34 seconds at full cohort size):
+
+| Part | What | Runs | Core-hours | On 30 cores |
+|---|---|---|---|---|
+| 1 | 50 fresh groups of pupils per accepted setting | ~108,000 | ~2 | ~5 min |
+| 2 | Real cohort size: 151,000 pupils, 10 groups per setting | ~21,600 | ~2 | ~5 min |
+| 3 | Ten times as many settings: 204,800 instead of 20,480 | ~1,100,000 | ~22 | ~45 min |
+| 4 | Formal ranking of which assumptions matter | ~180,000 | ~3.5 | ~7 min |
+
+Disk: about 1 GB in total, nearly all from Part 3. Check `df -h .` first; you need at least 3 GB free.
+
+All commands run from `research/guangzhou-revision-2.4/full`, with `$W` set as in step 2.
+
+### Part 1: 50 fresh groups of pupils
+
+```bash
+python3 repeat_cohorts.py $W 50 40000 2>&1 | tee big_repeat50.log
+```
+Output: `repeat_results_K50_N40000.csv`. It uses the same accepted settings as step 5. The first 5 groups are the same pupils as step 5, so those numbers must match `repeat_results.csv` exactly; check a few rows.
+
+### Part 2: real cohort size (151,000 pupils)
+
+```bash
+python3 repeat_cohorts.py $W 10 151000 2>&1 | tee big_repeat_fullsize.log
+```
+Output: `repeat_results_K10_N151000.csv`. The groups are different pupils from Part 1 because the group size differs; that is expected.
+
+### Part 3: ten times as many settings
+
+The new settings are drawn from the same ranges as the original 20,480, using draw numbers 20,480 to 204,799. Run in nine shards; each command can be restarted and skips finished draws:
+
+```bash
+for s in 20480 40960 61440 81920 102400 122880 143360 163840 184320; do
+  python3 full_sweep.py $s $((s + 20480)) $W big_results 2>&1 | tee big_sweep_$s.log
+done
+python3 merge_big.py 204800
+```
+`merge_big.py` **must** print `merged 204800 draws, no errors`. If not, rerun the shard named in the error, then merge again. Do not run `merge_full.py` again; it is only for the standard job.
+
+### Part 4: formal ranking of which assumptions matter
+
+This changes all 42 guessed inputs together, in a special design, and measures how much of the spread in each result each input explains:
+- "first-order": the input on its own;
+- "total": the input including how it combines with others.
+
+It uses every setting, not only the accepted ones, and one fixed group of 40,000 pupils for every run.
+
+```bash
+python3 sobol_run.py 4096 0 90112 $W      2>&1 | tee big_sobol_a.log
+python3 sobol_run.py 4096 90112 180224 $W 2>&1 | tee big_sobol_b.log
+python3 sobol_analyze.py 4096 2>&1 | tee big_sobol_analyze.log
+```
+`sobol_analyze.py` stops with an error if any run is missing. If so, rerun the command whose range contains the missing runs, then analyze again.
+
+Check `sobol_summary.json`: for each outcome, `sum_first_order` should be between 0 and about 1.2. If the top five inputs for S or Sstar have `total_p05`–`total_p95` ranges that overlap heavily, the design was too small. If time allows, rerun Part 4 with 8192 instead of 4096 everywhere (the second range becomes `180224 360448`), and report both.
+
+### Summarize and check
+
+```bash
+python3 summarize_big.py 2>&1 | tee big_summary.log
+```
+This writes `summary_big.json`. Check:
+1. `more_settings` → `original_0_20479` → `accepted` → `baseline` must be **708**. These are the same draws as the standard job.
+2. `repeat` has two entries: `repeat_results_K50_N40000` and `repeat_results_K10_N151000`.
+
+### Write `RESULTS_BIG.md`
+
+Section 1, "In plain English", follows the same rules as step 9: no variable names, the same translations, numbers copied from `summary_big.json`. Answer:
+
+1. **With 50 groups of pupils, which changes are real?** Use `share_settings_mean_change_beyond_2_se` and compare `median_of_setting_mean_change` with `median_standard_error_of_setting_mean`. Say plainly whether the 3 December changes and the combined changes are bigger than chance.
+2. **Does using the real cohort size change anything?** Compare `baseline_S_level` and `baseline_Sstar_level` between the 151,000 and 40,000 entries.
+3. **Do ten times as many settings tell the same story?** Compare `original_0_20479` with `fresh_20480_up`:
+   - the number accepted;
+   - the median levels for poorer and richer able students and for the two fairness comparisons;
+   - `share_baseline_accepted_with_Sstar_above_1`. The paper says richer students were ahead at equal score and ability in all 735 settings. Does that hold in the fresh settings?
+4. **Which assumptions matter most, formally?** List the top 10 by total share for the same-score comparison and for the same-score-and-ability comparison. Describe each input in words, using the comment beside it in `gz_v5.py` or its entry in `PARAMETER_PROVENANCE.md`. Note where this ranking agrees or disagrees with the quick ranking from step 7.
+
+Sections 2 and 3 are the same as step 9: a technical appendix with run times and checks, then "What this does not show" copied in full.
+
+### Save and push
+
+```bash
+gzip -k big_all.csv
+sha256sum big_all.csv big_all.csv.gz big_results_*.csv repeat_results_K*.csv sobol_N*.csv > BIG_SHA256SUMS.txt
+cd ../../..
+git add research/guangzhou-revision-2.4/full/*.json research/guangzhou-revision-2.4/full/*.md \
+        research/guangzhou-revision-2.4/full/*.log research/guangzhou-revision-2.4/full/BIG_SHA256SUMS.txt \
+        research/guangzhou-revision-2.4/full/repeat_results_K*.csv
+git status     # check: no big_all.csv, no big_results_*.csv, no sobol_N*.csv staged
+git commit -m "Revision 2.4: big-server runs (50 cohorts, full cohort size, 204,800 settings, formal importance ranking)"
+git push origin research/guangzhou-revision-2.4-full
+```
+Do **not** commit `big_all.csv`, `big_all.csv.gz`, `big_results_*.csv` or `sobol_N*.csv`; they are too large for the repository. Keep them on the server and say in the report where they are. The checksums in `BIG_SHA256SUMS.txt` prove which files the summaries came from. Add a line about the big-server results to the status note from step 10.
 
 ---
 

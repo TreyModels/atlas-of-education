@@ -1,7 +1,8 @@
 """Task A: run all 20,480 settings in six paired arms on the original cohort seeds.
 
-Usage: python3 full_sweep.py START END WORKERS
-Writes full_results_START_END.csv. Safe to restart: draws already in the file are skipped.
+Usage: python3 full_sweep.py START END WORKERS [PREFIX]
+Writes PREFIX_START_END.csv (PREFIX defaults to full_results; the big-server sweep uses big_results).
+Any draw number works: draws beyond 20,479 are fresh settings from the same ranges. Safe to restart: draws already in the file are skipped.
 No admission screen is applied here; local_demand is saved so any screen can be applied afterwards.
 """
 import csv, sys, time, traceback
@@ -30,7 +31,8 @@ def one(i):
 
 if __name__ == '__main__':
     start, end, workers = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    path = HERE / f'full_results_{start}_{end}.csv'
+    prefix = sys.argv[4] if len(sys.argv) > 4 else 'full_results'
+    path = HERE / f'{prefix}_{start}_{end}.csv'
     done = set()
     if path.exists():
         with path.open() as f:
