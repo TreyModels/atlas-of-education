@@ -305,7 +305,26 @@ git status     # check: no big_all.csv, no big_results_*.csv, no sobol_N*.csv st
 git commit -m "Revision 2.4: big-server runs (50 cohorts, full cohort size, 204,800 settings, formal importance ranking)"
 git push origin research/guangzhou-revision-2.4-full
 ```
-Do **not** commit `big_all.csv`, `big_all.csv.gz`, `big_results_*.csv` or `sobol_N*.csv`; they are too large for the repository. Keep them on the server and say in the report where they are. The checksums in `BIG_SHA256SUMS.txt` prove which files the summaries came from. Add a line about the big-server results to the status note from step 10.
+Do **not** commit `big_all.csv`, `big_all.csv.gz`, `big_results_*.csv` or `sobol_N*.csv` to the repository; they are too large. **Put them on GitHub as release files instead** (Trey's request). Each release file must be under 2 GB, so upload the compressed versions:
+
+```bash
+cd research/guangzhou-revision-2.4/full
+tar czf sobol_runs.tar.gz sobol_N*.csv
+gzip -k repeat_results_K*.csv full_results.csv
+gh release create v2026.12.04-guangzhou-r2.4-full-data \
+  --target research/guangzhou-revision-2.4-full --prerelease \
+  --title "Guangzhou Revision 2.4 full and big-server run outputs" \
+  --notes "Simulated model outputs from the Revision 2.4 full and big-server runs (see research/guangzhou-revision-2.4/full/RESULTS_FULL.md and RESULTS_BIG.md on branch research/guangzhou-revision-2.4-full). These are sensitivities of a stylized model with guessed ranges, not data about Guangzhou pupils. Checksums: BIG_SHA256SUMS.txt in the same folder." \
+  big_all.csv.gz sobol_runs.tar.gz full_results.csv.gz repeat_results_K*.csv.gz BIG_SHA256SUMS.txt
+gh release view v2026.12.04-guangzhou-r2.4-full-data
+```
+
+- `gh release view` must list all the uploaded files.
+- If `gh` isn't logged in, or upload is refused, keep the files on the machine, say where in the report, and carry on.
+- Never upload anything from CFPS or CEPS.
+- Put the release link in the report and in the status note.
+
+The checksums in `BIG_SHA256SUMS.txt` prove which files the summaries came from. Add a line about the big-server results to the status note from step 10.
 
 ---
 
