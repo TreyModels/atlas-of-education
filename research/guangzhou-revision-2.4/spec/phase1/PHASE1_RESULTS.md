@@ -215,6 +215,23 @@ python3 sobol_analyze.py 4096
 
 ---
 
+## 2b. Battery addendum — 100 fresh cohorts
+
+After the main Phase 1 publication, a final robustness battery re-ran the 715 screened accepted settings on
+**100 fresh groups of pupils** (40,000 pupils each), instead of 5 or 50. Compared with the earlier repeats:
+
+| 3 December changes (baseline vs v24) | Median setting-level change | Within-setting SD | Mean change beyond 2 SE | Settings with positive mean |
+|---|---|---|---|---|
+| same-score comparison | +0.0051 | 0.0166 | 89.4% | 60.1% |
+| same-score-and-ability | +0.0085 | 0.0263 | 87.0% | 61.7% |
+
+This is consistent with the 5-, 50- and full-size-cohort results above: the central shift stays small and
+positive, roughly 90% of settings show a mean change beyond twice its standard error, but the shift remains
+smaller than the spread between two random groups of pupils. The superseded `full` arm is also included in
+the output for traceability but is not interpreted. Files: `battery/` (logs and checksums),
+`summary_big.json` (updated), and the release asset `repeat_results_K100_N40000.csv.gz` (54 MB raw, >50 MB
+commit threshold).
+
 ## 3. What this does not show
 
 > These are sensitivities of a stylized model with guessed ranges. Acceptance by the three screening windows is not empirical validation. The intervals describe variation across parameter settings, not statistical confidence. Nothing here is calibrated to CFPS or CEPS, and nothing here should be quoted as a fact about Guangzhou.

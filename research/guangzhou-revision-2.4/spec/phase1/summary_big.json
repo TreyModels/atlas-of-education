@@ -1,5 +1,46 @@
 {
   "repeat": {
+    "repeat_results_K100_N40000": {
+      "settings": 715,
+      "groups_per_setting": 100,
+      "pupils_per_group": 40000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.0051088810034905065,
+        "median_within_setting_sd": 0.016549212348812244,
+        "median_standard_error_of_setting_mean": 0.0016549212348812244,
+        "share_settings_mean_change_beyond_2_se": 0.8937062937062937,
+        "share_settings_positive_mean_change": 0.6013986013986014
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.008514443874718385,
+        "median_within_setting_sd": 0.026344987894176667,
+        "median_standard_error_of_setting_mean": 0.0026344987894176665,
+        "share_settings_mean_change_beyond_2_se": 0.8699300699300699,
+        "share_settings_positive_mean_change": 0.6167832167832168
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0015392165164660266,
+        "median_within_setting_sd": 0.01739894138052742,
+        "median_standard_error_of_setting_mean": 0.001739894138052742,
+        "share_settings_mean_change_beyond_2_se": 0.9034965034965035,
+        "share_settings_positive_mean_change": 0.5216783216783217
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.0049906497840955626,
+        "median_within_setting_sd": 0.02770828855976125,
+        "median_standard_error_of_setting_mean": 0.002770828855976125,
+        "share_settings_mean_change_beyond_2_se": 0.8713286713286713,
+        "share_settings_positive_mean_change": 0.5636363636363636
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0525637970086876,
+        "median_within_setting_sd": 0.03325705368420582
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.3637497273862138,
+        "median_within_setting_sd": 0.04899230913341862
+      }
+    },
     "repeat_results_K10_N151000": {
       "settings": 715,
       "groups_per_setting": 10,
@@ -83,6 +124,136 @@
       }
     }
   },
+  "importance_formal": {
+    "S": {
+      "top10_by_total": {
+        "DECAY": 0.2274,
+        "DYN_COMP": 0.1727,
+        "HOME": 0.156,
+        "NOISE": 0.1466,
+        "TEACH_ZONE": 0.1317,
+        "TAL_WEALTH": 0.1275,
+        "HOME_FADE_RATIO": 0.0657,
+        "ART_SHARE": 0.0654,
+        "TEACH_SD": 0.0637,
+        "HK_SHARE": 0.056
+      },
+      "sum_first_order": 0.9620816351918638,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "Sstar": {
+      "top10_by_total": {
+        "HOME": 0.4731,
+        "TEACH_SD": 0.1497,
+        "NOISE": 0.1308,
+        "DECAY": 0.0884,
+        "DYN_COMP": 0.086,
+        "HOME_FADE_RATIO": 0.0787,
+        "TEACH_ZONE": 0.0641,
+        "TAL_WEALTH": 0.062,
+        "NONHUKOU": 0.056,
+        "ART_SHARE": 0.0542
+      },
+      "sum_first_order": 1.3250100875212507,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "T": {
+      "top10_by_total": {
+        "HOME": 0.6133,
+        "DECAY": 0.1281,
+        "TEACH_ZONE": 0.1052,
+        "DYN_COMP": 0.0885,
+        "HOME_FADE_RATIO": 0.0327,
+        "TEACH_SD": 0.0251,
+        "PRE_EFF": 0.0236,
+        "POST_EFF": 0.0195,
+        "ART_SHARE": 0.0193,
+        "NONHUKOU": 0.0183
+      },
+      "sum_first_order": 1.2658086047037125,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "poor40": {
+      "top10_by_total": {
+        "HOME": 0.409,
+        "DECAY": 0.1287,
+        "TEACH_SD": 0.1191,
+        "TEACH_ZONE": 0.0879,
+        "DYN_COMP": 0.0829,
+        "TAL_WEALTH": 0.0669,
+        "NONHUKOU": 0.0559,
+        "GROW": 0.0301,
+        "ART_SHARE": 0.0268,
+        "NOISE": 0.0257
+      },
+      "sum_first_order": 0.5800480123563324,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "rich40": {
+      "top10_by_total": {
+        "TEACH_SD": 0.5829,
+        "HOME": 0.1364,
+        "NOISE": 0.0577,
+        "GROW": 0.0576,
+        "POST_EFF": 0.0575,
+        "SCHOOL_VA": 0.0497,
+        "NONHUKOU": 0.0452,
+        "TEACH_ZONE": 0.0224,
+        "TAL_WEALTH": 0.0222,
+        "ACAD": 0.0205
+      },
+      "sum_first_order": 1.3485922572225335,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "pre_share": {
+      "top10_by_total": {
+        "PRE_SHARE": 0.6971,
+        "BAN_RED": 0.3454,
+        "BAN_GRAD": 0.0179,
+        "NH_WEALTH": 0.0,
+        "NONHUKOU": 0.0,
+        "TEACH_SD": 0.0,
+        "TEACH_ZONE": 0.0,
+        "HOME": 0.0,
+        "DECAY": 0.0,
+        "TAL_WEALTH": 0.0
+      },
+      "sum_first_order": 1.003684447610179,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "post_share": {
+      "top10_by_total": {
+        "HOL_SHARE": 0.7504,
+        "RHO_DEMAND": 0.1586,
+        "INSURE": 0.0698,
+        "TERM_SHARE": 0.0479,
+        "ACAD": 0.0006,
+        "NONHUKOU": 0.0006,
+        "TAL_WEALTH": 0.0004,
+        "HOME": 0.0003,
+        "NOISE": 0.0002,
+        "QUOTA": 0.0001
+      },
+      "sum_first_order": 1.0033274447865796,
+      "base_rows_dropped_nonfinite": 0
+    },
+    "R2zk": {
+      "top10_by_total": {
+        "TAL_WEALTH": 0.4577,
+        "HOME": 0.4074,
+        "TEACH_ZONE": 0.0973,
+        "NOISE": 0.0052,
+        "PRE_EFF": 0.0048,
+        "TEACH_SD": 0.0045,
+        "PRE_SHARE": 0.0014,
+        "BAN_GRAD": 0.0003,
+        "BAN_RED": 0.0002,
+        "NONHUKOU": 0.0001
+      },
+      "sum_first_order": 1.051088993196735,
+      "base_rows_dropped_nonfinite": 0
+    }
+  },
   "sha256": {
     "bench.py": "d806ca9b82501994b2e742e691db956d55f7ef8e2be67b6c758d2d6136627659",
     "common.py": "6560d0f894649e412f7b2b712c650dbe90d7b407415ffcecccfb9aae15a3ea84",
@@ -94,6 +265,7 @@
     "sobol_analyze.py": "a6dfe6ad3e64efac051e3292b10a73c226690620de224af1db5d46e2b09d2bdb",
     "sobol_design.py": "cf86d617428a44a46dc0dbfa160ad8190bca7b1d8638337cc329b6a067f8fce1",
     "sobol_run.py": "69ff77524677e8b8b03af21849079639fe28e8ab535bd7d2a9235722aca94910",
+    "sobol_summary.json": "974327a9fd31cb483b8b013605849034abe6877c6de1d9f2220f9efce9c167fa",
     "summarize_big.py": "f02825beeb70f290829735210123e2681baf1e208c1b8cb318e003f788f2a54e",
     "summarize_full.py": "2be25f46c95fc23ad70d69c316499d6a1ecce010cc5b8eca3c9e674c121289d3",
     "summary_full.json": "ee9a22f4772daecb9b200301868f93a25026b6f36a7d3e65c0b52518b56d76f6",

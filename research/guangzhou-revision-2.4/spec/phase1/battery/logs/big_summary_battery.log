@@ -1,0 +1,91 @@
+{
+  "repeat": {
+    "repeat_results_K100_N40000": {
+      "settings": 715,
+      "groups_per_setting": 100,
+      "pupils_per_group": 40000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.0051088810034905065,
+        "median_within_setting_sd": 0.016549212348812244,
+        "median_standard_error_of_setting_mean": 0.0016549212348812244,
+        "share_settings_mean_change_beyond_2_se": 0.8937062937062937,
+        "share_settings_positive_mean_change": 0.6013986013986014
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.008514443874718385,
+        "median_within_setting_sd": 0.026344987894176667,
+        "median_standard_error_of_setting_mean": 0.0026344987894176665,
+        "share_settings_mean_change_beyond_2_se": 0.8699300699300699,
+        "share_settings_positive_mean_change": 0.6167832167832168
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0015392165164660266,
+        "median_within_setting_sd": 0.01739894138052742,
+        "median_standard_error_of_setting_mean": 0.001739894138052742,
+        "share_settings_mean_change_beyond_2_se": 0.9034965034965035,
+        "share_settings_positive_mean_change": 0.5216783216783217
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.0049906497840955626,
+        "median_within_setting_sd": 0.02770828855976125,
+        "median_standard_error_of_setting_mean": 0.002770828855976125,
+        "share_settings_mean_change_beyond_2_se": 0.8713286713286713,
+        "share_settings_positive_mean_change": 0.5636363636363636
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0525637970086876,
+        "median_within_setting_sd": 0.03325705368420582
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.3637497273862138,
+        "median_within_setting_sd": 0.04899230913341862
+      }
+    },
+    "repeat_results_K10_N151000": {
+      "settings": 715,
+      "groups_per_setting": 10,
+      "pupils_per_group": 151000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005455281495868469,
+        "median_within_setting_sd": 0.009817943227135851,
+        "median_standard_error_of_setting_mean": 0.003104706253597314,
+        "share_settings_mean_change_beyond_2_se": 0.7874125874125875,
+        "share_settings_positive_mean_change": 0.5958041958041959
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.008403580943539346,
+        "median_within_setting_sd": 0.01614582354775974,
+        "median_standard_error_of_setting_mean": 0.005105757711010119,
+        "share_settings_mean_change_beyond_2_se": 0.7580419580419581,
+        "share_settings_positive_mean_change": 0.6125874125874126
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0020358845468938513,
+        "median_within_setting_sd": 0.010471284731885145,
+        "median_standard_error_of_setting_mean": 0.003311310978090263,
+        "share_settings_mean_change_beyond_2_se": 0.8027972027972028,
+        "share_settings_positive_mean_change": 0.5356643356643357
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.0063808420884663205,
+        "median_within_setting_sd": 0.01727461489334409,
+        "median_standard_error_of_setting_mean": 0.005462712876523399,
+        "share_settings_mean_change_beyond_2_se": 0.765034965034965,
+        "share_settings_positive_mean_change": 0.5636363636363636
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0530848091330722,
+        "median_within_setting_sd": 0.01723877771234578
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.3652369636992523,
+        "median_within_setting_sd": 0.024911080373721972
+      }
+    },
+    "repeat_results_K50_N40000": {
+      "settings": 715,
+      "groups_per_setting": 50,
+      "pupils_per_group": 40000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005542383560564082,
+ 
