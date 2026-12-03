@@ -42,3 +42,11 @@ prerelease and to the Atlas Bridge (see SHA-256 in `SHA256SUMS.txt`).
 
 No interpretation or plain-English results are written here: Claude writes RESULTS from
 `summary_spec.json`.
+
+## Battery (final robustness round, after the Phase 2 publication)
+- `repeat_spec.py 12 10 151000` — the real cohort size: 10 fresh groups of 151,000 pupils for each of the 711
+  accepted settings, all seven arms; finished 711 settings in 1,566 s. Output
+  `repeat_spec_K10_N151000.csv` (13 MB, committed).
+- `summarize_spec.py` was re-run afterwards; `summary_spec.json` now also contains the
+  `repeat_spec_K10_N151000` block (nonfinite total 0). No new interpretation is added here: Claude writes
+  RESULTS from `summary_spec.json`.
