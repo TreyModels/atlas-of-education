@@ -1,0 +1,86 @@
+{
+  "repeat": {
+    "repeat_results_K10_N151000": {
+      "settings": 715,
+      "groups_per_setting": 10,
+      "pupils_per_group": 151000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005455281495868469,
+        "median_within_setting_sd": 0.009817943227135851,
+        "median_standard_error_of_setting_mean": 0.003104706253597314,
+        "share_settings_mean_change_beyond_2_se": 0.7874125874125875,
+        "share_settings_positive_mean_change": 0.5958041958041959
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.008403580943539346,
+        "median_within_setting_sd": 0.01614582354775974,
+        "median_standard_error_of_setting_mean": 0.005105757711010119,
+        "share_settings_mean_change_beyond_2_se": 0.7580419580419581,
+        "share_settings_positive_mean_change": 0.6125874125874126
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0020358845468938513,
+        "median_within_setting_sd": 0.010471284731885145,
+        "median_standard_error_of_setting_mean": 0.003311310978090263,
+        "share_settings_mean_change_beyond_2_se": 0.8027972027972028,
+        "share_settings_positive_mean_change": 0.5356643356643357
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.0063808420884663205,
+        "median_within_setting_sd": 0.01727461489334409,
+        "median_standard_error_of_setting_mean": 0.005462712876523399,
+        "share_settings_mean_change_beyond_2_se": 0.765034965034965,
+        "share_settings_positive_mean_change": 0.5636363636363636
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0530848091330722,
+        "median_within_setting_sd": 0.01723877771234578
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.3652369636992523,
+        "median_within_setting_sd": 0.024911080373721972
+      }
+    },
+    "repeat_results_K50_N40000": {
+      "settings": 715,
+      "groups_per_setting": 50,
+      "pupils_per_group": 40000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005542383560564082,
+        "median_within_setting_sd": 0.01646890174242625,
+        "median_standard_error_of_setting_mean": 0.00232905442015291,
+        "share_settings_mean_change_beyond_2_se": 0.8531468531468531,
+        "share_settings_positive_mean_change": 0.6
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.00858557593441934,
+        "median_within_setting_sd": 0.02641385802808849,
+        "median_standard_error_of_setting_mean": 0.00373548362579202,
+        "share_settings_mean_change_beyond_2_se": 0.820979020979021,
+        "share_settings_positive_mean_change": 0.620979020979021
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0014421622162236725,
+        "median_within_setting_sd": 0.017310616837829564,
+        "median_standard_error_of_setting_mean": 0.0024480909105102627,
+        "share_settings_mean_change_beyond_2_se": 0.8615384615384616,
+        "share_settings_positive_mean_change": 0.5286713286713287
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.005205297831911237,
+        "median_within_setting_sd": 0.027472554372242473,
+        "median_standard_error_of_setting_mean": 0.0038852058986257572,
+        "share_settings_mean_change_beyond_2_se": 0.8237762237762237,
+        "share_settings_positive_mean_change": 0.5720279720279721
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0533949741069342,
+        "median_within_setting_sd": 0.032986436091021684
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.361454418304046,
+        "median_within_setting_sd": 0.04894991240091344
+      }
+    }
+  }
+}

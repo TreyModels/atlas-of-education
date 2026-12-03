@@ -1,0 +1,42 @@
+{
+  "check_baseline_vs_2.3_max_abs_diff": {
+    "S": 0.0,
+    "Sstar": 0.0,
+    "T": 0.0,
+    "pre_share": 0.0,
+    "post_share": 0.0
+  },
+  "check_v24_vs_exploratory_max_abs_diff": {
+    "S": 0.0,
+    "Sstar": 0.0,
+    "T": 0.0
+  },
+  "repeat_cohorts": {
+    "settings": 715,
+    "cohorts_per_setting": 6,
+    "v24_S": {
+      "median_of_setting_mean_change": 0.00584597488109299,
+      "median_within_setting_sd_of_change": 0.014928644534583892,
+      "share_settings_all_cohorts_same_sign": 0.42377622377622376,
+      "baseline_level_within_setting_sd_median": 0.030098181365772237
+    },
+    "v24_Sstar": {
+      "median_of_setting_mean_change": 0.007229296562561771,
+      "median_within_setting_sd_of_change": 0.023318945848883832,
+      "share_settings_all_cohorts_same_sign": 0.36923076923076925,
+      "baseline_level_within_setting_sd_median": 0.04465025975314932
+    },
+    "full_S": {
+      "median_of_setting_mean_change": 0.0018916236946880198,
+      "median_within_setting_sd_of_change": 0.01552810591464367,
+      "share_settings_all_cohorts_same_sign": 0.4083916083916084,
+      "baseline_level_within_setting_sd_median": 0.030098181365772237
+    },
+    "full_Sstar": {
+      "median_of_setting_mean_change": 0.005109040035580585,
+      "median_within_setting_sd_of_change": 0.025054507424208606,
+      "share_settings_all_cohorts_same_sign": 0.33986013986013985,
+      "baseline_level_within_setting_sd_median": 0.04465025975314932
+    }
+  }
+}

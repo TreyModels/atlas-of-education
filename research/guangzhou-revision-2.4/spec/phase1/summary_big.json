@@ -1,0 +1,102 @@
+{
+  "repeat": {
+    "repeat_results_K10_N151000": {
+      "settings": 715,
+      "groups_per_setting": 10,
+      "pupils_per_group": 151000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005455281495868469,
+        "median_within_setting_sd": 0.009817943227135851,
+        "median_standard_error_of_setting_mean": 0.003104706253597314,
+        "share_settings_mean_change_beyond_2_se": 0.7874125874125875,
+        "share_settings_positive_mean_change": 0.5958041958041959
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.008403580943539346,
+        "median_within_setting_sd": 0.01614582354775974,
+        "median_standard_error_of_setting_mean": 0.005105757711010119,
+        "share_settings_mean_change_beyond_2_se": 0.7580419580419581,
+        "share_settings_positive_mean_change": 0.6125874125874126
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0020358845468938513,
+        "median_within_setting_sd": 0.010471284731885145,
+        "median_standard_error_of_setting_mean": 0.003311310978090263,
+        "share_settings_mean_change_beyond_2_se": 0.8027972027972028,
+        "share_settings_positive_mean_change": 0.5356643356643357
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.0063808420884663205,
+        "median_within_setting_sd": 0.01727461489334409,
+        "median_standard_error_of_setting_mean": 0.005462712876523399,
+        "share_settings_mean_change_beyond_2_se": 0.765034965034965,
+        "share_settings_positive_mean_change": 0.5636363636363636
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0530848091330722,
+        "median_within_setting_sd": 0.01723877771234578
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.3652369636992523,
+        "median_within_setting_sd": 0.024911080373721972
+      }
+    },
+    "repeat_results_K50_N40000": {
+      "settings": 715,
+      "groups_per_setting": 50,
+      "pupils_per_group": 40000,
+      "v24_S_change": {
+        "median_of_setting_mean_change": 0.005542383560564082,
+        "median_within_setting_sd": 0.01646890174242625,
+        "median_standard_error_of_setting_mean": 0.00232905442015291,
+        "share_settings_mean_change_beyond_2_se": 0.8531468531468531,
+        "share_settings_positive_mean_change": 0.6
+      },
+      "v24_Sstar_change": {
+        "median_of_setting_mean_change": 0.00858557593441934,
+        "median_within_setting_sd": 0.02641385802808849,
+        "median_standard_error_of_setting_mean": 0.00373548362579202,
+        "share_settings_mean_change_beyond_2_se": 0.820979020979021,
+        "share_settings_positive_mean_change": 0.620979020979021
+      },
+      "full_S_change": {
+        "median_of_setting_mean_change": 0.0014421622162236725,
+        "median_within_setting_sd": 0.017310616837829564,
+        "median_standard_error_of_setting_mean": 0.0024480909105102627,
+        "share_settings_mean_change_beyond_2_se": 0.8615384615384616,
+        "share_settings_positive_mean_change": 0.5286713286713287
+      },
+      "full_Sstar_change": {
+        "median_of_setting_mean_change": 0.005205297831911237,
+        "median_within_setting_sd": 0.027472554372242473,
+        "median_standard_error_of_setting_mean": 0.0038852058986257572,
+        "share_settings_mean_change_beyond_2_se": 0.8237762237762237,
+        "share_settings_positive_mean_change": 0.5720279720279721
+      },
+      "baseline_S_level": {
+        "median_of_setting_means": 1.0533949741069342,
+        "median_within_setting_sd": 0.032986436091021684
+      },
+      "baseline_Sstar_level": {
+        "median_of_setting_means": 1.361454418304046,
+        "median_within_setting_sd": 0.04894991240091344
+      }
+    }
+  },
+  "sha256": {
+    "bench.py": "d806ca9b82501994b2e742e691db956d55f7ef8e2be67b6c758d2d6136627659",
+    "common.py": "6560d0f894649e412f7b2b712c650dbe90d7b407415ffcecccfb9aae15a3ea84",
+    "full_sweep.py": "232d539ef406190445dcd48f0431c0cb30e5be811c208088e786450f012c1370",
+    "merge_big.py": "418abd97c26883e6c2aa7f67b9d7c5a78db24efae86afe36ef1e20f1afd028b7",
+    "merge_full.py": "5536c232e5cc723cbe789d3a6a70686ff8009c45fc9e42d5abfa94a56e46e046",
+    "repeat_cohorts.py": "2c0815cc9a2eb578faec012d355e95fa34c07d344a2a8674761f7d324ac79201",
+    "scaling_check_all.py": "1ff4a23e3f8cd65b7713e36798788acbd27eb5511aff27db52ec391e39cfd13d",
+    "sobol_analyze.py": "a6dfe6ad3e64efac051e3292b10a73c226690620de224af1db5d46e2b09d2bdb",
+    "sobol_design.py": "cf86d617428a44a46dc0dbfa160ad8190bca7b1d8638337cc329b6a067f8fce1",
+    "sobol_run.py": "69ff77524677e8b8b03af21849079639fe28e8ab535bd7d2a9235722aca94910",
+    "summarize_big.py": "f02825beeb70f290829735210123e2681baf1e208c1b8cb318e003f788f2a54e",
+    "summarize_full.py": "2be25f46c95fc23ad70d69c316499d6a1ecce010cc5b8eca3c9e674c121289d3",
+    "summary_full.json": "ee9a22f4772daecb9b200301868f93a25026b6f36a7d3e65c0b52518b56d76f6",
+    "test_defaults_reproduce.py": "b6221b129dc9752c690c07a8ff8f2cecc0ba2cf3db0a8d067c7a5ab9869e2e4c"
+  }
+}
