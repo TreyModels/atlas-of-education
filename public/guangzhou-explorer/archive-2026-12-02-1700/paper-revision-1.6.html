@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educational Opportunity and Private Tutoring in Guangzhou · Working paper</title>
+<meta name="description" content="Working paper, Revision 1.6 draft: a simulation of two admission gates in Guangzhou, the role of private tutoring, and the role of boarding.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .paper-main figure { margin: 1.6rem 0; }
+  .paper-main figure img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid #d5e2e0; border-radius: 6px; }
+  .paper-main figcaption { font-size: .84rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
+  .paper-main p { line-height: 1.62; }
+  .paper-main table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 1rem 0; }
+  .paper-main th, .paper-main td { border-bottom: 1px solid #d5e2e0; padding: .45rem .5rem; text-align: right; }
+  .paper-main th:first-child, .paper-main td:first-child { text-align: left; }
+  .table-wrap { overflow-x: auto; }
+  .revision-note { background: #fff; border: 1px solid #d5e2e0; border-radius: 6px; padding: .8rem 1rem; font-size: .9rem; }
+  .references p { padding-left: 1.6rem; text-indent: -1.6rem; font-size: .9rem; overflow-wrap: anywhere; }
+</style>
+</head>
+<body class="methods-page">
+<header class="masthead">
+  <a class="atlas" href="./">← Guangzhou Explorer</a>
+  <nav class="masthead-links" aria-label="Related pages"><a href="methods.html">How we ran the study</a></nav>
+</header>
+<main class="methods-main paper-main">
+<article>
+  <header class="methods-hero">
+    <h1>Educational Opportunity and Private Tutoring in Guangzhou</h1>
+    <p class="lead">James W. Menefee III</p>
+    <p>Working paper · Revision 1.6 draft · 30 November 2026</p>
+  </header>
+
+  <p class="revision-note"><strong>What changed since Revision 1.5 (29 November).</strong> A new section tests continuing family input during senior high and the role of boarding. The tutoring-restriction result now states how often it changes sign between cohorts. The introduction and persistence sections connect the model to Zhang and Bray's research on tutoring and sorting in Shanghai, and the tutoring-choice section notes the Chinese evidence on tutoring effects. All other results are unchanged. The <a href="research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf">Revision 1.5 PDF</a> remains available.</p>
+
+  <section>
+    <h2>Abstract</h2>
+    <p>Can a talented pupil from a low-income family reach a selective university through Guangzhou’s academic track? I study this question with a simulation of two admission gates, drawing on published research and local admission rules. In 1,024 settings with 40,000 synthetic pupils each, the median selective university proxy rate among locally registered pupils in the top tenth of starting ability was 65.8% for the poorer 40% and 81.8% for the richer 40%. The richer-to-poorer rate ratio was 0.91 after standardizing for high-school entrance score, 1.17 after standardizing for score and ability jointly, and 1.37 after standardizing for starting ability. The comparison changes because entrance scores reflect earlier learning and because each comparison uses a different population. Paired experiments show that the persistence of earlier advantage, tutoring effectiveness, and the timing and accessibility of tutoring can change the distribution of places. Allowing family input to continue during senior high leaves these results nearly unchanged when most pupils board; if every pupil lived at home, the poorer group’s rate would fall to 60.9%. The model identifies mechanisms and their consequences under stated assumptions. Citywide participation, learning gains, and policy effects require separate empirical evidence.</p>
+  </section>
+
+  <section>
+    <h2>Introduction</h2>
+    <p>While teaching in Guangzhou, I became interested in whether publicly supported schooling could keep the path to a selective university open for pupils whose families had fewer resources. Extended school days and boarding suggested that schools might reduce the need or time for outside tutoring. That observation led to a broader question. If a pupil earns the same entrance score as a richer peer, do the two face similar prospects? And what happens when the comparison begins earlier, before scores reflect differences in home resources and prior schooling?</p>
+    <p>Shadow education can add instruction, target weaknesses, or help families compete for a fixed number of places. These functions may coexist, and tutoring can shift into weekends, holidays, or less visible formats when term-time access tightens (Bray, 2007, 2024; Liu et al., 2024; Liu &amp; Bray, 2025). Tutoring can also reintroduce sorting that school reforms set out to remove. In Shanghai, Zhang and Bray (2018) found that uneven access to tutoring, and tracking within it, maintained and widened inequalities in schooling during the compulsory grades. Tutoring supply is also concentrated where urban families and enrolments are densest (Zhang &amp; Bray, 2021). The present model takes up the next stage, asking how earlier differences of this kind carry through the zhongkao, banded senior-high classes and the gaokao. The Guangzhou case lets us examine how those responses interact with school placement and class assignment. It also forces an explicit distinction between absolute chances for a group and the distribution of a fixed seat pool.</p>
+    <p>This paper presents the main admissions simulation and a set of paired counterfactuals. A follow-up makes tutoring purchases depend on families’ expectations, time, access, and budget. The main results retain their original design. The follow-up asks whether the mechanism survives a different model of tutoring demand.</p>
+  </section>
+
+  <section>
+    <h2>The school system in the model</h2>
+    <p>Pupils encounter two sequential gates. The zhongkao, the high-school entrance exam, sorts them into academic and other pathways. Within the academic track, a separate pool of elite high-school places is filled through a stylized mix of open ranking and junior-school quotas. The quota mechanism reserves some places for locally registered pupils and imposes a minimum score. The model also represents a cap on nonlocal pupils in public academic admissions and a fee-paying private route (Guangzhou Admissions Office, 2026a, 2026b, 2026c). These are simplified representations of institutional rules.</p>
+    <p>Pupils in the academic track encounter school and class differences in teaching and peer inputs. The model can reassign pupils to advanced classes during senior high school using a combination of entrance rank and subsequent performance. An initial skill advantage can persist or fade. Near the end of school, the model ranks pupils by an effective gaokao score, the university entrance examination score adjusted for modeled alternative routes. Art and joint-exam pathways enter as score adjustments. Actual routes have separate eligibility conditions and capacities.</p>
+    <p>The elite high-school and selective university pools are distinct. Each uses 10% of the cohort under the default settings. University places go to the highest effective scores among academic-track pupils. The university outcome is a ranking proxy for selective access. Vocational education, employment and welfare after school lie outside the outcome.</p>
+  </section>
+
+  <section>
+    <h2>Crosswalk between Guangzhou rules and the model</h2>
+    <p>The model uses the 2026 rules as context but does not reproduce the full admissions algorithm. The first gate is admission to Guangzhou high school. The final outcome is a selective-place proxy; Guangdong university admission is a separate process.</p>
+    <p><strong>Eligibility.</strong> Eligibility depends on candidate status, hukou, junior-school enrollment and school or district scope. For the quota-allocation batch, a candidate must be a graduating local-hukou pupil with three complete years at the same junior school, subject to stated exceptions. The model represents local/nonlocal status and school pools, but not every district's checks or each pupil's enrollment history.</p>
+    <p><strong>Batches and ordered preferences.</strong> Special plans are processed first; quota places follow in the second batch; remaining plans follow later. Within a score gradient, preference order matters. An earlier offer removes a candidate from later batches. The model uses a simplified assignment sequence and has no explicit ranked pupil preferences. It does not reproduce all batches or supplementary rounds.</p>
+    <p><strong>Public and private control lines.</strong> Public and private seats have distinct access conditions and score control lines. Public access for eligible nonlocal applicants is capped; private rules and fees vary by school. The model includes ownership, a nonlocal cap and an assumed fee-paying route. It does not fully represent school-specific eligibility, control lines or household choice.</p>
+    <p><strong>School-specific quotas.</strong> Eligible public schools allocate at least half of plans to junior schools. Allocation proceeds through district and school-level shares, with computer lottery and school-specific cutoffs. The model approximates reserved seats using eligible-pupil counts and sampled quota shares. It does not reproduce district lotteries, actual school allocations or all observed cutoffs. Quota draws outside stated 2026 ranges are exploratory.</p>
+    <p><strong>Internal class reassignment.</strong> Class placement or reassignment occurs within a school after admission; it is a school-practice scenario, separate from municipal school assignment. The model treats reassignment as an internal mechanism. It must be analyzed separately from the second-year teacher-persistence assumption.</p>
+    <p><strong>Guangdong university admission.</strong> The later provincial process depends on subject tracks, score-based preference applications, provincial plans/quotas and university/program rules. The model outcome is a fixed-capacity selective-place proxy. Provincial quotas, subject combinations, university preferences and institution/program rules are not modeled. This crosswalk summarizes the cited 2026 local high-school rules and provincial university-admission regulations (Guangzhou Admissions Office, 2026a, 2026d; Guangdong Education Examination Authority, 2026a).</p>
+  </section>
+
+  <section>
+    <h2>Data and comparisons</h2>
+    <p>The simulation separates the model structure, comparisons and computational checks (Morris et al., 2019). The primary model uses synthetic pupils with latent starting ability, a family wealth measure, local registration status, neighborhood assignment, school and class inputs, and examination noise. Starting ability is a model construct. The principal experiment independently varies 32 inputs across stated ranges and runs 1,024 settings, each on a 40,000-pupil cohort. The main model gives zero additional weight to the separate noncognitive skill component. A sensitivity exercise changes that weight. Reported parameter-setting percentiles reflect the spread under the specified design.</p>
+    <p>I compare the bottom and top 40% of household wealth among pupils with local household registration, or hukou. The absolute rates for the top tenth of starting ability use a cohort-wide ability cutoff. The entrance-score comparison uses the cohort’s top score fifth and standardizes admission rates across entrance-score bins. The ability comparison applies a corresponding procedure to the top ability fifth. The joint comparison uses the top entrance-score fifth, divides it into score and ability cells, and pools cells with at least five richer and five poorer pupils. The matched joint cells retain a median 98.9% of the pooled richer and poorer pupils eligible for that calculation. These comparisons answer questions about different populations.</p>
+    <p>For paired tests, each setting shares the synthetic pupils and random draws across arms. A change in an input can still change school and class placements. In the fixed-placement tests, the school, class and track remain as assigned and the comparison changes only specified modeled score contributions. The latter tests isolate rank displacement with placement held fixed.</p>
+  </section>
+
+  <section>
+    <h2>A route upward with a substantial gap</h2>
+    <p>In the principal run, about 66 in 100 poorer locally registered pupils in the highest ability tenth secured a selective university proxy place in the median setting. About 82 in 100 of the richer group did. At the wealth extremes, the corresponding rates were 59.4% for the poorest tenth and 86.3% for the richest tenth. For the poorer 40%, the middle 90% of settings spanned 52.2% to 75.9%. The results describe substantial upward access alongside a persistent family-resource gap.</p>
+    <figure>
+      <img src="paper-figures/figure-1.jpg" alt="Selective university proxy rates for poorer and richer local pupils in the top tenth of starting ability, with medians and 5th to 95th percentile intervals across settings." width="1905" height="653">
+      <figcaption>Figure 1. Selective university proxy rates for local-hukou pupils in the top tenth of modeled starting ability. Points mark medians across 1,024 settings and intervals show the 5th to 95th percentiles across settings.</figcaption>
+    </figure>
+    <p>A separate, uncalibrated 216-campus comparison uses compiled plans, beds, ownership and cutoff order, and allows fee-paying access under an assumed fee threshold. It yields poorer/richer high-ability rates of 66.0%/80.0%, versus 65.8%/81.8% in the stylized model. The score-similar, joint score-and-ability, and ability-similar rich-to-poor rate ratios are 0.90/1.17/1.31 versus 0.91/1.17/1.37. Both comparisons are synthetic. The campus inventory has provisional capacities, 61 of 216 cutoffs are imputed, and pupil preferences are omitted; multiple inputs change together. It is a descriptive model comparison, not a test of actual school sorting.</p>
+  </section>
+
+  <section>
+    <h2>Similar scores and unequal starting chances</h2>
+    <p>The median rich-to-poor rate ratio was 0.91 at similar entrance scores, 1.17 at similar scores and modeled ability, and 1.37 at similar ability. At the score gate, the model produces much closer rates. Earlier family and school inputs already influence the entrance score, and conditioning changes who is in the comparison. The 5th to 95th percentile of settings for the score-based ratio spans parity.</p>
+    <figure>
+      <img src="paper-figures/figure-2.jpg" alt="Rich-to-poor selective university proxy ratios under the score, joint and ability comparisons." width="1908" height="703">
+      <figcaption>Figure 2. Rich-to-poor median selective university proxy ratios under the three definitions. A ratio of one means equal rates in that comparison. Intervals show the 5th to 95th percentiles across settings.</figcaption>
+    </figure>
+    <p>Removing modeled post-gate tutoring, full-time instruction, and both alternative-route adjustments eliminated a median 45% of the excess above parity for the joint comparison and 25% for the starting-ability comparison. These are changes under a bundled counterfactual. The remaining gap can reflect earlier inputs and the mix of pupils within each comparison cell.</p>
+  </section>
+
+  <section>
+    <h2>Earlier advantages and their persistence</h2>
+    <p>The model’s largest sensitivity is how much of earlier learning advantage survives into senior high school. Moving from settings where at most 15% of early inputs fades to settings where 75–90% fades raises the poorer high-ability group’s median chance from 58.2% to 70.4%. The richer group’s change is smaller. These are comparisons across sets of parameter draws. The model applies a common persistence assumption to several inputs whose actual persistence could differ. This places most of the modeled gap in the compulsory years, the period in which Zhang and Bray (2018) observed tutoring access and tracking diverging by family background.</p>
+    <figure>
+      <img src="paper-figures/figure-3.jpg" alt="Selective university proxy rates by the assumed share of early advantage that fades, for poorer and richer pupils." width="1908" height="828">
+      <figcaption>Figure 3. Rates by the assumed share of early advantage that fades. The vertical intervals show the 5th to 95th percentiles of settings within each fade band.</figcaption>
+    </figure>
+    <p>In 150 matched settings, turning off the link between family wealth and modeled home inputs raised the poorer high-ability group’s chance by a median 4.3 percentage points. Removing the neighborhood gradient in junior teacher inputs raised it by 2.3 points, and removing the effect of pre-gate tutoring raised it by 0.4 points under the original tutoring assumptions. Removing all three raised it by 7.8 points. In the bundled comparison, turning class reassignment on also changes the second-year teacher table from persistent to independently redrawn. The on-minus-off contrast in the selective-place proxy rate (final top 10% of the cohort) is +4.03 percentage points for poorer high-ability pupils and +3.69 points for richer high-ability pupils. When the teacher-draw rule is held fixed at independent draws in both arms, the on-minus-off differences are +1.30 points for poorer pupils (5th–95th percentiles −1.28 to +3.84) and +0.14 points for richer pupils (−1.19 to +1.72). Figure 4 shows the two comparisons. The bundled difference is not attributable to class reassignment alone; the controlled comparison better isolates reassignment conditional on independent year-2 teacher draws. These are scenario contrasts, not causal estimates.</p>
+    <figure>
+      <img src="paper-figures/figure-5.jpg" alt="Class reassignment on minus off, in percentage points, for poorer and richer high-ability local pupils under the bundled and controlled comparisons." width="1200" height="390">
+      <figcaption>Figure 4. Class reassignment and the selective-place proxy rate (final top 10% of the cohort) among high-ability locally registered pupils in the lower and upper 40% of household wealth. Dots show medians and bars show 5th–95th percentiles across 150 matched mechanism settings. The bundled historical comparison changes the teacher-table rule along with reassignment; the controlled comparison uses independent year-2 teacher draws in both arms. Intervals summarize settings, not sampling uncertainty.</figcaption>
+    </figure>
+    <p>A separate sweep across the original 1,024 parameter draws compares the current default-policy arm with a baseline that sets BAN_RED=0 and turns class reassignment off; the year-2 teacher table is independently drawn in both arms. The median current-minus-baseline change in T is −0.039 (5th–95th percentiles −0.126 to +0.033), in S is −0.006 (−0.047 to +0.039), in per-pupil spending is −¥4,165 (−¥10,646 to −¥326), and in learning is −0.0016 (−0.0142 to +0.0014). For high-ability locally registered pupils in the lower wealth 40%, the selective-place proxy rate (final top 10% of the cohort) rises by a median 1.42 points (−1.29 to +4.18); for those in the upper wealth 40% it changes by +0.06 points (−1.65 to +1.68). This comparison changes both the ban setting and class reassignment, so it describes the combined scenario change and cannot identify reassignment’s separate contribution.</p>
+  </section>
+
+  <section>
+    <h2>Family input during senior high and the role of boarding</h2>
+    <p>In the principal model, family resources raise learning only before the zhongkao, through the home input in the early head start, and that advantage then fades. After the first gate, families act only through paid tutoring and the alternative routes. This matters for the score comparison: at the same entrance score, a poorer pupil must have more starting ability, and if ability persists while the family component fades, the poorer pupil gains ground. A supplementary sweep therefore restores part of the faded home advantage during senior high. For day pupils, the restored share is drawn from 0 to 100%. Boarders receive 0 to 50% of the day-pupil amount, because they spend school weeks away from home. Boarding status is assigned at random to 84.6% of pupils, the share of 2026 public academic places with beds in the compiled campus inventory.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Median across 1,024 settings</th><th>Principal model</th><th>With continuing family input</th></tr></thead>
+        <tbody>
+          <tr><td>Score-standardized rich-to-poor ratio (S)</td><td>0.91</td><td>0.93</td></tr>
+          <tr><td>Settings in which S is below 1</td><td>75%</td><td>73%</td></tr>
+          <tr><td>Poorer 40%, top tenth of ability, selective proxy rate</td><td>65.8%</td><td>65.0%</td></tr>
+          <tr><td>Richer 40%, top tenth of ability, selective proxy rate</td><td>81.8%</td><td>82.1%</td></tr>
+          <tr><td>Ability-standardized ratio (T)</td><td>1.37</td><td>1.41</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Under these boarding conditions the principal results change little. The same settings were then run with the full continuing input in two contrasting worlds: one in which boarders receive none of it, and one in which every pupil lives at home. With boarding, the poorer high-ability rate is 65.1%. With every pupil at home, it falls to 60.9%, the richer rate rises from 81.9% to 83.3%, and the score-standardized ratio moves to 0.99. The rich–poor gap widens by a median 3.3 percentage points (5th–95th percentiles of settings 0.1 to 13.4). In the model, boarding limits how much family resources can add after the first gate. Whether it does so in practice depends on how much weekday family input boarders actually lose, which has not been measured.</p>
+    <p>One implication holds in 99.5% of settings with or without continuing family input: family wealth explains less of the variance in the final gaokao score than in the zhongkao score among local pupils (medians of about 6% and 11%). Starting ability counts toward later learning and does not fade in the model, so the wealth share shrinks almost by construction. Whether the family-background gradient in fact shrinks, holds or grows between the two examinations is a direct empirical test of the model’s structure.</p>
+  </section>
+
+  <section>
+    <h2>When tutoring changes who gets a place</h2>
+    <p>The original paired restriction experiment compares no pre-gate restriction with a 40% cut in expected take-up. When families bear the cut equally, the poorer high-ability group gains 0.25 percentage points on average at the original central efficacy assumptions. The gain reaches one point under stronger efficacy assumptions. When richer families mostly retain access, the gain stays below half a point even at the strongest settings tested. In 128 settings each rerun on eight cohorts, the isolated restriction effect changes sign between cohorts in 125, so the model cannot distinguish it from cohort-to-cohort variation. These experiments vary a mechanism and do not establish the causal effect of Double Reduction.</p>
+    <p>The fixed-placement calculation asks a narrower question. If wealthier families’ modeled tutoring contributions were removed while pupils stayed in the same schools and classes, who would change rank bands? In the original tutoring-only experiment, 4.1% of poorer local pupils in the top tenth of ability moved down one or more bands under the lower effect and 16.2% under the strong effect. The percentile bands use the entire cohort as their ranking reference. The denominator includes the full specified poorer, high-ability local group.</p>
+  </section>
+
+  <section>
+    <h2>A tutoring market with household choices</h2>
+    <p>The follow-up replaces purchase probabilities with an annual menu. Grade 9 pupils can buy supplemental group or individual tutoring during term, summer or winter. Academic-track Grade 11 pupils can also choose full-time small-group or premium individual instruction, each of which displaces the current formal school teacher and peer input. Families can choose one format, and supplemental purchases across seasons share one annual budget. The central case caps spending at 20% of synthetic income. That cap is varied, while living expenses, savings and borrowing remain outside the model.</p>
+    <p>Participation settings bracket published evidence. Wei (2024) reports 57.3% for junior high and 39.6% for senior high in first-tier cities in 2018–19. Liu et al. (2024) report 44.03% before and 19.75% after the policy in a retrospective survey from one Guangzhou school. The national CIEFR series reports 38.1% in 2017 and 20.1% in 2025 (Wei, 2026). These denominators and periods differ, so the simulation uses them as context for a range of scenarios. The central simulation gives 24.3% annual participation in Grade 9 and 29.5% in academic Grade 11.</p>
+    <p>When Grade 11 expected benefits rise with actual effectiveness held constant, modeled participation goes from 29.5% to 35.0%. Changing realized benefit alone leaves purchases identical in this matched contrast. At one usable term hour, neither the 1.5-hour individual package nor the 2-hour group package fits; the roughly 0.08% term participation in that arm is full-time replacement instruction. At three usable hours, term participation is 24.7%. The policy relevance depends on whether these spare hours, packages, and providers exist in practice. A separate stylized market exercise shows why a low buyer count can reflect tight time, high price, scarce providers, or a small perceived study gap.</p>
+    <p>Premium individual replacement tuition is ¥1.2 million a year in the central case. No synthetic household reaches the required income at the 20% cap, and no eligible pupil chooses the package even in the high-budget cases with some affordable offers. The relevant real income tail, liquid resources, and purchase behavior remain unmeasured.</p>
+    <figure>
+      <img src="paper-figures/figure-4.jpg" alt="Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth, by assumed tutoring gain." width="1906" height="825">
+      <figcaption>Figure 5. Revised fixed-placement rank displacement among poorer local pupils in the top ability tenth. Points show mean shares across eight matched seeds, and intervals show their seed ranges. The 0.39 input uses an upper outcome-quantile estimate from Korean evidence as a sensitivity reference. The 1.00 input is a stress case.</figcaption>
+    </figure>
+    <p>The revised rank displacement rate is 3.0% in the central gain scenario and 9.8% at the 0.39 sensitivity. These outcomes come from a different menu and efficacy design than the original 4.1% and 16.2% estimates. In the central full reallocation comparison, the poorer high-ability group loses about six university proxy places on balance against no tutoring, with seed outcomes ranging from 40 fewer to 16 more. At the higher efficacy, the mean net loss is about 35 places. Results from Korean studies support examining a range of benefit assumptions. They provide no local package-specific learning estimates (Kang &amp; Park, n.d.; Ryu &amp; Kang, 2013). Chinese estimates of tutoring effects on test scores are mostly small, null or negative (Zhang, Y., 2013; Zhang, L., 2024; Zhang, Z. et al., 2025), so the central gain may be generous rather than conservative.</p>
+  </section>
+
+  <section>
+    <h2>What would change the interpretation</h2>
+    <p>The model explains how competitive access can remain open while earlier family circumstances change who reaches each gate. Its small restriction effects under central assumptions coexist with meaningful rank displacement when paid tutoring is more effective. The choice model adds a reason for caution about participation. Boarding can reduce purchases during term while families still buy in holidays, and purchases can respond to expected returns even when learning gains stay fixed. In the supplementary sweep, boarding also limits how much continuing family input can widen the gap after the first gate.</p>
+    <p>The evidence gaps are specific. Following pupils over time could distinguish persistent home, school, and tutoring inputs, and show whether the family-background gradient in scores shrinks or grows between the zhongkao and the gaokao. Weekly schedules and purchase histories could show when boarders have enough contiguous free time to use a tutoring package, how much contact they have with home, and when school provides equivalent support. Household expenditure and liquid-resource measures could replace the income-based tutoring cap. Administrative records could improve the entrance rules, school capacity inputs, and estimates for pupils without local registration.</p>
+  </section>
+
+  <section>
+    <h2>Reproducibility and scope</h2>
+    <p>The principal runs and revised tutoring-choice results use separate designs. The revised study used 40 settings, two legacy benchmarks, and eight 40,000-pupil cohorts, with a deterministic rerun. The continuing-family-input sweep reuses the 1,024 published settings and cohort seeds, adds two inputs, and reproduces the principal results exactly when the new input is set to zero; its code and results are in <a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-revision-1.6-home-input">research/guangzhou-revision-1.6-home-input</a>. Original model checks address capacity, route exclusivity, paired random draws and behavior under neutral inputs. Lean verifies selected ranking abstractions. The synthetic results describe the specified model. The 1,024 settings do not supply city confidence intervals or empirical treatment effects.</p>
+    <p>The Atlas of Education repository records the collection DOI 10.5281/zenodo.24369167. Cite the working paper separately from the Atlas collection and identify the specific experiment when using its results. All public-facing summaries should exclude identifiable field material.</p>
+  </section>
+
+  <section class="references">
+    <h2>References</h2>
+    <p>Bray, M. (2007). <em>The shadow education system: Private tutoring and its implications for planners</em> (2nd ed.). UNESCO International Institute for Educational Planning. etico.iiep.unesco.org/sites/default/files/2017-09/118486e.pdf</p>
+    <p>Bray, M. (2024). Timescapes of shadow education: Patterns and forces in the temporal features of private supplementary tutoring. <em>Globalisation, Societies and Education, 22</em>(5), 890–903. <a href="https://doi.org/10.1080/14767724.2022.2143330">doi.org/10.1080/14767724.2022.2143330</a></p>
+    <p>Guangzhou Admissions Office. (2026a). Notice on quota allocation for ordinary senior high schools in 2026 [In Chinese]. jyj.gz.gov.cn/gk/zfxxgkml/ywgz/zsks/content/post_10788402.html</p>
+    <p>Guangzhou Admissions Office. (2026b, May 12). Results of the 2026 quota allocation lottery [In Chinese]. gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post_10809606.html</p>
+    <p>Guangzhou Admissions Office. (2026c, May 18). 2026 guide to senior secondary school applications [In Chinese]. gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post_10816550.html</p>
+    <p>Guangzhou Admissions Office. (2026d, May 14). 2026 Guangzhou senior-high-school application and admission Q&amp;A [In Chinese]. gzzk.gz.gov.cn/zwgk/tzwj/content/post_10811630.html</p>
+    <p>Guangdong Education Examination Authority. (2026a). 2026 regulations for admission to ordinary universities in Guangdong [In Chinese]. szeb.sz.gov.cn/attachment/1/1713/1713627/12781791.pdf</p>
+    <p>Kang, C., &amp; Park, Y. S. (n.d.). To whom does money matter? Distributional effects of private tutoring expenditures on student performance. Korea Development Institute. www.kdi.re.kr/upload/10152/Paper_9.pdf</p>
+    <p>Liu, D., Morgan, W. J., Zhang, X., &amp; Wu, W. (2024). Private tutoring before and after the “double-reduction” policy in China: Choices and rationale. <em>SAGE Open, 14</em>(2), 1–14. <a href="https://doi.org/10.1177/21582440241255864">doi.org/10.1177/21582440241255864</a></p>
+    <p>Liu, J., &amp; Bray, M. (2025). Parental heuristics and demand for private tutoring: Continuities amidst changes brought by China’s double-reduction policy. <em>International Journal of Educational Development, 119</em>, Article 103451. <a href="https://doi.org/10.1016/j.ijedudev.2025.103451">doi.org/10.1016/j.ijedudev.2025.103451</a></p>
+    <p>Morris, T. P., White, I. R., &amp; Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine, 38</em>(11), 2074–2102. <a href="https://doi.org/10.1002/sim.8086">doi.org/10.1002/sim.8086</a></p>
+    <p>Ryu, D., &amp; Kang, C. (2013). Do private tutoring expenditures raise academic performance? Evidence from middle school students in South Korea. <em>Asian Economic Journal, 27</em>(1), 59–83. <a href="https://doi.org/10.1111/asej.12002">doi.org/10.1111/asej.12002</a></p>
+    <p>Wei, Y. (2024). Household expenditure on education in China: Key findings from the China Institute for Educational Finance Research-Household Surveys. <em>ECNU Review of Education, 7</em>(3). <a href="https://doi.org/10.1177/20965311241243389">doi.org/10.1177/20965311241243389</a></p>
+    <p>Wei, Y. (2026). Off-campus tutoring participation, household investment, and structural change among primary and secondary students, 2017–2025. China Institute for Educational Finance Research, Peking University. ciefr.pku.edu.cn/xwdt/bsdt/a811110264e04d5fa3caca9ce6f960d9.htm</p>
+    <p>Zhang, L. (2024). Can private tutoring improve academic performance? A meta-analysis based on 21 empirical studies. <em>Frontiers of Education in China, 19</em>(3), 335–353. <a href="https://doi.org/10.3868/s110-010-024-001">doi.org/10.3868/s110-010-024-001</a></p>
+    <p>Zhang, W., &amp; Bray, M. (2018). Equalising schooling, unequalising private supplementary tutoring: Access and tracking through shadow education in China. <em>Oxford Review of Education, 44</em>(2), 221–238. <a href="https://doi.org/10.1080/03054985.2017.1389710">doi.org/10.1080/03054985.2017.1389710</a></p>
+    <p>Zhang, W., &amp; Bray, M. (2021). A changing environment of urban education: Historical and spatial analysis of private supplementary tutoring in China. <em>Environment and Urbanization, 33</em>(1), 43–62. <a href="https://doi.org/10.1177/0956247820981820">doi.org/10.1177/0956247820981820</a></p>
+    <p>Zhang, Y. (2013). Does private tutoring improve students’ National College Entrance Exam performance? A case study from Jinan, China. <em>Economics of Education Review, 32</em>, 1–28.</p>
+    <p>Zhang, Z., An, N., &amp; Chen, J. (2025). More is worse: The impact of private supplementary tutoring on middle school students’ academic achievement. <em>Applied Economics, 57</em>(1), 106–119.</p>
+  </section>
+</article>
+</main>
+</body>
+</html>
