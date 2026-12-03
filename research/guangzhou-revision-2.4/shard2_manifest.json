@@ -1,0 +1,9 @@
+{
+  "start_inclusive": 14038,
+  "end_exclusive": 20480,
+  "population": 40000,
+  "seed_root": 1122026,
+  "source_commit": "32849bdc1ca3252e4024660f51708abe0da53d24",
+  "elapsed_seconds": 520.9573907852173,
+  "purpose": "exploratory paired sensitivity, not full Revision 2.4 calibration"
+}

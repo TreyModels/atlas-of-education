@@ -1,0 +1,8 @@
+{
+  "draws_attempted": 128,
+  "population": 40000,
+  "seed_root": 1122026,
+  "source_commit": "32849bdc1ca3252e4024660f51708abe0da53d24",
+  "elapsed_seconds": 6.728857040405273,
+  "purpose": "exploratory paired pilot, not full Revision 2.4 calibration"
+}

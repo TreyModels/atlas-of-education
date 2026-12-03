@@ -1,0 +1,15 @@
+{
+  "start_inclusive": 0,
+  "end_exclusive": 20480,
+  "simulated": 19710,
+  "excluded": 770,
+  "population": 40000,
+  "seed_root": 1122026,
+  "source_commit": "32849bdc1ca3252e4024660f51708abe0da53d24",
+  "segments": [
+    "0:7596 (initial run deliberately interrupted after checkpoint)",
+    "7596:14038",
+    "14038:20480"
+  ],
+  "purpose": "exploratory paired sensitivity; not CFPS/CEPS calibration or a full 2.4 paper"
+}
