@@ -182,7 +182,7 @@ The filter is honest about its limits. It narrows tutoring demand sharply (the 5
 |---|---|---|
 | Each feature, when off, reproduces the model without it exactly | silently changing results | passed for every feature |
 | Paired comparisons on the same synthetic pupils | mistaking chance for an effect | used for every reported effect |
-| Ten fresh cohorts of 151,000 (Guangzhou's real cohort size) per setting | small or unlucky cohorts driving a result | typical rates [pending]% and [pending]% (main results 56.7% and 82.8%) |
+| Ten fresh cohorts of 151,000 (Guangzhou's real cohort size) per setting | small or unlucky cohorts driving a result | typical rates 56.6% and 82.8% (main results 56.7% and 82.8%) |
 | Guangzhou's 216 real campuses instead of stylised schools, at equal academic seat supply | simplified schools driving results | typical change in able poorer pupils' rate 0.1 points (5–95%: −1.6 to 1.9) |
 | Exact solution of a simplified version, checked in Lean | algebra or coding errors in the core | signs agree in 98% of 864 cases; Lean check passed |
 | Regressions on synthetic pupils with a known true effect | over-trusting observational methods | Section 6.6 |
@@ -236,6 +236,12 @@ The obvious place to look for lost talent is the academic–vocational divide. I
 The loss happens one tier higher. Of able local pupils, **55.1% from poorer families enter an elite senior high, against 82.8% from richer families.** That difference closely matches the gap at university entry. The decisive sorting is not whether an able poorer pupil reaches academic senior high, but whether they reach a top one, and it is largely complete by age 15.
 
 Switching off one source of advantage at a time shows where the gap is built. Removing the home contribution narrows the gap by a typical 13.6 points; removing the neighbourhood difference in junior-teacher quality, by 4.2 points; removing the effect of pre-zhongkao tutoring, by 0.6 points. The largest single source of the gap in the model is what families provide at home, not what they buy.[^home-size]
+
+Figure 2 follows the same able local pupils through school and measures the gap in skill rather than in places. At the zhongkao, richer able pupils lead poorer ones by a typical 0.47 standard deviations of the examination score (range 0.29 to 0.65); at the gaokao, before examination-day luck, by 0.54. Switched off one at a time, the home contribution accounts for 0.27 SD of the gap at 15, the neighbourhood difference in junior teachers for 0.12, the kindergarten terms for 0.016 and pre-zhongkao tutoring for 0.021. Between 15 and 18 the gap grows mainly through the art and Hong Kong routes (0.06 SD), senior-high tutoring (0.03) and senior-high schools and peers (0.02); home help in senior high adds 0.004, and full-time preparation adds nothing measurable at the median (0.000). The kindergarten bump is small by 15 and smaller still by 18 (0.011), because early advantages fade. Without the 2021 restriction, the contribution of pre-zhongkao tutoring at 15 would be 0.022 SD rather than 0.021, and the whole gap at 15 0.475 rather than 0.471: the restriction removes almost none of the gap because pre-zhongkao tutoring built almost none of it. Because the sources interact, removing them one at a time gives contributions that need not add up to the total.
+
+![Figure 2. How the gap among able pupils is built](figures/fig2_stages.png)
+
+*Figure 2. Richer-minus-poorer gap in skill among able local pupils (top tenth of starting ability; richer and poorer are the top and bottom 40% of local wealth), in standard deviations of the zhongkao score at 15 and of the gaokao score before examination-day luck at 18. Each source bar is the fall in the gap when that source alone is switched off, on the same pupils. Bars are medians across the 342 settings; lines are 5th to 95th percentiles. Hollow bars show the model without the 2021 restriction. Source: `final_stages.json`.*
 
 ### 6.3 Examination-day luck
 
@@ -302,7 +308,7 @@ Full-time one-to-one tutoring at about ¥100,000 a month, or ¥1.2 million a yea
 
 The kindergarten terms, a premium-kindergarten advantage for the wealthiest 8.74% of families and an access gap for the poorest 10%, have sizes guided by Rao et al. (2025), who find no association between preschool quality and attainment by Grade 2, and Wang et al. (2024), who find short-run gains. Their effect is small: with them, able poorer pupils reach selective places at 56.7%; without them, at 57.0%, and the equal-score measures barely move. This follows from the evidence as the model reads it: the lasting effect of preschool quality at 15 is set between zero and 0.10 SD, and whatever survives then fades with other early advantages. The model does not test the possibility that fee-charging kindergartens matter less through measured skill than through habits, confidence, language and networks, the cultural and social capital of Bourdieu's account as Bray (2024, pp. 898–899) discusses it. That is a hypothesis, not a result.
 
-Four further mechanisms suggested by published studies were tested as switches on the same settings. A quality floor below which cheap tutoring teaches nothing (Loyalka & Zakharov, 2016) widens the gap by a typical 0.3 points when the floor is defined by wealth. Defined by ability it has no effect at all in 97% of settings, because the zhongkao has already removed low achievers from the academic track before senior-high tutoring begins. Allowing boarding to benefit able poorer pupils only after a delay, as in a French boarding-school lottery where gains in mathematics appeared after two years and came mostly from stronger students (Behaghel, de Chaisemartin & Gurgand, 2017), has the clearest effect: richer pupils' advantage at equal scores shrinks by a typical [pending] percentage points, and the change exceeds twice its standard error in [pending]% of settings when each is rerun on ten fresh cohorts of 151,000.[^behaghel] Adding non-cognitive skills, or letting skill at 15 make later teaching more productive (Cunha & Heckman, 2007; Heckman et al., 2026), changes the equal-score measure by a typical 0.012 and 0.002, against a cohort-to-cohort standard deviation of about 0.031.
+Four further mechanisms suggested by published studies were tested as switches on the same settings. A quality floor below which cheap tutoring teaches nothing (Loyalka & Zakharov, 2016) widens the gap by a typical 0.3 points when the floor is defined by wealth. Defined by ability it has no effect at all in 97% of settings, because the zhongkao has already removed low achievers from the academic track before senior-high tutoring begins. Allowing boarding to benefit able poorer pupils only after a delay, as in a French boarding-school lottery where gains in mathematics appeared after two years and came mostly from stronger students (Behaghel, de Chaisemartin & Gurgand, 2017), has the clearest effect: richer pupils' advantage at equal scores shrinks by a typical 2.2 percentage points, and the change exceeds twice its standard error in 99% of settings when each is rerun on ten fresh cohorts of 151,000.[^behaghel] Adding non-cognitive skills, or letting skill at 15 make later teaching more productive (Cunha & Heckman, 2007; Heckman et al., 2026), changes the equal-score measure by a typical 0.012 and 0.002, against a cohort-to-cohort standard deviation of about 0.031.
 
 ### 6.9 The 2021 tutoring restriction
 
@@ -310,11 +316,11 @@ The restriction on pre-zhongkao tutoring produces no effect on the gap that the 
 
 ### 6.10 What drives the answers
 
-A variance-based sensitivity analysis apportions the variation in each result across the model's [pending] swept inputs ([pending] base combinations, [pending] runs over the full ranges in Appendix A). Shares are total-effect indices, which include each input's interactions and so need not sum to 100%. Figure 2 shows the largest for the equal-score measure. How fast early advantages fade accounts for about [pending]%, whether early skill compounds for [pending]%, the home contribution for [pending]%, examination-day luck for [pending]% and the neighbourhood gap in junior-teacher quality for [pending]%; the 2021 restriction accounts for [pending]%. For the equal-score, equal-ability measure (S\*), the home contribution alone accounts for [pending]%. The answer depends far more on how learning works between 15 and 18 than on any single policy, and most of the leading drivers rest on no measurement at all (Table 1).
+A variance-based sensitivity analysis apportions the variation in each result across the model's 42 swept inputs (4,096 base combinations, 180,224 runs over the full ranges in Appendix A). Shares are total-effect indices, which include each input's interactions and so need not sum to 100%. Figure 3 shows the largest for the equal-score measure. How fast early advantages fade accounts for about 23%, whether early skill compounds for 18%, examination-day luck for 14%, the home contribution for 13%, the link between ability and wealth for 13% and the neighbourhood gap in junior-teacher quality for 13%; the 2021 restriction accounts for 2%. For the equal-score, equal-ability measure (S\*), the home contribution alone accounts for 50%, followed by the spread of teacher quality (15%) and examination-day luck (14%). The answer depends far more on how learning works between 15 and 18 than on any single policy, and most of the leading drivers rest on no measurement at all (Table 1).
 
-![Figure 2. What drives the equal-score result](figures/fig2_sobol.png)
+![Figure 3. What drives the equal-score result](figures/fig3_sobol.png)
 
-*Figure 2. Total-effect sensitivity indices for the equal-score measure S, the ten largest of [pending] inputs, with 5–95% bootstrap ranges. Inputs with no measurement behind them are marked. Source: `final_sobol_summary.json`.*
+*Figure 3. Total-effect sensitivity indices for the equal-score measure S, the ten largest of 42 inputs, with 5–95% bootstrap ranges. Inputs with no measurement behind them are marked. Source: `final_sobol_summary.json`.*
 
 ---
 
@@ -607,7 +613,7 @@ For the study of shadow education, the lesson is about method as much as about G
 - **Rule or official statistic (10):** `n`, `MED_INCOME`, `INC_SIGMA`, `KG_SHARE`, `ACAD`, `QUOTA`, `ELITE`, `ZHIBIAO`, `ZB_FLOOR` (official formula, approximated), `BOARD_SHARE`.
 - **Literature (13):** `TEACH_SD`, `KG_EFF`, `PRE_SHARE`, `PRE_SLOPE` (fit target), `PRE_EFF`, `TUT_TAL_SLOPE`, `EFF_SLOPE`, `SCHOOL_VA`, `TOP_TEACH`, `PEER`, `HOL_SHARE`, `POST_EFF`, `DECAY` (one end only).
 - **Informant (8):** `PRIVATE_COST`, `REBAND_PERF`, `TERM_SHARE`, `INSURE`, `FT_SHARE`, `FT_COST`, `ART_*`, `HK_*`.
-- **Open guess (the rest):** including four of the five that matter most for the results (home advantage, compounding, exam-day luck, the neighbourhood teacher gap). The fifth, fade-out, is now anchored at one end.
+- **Open guess (the rest):** including five of the six that matter most for the equal-score result in the sensitivity analysis (compounding, exam-day luck, home advantage, the ability–wealth link, the neighbourhood teacher gap; Section 6.10). The sixth and largest, fade-out, is anchored at one end only.
 
 ---
 
@@ -705,6 +711,7 @@ where δ is fade, γ compounding, *g* senior-high growth and λ the reliability 
   - `final_appendix_b.py` → `final_appendix_b.json` (Appendix B1, items 2 and 8);
   - `final_repeats.py` → `final_repeat_ban.csv`, `final_repeat_full.csv` (fresh cohorts; cohorts of 151,000);
   - `final_campus.py` → `final_campus.csv` (216 real campuses at equal seat supply);
+  - `final_stages.py` → `final_stages.csv`, `final_stages.json` (the gap in skill at 15 and 18 by source; Figure 2);
   - `final_sobol.py` → `final_sobol_N4096.csv`, `final_sobol_summary.json`, with `final_sobol_gate.txt` (the sensitivity design rebuilds the main inputs exactly);
   - `final_summary.py` → `final_numbers.json`;
   - `make_figures.py` → `figures/`;
@@ -713,7 +720,7 @@ where δ is fade, γ compounding, *g* senior-high growth and λ the reliability 
 - **Income evidence:** `research/guangzhou-income/`. **Source verification:** `research/guangzhou-revision-2.5/part_c/PART_C_SEARCH.md`.
 - **Number and citation audits** (December 2026): `research/guangzhou-final/audit/PAPER_AUDIT_2026-12-04.md`; corrections are in the branch history.
 - **Earlier designs:** `research/guangzhou-revision-1.6-home-input/`, `research/guangzhou-revision-2.4/` and `research/guangzhou-revision-2.5/` hold the project's earlier designs and runs. They are kept as a record and are not used for any result in this article.
-- **To rerun:** in `research/guangzhou-revision-2.6/`, `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py`, `python3 sorting_losses_rev26.py`; then in `research/guangzhou-final/`, `python3 final_arms.py 8`, `python3 final_appendix_b.py 8`, `python3 final_repeats.py 8`, `python3 final_campus.py 8`, `python3 final_sobol.py check`, `python3 final_sobol.py run 4096 8`, `python3 final_sobol.py analyze 4096`, `python3 final_summary.py`, `python3 make_figures.py`, `python3 build_paper.py` and `python3 render_paper.py paper_full.tmpl.md ../guangzhou-revision-2.5/paper/PAPER_DRAFT.md`.
+- **To rerun:** in `research/guangzhou-revision-2.6/`, `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py`, `python3 sorting_losses_rev26.py`; then in `research/guangzhou-final/`, `python3 final_arms.py 8`, `python3 final_appendix_b.py 8`, `python3 final_repeats.py 8`, `python3 final_campus.py 8`, `python3 final_stages.py 8`, `python3 final_sobol.py check`, `python3 final_sobol.py run 4096 8`, `python3 final_sobol.py analyze 4096`, `python3 final_summary.py`, `python3 make_figures.py`, `python3 build_paper.py` and `python3 render_paper.py paper_full.tmpl.md ../guangzhou-revision-2.5/paper/PAPER_DRAFT.md`.
 
 ---
 

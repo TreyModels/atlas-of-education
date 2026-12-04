@@ -34,6 +34,8 @@ P = [
     ("it cannot be reversed (Section 7.6).", "it cannot be reversed (Sections 5.5 and 6.5)."),
     ("| Revision 2.3 adds a reduced form (`DYN_COMP`);", "| The model has a reduced form (`DYN_COMP`);"),
     ("so S\\* > 1 is built in (Section 7.6);", "so S\\* > 1 is built in (Sections 5.5 and 6.5);"),
+    ("including four of the five that matter most for the results (home advantage, compounding, exam-day luck, the neighbourhood teacher gap). The fifth, fade-out, is now anchored at one end.",
+     "including five of the six that matter most for the equal-score result in the sensitivity analysis (compounding, exam-day luck, home advantage, the ability–wealth link, the neighbourhood teacher gap; Section 6.10). The sixth and largest, fade-out, is anchored at one end only."),
 ]
 for old, new in P:
     assert tail.count(old) == 1, ('patch must match once', old[:80], tail.count(old))

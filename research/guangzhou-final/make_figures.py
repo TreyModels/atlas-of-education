@@ -1,6 +1,7 @@
 """Paper figures from saved files only. Palette: dataviz reference slots 1-2 (#257de0, #f47230), validated (light).
 fig1_gates.png  able local pupils passing each gate, poorer vs richer (sorting_losses_rev26_summary.json)
-fig2_sobol.png  total-effect indices for S, ten largest, 5-95% bootstrap (final_sobol_summary.json)
+fig2_stages.png richer-poorer skill gap by source at 15 and 18 (final_stages.json)
+fig3_sobol.png  total-effect indices for S, ten largest, 5-95% bootstrap (final_sobol_summary.json)
 """
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ LABEL = {'DECAY': 'Fade of early advantage', 'DYN_COMP': 'Compounding of skill a
          'PEER': 'Top-band peer premium', 'TOP_TEACH': 'Top-band teaching', 'NONHUKOU': 'Non-local share', 'QUOTA': 'Non-local cap',
          'POST_EFF': 'Senior-high tutoring effect', 'PRE_EFF': 'Pre-zhongkao tutoring effect', 'INSURE': 'Fear-of-falling demand',
          'MINBAN_PEN': 'Private junior-school penalty', 'NH_WEALTH': 'Non-local wealth gap', 'FT_EFF': 'Full-time prep effect',
-         'BAN_RED': '2021 restriction', 'REBAND_PERF': 'Re-sorting on results', 'HOL_SHARE': 'Holiday tutoring'}
+         'BAN_RED': '2021 restriction', 'ART_SHARE': 'Art-route share', 'HK_SHARE': 'Hong Kong-route share', 'REBAND_PERF': 'Re-sorting on results', 'HOL_SHARE': 'Holiday tutoring'}
 
 
 def fig1():
@@ -64,8 +65,48 @@ def fig2():
     ax.xaxis.grid(True, color=GRID, linewidth=0.6); ax.set_axisbelow(True)
     ax.text(1.0, -0.16, '* hatched: no measurement behind the input (Appendix A, "Open guess")', transform=ax.transAxes,
             ha='right', fontsize=8, color=INK2)
-    fig.tight_layout(); fig.savefig(OUT / 'fig2_sobol.png'); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT / 'fig3_sobol.png'); plt.close(fig)
+
+
+def fig_stages():
+    """fig2_stages.png: richer-poorer skill gap among able local pupils, by source, at 15 and at 18 (final_stages.json)."""
+    s = json.loads((H / 'final_stages.json').read_text())
+    cats = [('Kindergarten', 'nokg', 'nokg'), ('Home\n(to 15)', 'nohome', 'nohome'), ('Junior\nteachers', 'nozone', 'nozone'),
+            ('Pre-zhongkao\ntutoring', 'nopre', 'nopre'), ('Senior-high\nschool & peers', None, 'noschool'),
+            ('Home in\nsenior high', None, 'nohomehs'), ('Senior-high\ntutoring', None, 'nopost'),
+            ('Full-time\npreparation', None, 'noft'), ('Art & HK\nroutes', None, 'noroutes'), ('Total gap', 'TOTAL', 'TOTAL')]
+    fig, ax = plt.subplots(figsize=(9, 4.8), dpi=200)
+    w = 0.24
+    def bar(x, q, col, hatch=None, face=None, top=False):
+        v, lo, hi = q['median'], q['p05'], q['p95']
+        ax.bar(x, v, w, color=face or col, edgecolor=col if face else 'white', linewidth=1.2 if face else 0.8, hatch=hatch)
+        ax.plot([x, x], [lo, hi], color=INK, linewidth=0.9)
+        if top:
+            ax.text(x - w * 0.27, v - 0.015, f'{v:.2f}', ha='center', va='top', fontsize=7, color=INK if face else 'white', rotation=90)
+        elif v >= 0.05:
+            ax.text(x + w * 0.55, v, f'{v:.2f}', ha='left', va='center', fontsize=7.5, color=INK)
+    for i, (lab, a15, a18) in enumerate(cats):
+        if a15 == 'TOTAL':
+            bar(i - w, s['gap15_before_restriction'], INK2, face='white', top=True)
+            bar(i, s['gap15'], BLUE, top=True); bar(i + w, s['gap18'], ORANGE, top=True)
+            continue
+        if a15:
+            if a15 == 'nopre':
+                bar(i - w, s['pre_tutoring_before_restriction_g15'], INK2, face='white')
+            bar(i, s['by15'][a15], BLUE)
+        bar(i + w if a15 else i, s['by18'][a18], ORANGE)
+    ax.axvline(3.55, color=GRID, linewidth=1)
+    ax.text(1.5, 0.8, 'Built before the zhongkao', ha='center', color=INK2, fontsize=9)
+    ax.text(6.5, 0.8, 'Added in senior high', ha='center', color=INK2, fontsize=9)
+    ax.set_xticks(range(len(cats))); ax.set_xticklabels([c[0] for c in cats], color=INK, fontsize=8)
+    ax.set_ylim(0, 0.9); ax.set_ylabel('Richer minus poorer able pupils (SD of score)')
+    ax.yaxis.grid(True, color=GRID, linewidth=0.6); ax.set_axisbelow(True)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=BLUE, label='At 15 (zhongkao)'), Patch(facecolor=ORANGE, label='At 18 (gaokao, before exam-day luck)'),
+                       Patch(facecolor='white', edgecolor=INK2, label='At 15, without the 2021 restriction')],
+              frameon=False, fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.17), ncol=3)
+    fig.tight_layout(); fig.savefig(OUT / 'fig2_stages.png'); plt.close(fig)
 
 
 if __name__ == '__main__':
-    fig1(); fig2(); print('figures written to', OUT)
+    fig1(); fig_stages(); fig2(); print('figures written to', OUT)

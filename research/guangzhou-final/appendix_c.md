@@ -9,6 +9,7 @@
   - `final_appendix_b.py` → `final_appendix_b.json` (Appendix B1, items 2 and 8);
   - `final_repeats.py` → `final_repeat_ban.csv`, `final_repeat_full.csv` (fresh cohorts; cohorts of 151,000);
   - `final_campus.py` → `final_campus.csv` (216 real campuses at equal seat supply);
+  - `final_stages.py` → `final_stages.csv`, `final_stages.json` (the gap in skill at 15 and 18 by source; Figure 2);
   - `final_sobol.py` → `final_sobol_N4096.csv`, `final_sobol_summary.json`, with `final_sobol_gate.txt` (the sensitivity design rebuilds the main inputs exactly);
   - `final_summary.py` → `final_numbers.json`;
   - `make_figures.py` → `figures/`;
@@ -17,4 +18,4 @@
 - **Income evidence:** `research/guangzhou-income/`. **Source verification:** `research/guangzhou-revision-2.5/part_c/PART_C_SEARCH.md`.
 - **Number and citation audits** (December 2026): `research/guangzhou-final/audit/PAPER_AUDIT_2026-12-04.md`; corrections are in the branch history.
 - **Earlier designs:** `research/guangzhou-revision-1.6-home-input/`, `research/guangzhou-revision-2.4/` and `research/guangzhou-revision-2.5/` hold the project's earlier designs and runs. They are kept as a record and are not used for any result in this article.
-- **To rerun:** in `research/guangzhou-revision-2.6/`, `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py`, `python3 sorting_losses_rev26.py`; then in `research/guangzhou-final/`, `python3 final_arms.py 8`, `python3 final_appendix_b.py 8`, `python3 final_repeats.py 8`, `python3 final_campus.py 8`, `python3 final_sobol.py check`, `python3 final_sobol.py run 4096 8`, `python3 final_sobol.py analyze 4096`, `python3 final_summary.py`, `python3 make_figures.py`, `python3 build_paper.py` and `python3 render_paper.py paper_full.tmpl.md ../guangzhou-revision-2.5/paper/PAPER_DRAFT.md`.
+- **To rerun:** in `research/guangzhou-revision-2.6/`, `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py`, `python3 sorting_losses_rev26.py`; then in `research/guangzhou-final/`, `python3 final_arms.py 8`, `python3 final_appendix_b.py 8`, `python3 final_repeats.py 8`, `python3 final_campus.py 8`, `python3 final_stages.py 8`, `python3 final_sobol.py check`, `python3 final_sobol.py run 4096 8`, `python3 final_sobol.py analyze 4096`, `python3 final_summary.py`, `python3 make_figures.py`, `python3 build_paper.py` and `python3 render_paper.py paper_full.tmpl.md ../guangzhou-revision-2.5/paper/PAPER_DRAFT.md`.

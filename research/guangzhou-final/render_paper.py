@@ -1,7 +1,8 @@
 """Fill every {{ALIAS/path/to/key|fmt}} token in a template from the saved result files. No number is typed by hand.
 
 Aliases: R26 summary_rev26.json, SL sorting_losses_rev26_summary.json, BK baked_in_check.json, R27 rev27_summary.json,
-         FN final_numbers.json, AB final_appendix_b.json, SB final_sobol_summary.json.
+         FN final_numbers.json, AB final_appendix_b.json, SB final_sobol_summary.json,
+         ST final_stages.json.
 Formats: p0/p1 = x100 with 0/1 decimals; f0/f1/f2/f3 = fixed decimals; i = integer; m1 = (x-1)*100, 1 decimal (ratio -> percent ahead);
          m0 = same, 0 decimals; neg1 = -x, 1 decimal.
 Usage: python3 render_paper.py TEMPLATE OUT. Writes OUT and OUT.tokens.tsv (every token, value used, and source file).
@@ -12,7 +13,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent; R = H.parent
 FILES = {'R26': R / 'guangzhou-revision-2.6/summary_rev26.json', 'SL': R / 'guangzhou-revision-2.6/sorting_losses_rev26_summary.json',
          'BK': R / 'guangzhou-revision-2.6/baked_in_check.json', 'R27': R / 'guangzhou-revision-2.7/rev27_summary.json',
-         'FN': H / 'final_numbers.json', 'AB': H / 'final_appendix_b.json', 'SB': H / 'final_sobol_summary.json'}
+         'FN': H / 'final_numbers.json', 'AB': H / 'final_appendix_b.json', 'SB': H / 'final_sobol_summary.json', 'ST': H / 'final_stages.json'}
 DATA = {k: json.loads(p.read_text()) for k, p in FILES.items() if p.exists()}
 
 
