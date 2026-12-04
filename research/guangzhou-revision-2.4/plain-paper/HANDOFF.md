@@ -106,3 +106,7 @@ Each item needs a URL and the exact number:
 - **NONHUKOU now has a real number:** 31,652 of 149,479 zhongkao candidates (21.2%) are non-Guangzhou-hukou (gzzk.gz.gov.cn post_10811549). The model range is 10–40%.
 - Non-locals who do not meet the "two haves" may apply only to private general high schools and Sino-foreign projects.
 - Paper: name the international/out-of-gaokao track as a model boundary; note that the stylised model sends only shut-out non-locals to private schools, while the 216-campus check lets any payer in.
+
+## Added: Guangzhou income data (4 Dec; research/guangzhou-income/, also on the bridge)
+- `INCOME_EVIDENCE.md`: official income series 1978–2025, 2021 quintiles, 2026 estimate, wealth proxies, 48 sources. Closes the "household income distribution" data gap.
+- `MODEL_CHECK.md`: the model's income (MED_INCOME 200k, log spread 0.7, Gini ≈0.38) is about twice as generous on affordability as official data (household median ≈163k, Gini ≈0.29–0.33). One-to-one stays unaffordable either way. Proposed Revision 2.5: MED_INCOME ≈163k, new INC_SIGMA 0.48–0.58, refit, rerun sorting_losses.py. Awaiting Trey. In the paper's provenance table, MED_INCOME moves from "Open guess" to "Official (not yet applied)".
