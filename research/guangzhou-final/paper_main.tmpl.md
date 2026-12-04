@@ -62,7 +62,8 @@ Table 1 lists the links in the chain that runs from a family's resources to a se
 | Effect of commercial tutoring on scores | Contested; observational studies small, null or negative | Zhang & Xie (2016); Zhang, L. (2024); Zhang, An & Chen (2025) | `PRE_EFF`, `POST_EFF` |
 | Effect of elite schools and magnet classes | Measured in a few regression-discontinuity studies | Wu et al. (2019); Park et al. (2015); Dee & Lan (2015) | `SCHOOL_VA`, `PEER` |
 | Examination-day reliability | Partly measured (internal consistency, one paper) | Jiang et al. (2019) | `NOISE` |
-| How much the home adds to skill by 15 | Not found | — | `HOME` |
+| How much the home adds to skill by 15 | Total family gradient measured; home's share not found | OECD (2019); Liu, Peng & Luo (2020); Li & Qiu (2018) | `HOME` |
+| Whether richer neighbourhoods get better junior teachers | Direction measured (teacher support); size not found | Yang, Tan & Yang (2025) | `TEACH_ZONE` |
 | How fast advantages fade between 15 and 18 | Not found (one-year US anchor) | Jacob et al. (2010) | `DECAY` |
 | Whether home and school advantages fade at different rates | Not found | — | `HOME_FADE_RATIO` |
 | Whether skill at 15 compounds later learning | Not found for these ages | Cunha & Heckman (2007) (theory) | `DYN_COMP` |

@@ -62,7 +62,8 @@ Table 1 lists the links in the chain that runs from a family's resources to a se
 | Effect of commercial tutoring on scores | Contested; observational studies small, null or negative | Zhang & Xie (2016); Zhang, L. (2024); Zhang, An & Chen (2025) | `PRE_EFF`, `POST_EFF` |
 | Effect of elite schools and magnet classes | Measured in a few regression-discontinuity studies | Wu et al. (2019); Park et al. (2015); Dee & Lan (2015) | `SCHOOL_VA`, `PEER` |
 | Examination-day reliability | Partly measured (internal consistency, one paper) | Jiang et al. (2019) | `NOISE` |
-| How much the home adds to skill by 15 | Not found | — | `HOME` |
+| How much the home adds to skill by 15 | Total family gradient measured; home's share not found | OECD (2019); Liu, Peng & Luo (2020); Li & Qiu (2018) | `HOME` |
+| Whether richer neighbourhoods get better junior teachers | Direction measured (teacher support); size not found | Yang, Tan & Yang (2025) | `TEACH_ZONE` |
 | How fast advantages fade between 15 and 18 | Not found (one-year US anchor) | Jacob et al. (2010) | `DECAY` |
 | Whether home and school advantages fade at different rates | Not found | — | `HOME_FADE_RATIO` |
 | Whether skill at 15 compounds later learning | Not found for these ages | Cunha & Heckman (2007) (theory) | `DYN_COMP` |
@@ -518,9 +519,9 @@ For the study of shadow education, the lesson is about method as much as about G
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `HOME` | home contribution to skill at 15, SD per SD of wealth | 0–0.3 | none for Guangzhou; PISA 2018 B-S-J-Z (OECD, 2019, vol. II, table II.1, p. 17) bounds its effect through the fit | 12.6% of reading-score variance explained by socio-economic status | Open guess (largest driver of the equal-ability result) | barely | 149, 152, 264 |
+| `HOME` | home contribution to skill at 15, SD per SD of wealth | 0–0.3 | PISA 2018 B-S-J-Z (OECD, 2019, vol. II, table II.1, p. 17), which the model is fitted to; PISA 2015 B-S-J-G, which included Guangdong; Liu, Peng & Luo (2020), meta-analysis of Mainland China; Li & Qiu (2018), CFPS; Dahl & Lochner (2012), causal income effect (US) | socio-economic status explains 12.6% of reading-score variance (r ≈ 0.36) in 2018 and about 18% (r ≈ 0.42) in 2015 (secondary report; OECD table not yet checked); r = 0.243 across 78 Chinese samples, 215,649 students (figures not yet checked against the article); the gradient is steeper in urban China and runs through both school quality and parents' involvement; $1,000 of family income raises scores by 0.06 SD | Literature-bounded: these give the total family gradient, a ceiling for the direct home share; where Guangzhou sits inside the range is unmeasured (largest driver of the equal-ability result) | barely | 149, 152, 264 |
 | `TEACH_SD` | spread of junior-teacher quality | 0.15–0.45 SD | No single study gives this range. Nye, Konstantopoulos & Hedges (2004), *EEPA* 26(3); Rivkin, Hanushek & Kain (2005), *Econometrica* 73(2); Chinese value-added estimates 0.15–0.25 SD (secondary notes, not primary-verified) | US estimates: random assignment, larger in mathematics (Nye et al.); panel data (Rivkin et al.) | Literature-motivated; source for exact range not found | no | 124, 126 |
-| `TEACH_ZONE` | better junior teachers in richer neighbourhoods | 0–0.25 | none | — | Open guess | no | 124 |
+| `TEACH_ZONE` | better junior teachers in richer neighbourhoods | 0–0.25 | Yang, Tan & Yang (2025), 2015 national assessment (CNAEQ), 48,964 eighth-graders in 2,459 schools | student- and school-level SES both predict teacher support (figures not yet checked against the article); measures support, not teacher quality | Direction from literature; size an open guess | no | 124 |
 | `MINBAN_PEN` | weaker teaching in private junior schools attended by non-local pupils | 0–0.3 SD | none | — | Open guess | no | 126 |
 | `KG_SHARE` | share of children in fee-charging (non-inclusive) kindergartens | 0.0874 | Guangzhou Education Bureau, *2025 Statistical Bulletin of Education*, §1 para. 2 (jyj.gz.gov.cn post_10855964) | inclusive kindergartens hold 91.26% of 511,000 children; non-inclusive 8.74% (44,700). By institutions: 316 of 2,161 (14.6%) | Official statistic | — | 158 |
 | `KG_EFF` | premium-kindergarten advantage still present at 15 | 0–0.10 SD | Rao et al. (2025), *Int. J. Early Childhood*, abstract; Wang et al. (2024), *Children and Youth Services Review* 166:107956, abstract | Shanghai/Guizhou, n=697: preschool quality not associated with Grade 2 outcomes. Rural west China, n=1,285: global quality +0.11 SD on cognitive development (age 3–5) | Literature bounds; persistence to 15 is an open guess | no | 156, 158 |
@@ -748,6 +749,8 @@ Caplan, B. (2018). *The case against education: Why the education system is a wa
 
 Cunha, F., & Heckman, J. J. (2007). The technology of skill formation. *American Economic Review, 97*(2), 31–47. https://doi.org/10.1257/aer.97.2.31
 
+Dahl, G. B., & Lochner, L. (2012). The impact of family income on child achievement: Evidence from the Earned Income Tax Credit. *American Economic Review, 102*(5), 1927–1956. https://doi.org/10.1257/aer.102.5.1927
+
 Dee, T., & Lan, X. (2015). The achievement and course-taking effects of magnet schools: Regression-discontinuity evidence from urban China. *Economics of Education Review, 47*, 128–142. https://doi.org/10.1016/j.econedurev.2015.05.007
 
 Feenberg, D., & Coutts, E. (1993). An introduction to the TAXSIM model. *Journal of Policy Analysis and Management, 12*(1), 189–194. https://doi.org/10.2307/3325474
@@ -788,9 +791,13 @@ Knudsen, A. B., Rutter, C. M., Peterse, E. F. P., Lietz, A. P., Seguin, C. L., M
 
 Latour, B. (2005). *Reassembling the social: An introduction to actor-network-theory.* Oxford University Press.
 
+Li, Z., & Qiu, Z. (2018). How does family background affect children's educational achievement? Evidence from contemporary China. *The Journal of Chinese Sociology, 5*, 13. https://doi.org/10.1186/s40711-018-0083-8
+
 Liu, D., Morgan, W. J., Zhang, X., & Wu, W. (2024). Private tutoring before and after the "double-reduction" policy in China: Choices and rationale. *SAGE Open, 14*(2). https://doi.org/10.1177/21582440241255864
 
 Liu, J., & Bray, M. (2025). Parental heuristics and demand for private tutoring: Continuities amidst changes brought by China's double-reduction policy. *International Journal of Educational Development, 119*, 103451. https://doi.org/10.1016/j.ijedudev.2025.103451
+
+Liu, J., Peng, P., & Luo, L. (2020). The relation between family socioeconomic status and academic achievement in China: A meta-analysis. *Educational Psychology Review, 32*(1), 49–76. https://doi.org/10.1007/s10648-019-09494-0
 
 Loyalka, P., & Zakharov, A. (2016). Does shadow education help students prepare for college? Evidence from Russia. *International Journal of Educational Development, 49*, 22–30. https://doi.org/10.1016/j.ijedudev.2016.01.008
 
@@ -833,6 +840,8 @@ Wei, Y. (2024). Household expenditure on education in China: Key findings from t
 Wei, Y. (2026). *2017～2025年中小学生校外培训参与、家庭投入与结构变化* [Off-campus tutoring participation, household investment, and structural change among primary and secondary students, 2017–2025]. Research Brief 2026 No. 16 (No. 320), 15 October 2026. China Institute for Educational Finance Research, Peking University.
 
 Wu, J., Wei, X., Zhang, H., & Zhou, X. (2019). Elite schools, magnet classes, and academic performances: Regression-discontinuity evidence from China. *China Economic Review, 55*, 143–167. https://doi.org/10.1016/j.chieco.2019.03.004
+
+Yang, J., Tan, Y., & Yang, T. (2025). Teacher support and socioeconomic status (SES) at the student and school levels: Implications for educational equity in China. *The Asia-Pacific Education Researcher, 34*(6), 2071–2084. https://doi.org/10.1007/s40299-025-01015-8
 
 Yang, Z. (2026). Regulating private tutoring: Human capital formation, inequality, and intergenerational mobility. *Economies, 14*(9), 415. https://doi.org/10.3390/economies14090415
 
