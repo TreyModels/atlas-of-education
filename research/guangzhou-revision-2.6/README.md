@@ -3,7 +3,7 @@
 Built and run 4 Dec 2026 on Trey's MacBook (8 cores, 865 s for 20,480 settings x 2 arms).
 
 **Why.** Revision 2.5 matched overall tutoring rates but put pre-zhongkao tutoring far too much in rich families:
-top/bottom wealth-quartile take-up 9.5 to 1 (no setting below 6.4). CIEFR-HS 2025 (Wei Yi 2026, figure 3, p. 8; see
+top/bottom wealth-quartile take-up 9.5 to 1 (no setting below 6.2). CIEFR-HS 2025 (Wei Yi 2026, figure 3, p. 8; see
 `../guangzhou-revision-2.5/part_d/PART_D_TUTORING_BY_INCOME.md`): academic tutoring 36.9% in the top consumption quartile,
 9.3% in the bottom, ratio 4.0. The cause was structural: no-ban demand was PRE_SHARE * 2 * wealth rank (7 to 1 before any ban).
 
