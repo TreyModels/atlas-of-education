@@ -2,7 +2,7 @@
 
 James W. Menefee III
 
-First draft, Revision 2.5, 4 December 2026
+First draft, Revision 2.6, 4 December 2026
 
 > **Draft notes (remove before circulation).** Every number in this draft is read from a saved file named in Appendix C. Results are statements about a model, not measurements of Guangzhou. Items marked [CHECK] still need a primary-source check. This draft is for rewriting; numbers, sources and the [CHECK] marks must survive the rewrite unchanged.
 
@@ -10,7 +10,7 @@ First draft, Revision 2.5, 4 December 2026
 
 ## Abstract
 
-China's examination system claims to sort students by merit. This article asks whether Guangzhou's sorting machinery, taken as a whole and on its own terms, finds the students it says it is looking for. The test is simple: does a pupil whose ability places them in the top tenth of their cohort reach a top-tenth university place, whatever their family's means? No public dataset follows the same pupils from the senior-high entrance examination (zhongkao) to the university entrance examination (gaokao), so I build a microsimulation of one Guangzhou cohort from the city's 2026 admissions rules, official statistics and published studies of tutoring, schooling and skill formation. Uncertain inputs are drawn from wide ranges across 20,480 settings, and only the 732 settings that reproduce three observed features of Guangzhou are kept. In the model, 56% of able pupils from poorer local families reach a selective place, against 83% from richer families. The loss is concentrated at the elite tier of the zhongkao, not at the academic–vocational divide, and most of it is in place before age 15. At equal zhongkao scores and equal starting ability, richer pupils are ahead in every one of the 732 settings. Whether the system is fair at equal scores alone depends on whether early advantages fade or compound between 15 and 18, which no public Chinese data yet measure. The model is a way of joining a scattered literature into one account and of identifying which missing measurements matter most. Its code and inputs are public, so anyone with better data can replace a guess with a value and run it again.
+China's examination system claims to sort students by merit. This article asks whether Guangzhou's sorting machinery, taken as a whole and on its own terms, finds the students it says it is looking for. The test is simple: does a pupil whose ability places them in the top tenth of their cohort reach a top-tenth university place, whatever their family's means? No public dataset follows the same pupils from the senior-high entrance examination (zhongkao) to the university entrance examination (gaokao), so I build a microsimulation of one Guangzhou cohort from the city's 2026 admissions rules, official statistics and published studies of tutoring, schooling and skill formation. Uncertain inputs are drawn from wide ranges across 20,480 settings, and only the 342 settings that reproduce four observed features of Guangzhou are kept. In the model, 56% of able pupils from poorer local families reach a selective place, against 83% from richer families. The loss is concentrated at the elite tier of the zhongkao, not at the academic–vocational divide, and most of it is in place before age 15. At equal zhongkao scores and equal starting ability, richer pupils are ahead in every one of the 342 settings. Whether the system is fair at equal scores alone depends on whether early advantages fade or compound between 15 and 18, which no public Chinese data yet measure. The model is a way of joining a scattered literature into one account and of identifying which missing measurements matter most. Its code and inputs are public, so anyone with better data can replace a guess with a value and run it again.
 
 **Keywords:** China; shadow education; examinations; educational inequality; simulation; Guangzhou
 
@@ -148,7 +148,7 @@ where *a* is ability, *H·w* the home contribution, *t* the teacher effect, *K* 
 
 > *Equation note.* The standard human-capital equation lets all accumulated skill depreciate at one rate. The model departs from it in two ways. First, school and tutoring advantages fade at one rate and the home advantage at its own, because families go on teaching at home after school advantages begin to fade; a single rate would be correct only if `HOME_FADE_RATIO` were 1. Second, home input in senior high depends on boarding, because a boarder is home only at weekends; this matters only if `BOARD_HOME` is well below 1. The compounding term is the self-productivity of skill formation theory (Cunha & Heckman, 2007) in reduced form; it is a gear taken from the literature, with its strength left open.
 
-**Step 5: re-sorting and tutoring in senior high.** In the second year, classes are re-sorted on recent performance and entrance rank (`REBAND_PERF`). Families decide on term-time and holiday tutoring (`TERM_SHARE`, `HOL_SHARE`). Richer families buy more; families buy more when their child is slipping below where the family expects to be (`INSURE`) and when classmates buy it (`RHO_DEMAND`). Day pupils tutor three times as often in term as boarders. A small wealthy group, who can pay ¥140,000 a year out of no more than half their income, leaves regular classes for full-time private preparation (`FT_SHARE`, `FT_EFF`).
+**Step 5: re-sorting and tutoring in senior high.** In the second year, classes are re-sorted on recent performance and entrance rank (`REBAND_PERF`). Families decide on term-time and holiday tutoring (`TERM_SHARE`, `HOL_SHARE`). Demand is highest at both ends of the academic skill distribution: pupils in the top and bottom fifths buy four times as often as those in the middle, reflecting both pushing ahead and catching up. Richer families buy more; families buy more when their child is slipping below where the family expects to be (`INSURE`) and when classmates buy it (`RHO_DEMAND`). Day pupils tutor three times as often in term as boarders. A small wealthy group, drawn from the weaker half of academic pupils and able to pay ¥140,000 a year out of no more than half their income, leaves regular classes for full-time private preparation (`FT_SHARE`, `FT_EFF`).
 
 > *Equation note.* Two standard equations are adapted here. Peer effects are usually written as linear in the class average. In a school that ranks pupils into bands and re-sorts them, the benefit comes from belonging to the top band, a rank position, so the model uses a top-band premium instead; the linear form would be right only if bands were not ranked. Tutoring demand is usually a logit on family characteristics. Here demand also rises with the gap between the family's wealth rank and the child's skill rank, and with classmates' purchases, as the literature on parental heuristics and educational arms races describes (Liu & Bray, 2025; Bray, 2024, p. 898). It reduces to the standard logit if `INSURE` and `RHO_DEMAND` are zero.
 
@@ -174,9 +174,10 @@ The model has some 40 inputs that are unmeasured or only partly measured. I drew
 
 1. pre-zhongkao tutoring participation of 15–30%, bracketing 19.75% at a Guangzhou school (Liu et al., 2024) and 20.1% nationally in 2025 (Wei, 2026);
 2. senior-high tutoring participation of 20–40%, below the 39.6% pre-2021 ceiling (Wei, 2024);
-3. family background explaining 8–17% of the variation in zhongkao scores, bracketing the 12.6% that socio-economic status explains in reading scores in Beijing-Shanghai-Jiangsu-Zhejiang in PISA 2018 (OECD, 2019).
+3. family background explaining 8–17% of the variation in zhongkao scores, bracketing the 12.6% that socio-economic status explains in reading scores in Beijing-Shanghai-Jiangsu-Zhejiang in PISA 2018 (OECD, 2019);
+4. pre-zhongkao tutoring 2.5 to 6 times as common in the richest quarter of families as in the poorest, bracketing the national figure for 2025: 36.9% against 9.3%, a ratio of 4.0 (Wei, 2026, figure 3). This target was added in Revision 2.6, after the earlier versions were found to make tutoring far more concentrated among the rich (about 9.5 to 1) than the survey shows; Section 6.13 describes the change.
 
-A further screen removes settings in which the hukou cap would be impossible to fill. Of 20,480 settings, 732 (3.6%) pass. All results below come from these 732. Where a range is given, it is the 5th to 95th percentile across them: a description of how much the answer depends on the unknowns, not a confidence interval for Guangzhou.
+A further screen removes settings in which the hukou cap would be impossible to fill. Of 20,480 settings, 342 (1.7%) pass. All results below come from these 342 unless labelled otherwise. Where a range is given, it is the 5th to 95th percentile across them: a description of how much the answer depends on the unknowns, not a confidence interval for Guangzhou.
 
 The filter is honest about its limits. It narrows tutoring demand sharply (the spread of holiday tutoring take-up shrinks by 63%) but leaves the most important structural unknowns almost untouched: how fast early advantages fade, whether early skill compounds, and how much the home adds. Three facts about tutoring participation cannot tell us how learning works.
 
@@ -198,43 +199,43 @@ The filter is honest about its limits. It narrows tutoring demand sharply (the s
 
 ## 6. Results
 
-All numbers describe the model under its stated assumptions. "Typical" means the median of the 732 settings.
+All numbers describe the model under its stated assumptions. "Typical" means the median of the 342 settings.
 
 ### 6.1 The gap among able pupils
 
-Among local pupils in the top tenth of starting ability, **56.3% of those from poorer families reach a selective university place, against 82.7% of those from richer families** (ranges 43.2–69.0% and 73.4–89.9%). The typical gap is 26 percentage points; richer able pupils are 1.73 times as likely to succeed (range 1.28–2.40). Among all able pupils, 71.7% of local and 60.7% of non-local pupils reach a selective place.
+Among local pupils in the top tenth of starting ability, **56.7% of those from poorer families reach a selective university place, against 82.8% of those from richer families** (ranges 44.1–68.9% and 73.8–89.9%). The typical gap is 26 percentage points; richer able pupils are 1.73 times as likely to succeed (range 1.27–2.34). Among all able pupils, 72.3% of local and 61.3% of non-local pupils reach a selective place.
 
 ### 6.2 Where able pupils are lost
 
-The obvious place to look for lost talent is the academic–vocational divide. In the model, almost no able local pupil is lost there: the typical share of able local pupils who fail to reach academic senior high is zero (95th percentile 0.5%). Among able non-local pupils it is 1.8% (95th percentile 14%), because of the hukou cap and the cost of private places.
+The obvious place to look for lost talent is the academic–vocational divide. In the model, almost no able local pupil is lost there: the typical share of able local pupils who fail to reach academic senior high is zero (95th percentile 0.4%). Among able non-local pupils it is 1.9% (95th percentile 16%), because of the hukou cap and the cost of private places.
 
-The loss happens one tier higher. Of able local pupils, **54.3% from poorer families enter an elite senior high, against 82.5% from richer families.** That 28-point difference closely matches the 26-point gap at university entry. In the model, the decisive sorting is not whether an able poorer pupil reaches academic senior high, but whether they reach a top one. And it is largely complete by age 15.
+The loss happens one tier higher. Of able local pupils, **55.1% from poorer families enter an elite senior high, against 82.8% from richer families.** That 28-point difference closely matches the 26-point gap at university entry. In the model, the decisive sorting is not whether an able poorer pupil reaches academic senior high, but whether they reach a top one. And it is largely complete by age 15.
 
-Switching off one source of advantage at a time shows where the gap is built. In the Revision 2.3 runs, on which Revision 2.5 changes the gap by less than half a point, removing the home contribution narrows the gap by 14.1 points, removing the neighbourhood difference in junior-teacher quality narrows it by 4.2 points, and removing the effect of pre-zhongkao tutoring narrows it by 1.2 points. The largest single source of the gap in the model is what families provide at home, not what they buy.
+Switching off one source of advantage at a time shows where the gap is built. In the Revision 2.3 runs, on which Revision 2.6 changes the gap by less than half a point, removing the home contribution narrows the gap by 14.1 points, removing the neighbourhood difference in junior-teacher quality narrows it by 4.2 points, and removing the effect of pre-zhongkao tutoring narrows it by 1.2 points. The largest single source of the gap in the model is what families provide at home, not what they buy.
 
 ### 6.3 Examination-day luck
 
-How much does luck on the day matter? I count an able local academic pupil as "lost to luck" if their gaokao score without the day's random error would have cleared the selective cut-off, holding the cut-off fixed. By that definition, **6.0% of able local pupils miss a selective place through bad luck, and 4.6% win one through good luck.** Luck therefore reshuffles places among able pupils without much changing the total. It explains 31% of the misses among able richer pupils but only 15% among able poorer pupils: when an able poorer pupil misses, the reason usually lies in skill built, or not built, earlier.
+How much does luck on the day matter? I count an able local academic pupil as "lost to luck" if their gaokao score without the day's random error would have cleared the selective cut-off, holding the cut-off fixed. By that definition, **6.1% of able local pupils miss a selective place through bad luck, and 4.6% win one through good luck.** Luck therefore reshuffles places among able pupils without much changing the total. It explains 31% of the misses among able richer pupils but only 15% among able poorer pupils: when an able poorer pupil misses, the reason usually lies in skill built, or not built, earlier.
 
 Across the cohort, 31% of selective places go to pupils outside the top tenth of starting ability. Some of this is luck, and some is accumulated advantage.
 
 ### 6.4 Is the system fair at equal scores?
 
-At the same zhongkao score, richer pupils are typically 4.7% more likely than poorer pupils to reach a selective place (S = 1.047; range 0.84–1.25), and they are ahead in 63% of settings. This average conceals the central finding: **the answer depends on whether early skill compounds.**
+At the same zhongkao score, richer pupils are typically 4.7% more likely than poorer pupils to reach a selective place (S = 1.048; range 0.85–1.24), and they are ahead in 63% of settings. This average conceals the central finding: **the answer depends on whether early skill compounds.**
 
 | Settings ranked by compounding (`DYN_COMP`) | Typical S | Settings where richer pupils are ahead |
 |---|---|---|
-| Lowest third | 0.99 | 43% |
-| Middle third | 1.06 | 64% |
-| Highest third | 1.10 | 80% |
+| Lowest third | 0.98 | 44% |
+| Middle third | 1.04 | 63% |
+| Highest third | 1.11 | 82% |
 
 Why would poorer pupils ever do better at the same score? Because the same score means different things. A poorer pupil who reached it did so with less help and so, on average, has more underlying ability than a richer pupil with the same score. If the richer pupil's extra help fades in senior high, the poorer pupil's ability shows through. If it compounds, it does not.
 
-The literature on fade-out offers one anchor. In the United States, three-quarters or more of teacher-induced learning fades within a year (Jacob, Lefgren & Sims, 2010). If I keep only settings with that much fade (`DECAY` of at least 0.67; 190 settings), able poorer pupils reach a selective place at 60.0% against 83.0% for richer pupils, and the equal-score measure falls to 0.96. With little fade (`DECAY` below 0.33; 282 settings), the figures are 52.3%, 82.3% and 1.10. Strong fade-out narrows the gap but does not close it. No public Chinese dataset measures fade-out between the zhongkao and the gaokao, so the system neither clearly passes nor clearly fails the equal-score test.
+The literature on fade-out offers one anchor. In the United States, three-quarters or more of teacher-induced learning fades within a year (Jacob, Lefgren & Sims, 2010). If I keep only settings with that much fade (`DECAY` of at least 0.67; 94 settings), able poorer pupils reach a selective place at 61.4% against 83.2% for richer pupils, and the equal-score measure falls to 0.96. With little fade (`DECAY` below 0.33; 120 settings), the figures are 53.0%, 82.7% and 1.10. Strong fade-out narrows the gap but does not close it. No public Chinese dataset measures fade-out between the zhongkao and the gaokao, so the system neither clearly passes nor clearly fails the equal-score test.
 
 ### 6.5 At equal scores and equal ability, richer pupils are always ahead
 
-Among pupils with the same zhongkao score **and** the same starting ability, richer pupils are typically **36% more likely** to reach a selective place (S\* = 1.36; range 1.15–1.66). They are ahead in **all 732 settings**, and the smallest advantage in any setting is 3%. This is the most robust result in the study: it holds whatever the unknowns are. In the Revision 2.4 analysis of what drives this measure, the home contribution alone accounts for about 47% of its variation across settings.
+Among pupils with the same zhongkao score **and** the same starting ability, richer pupils are typically **36% more likely** to reach a selective place (S\* = 1.36; range 1.15–1.69). They are ahead in **all 342 settings**, and the smallest advantage in any setting is 5%. This is the most robust result in the study: it holds whatever the unknowns are. In the Revision 2.4 analysis of what drives this measure, the home contribution alone accounts for about 47% of its variation across settings.
 
 The second gate is not neutral either. In the Revision 2.3 runs, removing senior-high tutoring, full-time preparation and the art and Hong Kong routes together cut the richer pupils' advantage at equal score and ability from 37% to 23%.
 
@@ -246,15 +247,15 @@ The model also suggests why Chinese observational studies often find no effect. 
 
 ### 6.7 Boarding, full-time preparation and one-to-one tutoring
 
-Boarding narrows the gap slightly. If every academic pupil were a day pupil, the gap would typically be 2.1 points wider (Revision 2.3 runs). Among able local academic pupils in Revision 2.5, boarders and day pupils reach selective places at similar rates (71.7% and 72.4%), and the gap between poorer and richer boarders (56.6% against 82.4%) mirrors the overall gap.
+Boarding narrows the gap slightly. If every academic pupil were a day pupil, the gap would typically be 2.1 points wider (Revision 2.3 runs). Among able local academic pupils, boarders and day pupils reach selective places at similar rates (72.2% and 72.7%), and the gap between poorer and richer boarders (57.1% against 82.6%) mirrors the overall gap.
 
-Full-time private preparation, what Bray (2024) describes as time poached from school, involves 2.6% of the cohort in the model (4.3% of academic pupils). These pupils come overwhelmingly from the top: their mean wealth rank is the 93rd percentile, and 71% come from the wealthiest tenth of families. These figures largely reflect the model's assumptions about who can take this route.
+Full-time private preparation, what Bray (2024) describes as time poached from school, involves 2.7% of the cohort in the model (4.2% of academic pupils). These pupils come overwhelmingly from the top: their mean wealth rank is the 93rd percentile, and 71% come from the wealthiest tenth of families. These figures largely reflect the model's assumptions about who can take this route.
 
-Full-time one-to-one tutoring at about ¥100,000 a month, or ¥1.2 million a year, is affordable from income for essentially no family in the model: none of the 732 settings has a measurable share of families for whom it costs less than half their income. With household income calibrated to Guangzhou's official statistics, this is not surprising. It suggests that families who buy at that level are paying from wealth, not income, which the model does not represent. Guangdong had about 298,000 households with assets above ¥10 million in 2024 (Hurun Research Institute, 2025).
+Full-time one-to-one tutoring at about ¥100,000 a month, or ¥1.2 million a year, is affordable from income for essentially no family in the model: none of the 342 settings has a measurable share of families for whom it costs less than half their income. With household income calibrated to Guangzhou's official statistics, this is not surprising. It suggests that families who buy at that level are paying from wealth, not income, which the model does not represent. Guangdong had about 298,000 households with assets above ¥10 million in 2024 (Hurun Research Institute, 2025).
 
 ### 6.8 Kindergarten and other mechanisms from the literature
 
-Revision 2.5 added a premium-kindergarten advantage for the wealthiest 8.74% of families and an access gap for the poorest 10%, with sizes bounded by Rao et al. (2025) and Wang et al. (2024). The effect on the results is small: able poorer pupils reach selective places at 56.2% with the kindergarten terms against 55.9% without, and the equal-score measures barely move. This follows from the evidence: the lasting effect of preschool quality at 15 is bounded between zero and 0.10 SD, and whatever survives then fades with other early advantages.
+Revision 2.5 (732 settings, three fit targets) added a premium-kindergarten advantage for the wealthiest 8.74% of families and an access gap for the poorest 10%, with sizes bounded by Rao et al. (2025) and Wang et al. (2024). The effect on the results is small: able poorer pupils reach selective places at 56.2% with the kindergarten terms against 55.9% without, and the equal-score measures barely move. This follows from the evidence: the lasting effect of preschool quality at 15 is bounded between zero and 0.10 SD, and whatever survives then fades with other early advantages.
 
 The model does not test the possibility that fee-charging kindergartens matter less through measured skill than through habits, confidence, language and networks, the cultural and social capital of Bourdieu's account (Bray, 2024, pp. 898–899). That is a hypothesis for further research, not a result.
 
@@ -275,9 +276,18 @@ Calibrating income to official statistics and adding the kindergarten terms chan
 
 ### 6.12 Does the new evidence narrow the ranges?
 
-Only partly. The three fit targets narrow tutoring demand sharply (the 5th-to-95th-percentile spread of holiday tutoring take-up is 39% of its starting width) but leave the inputs that matter most untouched: the kept settings span 102% of the starting spread for fade-out, 100% for compounding and for examination-day luck, and 94% for the home contribution. Revision 2.5 replaced two guesses with official statistics (household income level and spread), and the verification search for this article found anchors for three more: the non-local share (21.2% of 2026 candidates), the definition of elite schools, and one end of the fade-out range.
+This subsection uses the Revision 2.5 settings (732, three fit targets). Only partly. The three fit targets narrow tutoring demand sharply (the 5th-to-95th-percentile spread of holiday tutoring take-up is 39% of its starting width) but leave the inputs that matter most untouched: the kept settings span 102% of the starting spread for fade-out, 100% for compounding and for examination-day luck, and 94% for the home contribution. Revision 2.5 replaced two guesses with official statistics (household income level and spread), and the verification search for this article found anchors for three more: the non-local share (21.2% of 2026 candidates), the definition of elite schools, and one end of the fade-out range.
 
 Applying those anchors to the saved results, without a new run, shows which results they move. Restricting the non-local share to 16–26% changes nothing material (258 settings: 55.9% against 82.4%; equal-score ratio 1.058; equal-ability ratio 1.362, above 1 in every setting). Adding the US fade-out evidence (`DECAY` of at least 0.67; 62 settings) raises able poorer pupils to 58.8% and reverses the equal-score result: the ratio falls to 0.96, and richer pupils are ahead in only 37% of settings. The equal-ability ratio stays at 1.33 and above 1 in all 62. The literature therefore narrows the answer to the equal-score question only if US evidence on fade-out applies to Guangzhou senior high, and it leaves the equal-ability result as it was.
+
+
+### 6.13 Revision 2.6: who buys tutoring
+
+Earlier versions matched how many pupils take tutoring but not who. In the model, pre-zhongkao demand rose in proportion to family wealth rank, so even before the 2021 restriction the richest quarter of families bought tutoring about seven times as often as the poorest, and about 9.5 times as often after it. The national household survey for 2025 reports academic tutoring among 36.9% of children in the top quarter of families by consumption and 9.3% in the bottom quarter, a ratio of 4.0 (Wei, 2026, figure 3, p. 8). No setting of Revision 2.5 came closer than 6.4.
+
+Revision 2.6 therefore adds one input, the steepness of the wealth gradient in pre-zhongkao demand (`PRE_SLOPE`, drawn from 0.2 to 1.0, where 1.0 reproduces Revision 2.5 exactly), and a fourth fit target: a top-to-bottom quartile ratio between 2.5 and 6. Of 20,480 settings, 342 pass all four targets. In them, pre-zhongkao take-up is 9.3% in the poorest quarter and 37.4% in the richest (ratio 3.9), matching the survey closely. Senior-high take-up among academic pupils is 17.6% and 45.8% (ratio 2.5); the survey reports no breakdown by school stage, so this is not a target.
+
+The correction changes almost nothing else. Compared with the 732 Revision 2.5 settings, able poorer pupils' typical rate moves from 56.3% to 56.7%, richer pupils' from 82.7% to 82.8%, the equal-score ratio from 1.047 to 1.048 and the equal-ability ratio from 1.361 to 1.364. This is what the model's structure predicts: pre-zhongkao tutoring is a small source of the gap, so flattening who buys it barely moves the outcome. The episode is nonetheless a useful warning. A model can match every overall rate while placing behaviour in the wrong families, and only data broken down by group can catch that.
 
 ---
 
@@ -345,7 +355,7 @@ The model's value lies less in any single number than in what it makes visible. 
 
 ## Notes
 
-1. All results are from `run()` in `gz_v5.py` (commit 0b06fd4) under the Revision 2.5 design. Results labelled "Revision 2.3 runs" or "Revision 2.4" come from earlier designs whose headline gap differs from Revision 2.5 by less than half a percentage point.
+1. All results are from `run()` in `gz_v5.py` under the Revision 2.6 design (four fit targets, 342 settings) unless labelled Revision 2.5. Results labelled "Revision 2.3 runs" or "Revision 2.4" come from earlier designs whose headline gap differs from Revision 2.5 by less than half a percentage point.
 2. "Lost to luck" uses a first-order definition: the selective cut-off is held at its realised value when the pupil's luck is removed.
 3. The ability-based quality floor (Section 6.8) is retained in the code as a switch but does not affect any reported result.
 
@@ -353,7 +363,7 @@ The model's value lies less in any single number than in what it makes visible. 
 
 ## Appendix A. Every input to the model and where it comes from
 
-**How to read this table.** Each row is one input to `run()` in `research/guangzhou-revision-1.6-home-input/gz_v5.py` (commit 0b06fd4, 362 lines; `run()` begins at line 100). Inputs are grouped by the step of the model in which they act.
+**How to read this table.** Each row is one input to `run()` in `research/guangzhou-revision-1.6-home-input/gz_v5.py` (Revision 2.6, 365 lines; `run()` begins at line 102). Inputs are grouped by the step of the model in which they act.
 
 - **Value** is what the main results use. A range "a–b" means each of the 20,480 settings draws the value uniformly from that range.
 - **Source** gives the document and a locator. **Source reports** gives the number the source itself prints, so a reader can see the distance between the evidence and the model's range.
@@ -367,93 +377,94 @@ The model's value lies less in any single number than in what it makes visible. 
 - **Fit** records whether keeping only the settings that match the three Guangzhou facts (Section 5) narrowed the range: *strong*, *some*, *no*, or — for fixed values.
 - **Line** is where the input acts in the code.
 
-"SD" is a standard deviation of skill or score. Rows marked † changed in Revision 2.5.
+"SD" is a standard deviation of skill or score. Rows marked † changed in Revision 2.5 or 2.6.
 
 ### A1. Cohort and families
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `n` | simulated pupils per setting | 40,000 (151,000 in checks) | Guangzhou Admissions Office, 2026 zhongkao application notice, gzzk.gz.gov.cn post_10844384, para. 3 | 149,479 candidates | Design (scaled) | — | 100 |
-| `NONHUKOU` | share of cohort without Guangzhou hukou | 0.10–0.40 | same notice, para. 3 | 31,652 of 149,479 = 21.2% non-Guangzhou hukou; 29,451 (19.7%) eligible for public senior high | Open guess; official anchor now found | no | 108 |
-| `NH_WEALTH` | lower mean log wealth of non-local families | −0.6 to 0 | none for this quantity. Guangzhou Statistical Yearbook 2024, table 8-5: 22.5% of surveyed urban households rent; renters are mostly non-hukou (pack §4.3) | — | Open guess | no | 109, 112 |
-| `SEG` | how far family wealth follows the neighbourhood | 0.6 | none | — | Open guess | — | 109 |
-| `MED_INCOME` † | median household income | ¥163,000/yr (2.4: ¥200,000) | Guangzhou Statistics Bureau, 2026 Q1–Q3 release; 2025 Statistical Communiqué (gz.gov.cn post_10804075); 7th Census household size | 2025 per-capita disposable income ¥80,591; 2.22 persons per household; household median ≈¥163,000 (author's derivation, `research/guangzhou-income/MODEL_CHECK.md`) | Official statistic + derivation | — | 110 |
-| `INC_SIGMA` † | spread of log household income | 0.48–0.58 (2.4: 0.70) | Guangzhou Statistical Yearbook 2022, table 8-4 (2021 urban quintiles); Zhang, Huang & Lü (2012), *Urban Observation* 2012(2):147–153 | 2021 quintile means ¥37,850–¥127,548 (ratio 3.37); grouped-data Gini 0.26 (lower bound), 2011 survey Gini 0.3495; 2026 all-resident Gini ≈0.29, plausible 0.30–0.33 → lognormal σ 0.48–0.58 | Official statistic + derivation | no | 110 |
-| `TAL_WEALTH` | link between starting ability and family wealth | 0–0.3 | none | — | Open guess | slight | 111 |
-| `NH_TALENT` | whether non-local pupils' lower wealth also lowers ability | no | none | — | Design | — | 112 |
-| `N_JUNIOR`, `JR_CLASSES` | junior schools; classes per school | 300; 6 | stylised | — | Design | — | 117–120 |
+| `n` | simulated pupils per setting | 40,000 (151,000 in checks) | Guangzhou Admissions Office, 2026 zhongkao application notice, gzzk.gz.gov.cn post_10844384, para. 3 | 149,479 candidates | Design (scaled) | — | 102 |
+| `NONHUKOU` | share of cohort without Guangzhou hukou | 0.10–0.40 | same notice, para. 3 | 31,652 of 149,479 = 21.2% non-Guangzhou hukou; 29,451 (19.7%) eligible for public senior high | Open guess; official anchor now found | no | 110 |
+| `NH_WEALTH` | lower mean log wealth of non-local families | −0.6 to 0 | none for this quantity. Guangzhou Statistical Yearbook 2024, table 8-5: 22.5% of surveyed urban households rent; renters are mostly non-hukou (pack §4.3) | — | Open guess | no | 111, 114 |
+| `SEG` | how far family wealth follows the neighbourhood | 0.6 | none | — | Open guess | — | 111 |
+| `MED_INCOME` † | median household income | ¥163,000/yr (2.4: ¥200,000) | Guangzhou Statistics Bureau, 2026 Q1–Q3 release; 2025 Statistical Communiqué (gz.gov.cn post_10804075); 7th Census household size | 2025 per-capita disposable income ¥80,591; 2.22 persons per household; household median ≈¥163,000 (author's derivation, `research/guangzhou-income/MODEL_CHECK.md`) | Official statistic + derivation | — | 112 |
+| `INC_SIGMA` † | spread of log household income | 0.48–0.58 (2.4: 0.70) | Guangzhou Statistical Yearbook 2022, table 8-4 (2021 urban quintiles); Zhang, Huang & Lü (2012), *Urban Observation* 2012(2):147–153 | 2021 quintile means ¥37,850–¥127,548 (ratio 3.37); grouped-data Gini 0.26 (lower bound), 2011 survey Gini 0.3495; 2026 all-resident Gini ≈0.29, plausible 0.30–0.33 → lognormal σ 0.48–0.58 | Official statistic + derivation | no | 112 |
+| `TAL_WEALTH` | link between starting ability and family wealth | 0–0.3 | none | — | Open guess | slight | 113 |
+| `NH_TALENT` | whether non-local pupils' lower wealth also lowers ability | no | none | — | Design | — | 114 |
+| `N_JUNIOR`, `JR_CLASSES` | junior schools; classes per school | 300; 6 | stylised | — | Design | — | 119–122 |
 
 ### A2. Skill at 15 and the zhongkao
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `HOME` | home contribution to skill at 15, SD per SD of wealth | 0–0.3 | none for Guangzhou; PISA 2018 B-S-J-Z (OECD, 2019, vol. II) bounds its effect through the fit | 12.6% of reading-score variance explained by socio-economic status | Open guess (largest driver of the equal-ability result) | barely | 146, 149, 261 |
-| `TEACH_SD` | spread of junior-teacher quality | 0.15–0.45 SD | No single study gives this range. Nye, Konstantopoulos & Hedges (2004), *EEPA* 26(2); Rivkin, Hanushek & Kain (2005), *Econometrica* 73(2); Chinese value-added estimates 0.15–0.25 SD (secondary notes, not primary-verified) | US random-assignment and panel estimates, larger in mathematics | Literature-motivated; source for exact range not found | no | 122, 124 |
-| `TEACH_ZONE` | better junior teachers in richer neighbourhoods | 0–0.25 | none | — | Open guess | no | 122 |
-| `MINBAN_PEN` | weaker teaching in private junior schools attended by non-local pupils | 0–0.3 SD | none | — | Open guess | no | 124 |
-| `KG_SHARE` † | share of children in fee-charging (non-inclusive) kindergartens | 0.0874 | Guangzhou Education Bureau, *2025 Statistical Bulletin of Education*, §1 para. 2 (jyj.gz.gov.cn post_10855964) | inclusive kindergartens hold 91.26% of 511,000 children; non-inclusive 8.74% (44,700). By institutions: 316 of 2,161 (14.6%) | Official statistic | — | 155 |
-| `KG_EFF` † | premium-kindergarten advantage still present at 15 | 0–0.10 SD | Rao et al. (2025), *Int. J. Early Childhood*, abstract; Wang et al. (2024), *Children and Youth Services Review* 166:107956, abstract | Shanghai/Guizhou, n=697: preschool quality not associated with Grade 2 outcomes. Rural west China, n=1,285: global quality +0.11 SD on cognitive development (age 3–5) | Literature bounds; persistence to 15 is an open guess | no | 153, 155 |
-| `KG_ACC_SHARE` † | poorest share without a quality preschool | 0.10 | none | — | Open guess | — | 155 |
-| `KG_ACC_GAP` † | skill those families lose by 15 | 0–0.05 SD | Wang et al. (2024) | quality gains larger for disadvantaged children (no separate size reported) | Open guess | no | 153, 155 |
-| `PRE_SHARE` | share who would buy pre-zhongkao tutoring with no restriction | 0.2–0.6 | Wei (2024), *ECNU Review of Education* 7(3) (CIEFR household surveys) | national participation 36.1% in 2017 | Literature + informant | some | 127 |
-| `BAN_RED` | cut in pre-zhongkao tutoring from the 2021 restriction | 0–0.6 | policy: General Offices (2021). Effect: Wei (2026), CIEFR | national participation 13.5% in 2023 and 20.1% in 2025 | Rule (existence); size open guess | no | 126 |
-| `BAN_GRAD` | poorer families comply more | 0–1 | Liu et al. (2024); Liu & Bray (2025); Yang (2026) | evidence on how families kept buying tutoring after 2021; no compliance gradient estimated | Literature-motivated guess | no | 126, 129 |
-| `PRE_EFF` | zhongkao gain from tutoring | 0–0.15 SD | Zhang & Xie (2016); Zhang, L. (2024) meta-analysis of 21 Chinese studies; Zhang, An & Chen (2025) | small, null or negative in Chinese observational studies; Nickow et al. (2024): 0.29 SD for structured programmes, 89 RCTs | Literature | no | 151 |
-| `TUT_TAL_SLOPE` | tutoring helps abler pupils more | 0–1 | Loyalka & Zakharov (2016), *IJED* 49 | in Russia, gains for high achievers | Literature-motivated guess | no | 115 |
-| `EFF_SLOPE` | richer families buy more effective tutoring | 0 (0.5, 0.75 in checks) | Wei (2026) | 3.2× spending gap, top vs bottom income group | Literature-motivated | — | 142 |
-| `NOISE` | exam-day luck | 0.25–0.5 SD | Jiang et al. (2019), *J. Applied Educational and Policy Research* 4(1) | gaokao 2014 mathematics, Rasch person reliability 0.67–0.73; no test-retest study found | Open guess | no | 149, 159, 265, 335 |
+| `HOME` | home contribution to skill at 15, SD per SD of wealth | 0–0.3 | none for Guangzhou; PISA 2018 B-S-J-Z (OECD, 2019, vol. II) bounds its effect through the fit | 12.6% of reading-score variance explained by socio-economic status | Open guess (largest driver of the equal-ability result) | barely | 149, 152, 264 |
+| `TEACH_SD` | spread of junior-teacher quality | 0.15–0.45 SD | No single study gives this range. Nye, Konstantopoulos & Hedges (2004), *EEPA* 26(2); Rivkin, Hanushek & Kain (2005), *Econometrica* 73(2); Chinese value-added estimates 0.15–0.25 SD (secondary notes, not primary-verified) | US random-assignment and panel estimates, larger in mathematics | Literature-motivated; source for exact range not found | no | 124, 126 |
+| `TEACH_ZONE` | better junior teachers in richer neighbourhoods | 0–0.25 | none | — | Open guess | no | 124 |
+| `MINBAN_PEN` | weaker teaching in private junior schools attended by non-local pupils | 0–0.3 SD | none | — | Open guess | no | 126 |
+| `KG_SHARE` † | share of children in fee-charging (non-inclusive) kindergartens | 0.0874 | Guangzhou Education Bureau, *2025 Statistical Bulletin of Education*, §1 para. 2 (jyj.gz.gov.cn post_10855964) | inclusive kindergartens hold 91.26% of 511,000 children; non-inclusive 8.74% (44,700). By institutions: 316 of 2,161 (14.6%) | Official statistic | — | 158 |
+| `KG_EFF` † | premium-kindergarten advantage still present at 15 | 0–0.10 SD | Rao et al. (2025), *Int. J. Early Childhood*, abstract; Wang et al. (2024), *Children and Youth Services Review* 166:107956, abstract | Shanghai/Guizhou, n=697: preschool quality not associated with Grade 2 outcomes. Rural west China, n=1,285: global quality +0.11 SD on cognitive development (age 3–5) | Literature bounds; persistence to 15 is an open guess | no | 156, 158 |
+| `KG_ACC_SHARE` † | poorest share without a quality preschool | 0.10 | none | — | Open guess | — | 158 |
+| `KG_ACC_GAP` † | skill those families lose by 15 | 0–0.05 SD | Wang et al. (2024) | quality gains larger for disadvantaged children (no separate size reported) | Open guess | no | 156, 158 |
+| `PRE_SHARE` | share who would buy pre-zhongkao tutoring with no restriction | 0.2–0.6 | Wei (2024), *ECNU Review of Education* 7(3) (CIEFR household surveys) | national participation 36.1% in 2017 | Literature + informant | some | 130 |
+| `PRE_SLOPE` † | how steeply pre-zhongkao demand rises with family wealth | 0.2–1.0 (Revision 2.5: 1.0) | Wei (2026), CIEFR working paper, figure 3, p. 8 | 2025 academic tutoring: 36.9% in the top consumption quartile, 9.3% in the bottom (ratio 4.0) | Literature (fit target) | some (median 0.62, 90% range 0.25–0.88) | 130 |
+| `BAN_RED` | cut in pre-zhongkao tutoring from the 2021 restriction | 0–0.6 | policy: General Offices (2021). Effect: Wei (2026), CIEFR | national participation 13.5% in 2023 and 20.1% in 2025 | Rule (existence); size open guess | no | 128 |
+| `BAN_GRAD` | poorer families comply more | 0–1 | Liu et al. (2024); Liu & Bray (2025); Yang (2026) | evidence on how families kept buying tutoring after 2021; no compliance gradient estimated | Literature-motivated guess | no | 128, 132 |
+| `PRE_EFF` | zhongkao gain from tutoring | 0–0.15 SD | Zhang & Xie (2016); Zhang, L. (2024) meta-analysis of 21 Chinese studies; Zhang, An & Chen (2025) | small, null or negative in Chinese observational studies; Nickow et al. (2024): 0.29 SD for structured programmes, 89 RCTs | Literature | no | 154 |
+| `TUT_TAL_SLOPE` | tutoring helps abler pupils more | 0–1 | Loyalka & Zakharov (2016), *IJED* 49 | in Russia, gains for high achievers | Literature-motivated guess | no | 117 |
+| `EFF_SLOPE` | richer families buy more effective tutoring | 0 (0.5, 0.75 in checks) | Wei (2026) | 3.2× spending gap, top vs bottom income group | Literature-motivated | — | 145 |
+| `NOISE` | exam-day luck | 0.25–0.5 SD | Jiang et al. (2019), *J. Applied Educational and Policy Research* 4(1) | gaokao 2014 mathematics, Rasch person reliability 0.67–0.73; no test-retest study found | Open guess | no | 152, 162, 268, 338 |
 
 ### A3. First gate: senior-high admission
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `ACAD` | share of cohort given a public academic place | 0.45–0.70 | Guangzhou 2026 plan, *Nanfang Daily* via gz.gov.cn post_10844890; author's school inventory `phase3/schools_2026.csv` | 101,720 general senior-high places, of which public 77,242 (75.9%) and private 22,509 (22.1%); public = 47.4% of the 151,000 cohort, all = 67.4% | Rule (range wider than rule; 216-campus check uses the real plans) | no | 162, 203 |
-| `QUOTA` | cap on public places for non-local pupils | 0.08–0.20 | 2026 application-scope table, item 4 (via xkb.com.cn 495176); Guangzhou Education Bureau, 2027–2029 zhongkao reform (gz.gov.cn post_10298282) | 8–18% of each school's plan (2026); 8–20% from 2027 | Rule | no | 163, 173, 199 |
-| `PRIVATE_COST` | yearly cost of a private academic place | ¥75,000 | *New Express*, 19 May 2026, p. A16, citing the 2026 guide | ¥19,800–¥26,800 per semester at schools that cut fees; general classes ¥22,000–¥50,000; international ¥49,000–¥164,000 | Informant/secondary; model value high for 2026 | — | 167, 175 |
-| `AFFORD` | share of income a family will pay for a private place | 0.40 | none | — | Open guess | — | 167, 175 |
-| `ELITE` | share of cohort in elite senior highs | 0.10 | 2026 plan (gz.gov.cn post_10844890) | provincial- and city-run senior highs: 14,260 places = 14.0% of plan, 9.5% of candidates. "Model" (示范性) schools: ≈54% of plan, which is not what the model means | Rule-anchored definition | — | 184, 203 |
-| `ZHIBIAO` | share of elite places reserved for junior-school quotas | 0.30–0.60 | Admissions Office notice on 2026 quota allocation (gz.gov.cn post_10788681); lottery results (gzzk.gz.gov.cn post_10809606) | at least 50% of plans at applicable schools; 31,858 quota places = 31.3% of the total plan | Rule | no | 185 |
-| `ZB_FLOOR` | minimum score for a quota place | top 20–40% | same notice | a floor is required; its level is set locally | Rule (level guessed) | no | 186 |
-| `N_HS`, `HS_CLASS` | public senior highs; class size | 60; 50 | stylised; 216-campus check uses the real plans | — | Design | — | 190–222 |
-| `SCHOOL_VA` | value added by a regular senior high (elite: double) | 0–0.5 SD | Park et al. (2015); Dee & Lan (2015) | 0–0.20 SD | Literature (widened) | no | 225 |
-| `TOP_BAND` | share of each school in the top class band | 1/8 | none | — | Open guess | — | 233 |
-| `TOP_TEACH`, `PEER` | teaching and peer premium of the top band | 0.1–0.35 each | Wu et al. (2019), *China Economic Review* 55 | magnet classes +0.435 SD; about 29% teacher, 71% peer | Literature | no | 247–278 |
+| `ACAD` | share of cohort given a public academic place | 0.45–0.70 | Guangzhou 2026 plan, *Nanfang Daily* via gz.gov.cn post_10844890; author's school inventory `phase3/schools_2026.csv` | 101,720 general senior-high places, of which public 77,242 (75.9%) and private 22,509 (22.1%); public = 47.4% of the 151,000 cohort, all = 67.4% | Rule (range wider than rule; 216-campus check uses the real plans) | no | 165, 206 |
+| `QUOTA` | cap on public places for non-local pupils | 0.08–0.20 | 2026 application-scope table, item 4 (via xkb.com.cn 495176); Guangzhou Education Bureau, 2027–2029 zhongkao reform (gz.gov.cn post_10298282) | 8–18% of each school's plan (2026); 8–20% from 2027 | Rule | no | 166, 176, 202 |
+| `PRIVATE_COST` | yearly cost of a private academic place | ¥75,000 | *New Express*, 19 May 2026, p. A16, citing the 2026 guide | ¥19,800–¥26,800 per semester at schools that cut fees; general classes ¥22,000–¥50,000; international ¥49,000–¥164,000 | Informant/secondary; model value high for 2026 | — | 170, 178 |
+| `AFFORD` | share of income a family will pay for a private place | 0.40 | none | — | Open guess | — | 170, 178 |
+| `ELITE` | share of cohort in elite senior highs | 0.10 | 2026 plan (gz.gov.cn post_10844890) | provincial- and city-run senior highs: 14,260 places = 14.0% of plan, 9.5% of candidates. "Model" (示范性) schools: ≈54% of plan, which is not what the model means | Rule-anchored definition | — | 187, 206 |
+| `ZHIBIAO` | share of elite places reserved for junior-school quotas | 0.30–0.60 | Admissions Office notice on 2026 quota allocation (gz.gov.cn post_10788681); lottery results (gzzk.gz.gov.cn post_10809606) | at least 50% of plans at applicable schools; 31,858 quota places = 31.3% of the total plan | Rule | no | 188 |
+| `ZB_FLOOR` | minimum score for a quota place | top 20–40% | same notice | a floor is required; its level is set locally | Rule (level guessed) | no | 189 |
+| `N_HS`, `HS_CLASS` | public senior highs; class size | 60; 50 | stylised; 216-campus check uses the real plans | — | Design | — | 193–225 |
+| `SCHOOL_VA` | value added by a regular senior high (elite: double) | 0–0.5 SD | Park et al. (2015); Dee & Lan (2015) | 0–0.20 SD | Literature (widened) | no | 228 |
+| `TOP_BAND` | share of each school in the top class band | 1/8 | none | — | Open guess | — | 236 |
+| `TOP_TEACH`, `PEER` | teaching and peer premium of the top band | 0.1–0.35 each | Wu et al. (2019), *China Economic Review* 55 | magnet classes +0.435 SD; about 29% teacher, 71% peer | Literature | no | 250–281 |
 
 ### A4. Senior high
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `DECAY` | share of the teacher and tutoring head start that fades by senior high | 0–0.9 | Jacob, Lefgren & Sims (2010), *JHR* 45(4):915–943, abstract; NBER w14065 | three-quarters or more of teacher-induced learning fades within one year; one-year persistence about one-fifth (US) | Literature at one end; no Chinese estimate | no | 145, 262, 335 |
-| `HOME_FADE_RATIO` | home advantage fades at this fraction of `DECAY` | 0–1 | none | — | Open guess | no | 145 (via `DECAY_HOME`) |
-| `HOME_HS` | continuing home help for day pupils | 0–1 | none | — | Open guess | no | 261 |
-| `BOARD_HOME` | boarders' weekday home help relative to day pupils | 0–0.5 | none | — | Open guess | no | 261 |
-| `BOARD_SHARE` | share of academic pupils who board | 0.846 | author's inventory from the 2026 guide (`phase3/schools_2026.csv`) | public 62,167 beds / 73,515 places; official totals 90,737 beds / 101,720 places (0.892) | Rule (beds, not occupancy) | — | 252 |
-| `GROW` | senior-high learning | 0.25–0.75 | none | — | Open guess | no | 262 |
-| `DYN_COMP` | whether skill at 15 drives later growth | 0–1 | Cunha & Heckman (2007); Heckman, Tian, Zhang & Zhou (2026), NBER w34833 | theory of self-productivity and complementarity; no estimate for ages 15–18 in China | Open guess | no | 254, 258 |
-| `N_WEIGHT` | learning from non-cognitive habits | 0 (0–0.2 in Revision 2.4 arm) | none | — | Open guess | — | 262 |
-| `HS_TEACH_SD` | spread of senior-high teachers | = `TEACH_SD` | — | — | Design | — | 247 |
+| `DECAY` | share of the teacher and tutoring head start that fades by senior high | 0–0.9 | Jacob, Lefgren & Sims (2010), *JHR* 45(4):915–943, abstract; NBER w14065 | three-quarters or more of teacher-induced learning fades within one year; one-year persistence about one-fifth (US) | Literature at one end; no Chinese estimate | no | 148, 265, 338 |
+| `HOME_FADE_RATIO` | home advantage fades at this fraction of `DECAY` | 0–1 | none | — | Open guess | no | 148 (via `DECAY_HOME`) |
+| `HOME_HS` | continuing home help for day pupils | 0–1 | none | — | Open guess | no | 264 |
+| `BOARD_HOME` | boarders' weekday home help relative to day pupils | 0–0.5 | none | — | Open guess | no | 264 |
+| `BOARD_SHARE` | share of academic pupils who board | 0.846 | author's inventory from the 2026 guide (`phase3/schools_2026.csv`) | public 62,167 beds / 73,515 places; official totals 90,737 beds / 101,720 places (0.892) | Rule (beds, not occupancy) | — | 255 |
+| `GROW` | senior-high learning | 0.25–0.75 | none | — | Open guess | no | 265 |
+| `DYN_COMP` | whether skill at 15 drives later growth | 0–1 | Cunha & Heckman (2007); Heckman, Tian, Zhang & Zhou (2026), NBER w34833 | theory of self-productivity and complementarity; no estimate for ages 15–18 in China | Open guess | no | 257, 261 |
+| `N_WEIGHT` | learning from non-cognitive habits | 0 (0–0.2 in Revision 2.4 arm) | none | — | Open guess | — | 265 |
+| `HS_TEACH_SD` | spread of senior-high teachers | = `TEACH_SD` | — | — | Design | — | 250 |
 
 ### A5. Re-sorting and senior-high tutoring
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `REBAND`, `REBAND_PERF` | senior-2 classes re-sorted; weight on recent results | on; 0–0.5 | author and colleagues | classes are re-sorted | Informant | no | 271 |
-| `TERM_SHARE` | term-time tutoring among boarders (day pupils ×3) | 0.02–0.15 | author and tutor informant | boarders report little weekday tutoring | Informant | some | 285–291 |
-| `HOL_SHARE` | holiday tutoring | 0.05–0.60 | Wei (2024) | 39.6% participation in first-tier-city senior high before 2021 (used as a ceiling) | Literature | strong (spread −63%) | 294, 309 |
-| `INSURE` | families buy more when a child slips below the family's position | 0–2 | tutor informant; Liu & Bray (2025) on parental heuristics | — | Informant | no | 293–294 |
-| `RHO_DEMAND` | families buy more when classmates do | 0–1 | Bray (2024) "educational arms race", p. 898 (concept) | — | Open guess | some | 307–309 |
-| `POST_EFF` | gaokao gain per term or holiday of tutoring | 0–0.10 SD | Zhang, L. (2024); Nickow et al. (2024) | Chinese average near zero; structured programmes 0.29 SD | Literature | no | 338 |
-| `FT_SHARE` | share in full-time private preparation | 0–0.05 | practitioner informant | about 5% (denominator unclear) | Informant | no | 314–315 |
-| `FT_COST` | yearly cost of full-time preparation | ¥140,000 | informants | ¥60,000–80,000 per semester; one-to-one about ¥100,000 per month | Informant | — | 312 |
-| `FT_EFF` | gain or loss from full-time preparation | −0.2 to +0.3 SD | none | — | Open guess | no | 341 |
+| `REBAND`, `REBAND_PERF` | senior-2 classes re-sorted; weight on recent results | on; 0–0.5 | author and colleagues | classes are re-sorted | Informant | no | 274 |
+| `TERM_SHARE` | term-time tutoring among boarders (day pupils ×3) | 0.02–0.15 | author and tutor informant | boarders report little weekday tutoring | Informant | some | 288–294 |
+| `HOL_SHARE` | holiday tutoring | 0.05–0.60 | Wei (2024) | 39.6% participation in first-tier-city senior high before 2021 (used as a ceiling) | Literature | strong (spread −63%) | 297, 312 |
+| `INSURE` | families buy more when a child slips below the family's position | 0–2 | tutor informant; Liu & Bray (2025) on parental heuristics | — | Informant | no | 296–297 |
+| `RHO_DEMAND` | families buy more when classmates do | 0–1 | Bray (2024) "educational arms race", p. 898 (concept) | — | Open guess | some | 310–312 |
+| `POST_EFF` | gaokao gain per term or holiday of tutoring | 0–0.10 SD | Zhang, L. (2024); Nickow et al. (2024) | Chinese average near zero; structured programmes 0.29 SD | Literature | no | 341 |
+| `FT_SHARE` | share in full-time private preparation | 0–0.05 | practitioner informant | about 5% (denominator unclear) | Informant | no | 317–318 |
+| `FT_COST` | yearly cost of full-time preparation | ¥140,000 | informants | ¥60,000–80,000 per semester; one-to-one about ¥100,000 per month | Informant | — | 315 |
+| `FT_EFF` | gain or loss from full-time preparation | −0.2 to +0.3 SD | none | — | Open guess | no | 344 |
 
 ### A6. Second gate
 
 | Input | Plain meaning | Value | Source and locator | Source reports | Status | Fit | Line |
 |---|---|---|---|---|---|---|---|
-| `ART_SHARE`, `ART_BONUS` | art-exam route; its score advantage | 0–0.06; 0.3–1.2 SD | 2026 plan (gz.gov.cn mpost_4879108) | 1,222 foreign-language/art places + 1,741 art-specialty places ≈2.9% of plan (seats, not candidates; no candidate count found) | Informant; seat anchor | no | 351–355 |
-| `HK_SHARE`, `HK_BONUS` | Hong Kong/Macau/Taiwan joint-exam route; its advantage | 0–0.02; 0.5–1.5 SD | 2026 plan | 720 places in Hong Kong/Macau children's classes; no candidate count found | Informant | no | 347–355 |
-| Selective places | the target of the fairness test | top 10% of the cohort | definition | — | Design | — | 357 |
+| `ART_SHARE`, `ART_BONUS` | art-exam route; its score advantage | 0–0.06; 0.3–1.2 SD | 2026 plan (gz.gov.cn mpost_4879108) | 1,222 foreign-language/art places + 1,741 art-specialty places ≈2.9% of plan (seats, not candidates; no candidate count found) | Informant; seat anchor | no | 354–358 |
+| `HK_SHARE`, `HK_BONUS` | Hong Kong/Macau/Taiwan joint-exam route; its advantage | 0–0.02; 0.5–1.5 SD | 2026 plan | 720 places in Hong Kong/Macau children's classes; no candidate count found | Informant | no | 350–358 |
+| Selective places | the target of the fairness test | top 10% of the cohort | definition | — | Design | — | 360 |
 
 ### A7. Switches tested but off in the main results
 
@@ -471,6 +482,7 @@ The model's value lies less in any single number than in what it makes visible. 
 | Pre-zhongkao tutoring participation | 15–30% | Liu et al. (2024), *SAGE Open* 14(2); Wei (2026) | 19.75% at one Guangzhou school; 20.1% nationally in 2025 |
 | Senior-high tutoring participation | 20–40% | Wei (2024) | 39.6% in first-tier-city senior highs (ceiling) |
 | Share of zhongkao-score variance explained by wealth | 8–17% | OECD (2019), PISA 2018 Results vol. II | 12.6% for Beijing-Shanghai-Jiangsu-Zhejiang |
+| Pre-zhongkao tutoring, top / bottom wealth quartile (Revision 2.6) | 2.5–6.0 | Wei (2026), figure 3, p. 8 (CIEFR-HS 2025, national, primary to senior high) | 36.9% vs 9.3% academic tutoring by household-consumption quartile (ratio 4.0) |
 
 ### Summary of status (main-text inputs that are swept or fixed)
 
@@ -567,11 +579,12 @@ where δ is fade, γ compounding, *g* senior-high growth and λ the reliability 
 
 - Repository: github.com/TreyModels/atlas-of-education, branch `claude/guangzhou-2.4-spec-switches`.
 - Model: `research/guangzhou-revision-1.6-home-input/gz_v5.py`.
+- Revision 2.6 design and run: `research/guangzhou-revision-2.6/` (`rev26_common.py`, `rev26_sweep.py`, `test_rev26_switch.py`, `rev26_results_0_20480.csv`, `summary_rev26.json`, `sorting_losses_rev26_summary.json`). The 2.6 sweep ran in 865 seconds on an 8-core laptop.
 - Revision 2.5 design and run: `research/guangzhou-revision-2.5/` (`rev25_sweep.py`, `run/rev25_results.csv`, `run/summary_rev25.json`, `run/sorting_losses_rev25_summary.json`, `run/RUN_MANIFEST.md`, checksums).
 - Numbers in Sections 6.4–6.5 not in those files: `paper/paper_numbers_rev25.json`, produced by `paper/paper_numbers_rev25.py`.
 - Earlier results cited: Revision 2.3 (`summary_fit4.json`, `paper_numbers.json`, `naive_vs_true_summary.json`, `identification_stats.json`); Revision 2.4 (`summary_spec.json`, `sobol_summary.json`); real-campus check (`phase3/summary_legacy.json`).
 - Income evidence: `research/guangzhou-income/`. Source verification: `research/guangzhou-revision-2.5/part_c/PART_C_SEARCH.md`.
-- To rerun: the commands in `research/guangzhou-revision-2.5/README.md`. The full design runs in under seven minutes on 22 processor cores.
+- To rerun: `python3 test_rev26_switch.py 100` then `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py` and `python3 sorting_losses_rev26.py` in `research/guangzhou-revision-2.6/`. The full design runs in under seven minutes on 22 processor cores.
 
 ---
 

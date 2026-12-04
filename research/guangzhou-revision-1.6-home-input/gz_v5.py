@@ -94,7 +94,9 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          KG_EFF=0.0,        # early advantage still present at 15 for premium-kindergarten pupils, SD of skill. Literature: ~0 by Grade 2 (Shanghai/Guizhou),
                             #   0-0.05 SD at ages 12-18 (assumed schedule, not measured). Enters the head start (fades at DECAY; feeds DYN_COMP via skill at 15)
          KG_ACC_SHARE=0.0,  # share of families (bottom of wealth rank) without a quality preschool
-         KG_ACC_GAP=0.0)    # SD of skill at 15 those families lose relative to a competent ordinary kindergarten (poor-child channel; Open guess)
+         KG_ACC_GAP=0.0,    # SD of skill at 15 those families lose relative to a competent ordinary kindergarten (poor-child channel; Open guess)
+         PRE_SLOPE=1.0,     # Revision 2.6: wealth slope of pre-gate demand; 1.0 = Revision 2.5 (demand proportional to 2*wealth rank)
+         )
 
 
 def run(**kw):
@@ -124,7 +126,8 @@ def run(**kw):
     jteach = np.where(hukou, tq_j[jr, jcls], -p['MINBAN_PEN'] + p['TEACH_SD'] * rng_jr.normal(size=n))
     wr = (np.argsort(np.argsort(logw)) + .5) / n                  # wealth rank
     ban_eff = np.clip(p['BAN_RED'] * (1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr)), 0.0, 1.0)
-    pre_base = np.clip(p['PRE_SHARE'] * 2 * wr, 0, 1)
+    # Revision 2.6: PRE_SLOPE sets how steeply no-ban demand rises with wealth rank; 1.0 is the old 2*wr (exactly)
+    pre_base = np.clip(p['PRE_SHARE'] * (1.0 + p['PRE_SLOPE'] * (2 * wr - 1.0)), 0, 1)
     if p['BAN_TARGET'] is not None:
         shape = np.clip(1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr), 0, None)
         cut = lambda k: (pre_base * np.clip(k * shape, 0, 1)).mean() / pre_base.mean()
