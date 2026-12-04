@@ -278,7 +278,11 @@ The model gives tutoring a modest role in the gap: about a tenth of it, or more 
 
 Three boundaries deserve emphasis. First, the model stops at university admission; it says nothing about wages or about what university adds. It therefore tests the sorting half of the signalling argument, not the productivity half. Second, the wealthiest families can leave the system altogether. Private international schools in Guangzhou offer AP, A-level and other foreign curricula leading outside the gaokao. The model has no exit route of this kind, so it understates how far the most advantaged families can buy their way around the gates. Third, in the stylised model only non-local pupils shut out by the cap may take private academic places, whereas in reality private schools hold about 22% of general senior-high places. A check in which any family able to pay may take a private place, using Guangzhou's 216 real campuses, changes the main results by less than 0.3 points.
 
-### 7.4 Early sorting beyond skill
+### 7.4 What the model adds to the standard equations
+
+The model was built from standard equations of the economics of education, taken from an inventory of 183 (Appendix B). Building it showed where several of them do not fit a selective, fixed-seat system. Where places are fixed and allocated by rank, a tutoring gain is partly a transfer from another pupil, so the usual achievement equation overstates its social value. Where families go on teaching at home while school advantages fade, a single depreciation rate understates how long family advantage lasts. Where schools sort pupils into ranked bands, peer effects attach to rank position rather than the class average. And where seats are capped by residence status and reserved for feeder schools, a simple capacity constraint misses who may fill them. Each of these is stated in Appendix B as a conditional claim: if the condition holds in Guangzhou, the standard equation misdescribes the system and the alternative should be used. Each condition can be checked with data.
+
+### 7.5 Early sorting beyond skill
 
 The kindergarten results invite a distinction. Premium kindergartens appear to buy little lasting test-score advantage, which matches both the Shanghai–Guizhou evidence and my own initial scepticism about early English instruction. But fee-charging kindergartens may sort children in other ways: by building habits, ease with adults, spoken confidence and the families' networks. In a city where a large share of foreign teachers employed by language-education companies work in kindergartens, this is a large and largely unstudied market. Whether it matters at 15 and 18 is an open question, and one the model could test if a measurement existed.
 
@@ -458,9 +462,295 @@ The model's value lies less in any single number than in what it makes visible. 
 
 ---
 
-## Appendix B. Equations and code
+## Appendix B. The model against the standard equations
 
-The full equation set, numbered N1–N17 with code lines, is in the technical companion (treymodels.github.io/atlas-of-education/guangzhou-explorer/paper.html). Its line numbers refer to an earlier version of the file; Appendix A of this article gives current lines for commit 0b06fd4. The technical companion also maps the model against an inventory of 183 standard equations from the economics and sociology of education: 26 are implemented, 68 more can be tested on the simulated data, 11 are missing but relevant, and 78 are outside the model's scope. [CHECK: inventory counts against the technical paper.]
+### B1. How the inventory was used
+
+To see what the model includes and omits, I mapped it against an inventory of 183 equations from the economics of education, education and development, and shadow education (compiled 24 November 2026; `education-equation-inventory-20261124.txt`). Each equation was put in one of four classes:
+
+- **A:** the model implements the equation or a direct special case of it (26 equations).
+- **B:** the equation can be produced or tested on the model's synthetic pupils (68).
+- **C:** the equation should describe this system but is not yet in the model (11).
+- **D:** the equation does not apply to a model that ends at university admission, mostly because there are no wages, prices or growth (78).
+
+The inventory was used as a parts list. Equations from it were taken into the model where they fit (class A), usually in a simpler form: production is additive and linear, tutoring's gain is constant apart from an ability multiplier, and peer effects are a premium for belonging to the top class band. Table B4 lists all 183.
+
+### B2. Where the standard equation is wrong for this system
+
+The more interesting question is the reverse. Are there places where a standard equation does not fit a system like Guangzhou's, and a different one is needed? Each case below has the same form: *if* a condition holds in the real system, *then* the standard equation misdescribes it, and the model uses the alternative. Each condition can be checked against data. Numbers are from the Revision 2.3 fitted runs (735 settings) unless stated.
+
+**1. Achievement with tutoring (inventory 71, 73, 74) → fixed-seat rank allocation.**
+Standard: *A_i = α + βT_i + X_i′γ + ε_i*, with tutoring raising achievement and achievement determining the outcome.
+Alternative: *uni_i = 1{gk_i ≥ gk_(k)}*, with *Σ uni_i = k* fixed.
+If the number of selective places is fixed and allocated by rank, any score gain, from tutoring or anything else, moves one pupil up and another down. The standard equation then measures a private gain that is partly a transfer. In the model, tutoring accounts for about 9% of the rich–poor gap, and the typical able poorer pupil loses 1.3 points of chance to others' tutoring.
+*Check:* whether the number of places at a given tier changes when scores rise (a fixed quota implies it does not).
+
+**2. Human capital with one depreciation rate (inventory 20) → separate fade rates by source.**
+Standard: *H_{t+1} = (1−δ)H_t + I_t*.
+Alternative: *S^16 = τ + g[(1−ω)τ + ωz^15] + (1−δ)H^o + (1−δ_h)H^h + c_i*, where school and tutoring advantages *H^o* fade at δ and home advantage *H^h* fades at its own rate δ_h.
+If families go on teaching at home while school and early-tutoring advantages fade, a single rate understates how long family advantage lasts. In the model, where home advantage fades more slowly, the equal-score ratio rises by a median 0.025 and the gap widens by about 1.2 points (S rises in 94.2% of settings).
+*Check:* panel data that separate home, school and tutoring inputs (CFPS, CEPS).
+
+**3. Continuing home input (no standard form) → boarding-limited home input.**
+Alternative: *c_i = ψ δ_h H^h_i [d_i β_B + (1−d_i)]*, where *d_i* marks a boarder and β_B is boarders' share of weekday home input.
+If most pupils board, family help in senior high is limited by time at home, so it should depend on boarding status.
+*Check:* time-use or homework-help data by boarding status.
+
+**4. Linear-in-means peer effects (inventory 36) → a premium for rank position.**
+Standard: *A_i = α + βX_i + γĀ_{−i} + ε_i*.
+Alternative: a premium *½(Δ_T + Δ_P)·1{i ∈ top band}* applied in each senior-high stage, with bands re-formed in senior 2.
+If schools group pupils into ranked bands and re-sort them, the benefit comes from membership of the top band, a rank position, not from the class average.
+*Check:* regression discontinuity at band cut-offs within schools (inventory 151).
+
+**5. Seat capacity (inventory 179) → hukou-capped allocation with quota places.**
+Standard: *Σ_i x_is ≤ Capacity_s*.
+Alternative: a non-local pupil may take a seat only while non-local admissions are below *⌊χN_s⌋*, and quota seats *K_j ∝ |E ∩ j|* are assigned to junior school *j* by its number of eligible pupils.
+If eligibility depends on residence status and seats are assigned to feeder schools, who may fill a seat matters as much as how many seats exist.
+*Check:* the official cap and quota notices (Appendix A, `QUOTA`, `ZHIBIAO`).
+
+**6. Logit tutoring participation (inventory 58) → demand from position, peers and time.**
+Standard: *P(D_i = 1 | X_i) = Λ(X_i′β)*.
+Alternative: *p_i = clip[p̃_i(1 + λ_d p̄_c/κ_i)]*, with *p̃_i* rising when the family's wealth rank exceeds the child's skill rank ("fear of falling") and with boarding cutting term-time demand.
+If families buy tutoring to protect their child's position in a rank contest, demand depends on the gap between family position and child position and on classmates' purchases, not only on family characteristics.
+*Check:* tutoring purchase by the gap between family income rank and the child's class rank.
+
+**7. Socioeconomic achievement gap (inventory 129) → ratios at equal score and equal ability.**
+Standard: *Gap = E(A | high) − E(A | low)*.
+Alternative: rich-to-poor admission ratios at equal score (S), equal score and ability (S\*), and equal ability (T).
+A raw gap mixes differences in ability, earlier advantage and later treatment. The model's three ratios separate them: medians 1.05, 1.37 and 1.73 in Revision 2.3 (1.047, 1.361 and 1.727 in Revision 2.5).
+*Check:* the ratios can be computed from any linked zhongkao–gaokao records.
+
+**8. Concentration index (inventory 131) → excess concentration over a merit benchmark.**
+Standard: *C = 2 Cov(y_i, R_i) / ȳ*.
+Alternative: *C(y) − C(y^merit)*, where *y^merit* allocates places by ability alone.
+Because ability and wealth are linked, some concentration of selective places among richer families is expected even in a perfectly meritocratic system. Subtracting the merit benchmark isolates the rest: in the model, the index is 0.32 at the university gate against a benchmark of 0.16, an excess of 0.16, positive in all 735 settings.
+*Check:* needs an ability measure independent of the examinations.
+
+**9. A condition for fairness at equal score (derived).**
+In the linear, normal version of the model solved exactly (Section 4.4), richer pupils are ahead at equal zhongkao score when
+*(1−δ) + γ(1−λ) > (1+g)λ*,
+where δ is fade, γ compounding, *g* senior-high growth and λ the reliability of the zhongkao (the share of score variance due to ability), with no link between ability and wealth (`ANALYTIC.md`). One consequence is striking: if the zhongkao measured ability perfectly (λ = 1), the condition could never hold, and poorer pupils would always be level or ahead at equal scores. Unfairness at equal scores therefore needs a noisy examination together with advantages that survive or compound. A positive link between ability and wealth pushes the result towards richer pupils. The condition says which unmeasured inputs decide the sign of the equal-score result, and that at equal score and equal ability richer pupils are ahead whenever any head start survives or compounds. This is the analytic counterpart of Sections 6.4 and 6.5.
+*Check:* each term is a target for the panel data in Section 8.
+
+### B3. Equations that should be added (class C)
+
+| Rank | # | Equation | Why it matters |
+|---|---|---|---|
+| 1 | 178 | Endogenous residential sorting | Neighbourhood wealth is fixed in the model; if families move to zones with good quota yields, quotas equalise less than the model suggests |
+| 2 | 81 | Contest-success admission | Would make demand depend on closeness to the cut-off and produce an arms race |
+| 3 | 82 | Tutoring choice valued by admission stakes | Would link take-up to the value of an elite place |
+| 4 | 31 | Complementarity of tutoring with schooling | Tutoring gains rise with ability in the model but not with school quality |
+| 5 | 30 | CES school–tutoring production | Diminishing returns matter where take-up is high |
+| 6 | 80 | Tutoring productivity by school quality | Tutoring at a weak school compared with a strong one |
+| 7 | 40 | Dynamic complementarity | Revision 2.3 adds a reduced form (`DYN_COMP`); the return to later inputs does not yet depend on early skill |
+| 8 | 83 | Tutoring market equilibrium | Prices and supply are fixed; a restriction that changes price changes who can buy |
+| 9 | 13 | Lifetime earnings value of admission | Needed to turn admission gaps into welfare losses |
+| 10 | 28 | Cobb-Douglas production | Robustness to the additive form |
+| 11 | 171 | Endogenous hukou or migration status | Non-local status is fixed in the model |
+
+### B4. The full inventory
+
+Class A and C assignments and the counts per section are from the published mapping (technical paper, Appendix B). That mapping gave only counts for classes B and D; the B/D split within mixed sections below was reconstructed for this appendix to match those counts (`paper/inventory_table.py`). [CHECK: B/D split]
+
+| # | Equation (inventory purpose) | Class |
+|---|---|---|
+| **1–10** | **Access and measurement** (A 1, B 4, C 0, D 5) | |
+| 1 | Gross enrollment ratio | D |
+| 2 | Net enrollment rate | D |
+| 3 | School attendance rate | D |
+| 4 | Cohort completion rate | B |
+| 5 | Grade transition rate | B |
+| 6 | Dropout rate from promotion and repetition rates | B |
+| 7 | Pupil-teacher ratio | B |
+| 8 | Public expenditure per student | D |
+| 9 | Gender parity index for an indicator | D |
+| 10 | Standardized learning achievement | A |
+| **11–25** | **Household investment** (A 6, B 2, C 1, D 6) | |
+| 11 | Household utility from consumption, human capital, and leisure | D |
+| 12 | Household education budget constraint | A |
+| 13 | Optimal schooling investment | C |
+| 14 | Marginal benefit equals marginal cost | D |
+| 15 | Net present value of education | D |
+| 16 | Internal rate of return | D |
+| 17 | Present value of educational benefits | D |
+| 18 | Full economic cost of education | D |
+| 19 | Becker-Lewis child quantity-quality model | A |
+| 20 | Human capital accumulation | A |
+| 21 | Allocation of time across schooling, tutoring, work, leisure | A |
+| 22 | Binary schooling participation decision | B |
+| 23 | Multinomial school-choice model | A |
+| 24 | Household borrowing constraint | A |
+| 25 | Optimal private education choice under an interior solution | B |
+| **26–41** | **Production** (A 9, B 2, C 4, D 1) | |
+| 26 | General education production function | A |
+| 27 | Cumulative family and school inputs | A |
+| 28 | Cobb-Douglas educational production | C |
+| 29 | Marginal productivity of tutoring | A |
+| 30 | CES production function | C |
+| 31 | Complementarity between schooling and tutoring | C |
+| 32 | Achievement value-added specification | B |
+| 33 | Lagged achievement model | A |
+| 34 | Teacher fixed-effect model | A |
+| 35 | School fixed-effect model | A |
+| 36 | Peer achievement effects | A |
+| 37 | Class-size achievement relationship | D |
+| 38 | Dynamic technology of skill formation | A |
+| 39 | Self-productivity of accumulated skills | A |
+| 40 | Dynamic complementarity of early skills and later investment | C |
+| 41 | Empirical school-tutoring interaction | B |
+| **42–56** | **Returns and wages** (A 0, B 0, C 0, D 15) | |
+| 42 | Classic Mincer earnings function | D |
+| 43 | Exact percentage earnings difference for one additional year of schooling in a log-linear model | D |
+| 44 | Marginal return to experience | D |
+| 45 | Returns by educational qualification | D |
+| 46 | Approximate annualized earnings premium between education levels | D |
+| 47 | Average observed tertiary wage premium | D |
+| 48 | Sheepskin or credential effect | D |
+| 49 | Association between tutoring and adult earnings | D |
+| 50 | Separate effects of schooling quantity and quality | D |
+| 51 | Wage equation with Heckman selection correction | D |
+| 52 | Employment probability model | D |
+| 53 | Required schooling, overeducation, undereducation | D |
+| 54 | Expected present value of lifetime earnings | D |
+| 55 | Gender differences in schooling premiums | D |
+| 56 | Returns to education across conditional wage quantiles | D |
+| **57–86** | **Shadow education** (A 6, B 17, C 4, D 3) | |
+| 57 | Whether a student receives tutoring | A |
+| 58 | Logit model of tutoring participation | B |
+| 59 | Probit tutoring participation model | B |
+| 60 | Tutoring intensity among participants | B |
+| 61 | Two-part or hurdle model expectation | B |
+| 62 | Tobit model for censored tutoring expenditure | B |
+| 63 | Double-hurdle participation and spending model | B |
+| 64 | Tutoring expenditure share of household income | B |
+| 65 | Conditional tutoring Engel curve | B |
+| 66 | Income elasticity of tutoring expenditure | B |
+| 67 | Own-price elasticity of tutoring demand | D |
+| 68 | Cross-price elasticity between tutoring and schooling | B |
+| 69 | Tutoring share of household education spending | B |
+| 70 | Joint household schooling and tutoring budget constraint | A |
+| 71 | Tutoring within the education production function | A |
+| 72 | Empirical tutoring-schooling interaction | B |
+| 73 | Positive marginal productivity of tutoring | A |
+| 74 | Baseline tutoring-achievement regression | B |
+| 75 | Nonlinear tutoring dose-response model | A |
+| 76 | Heterogeneous tutoring associations by socioeconomic status | B |
+| 77 | First stage for instrumented tutoring | B |
+| 78 | Second stage for the effect of tutoring | B |
+| 79 | Peer effects in private tutoring demand | A |
+| 80 | Tutoring productivity conditional on school quality | C |
+| 81 | Contest-success model of competitive educational effort | C |
+| 82 | Household tutoring choice in an admissions contest | C |
+| 83 | Equilibrium in a private tutoring market | C |
+| 84 | Private tutoring provider profit | D |
+| 85 | Consumer tutoring price under an ad valorem tax | D |
+| 86 | Reduced-form association between tutoring regulation and achievement | B |
+| **87–105** | **Growth and development** (A 0, B 0, C 0, D 19) | |
+| 87 | Basic Solow production function | D |
+| 88 | Human-capital-augmented Solow model | D |
+| 89 | Output per effective worker | D |
+| 90 | Physical capital accumulation | D |
+| 91 | Human capital accumulation in the augmented Solow model | D |
+| 92 | Augmented Solow steady-state income regression | D |
+| 93 | Lucas human capital accumulation, linear case | D |
+| 94 | Lucas production with an illustrative human-capital externality | D |
+| 95 | Nelson-Phelps-style technological catch-up | D |
+| 96 | Relative distance from the technological frontier | D |
+| 97 | Schooling quantity and economic growth | D |
+| 98 | Cognitive skills and economic growth | D |
+| 99 | Conditional convergence regression | D |
+| 100 | Mapping schooling into efficiency units of human capital | D |
+| 101 | Aggregation of workers' effective human capital | D |
+| 102 | Output elasticity of human capital | D |
+| 103 | Growth accounting / aggregate production regression | D |
+| 104 | Total factor productivity, with \(H\) defined as a labor-efficiency index | D |
+| 105 | Panel regression linking changes in education and development | D |
+| **106–122** | **Finance and cost-benefit** (A 1, B 5, C 0, D 11) | |
+| 106 | Education spending as a percentage of GDP | D |
+| 107 | Education share of government expenditure | D |
+| 108 | Average public unit cost per student | B |
+| 109 | Inflation-adjusted education spending | D |
+| 110 | School expenditure by input category | D |
+| 111 | Incremental cost-effectiveness ratio | D |
+| 112 | Social net present value of education | D |
+| 113 | Benefit-cost ratio | D |
+| 114 | Total net educational benefits | D |
+| 115 | Net present fiscal returns to education | D |
+| 116 | Public education benefit incidence by income group | B |
+| 117 | Concentration index of educational subsidies | B |
+| 118 | Effective tuition price after a voucher | B |
+| 119 | Net public subsidy per beneficiary | A |
+| 120 | CES aggregation of public and private educational inputs | D |
+| 121 | Per-pupil funding formula with weighted student needs | B |
+| 122 | Socially efficient education investment | D |
+| **123–137** | **Inequality and mobility** (A 0, B 15, C 0, D 0) | |
+| 123 | Gini coefficient of an educational resource or outcome | B |
+| 124 | Theil inequality index | B |
+| 125 | Within-group and between-group Theil decomposition | B |
+| 126 | Variance in years of schooling | B |
+| 127 | Mean educational attainment | B |
+| 128 | 90th-to-10th percentile learning gap | B |
+| 129 | Socioeconomic achievement gap | B |
+| 130 | Inequality in tutoring participation | B |
+| 131 | Income-related concentration of tutoring | B |
+| 132 | Intergenerational income elasticity | B |
+| 133 | Intergenerational rank-rank mobility | B |
+| 134 | Intergenerational mobility transition matrix | B |
+| 135 | Twofold Oaxaca-Blinder decomposition | B |
+| 136 | Tutoring and socioeconomic achievement gaps | B |
+| 137 | Unconditional quantile treatment effect | B |
+| **138–167** | **Econometrics** (A 1, B 22, C 0, D 7) | |
+| 138 | Ordinary least squares specification | B |
+| 139 | Unit fixed effects | B |
+| 140 | Two-way fixed effects | B |
+| 141 | Two-group, two-period difference-in-differences | B |
+| 142 | Conventional event-study regression | D |
+| 143 | Group-time average treatment effect | D |
+| 144 | Triple-difference estimator | B |
+| 145 | Average treatment effect | A |
+| 146 | Average treatment effect on treated students | B |
+| 147 | Intention-to-treat effect under random assignment | B |
+| 148 | Wald instrumental-variables estimand | B |
+| 149 | First-stage instrumental-variable regression | B |
+| 150 | Second-stage regression | B |
+| 151 | Sharp regression discontinuity | B |
+| 152 | Fuzzy regression discontinuity | B |
+| 153 | Local linear discontinuity specification | B |
+| 154 | Randomized treatment assignment estimator | B |
+| 155 | Propensity score | B |
+| 156 | Inverse-probability weighting | B |
+| 157 | Nearest-neighbor matched treatment effect | B |
+| 158 | Conditional quantile regression | B |
+| 159 | Multilevel student-school model | B |
+| 160 | Cluster-robust OLS variance estimator | D |
+| 161 | Ordered logit model | D |
+| 162 | Poisson conditional mean model | D |
+| 163 | NB2 negative-binomial variance specification | D |
+| 164 | Synthetic control counterfactual | D |
+| 165 | Linear control-function endogeneity correction | B |
+| 166 | Mediation first-stage specification | B |
+| 167 | Mediation outcome specification | B |
+| **168–183** | **Additional** (A 2, B 1, C 2, D 11) | |
+| 168 | Learning-adjusted years of schooling, using the World Bank HLS benchmark | D |
+| 169 | Learning poverty from schooling and learning deprivation | D |
+| 170 | Human-capital gap between populations | B |
+| 171 | Education and migration probability | C |
+| 172 | Human capital accounting with migration | D |
+| 173 | Education and fertility relationship | D |
+| 174 | Education and health outcomes | D |
+| 175 | Teacher labor supply and attrition | D |
+| 176 | Teacher incentive and effort model | D |
+| 177 | Optimal teacher effort in the incentive model | D |
+| 178 | Household utility from a school-choice option | C |
+| 179 | School seat allocation constraint | A |
+| 180 | Educational technology and achievement | D |
+| 181 | Intergenerational human capital transmission | A |
+| 182 | Marginal external productivity spillover from education | D |
+| 183 | Social welfare objective with distributional weights | D |
+
+The model's own equations, numbered M1–M24 with the code that runs each, are on the project's math page (treymodels.github.io/atlas-of-education/guangzhou-explorer/math.html). The equation numbers N1–N17 in the technical paper refer to an earlier version of the file; Appendix A gives current code lines for commit 0b06fd4.
+
+---
 
 ## Appendix C. Data and code availability
 
