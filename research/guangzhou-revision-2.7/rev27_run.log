@@ -1,0 +1,13 @@
+defaults reproduce Revision 2.6: 100/100 PASS
+
+base {'Sstar': 1.364, 'S': 1.048, 'poor40': 0.567, 'rich40': 0.828} S*>1 share 1.0
+board_fade {'Sstar': 1.298, 'S': 1.011, 'poor40': 0.586, 'rich40': 0.823} S*>1 share 1.0
+board_peer_0.5 {'Sstar': 1.363, 'S': 1.052, 'poor40': 0.567, 'rich40': 0.827} S*>1 share 1.0
+board_peer_1.0 {'Sstar': 1.362, 'S': 1.052, 'poor40': 0.568, 'rich40': 0.824} S*>1 share 1.0
+comp_0.05 {'Sstar': 1.332, 'S': 1.024, 'poor40': 0.576, 'rich40': 0.826} S*>1 share 1.0
+comp_0.10 {'Sstar': 1.307, 'S': 1.005, 'poor40': 0.581, 'rich40': 0.824} S*>1 share 1.0
+comp_0.20 {'Sstar': 1.249, 'S': 0.962, 'poor40': 0.599, 'rich40': 0.817} S*>1 share 0.99
+comp_0.30 {'Sstar': 1.2, 'S': 0.917, 'poor40': 0.614, 'rich40': 0.811} S*>1 share 0.95
+comp_0.50 {'Sstar': 1.106, 'S': 0.845, 'poor40': 0.646, 'rich40': 0.798} S*>1 share 0.79
+boarding_both {'Sstar': 1.294, 'S': 1.012, 'poor40': 0.585, 'rich40': 0.817} S*>1 share 1.0
+boarding_both_comp_0.20 {'Sstar': 1.196, 'S': 0.929, 'poor40': 0.613, 'rich40': 0.805} S*>1 share 0.97

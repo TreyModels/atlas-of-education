@@ -96,6 +96,13 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          KG_ACC_SHARE=0.0,  # share of families (bottom of wealth rank) without a quality preschool
          KG_ACC_GAP=0.0,    # SD of skill at 15 those families lose relative to a competent ordinary kindergarten (poor-child channel; Open guess)
          PRE_SLOPE=1.0,     # Revision 2.6: wealth slope of pre-gate demand; 1.0 = Revision 2.5 (demand proportional to 2*wealth rank)
+         # Revision 2.7 switches (defaults reproduce Revision 2.6 exactly; none draws random numbers)
+         BOARD_FADE=False,  # True: a boarder's home head start fades at least as fast as school/tutoring gains, max(DECAY_HOME, DECAY),
+                            #   because boarders live at school Sunday evening to Friday (Trey, fieldwork, 4 Dec 2026)
+         COMP_EFF=0.0,      # compensating channel after 15 (striver effort, school or teacher support): senior-high gain of
+                            #   COMP_EFF * (1 - wealth rank) SD for academic pupils; favours poorer pupils at equal score and ability. Open guess
+         BOARD_PEER=0.0,    # boarders' top-band peer premium is multiplied by (1 + BOARD_PEER): living at school means more time with peers
+                            #   (Trey, fieldwork, 4 Dec 2026). Applies to rich and poor boarders alike. Open guess
          )
 
 
@@ -253,6 +260,8 @@ def run(**kw):
     # Drawn for every pupil, before the post-gate step that BOARD_LINK needs it in.
     rng_board = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(9)[8])
     boarder_hs = rng_board.random(n) < p['BOARD_SHARE']
+    if p['BOARD_PEER'] != 0.0:
+        peer1 = peer1 * np.where(boarder_hs, 1.0 + p['BOARD_PEER'], 1.0)   # Revision 2.7
     # Revision 2.3 DYN_COMP (self-productivity, in Heckman et al.'s terms): growth builds on accumulated skill at 15 (family and school head start included), not only on talent.
     if p['DYN_COMP'] == 0.0:
         grow_base = tal
@@ -261,6 +270,8 @@ def run(**kw):
         grow_base = (1 - p['DYN_COMP']) * tal + p['DYN_COMP'] * z15
     # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
     # Teacher and early-tutoring components of the head start still fade at DECAY.
+    if p['BOARD_FADE']:
+        dh = np.where(boarder_hs, max(dh, p['DECAY']), dh)   # Revision 2.7: boarders' home head start fades at least at DECAY
     home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
     skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
     if p['BOARD_TAL'] != 0.0:
@@ -279,6 +290,8 @@ def run(**kw):
         teacher2 = teacher1 if persist_teacher else teacher_table(rng_hs2)
         hteach2 = teacher_effects(teacher2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
     peer2 = band2 * (0.5 * p['PEER'])
+    if p['BOARD_PEER'] != 0.0:
+        peer2 = peer2 * np.where(boarder_hs, 1.0 + p['BOARD_PEER'], 1.0)   # Revision 2.7
     # post-gate tutoring: both tails of the academic skill distribution, wealth-weighted
     a_idx = acad
     sr = np.full(n, .5); sr[a_idx] = (np.argsort(np.argsort(skill16[a_idx])) + .5) / a_idx.sum()
@@ -341,7 +354,9 @@ def run(**kw):
     post_gain = p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * comp_mult * s_post
     if p['QF_CUT'] is not None:
         post_gain = np.where(qf_low, np.minimum(post_gain, 0.0), post_gain)
-    skill18 = skill16 + in_school + board_lag + post_gain + ft * p['FT_EFF'] * s_post
+    # Revision 2.7: compensating channel, deterministic in wealth rank (no draws), kept out of gk0 like board_lag
+    comp = p['COMP_EFF'] * acad * (1.0 - wr) if p['COMP_EFF'] != 0.0 else 0.0
+    skill18 = skill16 + in_school + board_lag + post_gain + ft * p['FT_EFF'] * s_post + comp
     gk = skill18 + p['NOISE'] * eps_gk
     # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
     # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.

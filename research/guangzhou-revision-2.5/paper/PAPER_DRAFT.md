@@ -110,7 +110,7 @@ AI systems did much of the searching. DeepSeek, working through an agent harness
 
 ### 4.3 From assumptions to code
 
-I wrote each assumption in words. AI coding assistants (Claude and ChatGPT/Codex) translated them into Python. The model itself is short: one function of about 260 lines inside a file of 365. I am not trained to audit such code line by line, so the workflow was designed so that correctness did not depend on my reading it. Every new feature is switched off by default and, when off, reproduces the previous version exactly; its effect is measured by running the same synthetic pupils with it on and off. Different AI systems reviewed one another's code, and these reviews caught real errors, including a boarding flag applied to the wrong pupils and two bonuses measured in the wrong units. Each was corrected and its effect reported. Every number in this article is read from a saved output file, never typed by hand.
+I wrote each assumption in words. AI coding assistants (Claude and ChatGPT/Codex) translated them into Python. The model itself is short: one function of about 260 lines inside a file of 365 (Revision 2.6). I am not trained to audit such code line by line, so the workflow was designed so that correctness did not depend on my reading it. Every new feature is switched off by default and, when off, reproduces the previous version exactly; its effect is measured by running the same synthetic pupils with it on and off. Different AI systems reviewed one another's code, and these reviews caught real errors, including a boarding flag applied to the wrong pupils and two bonuses measured in the wrong units. Each was corrected and its effect reported. Every number in this article is read from a saved output file, never typed by hand.
 
 ### 4.4 A formal backstop
 
@@ -333,7 +333,9 @@ Some results in this paper are consequences of the model's assumptions, and a re
 
 **Stylised mechanisms.** Residential sorting into junior-school catchments (the market in school-district housing), which decides who benefits from junior-school quota places, is not modelled; nor is non-random assignment to boarding by school tier and district; and the tutoring market is simplified to take-up, price and a uniform effect. These limit how much weight the exact magnitudes can bear.
 
-The open code makes each of these assumptions replaceable. Adding a mechanism that favours poorer pupils after 15, with a size taken from evidence, is the most direct way to test whether S\* > 1 survives; Appendix B3 lists it among the equations to add.
+**A first test of the built-in direction.** Three switches, off in the main results, were run on the same 342 settings and synthetic cohorts (`research/guangzhou-revision-2.7/`). First, because most academic pupils live at school from Sunday evening to Friday, a boarder's home head start was made to fade at least as fast as school and tutoring gains. S\* fell from 1.36 to 1.30, still above 1 in every setting, and the equal-score ratio fell to 1.01, a coin flip. Second, doubling boarders' peer effect changed nothing, because in the model peer effects reward a pupil's band, which is set by score rather than wealth. Third, a compensating gain for poorer pupils after 15, of a given size for the poorest and none for the richest, standing in for effort, motivation or school support, lowered S\* steadily: to 1.25 at 0.2 SD and 1.11 at 0.5 SD, where it falls below 1 in about a fifth of settings. No study we know of measures such a channel in China. For comparison, structured tutoring programmes average 0.29 SD (Nickow et al., 2024). The direction of S\* therefore survives any compensating channel smaller than the best-documented educational interventions, and its size is sensitive to how fast home advantages fade for boarders.
+
+The open code makes each of these assumptions replaceable. A measured compensating channel, with its size taken from evidence, would turn this stress test into an estimate; Appendix B3 lists it among the equations to add.
 
 ## 8. What the model is waiting for
 
@@ -491,6 +493,9 @@ The model's value lies less in any single number than in what it makes visible. 
 | `QF_CUT`, `QF_BASIS` | cheapest tutoring teaches nothing (by wealth or by ability) | 0–0.4 | Loyalka & Zakharov (2016) | Revision 2.4 arm |
 | `BOARD_LAG` | boarding gains appear late, for able poorer pupils | 0–0.15 SD | Behaghel, de Chaisemartin & Gurgand (2017), *AEJ: Applied* 9(1) | Revision 2.4 arm |
 | `COMP_INV` | skill at 15 makes senior-high teaching and tutoring more productive | as drawn | Cunha & Heckman (2007); Heckman et al. (2026) | Revision 2.4 arm |
+| `BOARD_FADE` | a boarder's home head start fades at least as fast as school and tutoring gains | on/off | author's fieldwork (boarders at school Sunday evening to Friday, phones handed in) | Revision 2.7 arm |
+| `BOARD_PEER` | boarders' top-band peer premium multiplied by 1 + value | 0.5, 1.0 | author's fieldwork | Revision 2.7 arm |
+| `COMP_EFF` | compensating gain after 15 for poorer pupils (effort, motivation, school support): value × (1 − wealth rank) SD | 0.05–0.5 SD | none; compared with 0.29 SD for structured tutoring (Nickow et al., 2024) | Revision 2.7 arm; Open guess |
 | `BLOCK_ABOVE`, `ELITE_BUY`, `ZONE_ADMIT` | policy levers for other systems | off | — | Design |
 
 ### A8. Fit targets (what the 20,480 settings are tested against)
@@ -598,7 +603,7 @@ where δ is fade, γ compounding, *g* senior-high growth and λ the reliability 
 
 - Repository: github.com/TreyModels/atlas-of-education, branch `claude/guangzhou-2.4-spec-switches`.
 - Model: `research/guangzhou-revision-1.6-home-input/gz_v5.py`.
-- Revision 2.6 design and run: `research/guangzhou-revision-2.6/` (`rev26_common.py`, `rev26_sweep.py`, `test_rev26_switch.py`, `rev26_results_0_20480.csv`, `summary_rev26.json`, `sorting_losses_rev26_summary.json`, and `baked_in_check.py` / `baked_in_check.json` for which directions are fixed by assumption). The 2.6 sweep ran in 865 seconds on an 8-core laptop.
+- Revision 2.6 design and run: `research/guangzhou-revision-2.6/` (`rev26_common.py`, `rev26_sweep.py`, `test_rev26_switch.py`, `rev26_results_0_20480.csv`, `summary_rev26.json`, `sorting_losses_rev26_summary.json`, and `baked_in_check.py` / `baked_in_check.json` for which directions are fixed by assumption); Revision 2.7 stress test in `research/guangzhou-revision-2.7/` (`rev27_test.py`, `rev27_summary.json`). The 2.6 sweep ran in 865 seconds on an 8-core laptop.
 - Revision 2.5 design and run: `research/guangzhou-revision-2.5/` (`rev25_sweep.py`, `run/rev25_results.csv`, `run/summary_rev25.json`, `run/sorting_losses_rev25_summary.json`, `run/RUN_MANIFEST.md`, checksums).
 - Headline numbers (Sections 6.1–6.5, 6.7, 6.13): `research/guangzhou-revision-2.6/summary_rev26.json` and `sorting_losses_rev26_summary.json`. Section 6.12 (Revision 2.5): `paper/paper_numbers_rev25.json`.
 - Earlier results cited: Revision 2.3 (`summary_fit4.json`, `paper_numbers.json`, `naive_vs_true_summary.json`, `identification_stats.json`); Revision 2.4 (`spec/phase2/summary_spec.json`, `spec/phase1/sobol_summary.json`); real-campus check (`phase3/summary_legacy.json`).
