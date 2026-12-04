@@ -581,7 +581,7 @@ where δ is fade, γ compounding, *g* senior-high growth and λ the reliability 
 - Model: `research/guangzhou-revision-1.6-home-input/gz_v5.py`.
 - Revision 2.6 design and run: `research/guangzhou-revision-2.6/` (`rev26_common.py`, `rev26_sweep.py`, `test_rev26_switch.py`, `rev26_results_0_20480.csv`, `summary_rev26.json`, `sorting_losses_rev26_summary.json`). The 2.6 sweep ran in 865 seconds on an 8-core laptop.
 - Revision 2.5 design and run: `research/guangzhou-revision-2.5/` (`rev25_sweep.py`, `run/rev25_results.csv`, `run/summary_rev25.json`, `run/sorting_losses_rev25_summary.json`, `run/RUN_MANIFEST.md`, checksums).
-- Numbers in Sections 6.4–6.5 not in those files: `paper/paper_numbers_rev25.json`, produced by `paper/paper_numbers_rev25.py`.
+- Headline numbers (Sections 6.1–6.5, 6.7, 6.13): `research/guangzhou-revision-2.6/summary_rev26.json` and `sorting_losses_rev26_summary.json`. Section 6.12 (Revision 2.5): `paper/paper_numbers_rev25.json`.
 - Earlier results cited: Revision 2.3 (`summary_fit4.json`, `paper_numbers.json`, `naive_vs_true_summary.json`, `identification_stats.json`); Revision 2.4 (`summary_spec.json`, `sobol_summary.json`); real-campus check (`phase3/summary_legacy.json`).
 - Income evidence: `research/guangzhou-income/`. Source verification: `research/guangzhou-revision-2.5/part_c/PART_C_SEARCH.md`.
 - To rerun: `python3 test_rev26_switch.py 100` then `python3 rev26_sweep.py 0 20480 8`, `python3 summarize_rev26.py` and `python3 sorting_losses_rev26.py` in `research/guangzhou-revision-2.6/`. The full design runs in under seven minutes on 22 processor cores.
