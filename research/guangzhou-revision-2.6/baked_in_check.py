@@ -23,3 +23,14 @@ hs = sorted(R, key=lambda r: f(r,'in_HOME')); k = len(hs)//5
 out['Sstar_by_HOME_fifth_all'] = [{'HOME_range': [f(hs[i*k],'in_HOME'), f(hs[min((i+1)*k, len(hs))-1],'in_HOME')], 'Sstar_median': st.median(f(r,'rev26_Sstar') for r in hs[i*k:(i+1)*k])} for i in range(5)]
 json.dump(out, open('baked_in_check.json','w'), indent=1)
 print(json.dumps(out, indent=1))
+
+# Home switched off after 15 (Trey, 4 Dec 2026: boarders go home only Friday evening to Sunday evening, no phones)
+def sub(cond, lab):
+    rows = [r for r in R if cond(r)]
+    return {'cond': lab, 'Sstar': summ(rows, 'rev26_Sstar'), 'S': summ(rows, 'rev26_S')}
+out['home_off_after_15'] = [
+    sub(lambda r: f(r,'in_HOME_HS') < 0.1, 'HOME_HS<0.1 (almost no continuing home input)'),
+    sub(lambda r: f(r,'in_HOME_HS') < 0.1 and f(r,'in_HOME_FADE_RATIO') > 0.9, '+ home head start fades as fast as school advantages'),
+    sub(lambda r: f(r,'in_HOME_HS') < 0.1 and f(r,'in_HOME_FADE_RATIO') > 0.8 and f(r,'in_DECAY') > 0.8, '+ DECAY>0.8'),
+    sub(lambda r: f(r,'in_HOME_HS') > 0.9 and f(r,'in_HOME_FADE_RATIO') < 0.1, 'strong home after 15')]
+json.dump(out, open('baked_in_check.json','w'), indent=1)
