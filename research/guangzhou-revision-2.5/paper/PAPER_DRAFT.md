@@ -383,7 +383,7 @@ The model's value lies less in any single number than in what it makes visible. 
 
 ## Appendix A. Every input to the model and where it comes from
 
-**How to read this table.** Each row is one input to `run()` in `research/guangzhou-revision-1.6-home-input/gz_v5.py` (Revision 2.6, 365 lines; `run()` begins at line 102). Inputs are grouped by the step of the model in which they act.
+**How to read this table.** Each row is one input to `run()` in `research/guangzhou-revision-1.6-home-input/gz_v5.py` as of Revision 2.6 (commit 15bb774, 365 lines; `run()` begins at line 102). Line numbers refer to that commit; Revision 2.7 adds three switches, all off in the main results, which shift later lines. Inputs are grouped by the step of the model in which they act.
 
 - **Value** is what the main results use. A range "a–b" means each of the 20,480 settings draws the value uniformly from that range.
 - **Source** gives the document and a locator. **Source reports** gives the number the source itself prints, so a reader can see the distance between the evidence and the model's range.
