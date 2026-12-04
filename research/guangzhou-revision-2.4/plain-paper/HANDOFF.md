@@ -59,7 +59,7 @@ School inventory, from `research/guangzhou-revision-2.4/phase3/schools_2026.csv`
 - All: 104,584 places, 92,738 beds (0.887 ≈ Trey's "~90%").
 - Official totals: 101,720 places / 90,737 beds. The gap of about 2–3k is unresolved; say so.
 - Public academic places rescaled = 71,502 = **47.4% of the 151,000 cohort**. All academic = 67.4%.
-- Model ACAD range 0.45–0.70 (fitted median 0.58). **Flag: the official figure implies ACAD ≈ 0.47.** Candidate for narrowing in the next revision; do not change the model in the paper.
+- Model ACAD range 0.45–0.70 (fitted median 0.58); the official figure implies ≈0.47 public. **No new run needed:** the Phase 3 216-campus arm already uses the real public plans (≈47%) and lets any family who can pay take a private place, and the results barely move (able poorer 56.7% vs 56.4%, richer 82.6% in both). Report this as the check. Narrowing ACAD alone would be wrong: in the stylised model only shut-out non-locals can go private, so ≈20% of the cohort who really attend private academic schools would be sent to vocational. A proper Revision 2.5 would fit with the campus structure; it is optional, not needed before Mark.
 
 Lost-talent analysis: `research/guangzhou-revision-2.4/sorting/sorting_losses.py`, outputs `sorting_losses_summary.json` and `sorting_losses.csv` (735 fitted runs; baseline check: uni_local_poor 0.5626 = paper).
 - Able (top-10% ability) local pupils on the vocational track: ~0%. Non-local: 1.7% (p95 12%).
@@ -97,5 +97,5 @@ Each item needs a URL and the exact number:
 - Before sending anything to Mark: strip [CONFIRM]/[CHECK] and the draft banner; Trey approves.
 
 ## Open decisions for Trey
-- Narrow ACAD to ≈0.47 in a Revision 2.5 run, or just report the mismatch?
+- (Settled) ACAD: no new run; report the 216-campus check.
 - Send the 12 questions to Mark with the paper, or separately?
