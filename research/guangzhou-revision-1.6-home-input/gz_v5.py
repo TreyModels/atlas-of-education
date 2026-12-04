@@ -84,8 +84,17 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 2.4 spec switches (Trey's spec, bridge d77ea0c6; defaults reproduce Revision 2.3 exactly; none draws random numbers)
          QF_CUT=None,       # quality floor (Loyalka & Zakharov 2016): post-gate term/holiday tutoring gives NO BENEFIT (harm kept) to pupils whose
          QF_BASIS='wealth', #   quality index (wealth rank 'wealth' = spend/tier proxy, or talent rank 'talent' = low achievers) is below QF_CUT
-         BOARD_LAG=0.0)     # lagged boarding x ability (Behaghel et al. 2017): senior-2/3 gain for academic boarders,
+         BOARD_LAG=0.0,     # lagged boarding x ability (Behaghel et al. 2017): senior-2/3 gain for academic boarders,
                             #   BOARD_LAG * max(0, 2*talent rank - 1) * (1 - wealth rank); nothing in senior 1, no loss for weaker pupils
+         # Revision 2.5 switches (defaults reproduce Revision 2.4 exactly; none draws random numbers)
+         INC_SIGMA=0.7,     # log-income spread: income = MED_INCOME * exp(INC_SIGMA * logw); 0.7 = Revision 2.4. Official Guangzhou data imply ~0.53
+                            #   (range 0.48-0.58) with MED_INCOME ~163,000 (research/guangzhou-income/MODEL_CHECK.md)
+         KG_SHARE=0.0874,   # share of families (top of wealth rank) buying a premium kindergarten; non-inclusive kindergartens held 8.74% of Guangzhou
+                            #   children in 2025 (Guangzhou Education Bureau; verify before citing). Inert while KG_EFF = 0
+         KG_EFF=0.0,        # early advantage still present at 15 for premium-kindergarten pupils, SD of skill. Literature: ~0 by Grade 2 (Shanghai/Guizhou),
+                            #   0-0.05 SD at ages 12-18 (assumed schedule, not measured). Enters the head start (fades at DECAY; feeds DYN_COMP via skill at 15)
+         KG_ACC_SHARE=0.0,  # share of families (bottom of wealth rank) without a quality preschool
+         KG_ACC_GAP=0.0)    # SD of skill at 15 those families lose relative to a competent ordinary kindergarten (poor-child channel; Open guess)
 
 
 def run(**kw):
@@ -98,7 +107,7 @@ def run(**kw):
     jr = rng_pop.integers(0, J, n)
     hukou = rng_pop.random(n) >= p['NONHUKOU']
     logw = p['SEG'] * zone_j[jr] + np.sqrt(1 - p['SEG'] ** 2) * rng_pop.normal(size=n) + p['NH_WEALTH'] * (~hukou)
-    income = p['MED_INCOME'] * np.exp(0.7 * logw)
+    income = p['MED_INCOME'] * np.exp(p['INC_SIGMA'] * logw)
     a = p['TAL_WEALTH']; e_tal = rng_pop.normal(size=n)
     logw_t = logw if p['NH_TALENT'] else logw - p['NH_WEALTH'] * (~hukou)
     tal = a * logw_t + np.sqrt(1 - a ** 2) * e_tal
@@ -140,7 +149,11 @@ def run(**kw):
     sd_zk0 = float(np.std(tal + jteach + p['HOME'] * logw + p['NOISE'] * eps_zk))
     s_pre = sd_zk0 if p['TUT_STD'] else 1.0
     pre_term = p['PRE_EFF'] * pre * eff_mult * s_pre
-    head_other = jteach + pre_term
+    kg_term = 0.0
+    if p['KG_EFF'] != 0.0 or p['KG_ACC_GAP'] != 0.0:
+        # Revision 2.5: kindergarten head start. Deterministic by wealth rank (no random draws), so paired runs stay paired.
+        kg_term = p['KG_EFF'] * (wr >= 1.0 - p['KG_SHARE']) - p['KG_ACC_GAP'] * (wr < p['KG_ACC_SHARE'])
+    head_other = jteach + pre_term + kg_term
     head = head_other + head_home
     skill15 = tal + head
     zk = skill15 + p['NOISE'] * eps_zk
