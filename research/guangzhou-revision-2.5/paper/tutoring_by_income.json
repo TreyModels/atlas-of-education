@@ -1,0 +1,20 @@
+{
+ "n_settings": 120,
+ "quintiles": "household income, bottom to top",
+ "pre_gate_share_median": [
+  0.0325,
+  0.10775,
+  0.206125,
+  0.324,
+  0.44299999999999995
+ ],
+ "pre_gate_overall_median": 0.224875,
+ "post_gate_share_among_academic_median": [
+  0.16364589064637766,
+  0.22761205184694167,
+  0.29468931106210705,
+  0.3768457008980636,
+  0.46122270206897353
+ ],
+ "top_to_bottom_ratio_pre_median": 12.753229594832648
+}
