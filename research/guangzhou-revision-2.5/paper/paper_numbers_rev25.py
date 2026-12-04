@@ -19,3 +19,14 @@ out['by_DECAY'] = {lab: {k: summ([x for x in r if c(x)], 'rev25_' + k) for k in 
                    for lab, c in (('DECAY_ge_0.67', lambda x: f(x, 'in_DECAY') >= .67), ('DECAY_lt_0.33', lambda x: f(x, 'in_DECAY') < .33))}
 (H / 'paper_numbers_rev25.json').write_text(json.dumps(out, indent=1))
 print('n', out['n'])
+
+# --- Does the new evidence narrow the ranges? (filters on the saved 732; no rerun) ---
+nh = lambda x: .16 <= f(x, 'in_NONHUKOU') <= .26          # official 21.2% non-hukou, +/- 5 points
+dc = lambda x: f(x, 'in_DECAY') >= .67                     # Jacob, Lefgren & Sims (2010)
+def lv(s): return {k: summ(s, 'rev25_' + k) for k in ('poor40', 'rich40', 'S', 'Sstar')}
+out['evidence_filters'] = {'NONHUKOU_16_26': lv([x for x in r if nh(x)]),
+                           'NONHUKOU_and_DECAY': lv([x for x in r if nh(x) and dc(x)])}
+def width(v): v = sorted(v); return v[int(.95 * (len(v) - 1))] - v[int(.05 * (len(v) - 1))]
+out['fit_width_ratio'] = {k: width([f(x, 'in_' + k) for x in r]) / width([f(x, 'in_' + k) for x in R])
+                          for k in ('DECAY', 'HOME', 'DYN_COMP', 'NOISE', 'TEACH_ZONE', 'NONHUKOU', 'HOL_SHARE', 'INC_SIGMA', 'KG_EFF')}
+(H / 'paper_numbers_rev25.json').write_text(json.dumps(out, indent=1))
