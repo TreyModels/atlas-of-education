@@ -221,7 +221,7 @@ All numbers describe the model under its stated assumptions. "Typical" means the
 | Able local pupils not reaching academic senior high | 0.0% | 0.0–0.4% | — | computed |
 | Able local poorer / richer pupils entering an elite senior high | 55.1% / 82.8% | — | — | computed |
 
-![Figure 1. Where able pupils are lost](figures/fig1_gates.png)
+**[Figure 1 goes here: Where able pupils are lost. Chart to be finalised; draft image `figures/fig1_gates.png`.]**
 
 *Figure 1. Share of able local pupils (top tenth of starting ability) from poorer and richer families who pass each gate. Each bar is the median across the 342 settings, taken separately for each gate and group. Almost none is lost at the academic–vocational divide; the gap opens at the elite tier of the zhongkao and is carried to the university gate. Source: `sorting_losses_rev26_summary.json`.*
 
@@ -239,7 +239,7 @@ Switching off one source of advantage at a time shows where the gap is built. Re
 
 Figure 2 follows the same able local pupils through school and measures the gap in skill rather than in places. At the zhongkao, richer able pupils lead poorer ones by a typical 0.47 standard deviations of the examination score (range 0.29 to 0.65); at the gaokao, before examination-day luck, by 0.54. Switched off one at a time, the home contribution accounts for 0.27 SD of the gap at 15, the neighbourhood difference in junior teachers for 0.12, the kindergarten terms for 0.016 and pre-zhongkao tutoring for 0.021. Between 15 and 18 the gap grows mainly through the art and Hong Kong routes (0.06 SD), senior-high tutoring (0.03) and senior-high schools and peers (0.02); home help in senior high adds 0.004, and full-time preparation adds nothing measurable at the median (0.000). The kindergarten bump is small by 15 and smaller still by 18 (0.011), because early advantages fade. Without the 2021 restriction, the contribution of pre-zhongkao tutoring at 15 would be 0.022 SD rather than 0.021, and the whole gap at 15 0.475 rather than 0.471: the restriction removes almost none of the gap because pre-zhongkao tutoring built almost none of it. Because the sources interact, removing them one at a time gives contributions that need not add up to the total.
 
-![Figure 2. How the gap among able pupils is built](figures/fig2_stages.png)
+**[Figure 2 goes here: How the gap among able pupils is built. Chart to be finalised; draft image `figures/fig2_stages.png`.]**
 
 *Figure 2. Richer-minus-poorer gap in skill among able local pupils (top tenth of starting ability; richer and poorer are the top and bottom 40% of local wealth), in standard deviations of the zhongkao score at 15 and of the gaokao score before examination-day luck at 18. Each source bar is the fall in the gap when that source alone is switched off, on the same pupils. Bars are medians across the 342 settings; lines are 5th to 95th percentiles. Hollow bars show the model without the 2021 restriction. Source: `final_stages.json`.*
 
@@ -318,7 +318,7 @@ The restriction on pre-zhongkao tutoring produces no effect on the gap that the 
 
 A variance-based sensitivity analysis apportions the variation in each result across the model's 42 swept inputs (4,096 base combinations, 180,224 runs over the full ranges in Appendix A). Shares are total-effect indices, which include each input's interactions and so need not sum to 100%. Figure 3 shows the largest for the equal-score measure. How fast early advantages fade accounts for about 23%, whether early skill compounds for 18%, examination-day luck for 14%, the home contribution for 13%, the link between ability and wealth for 13% and the neighbourhood gap in junior-teacher quality for 13%; the 2021 restriction accounts for 2%. For the equal-score, equal-ability measure (S\*), the home contribution alone accounts for 50%, followed by the spread of teacher quality (15%) and examination-day luck (14%). The answer depends far more on how learning works between 15 and 18 than on any single policy, and most of the leading drivers rest on no measurement at all (Table 1).
 
-![Figure 3. What drives the equal-score result](figures/fig3_sobol.png)
+**[Figure 3 goes here: What drives the equal-score result. Chart to be finalised; draft image `figures/fig3_sobol.png`.]**
 
 *Figure 3. Total-effect sensitivity indices for the equal-score measure S, the ten largest of 42 inputs, with 5–95% bootstrap ranges. Inputs with no measurement behind them are marked. Source: `final_sobol_summary.json`.*
 
