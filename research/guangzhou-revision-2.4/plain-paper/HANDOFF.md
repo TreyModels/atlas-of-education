@@ -99,3 +99,10 @@ Each item needs a URL and the exact number:
 ## Open decisions for Trey
 - (Settled) ACAD: no new run; report the 216-campus check.
 - Send the 12 questions to Mark with the paper, or separately?
+
+## Added: private schools (Huamei research, 4 Dec; see huamei-report.md, third-party figures UNVERIFIED until checked against the official 2026 guide)
+- Huamei (广州市华美英语实验学校, Tianhe) is 民办 and takes zhongkao students: 2026 plan 497 general places + 100 HK/Macau/Taiwan + 90 + 120 Sino-foreign. Cut-off 412. Fees ≈¥98k/yr with boarding. Many places went unfilled in the 2026 supplementary round. It also runs an AP/A-Level/OSSD track outside the gaokao. ~50 foreign teachers.
+- Guangzhou 2026: private ≈22% of the 101,720 general senior-high places. Sino-foreign 1,735, down 440 from 2025.
+- **NONHUKOU now has a real number:** 31,652 of 149,479 zhongkao candidates (21.2%) are non-Guangzhou-hukou (gzzk.gz.gov.cn post_10811549). The model range is 10–40%.
+- Non-locals who do not meet the "two haves" may apply only to private general high schools and Sino-foreign projects.
+- Paper: name the international/out-of-gaokao track as a model boundary; note that the stylised model sends only shut-out non-locals to private schools, while the 216-campus check lets any payer in.
