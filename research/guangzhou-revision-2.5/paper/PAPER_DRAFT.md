@@ -156,7 +156,7 @@ The model is one function that runs through six steps. Model names appear in bra
 "Able" means the top tenth of starting ability. "Richer" and "poorer" mean the top and bottom 40% of local families by wealth. Four measures are reported:
 
 - **The gap:** the share of able poorer pupils reaching a selective place, compared with able richer pupils.
-- **The equal-ability ratio (T):** how much more likely able richer pupils are to reach a selective place than able poorer pupils.
+- **The equal-ability ratio (T):** how much more likely richer than poorer local pupils in the top fifth of starting ability are to reach a selective place, averaged over ten equal bands of ability so that the comparison is at equal ability. It is computed on a wider and finer-matched group than the top-tenth rates in Section 6.1, so it is not their simple quotient.
 - **The equal-score test (S):** among pupils with the same zhongkao score, how much more likely richer pupils are to reach a selective place than poorer ones. A value of 1 means equal chances.
 - **The equal-score, equal-ability test (S\*):** the same comparison among pupils who also had the same starting ability. This is stricter, because the same score can conceal different routes to it.
 
@@ -228,7 +228,7 @@ All numbers describe the model under its stated assumptions. "Typical" means the
 
 ### 6.1 The gap among able pupils
 
-Among local pupils in the top tenth of starting ability, **56.7% of those from poorer families reach a selective university place, against 82.8% of those from richer families.** The typical gap is 26 percentage points; richer able pupils are 1.72 times as likely to succeed. Among all able pupils, 72.3% of local and 61.3% of non-local pupils reach a selective place. The direction of this gap is fixed by the model's assumptions (Section 5.5); its size is what the model estimates.
+Among local pupils in the top tenth of starting ability, **56.7% of those from poorer families reach a selective university place, against 82.8% of those from richer families.** The typical gap is 26 percentage points; compared within ten narrow bands of ability across the top fifth, which removes any ability difference between the groups, richer pupils are 1.72 times as likely to succeed (the equal-ability ratio T; Section 5.2). Among all able pupils, 72.3% of local and 61.3% of non-local pupils reach a selective place. The direction of this gap is fixed by the model's assumptions (Section 5.5); its size is what the model estimates.
 
 ### 6.2 Where able pupils are lost
 

@@ -165,7 +165,7 @@ That is the whole model. Its equations, with code lines, are on the project's ma
 "Able" means the top tenth of starting ability. "Richer" and "poorer" mean the top and bottom 40% of local families by wealth. Four measures are reported:
 
 - **The gap:** the share of able poorer pupils reaching a selective place, compared with able richer pupils.
-- **The equal-ability ratio (T):** how much more likely able richer pupils are to reach a selective place than able poorer pupils.
+- **The equal-ability ratio (T):** how much more likely richer than poorer local pupils in the top fifth of starting ability are to reach a selective place, averaged over ten equal bands of ability so that the comparison is at equal ability. It is computed on a wider and finer-matched group than the top-tenth rates in Section 6.1, so it is not their simple quotient.
 - **The equal-score test (S):** among pupils with the same zhongkao score, how much more likely richer pupils are to reach a selective place than poorer ones. A value of 1 means equal chances.
 - **The equal-score, equal-ability test (S\*):** the same comparison among pupils who also had the same starting ability. This is stricter, because the same score can conceal different routes to it.
 
