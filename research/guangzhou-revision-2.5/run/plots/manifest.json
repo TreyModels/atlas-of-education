@@ -656,9 +656,10 @@
   {
    "title": "Sorting-losses summary bars: able poorer vs richer reaching a selective university; luck shares",
    "shows": [
-    "bars + p05-p95 whiskers: selective-university reach for able local pupils overall, poorer 40%, richer 40%, and by academic track",
-    "bars: gaokao exam-day luck lost/won shares and zhongkao-noise lost shares",
-    "line plots: offacad_local, zhongkao-noise loss and selective reach by NOISE third"
+    "A: selective-university reach for able local pupils overall, poorer 40%, richer 40% (bars + p05-p95); median over rev25-accepted settings; inset gives the academic-track conditional medians",
+    "B: gaokao exam-day luck lost/won shares and zhongkao-noise lost share, all as % of able local pupils",
+    "C: zhongkao-noise channel with its conditional denominator (able local pupils off the academic track); median 1.000, n=326 settings",
+    "D: offacad_local, zhongkao-noise loss and selective reach by NOISE third"
    ],
    "inputs": [
     "sorting_losses_rev25_summary.json"
@@ -763,5 +764,11 @@
  "missing_or_failed": {
   "inputs": [],
   "figures": {}
+ },
+ "render_note": "Generated on the AutoDL box (autodl-container-zy4xhyrewc-f5b1d33e at 2026-12-04T13:41:54+08:00) by /root/autodl-tmp/r25_plot.py into /root/autodl-tmp/r25_plots. These files are the copies kept on the Mac. fig06 was re-rendered locally from this manifest's own data (identical numbers) to improve readability; fig01-fig05 are byte-identical copies of the box output. The box became SSH-unreachable at ~13:43 CST (powered off externally, not by the plotting task), before a cosmetic fig05/fig06 update could be pushed back.",
+ "boxes": {
+  "generated_on": "AutoDL box, /root/autodl-tmp/r25_plots",
+  "local_copy": "/Users/treymenefee/Library/Mobile Documents/com~apple~CloudDocs/Downloads/DeepSeek/r25_plots",
+  "recreate_on_box": "OMP_NUM_THREADS=1 /root/autodl-tmp/venv/bin/python /root/autodl-tmp/r25_plot.py --dir /root/autodl-tmp/work/research/guangzhou-revision-2.5 --out /root/autodl-tmp/r25_plots --workers 22 --boot 2000"
  }
 }

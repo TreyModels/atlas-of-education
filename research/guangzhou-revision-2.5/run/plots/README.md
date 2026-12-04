@@ -13,3 +13,9 @@ Figures:
 6. `fig06_sorting_losses_bars.png` — sorting-loss summary bars (able poorer vs richer reaching a selective university; luck shares).
 
 These visualize model sensitivities only; they are not facts about Guangzhou.
+
+## Provenance note (fig06)
+`fig06_sorting_losses_bars.png` on the box had a readability problem (a bar at 1.000 squashed the 6.0%/4.6%
+luck bars). It was re-rendered from the same `manifest.json` numbers only — no values changed — and this
+folder carries the readable version. `fig01`–`fig05` are byte-identical to the box output. `fig01`–`fig06` and
+`manifest.json` remain derived only from the saved Revision 2.5 outputs.
