@@ -1,0 +1,63 @@
+{
+  "design": {
+    "slope_range": [
+      0.1,
+      1.0
+    ],
+    "draws": 20480,
+    "pupils_per_draw": 40000,
+    "note": "The national equal-width income-bin moment and model wealth-ranked any-stage gap are proxies, not identical; tolerances are not confidence intervals."
+  },
+  "ensembles": {
+    "A": {
+      "n": 97,
+      "slope_median": 0.3128400513039459,
+      "slope_p90": 0.39651497311491624,
+      "slope_max": 0.4742807978562513,
+      "above_old_cap": 57,
+      "at_least_95pct_upper": 0,
+      "gap_median": 0.2710625,
+      "gap_p10": 0.21822499999999997,
+      "gap_p90": 0.311925,
+      "T_median": 1.6818796806297067,
+      "poor40_median": 0.5737704918032787,
+      "rich40_median": 0.8392246294184721,
+      "decomposition_completed": 97,
+      "contributions_mean_pp": {
+        "home": 14.725681015489338,
+        "zone": 4.4216093805966326,
+        "routes": 2.6423550692825257,
+        "tutoring": 2.31762691537865,
+        "kindergarten": 0.6929784138588867,
+        "boarding": -0.7290271469942805
+      },
+      "shapley_max_error_pp": 1.4210854715202004e-14,
+      "decomposition_complete": true
+    },
+    "B": {
+      "n": 317,
+      "slope_median": 0.31032668039166145,
+      "slope_p90": 0.3987324609134085,
+      "slope_max": 0.4742807978562513,
+      "above_old_cap": 171,
+      "at_least_95pct_upper": 0,
+      "gap_median": 0.2646875000000001,
+      "gap_p10": 0.21451249999999994,
+      "gap_p90": 0.31656249999999997,
+      "T_median": 1.698494081482395,
+      "poor40_median": 0.5674814027630181,
+      "rich40_median": 0.8299039780521262,
+      "decomposition_completed": 317,
+      "contributions_mean_pp": {
+        "home": 14.705261664701958,
+        "zone": 4.789166407313177,
+        "routes": 2.5581385010297124,
+        "tutoring": 2.415293286859836,
+        "kindergarten": 0.6150988551261574,
+        "boarding": -0.7024209366894016
+      },
+      "shapley_max_error_pp": 1.4210854715202004e-14,
+      "decomposition_complete": true
+    }
+  }
+}

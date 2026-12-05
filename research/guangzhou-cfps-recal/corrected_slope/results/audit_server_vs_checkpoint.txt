@@ -1,0 +1,8 @@
+checkpoint rows compared: 17055 (draws 0..17054); server rows: 20480
+max abs field difference: 1.388e-15
+fields differing >1e-12: 0; >1e-9: 0; >1e-6: 0
+largest per-field differences: {"base_R2zk": 1.3877787807814457e-15, "base_R2gk": 8.881784197001252e-16}
+acceptance flag differences: A 0, B 0
+  A: []
+  B: []
+VERDICT: decision-equivalent (all flags identical)
