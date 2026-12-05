@@ -41,7 +41,24 @@
 See `SHA256SUMS`. Large sweep is `outputs/cfps_results_0_20480.csv.gz`; kept sets in
 `outputs/cfps_kept_{A,B}.csv`; paired arms / cut-off / Shapley in `outputs/cfps_*_A.csv`.
 
+## Codex social-capital / family-time extension (run and reviewed on the same box)
+- Source: codex archive `guangzhou-social-capital-code.tar.gz` (14,058 B, sha256 `638002dab75aed74b...`,
+  receipt `20261205125550-17ede292`), copied verbatim to `contrib/codex-social/`.
+- Base commit verified: `deepseek/guangzhou-cfps-recal` @ `fda4165809cc8926ac1871d1cfbaf2bd0fd78bb3`;
+  its gz_v5.py is byte-identical to the frozen tag file. `social_model.py` differs from the frozen file by
+  additions only.
+- Gates: `test_social.py --repo ...` PASS; zero-effect array identity re-checked on 206/206 (A) and
+  660/660 (B) draws, and 0 mismatches across the supplementary run; `zero_effect_corr9` exactly equals base.
+- Runs: scenarios A (n=206, 5 arms, wall 1m56s), B (n=660, wall 6m18s), supplementary identification
+  (n=206, 16 arms, wall 6m48s), 40,000 pupils per draw, fixed seeds.
+- Outputs: `outputs/scenarios_{A,B}.json`, `outputs/supp_social_A.json`, `outputs/social_summary.json`;
+  review `reports/SOCIAL_CAPITAL_REVIEW.md`; log `logs/codex_social_run.log`.
+- Findings: independent network variation redistributes participation within wealth (up to +18 pp mid-wealth,
+  +28 pp richest quintile) but adds ~nothing to T/gap at rho=0; aggregate effects appear only with
+  wealth-correlated network and then substitute for BAN_GRAD (with BAN_GRAD=0 the access arm's aggregate
+  effect is nil). No functional defect found; no Codex file edited.
+
 ## Server
-- Box kept running at Trey's request ("don't shut down yet") for the follow-on Yang-Bray social-capital /
-  time extension, which Codex is to write (Trey: "i told Codex to write the code"). Shutdown will be
-  posted on the Atlas Bridge when the follow-on work is closed. Nothing else is using the box.
+- All recalibration work and the Codex extension run are complete and published. Box shut down with
+  `shutdown -h now` after the final pull (shutdown time reported on the Atlas Bridge). /root/work scratch is
+  instance-local; everything is on GitHub and the Bridge.
