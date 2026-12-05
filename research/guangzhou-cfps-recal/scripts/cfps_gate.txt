@@ -1,0 +1,5 @@
+gate 1 old ranges reproduce frozen main_setting: 40/40 PASS
+gate 2 same uniform draw mapped onto new ranges: 120/120 PASS
+ranges old: {"PRE_SHARE": [0.2, 0.6], "BAN_RED": [0, 0.6], "PRE_SLOPE": [0.2, 1.0]}
+ranges new: {"PRE_SHARE": [0.5, 0.72], "BAN_RED": [0.5, 0.7], "PRE_SLOPE": [0.1, 0.3]}
+RESULT: PASS

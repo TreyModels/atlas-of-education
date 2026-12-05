@@ -1,0 +1,1 @@
+tag A: 206 settings, 77 runs each, wall 259s; shapley max |sum(phi)-total| 1.42e-14; cutoff uni10 gate 206/206
