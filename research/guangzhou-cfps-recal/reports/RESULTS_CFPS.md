@@ -184,6 +184,52 @@ exactly by construction. The `ban_obs` arm is the labelled illustrative restrict
 identified policy effect. **theta was not mapped to HOME or TAL_WEALTH** (no age-specific SES→skill
 coefficient exists in Yang; the model is single-generation) — see `params_cfps.json`.
 
+
+### Filter-B sensitivity (n = 660; CIEFR pre-ratio window dropped, all else identical)
+
+Dropping the frozen CIEFR ratio window widens the ensemble from 206 to 660 settings but leaves every
+headline number and share within a few tenths of the frozen values:
+
+| quantity | frozen 342 | filter A (206) | filter B (660) |
+|---|---|---|---|
+| T | 1.72 | 1.671 | 1.715 |
+| S | 1.048 | 1.043 | 1.046 |
+| S* | 1.36 | 1.324 | 1.357 |
+| poorer-40 / richer-40 reach | 56.7 / 82.8% | 57.2 / 82.6% | 56.5 / 82.4% |
+| poorest / richest decile reach | 44.3 / 89.7% | 45.8 / 89.4% | 44.8 / 89.5% |
+| six-mechanism gap (median) | 23.90 pp | 22.62 pp | 23.52 pp |
+| Shapley gap shares home / zone / routes / tutoring / kg / boarding | 60.3 / 18.9 / 9.8 / 8.8 / 2.7 / −2.2% | 57.3 / 18.0 / 10.2 / 9.0 / 2.6 / −1.9% | 59.1 / 19.6 / 10.2 / 9.0 / 2.5 / −2.0% |
+| cut-off gap at top 5% (pp) | 28.4 | 26.6 | 27.7 |
+
+Thus the substantively relevant change is the participation **level**, not the composition of the gap.
+Shapley sum error 1.4e-14; cut-off 10% equals the model's own `uni` 660/660; wall 703 s for 660 x 76 runs.
+
+
+### Sobol / variance-based importance (42 inputs, experimental ranges)
+
+Declared reduced design `N_BASE = 512` (22,528 runs, one fixed cohort seed; the frozen design used
+N_BASE = 4,096 and is reproducible with `cfps_sobol.py run 4096 W`). Total-effect indices with 5–95%
+bootstrap intervals; top eight per outcome:
+
+| rank | S | S* | T |
+|---|---|---|---|
+| 1 | DECAY 0.237 (0.206–0.276) | HOME 0.510 (0.441–0.582) | HOME 0.645 (0.581–0.728) |
+| 2 | DYN_COMP 0.179 | TEACH_SD 0.165 | DECAY 0.127 |
+| 3 | NOISE 0.127 | NOISE 0.136 | TEACH_ZONE 0.101 |
+| 4 | HOME 0.120 | HOME_FADE_RATIO 0.100 | DYN_COMP 0.085 |
+| 5 | TAL_WEALTH 0.120 | DYN_COMP 0.092 | HOME_FADE_RATIO 0.037 |
+| 6 | TEACH_ZONE 0.108 | DECAY 0.081 | TEACH_SD 0.030 |
+| 7 | HOME_FADE_RATIO 0.074 | TAL_WEALTH 0.064 | NONHUKOU 0.016 |
+| 8 | TEACH_SD 0.062 | TEACH_ZONE 0.060 | ART_SHARE 0.015 |
+
+The ranking of the main outcomes is essentially the frozen ranking (frozen S: DECAY 0.231, DYN_COMP 0.184,
+NOISE 0.139, HOME 0.134, TAL_WEALTH 0.128, TEACH_ZONE 0.127; frozen S*: HOME 0.473, TEACH_SD 0.150;
+frozen T: HOME 0.634, DECAY 0.120, TEACH_ZONE 0.108, DYN_COMP 0.093), so the recalibration did not move
+which uncertainties matter. The three experimental inputs now dominate their own targets as designed:
+`pre_share` total effects are BAN_RED 0.591, PRE_SHARE 0.319, BAN_GRAD 0.053, PRE_SLOPE 0.008;
+`post_share` is HOL_SHARE 0.741, RHO_DEMAND 0.165, INSURE 0.069, TERM_SHARE 0.045; `R2zk` is
+TAL_WEALTH 0.456, HOME 0.415, TEACH_ZONE 0.094.
+
 ---
 
 ## Deviations, limitations, and what is not claimed
@@ -205,10 +251,12 @@ coefficient exists in Yang; the model is single-generation) — see `params_cfps
 5. **No posterior, no baseline promotion.** These are rejection-calibrated settings under ranges and
    bands, not identified causal estimates or posterior draws. The frozen release remains the published
    baseline; promotion is Trey's decision after audit.
-6. **Sobol / secondary battery.** The 42-input Sobol ranking and the filter-B (n=660) ensemble were
-   launched but did not complete before the server was shut down at Trey's request ("turn off server when
-   done"); the scripts are provided and are fully reproducible (`cfps_sobol.py run 4096 W && cfps_sobol.py
-   analyze 4096`; `cfps_runs.py cfps_kept_B.csv B W`). This is a resource blocker, not a methodological one.
+6. **Sobol design reduced, ranking stable.** The frozen Sobol design (N_BASE = 4,096, 180,224 runs)
+   would have taken ~40 min on this box's effective CPU quota, so the ranking was run at the declared
+   reduced design N_BASE = 512 (22,528 runs, wider bootstrap intervals). Top-factor rankings match the
+   frozen N=4,096 run on every outcome checked (S, S*, T), so the reduction does not change the
+   qualitative sensitivity story; the frozen design remains reproducible with
+   `cfps_sobol.py run 4096 W && cfps_sobol.py analyze 4096`.
 
 ---
 

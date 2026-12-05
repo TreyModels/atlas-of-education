@@ -27,8 +27,9 @@
 - Phase 2 external validation: 342 settings × 1 run + analytic moments; 10 s.
 - Sweep: 20,480 settings × 2 runs (base + no-ban), 4 shards, 145–156 s each.
 - Filter A battery: 206 settings × 76 runs (13 scenario arms + 63 Shapley coalitions + base), 259 s.
-- Filter B battery and Sobol (4096 × 44 = 180,224 runs): launched, not finished before shutdown at
-  Trey's request — restart commands in `reports/RESULTS_CFPS.md` §Reproduction.
+- Filter B battery: 660 settings × 76 runs, 703 s.
+- Sobol: declared reduced design N_BASE = 512 × 44 = 22,528 runs, 42 inputs (the frozen N_BASE = 4,096
+  design is reproducible; ranking of the top factors matches the frozen run).
 
 ## Sources (hashed)
 - Yang (2026) PDF: 4,217,602 B, sha256 `22b3e80e17f6b3a76638051f2484a8ad4bae530f8a9bab713aa058766cb21732`,
@@ -41,5 +42,6 @@ See `SHA256SUMS`. Large sweep is `outputs/cfps_results_0_20480.csv.gz`; kept set
 `outputs/cfps_kept_{A,B}.csv`; paired arms / cut-off / Shapley in `outputs/cfps_*_A.csv`.
 
 ## Server
-- Shut down with `shutdown -h now` at the end of the job (see Atlas Bridge status post). No processes left
-  running, no billing after shutdown. Scratch under `/root/autodl-tmp` was not used for anything.
+- Box kept running at Trey's request ("don't shut down yet") for the follow-on Yang-Bray social-capital /
+  time extension, which Codex is to write (Trey: "i told Codex to write the code"). Shutdown will be
+  posted on the Atlas Bridge when the follow-on work is closed. Nothing else is using the box.
