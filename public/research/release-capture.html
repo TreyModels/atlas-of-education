@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release and Capture · Atlas Worlds</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root{--paper:#f4f2e9;--panel:#fffdf7;--ink:#202d2a;--muted:#4d625a;--line:#d4dcd0;--green:#126550;--shade:#e1eee4;--ochre:#8a411e;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+.frame{width:min(1160px,calc(100% - 1.4rem));margin:auto}
+.mast{background:#1f3530;color:#fffdf5}.mast a{color:inherit}
+.mast-row{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:1rem}
+.brand{font:700 1.3rem var(--serif);text-decoration:none}
+.lang{display:flex;gap:.3rem}.lang button{background:transparent;color:#fffdf5;border:1px solid #6f8a80;border-radius:20px;padding:.2rem .65rem;font-size:.8rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fffdf5;color:#1f3530}
+.catalog{padding:1.6rem 0 2rem}
+.eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:750;color:var(--green);margin:0 0 .38rem}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.04em}
+h2{font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;margin-bottom:.5rem}
+h3{font-size:1rem;margin:0 0 .3rem}
+.lead{max-width:72ch;color:var(--muted);font-size:1.05rem}
+.evidence{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-top:1rem}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.8rem;margin-top:.6rem}
+.acts article{border-top:3px solid var(--green);padding:.5rem .1rem}
+.acts article.sim{border-color:#c9a27e}
+.acts p{margin:.3rem 0;font-size:.92rem}
+.tag{display:inline-block;font-size:.68rem;font-weight:750;letter-spacing:.06em;padding:.12rem .45rem;border-radius:4px;background:var(--shade);color:#17503f}
+.tag.sim{background:#f3e3cd;color:#70370f}.tag.no{background:#f2dcd6;color:#7a2a1a}
+.pills{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .6rem}
+.pills button{padding:.32rem .75rem;border:1px solid var(--line);border-radius:30px;background:var(--panel);cursor:pointer;font-size:.85rem;color:var(--ink)}
+.pills button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.lab{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.7fr);gap:1rem;align-items:start}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.ctrl label{display:block;font-size:.84rem;margin:.55rem 0 .1rem}
+.ctrl label b{float:right;font-variant-numeric:tabular-nums;color:var(--green)}
+.ctrl input[type=range]{width:100%;accent-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.6rem}
+.stat{background:var(--shade);border-radius:8px;padding:.5rem .6rem}
+.stat span{display:block;font-size:.72rem;color:var(--muted)}
+.stat strong{font:600 1.5rem var(--serif);font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;font-size:.78rem;color:var(--muted)}
+svg{width:100%;height:auto;display:block}#chart5 svg{max-width:720px}
+.legend{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:.3rem}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:.42rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.76rem;color:var(--muted);font-weight:650}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{font-weight:650}
+.note{font-size:.82rem;color:var(--muted)}
+.source-links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:.7rem;font-size:.85rem}
+.status{font-weight:700;padding:.2rem .55rem;border-radius:4px;font-size:.82rem}
+.status.ok{background:var(--shade);color:#17503f}.status.bad{background:#f2dcd6;color:#7a2a1a}
+a{color:var(--green);text-underline-offset:3px}
+.banner{background:#f3e3cd;color:#70370f;border-radius:8px;padding:.7rem .9rem;margin-top:1rem;font-size:.92rem}.evidence ul,.evidence ol{margin:.4rem 0 .6rem 1.1rem;padding:0}.evidence li{margin:.25rem 0}code{background:var(--shade);padding:.05rem .3rem;border-radius:3px;font-size:.88em}
+</style></head><body>
+<header class="mast"><div class="frame mast-row"><a class="atlas-back" href="../index.html" data-atlas-back>&larr; Atlas</a><a class="brand" href="../index.html">Atlas Worlds</a><a href="index.html" style="font-size:.82rem">Research library ↗</a></div></header>
+<main class="frame catalog">
+<p class="eyebrow">DEEP HISTORY · CUMULATIVE CULTURE · UNFINISHED AND EXPLORATORY</p>
+<h1>Release and Capture: where did the spark come from?</h1>
+<p class="lead">For a very long time humans looked like us but did not build up culture the way we do. Why did knowledge start to pile up, generation after generation? This page explains one agent-based model that asks that question, what every dial in it means, what other researchers say, what we think is going on, and what the model does and does not show.</p>
+
+<div class="banner"><strong>Status: unfinished.</strong> The model runs and its code is public, but the results are exploratory and mixed. Every number below was produced by a simulation, not measured in the past. The values of most dials are the modeller's choices, and they are labelled as such. Several of our own predictions failed, and we say where.</div>
+
+<section class="evidence"><h2>1 · The question in plain English</h2>
+<p><b>Cumulative culture</b> means knowledge that builds on itself. One generation invents a better tool, the next improves it, and nothing is lost in between. A modern person dropped alone into a forest cannot survive, because almost everything we know to survive is the product of many generations of this ratchet. Chimpanzees have traditions, but their traditions barely ratchet.</p>
+<p>Our species is roughly 300,000 years old, yet the clearest evidence of rapidly piling-up culture is much more recent. So what changed? Four kinds of answer are on the table (Section 2). This model is built to put them in the same virtual world, change one thing at a time, and see which change makes knowledge pile up.</p></section>
+
+<section class="evidence"><h2>2 · What other people say the mechanism is</h2>
+<div class="acts">
+<article><span class="tag">COGNITION FIRST</span><h3>A change in the brain</h3><p>Something in our thinking changed, and culture followed. Klein (2000) argues for a late neural change behind modern behavior. Harari (2014) tells a similar story about a cognitive revolution. <i>Test in the model:</i> raise individual learning and inventing ability, and see whether culture accumulates.</p></article>
+<article><span class="tag">CULTURE FIRST · THE COLLECTIVE BRAIN</span><h3>More people, more contact</h3><p>Culture accumulates when populations are large and well connected, because more minds hold more knowledge and fewer skills are lost (Boyd and Richerson 1985; Henrich 2004, 2016; Muthukrishna and Henrich 2016; Powell, Shennan and Thomas 2009; Derex et al. 2013). The evidence is contested: Vaesen et al. (2016) find population size does not explain changes in toolkit complexity, and Collard et al. (2005) find environmental risk matters more. <i>Test:</i> add contact and population, see what happens.</p></article>
+<article><span class="tag">CLIMATE PRESSURE</span><h3>Instability rewards flexibility</h3><p>Violent climate swings in the Pleistocene made learned, flexible behavior valuable (Potts 1998; Turchin 2026). <i>Test:</i> raise climate variability and see whether skill and culture rise. Our own question is whether that is enough without the capacity to learn.</p></article>
+<article><span class="tag">PROVISIONING AND LIFE HISTORY</span><h3>Someone has to pay for childhood</h3><p>Long childhoods are costly. Cooperative breeding (Hrdy 2009), grandmothering (Hawkes et al. 1998) and investment in learning (Kaplan et al. 2000; Sterelny 2012) could have paid for them. Nowell and French (2020) argue that teenagers drove innovation in the Upper Palaeolithic. <i>Test:</i> change how much surplus is spent on the young, and how long childhood lasts.</p></article>
+<article><span class="tag">DENSE COASTAL FOOD</span><h3>Abundance in one place</h3><p>Marean (2016) argues that a shift to dense, predictable resources, especially shellfish on South Africa's south coast, had major consequences for modern human evolution. Beds are rich, fixed in place and available on a tidal schedule, so people can stay put. <i>Test:</i> give the coast a food windfall and see whether practices appear there first.</p></article>
+<article><span class="tag">A LIMIT ON ONE HEAD</span><h3>No one can know everything</h3><p>Hidalgo's idea of the "personbyte" says one person can only hold a limited amount of know-how, so complex technologies need networks of people (Hidalgo 2015). Division of labour between people is also part of the Neanderthal debate (Kuhn and Stiner 2006). <i>Test:</i> cap how much one person can know. This is built into the separate Domus models in the repository.</p></article>
+</div></section>
+
+<section class="evidence"><h2>3 · The mechanism we think is going on (a hypothesis, not a finding)</h2>
+<p>Every trait that makes culture possible is a capacity of a competent adult, and every capacity has to be <em>built during childhood at a cost someone else pays</em>. We call the resources a population can spend per learner before the learner must feed themselves <b>developmental carrying capacity</b>. Two things must happen for culture to pile up:</p>
+<ul>
+<li><b>Release</b>: a constraint relaxes so children and teenagers have time and food to learn, explore and invent. Cooperative provisioning and a dense, predictable food supply are candidates.</li>
+<li><b>Capture</b>: a good practice survives its inventor. Teaching, accurate copying, contact between groups and storage in material form (tools, sites, marks) all raise the chance a practice is still around a generation later.</li>
+</ul>
+<p>Release explains the opportunity. Capture explains accumulation. Our story for the coast is: a rich, fixed food source (shellfish) lets bands stop following herds, settle, spare more surplus to feed the young, give them time to try things, and keep reusing the same sites. The model has no way to say how any of this happened in real history. It only asks whether, if these rules held, culture would pile up and where.</p>
+<p>This is close to Sterelny's apprentice-learning account (2012) and builds on Kaplan et al. (2000) and Hrdy (2009). Where it differs is that it puts the budget for childhood inside the model and makes it a dial.</p></section>
+
+<section class="evidence"><h2>4 · How the model works, in plain English</h2>
+<p>The world is a set of small <b>bands</b> of foragers. Two versions exist. The browser lab below uses 12 bands, some of them food-rich "refugia". The scripted experiments use a 10 by 10 grid of band slots whose top row is the <b>coast</b>.</p>
+<ol>
+<li><b>Food.</b> Each band's food depends on its land richness, a slowly drifting climate, how crowded it is, and how skilled its adults are. More skill means more food per person.</li>
+<li><b>Pooling.</b> Surplus food is pooled. A share goes to feeding children's development (<code>devShare</code>) and the rest supports births.</li>
+<li><b>Childhood.</b> Until the age set by the dependency window, children do not fully produce. Their free time is split between learning from others and exploring. A longer window costs the band production and, in the grid world, delays a woman's first birth.</li>
+<li><b>Practices.</b> A practice is a skill with a learning cost and prerequisites. Some can only be learned if their parent practices are already known, so deep skills need a chain of earlier ones.</li>
+<li><b>Capture.</b> A practice is learned from living carriers (faster with teaching), from neighbouring bands, or from stored traces. Traces fade unless people renew them. A practice with no carriers and no trace is lost.</li>
+<li><b>Skill and population.</b> Skilled adults raise food output, which raises the surplus, which can feed more children. That is the feedback loop.</li>
+</ol>
+<p>Only demography (band size, child survival, age at first birth, fertility) is fitted to hunter-gatherer data. Everything else is a stated assumption.</p></section>
+
+<section class="evidence"><h2>5 · What each dial means</h2>
+<p class="note">"Where the value comes from": <b>mechanism</b> = the idea is from the literature but the number is ours; <b>fitted</b> = tuned so demography looks like living foragers; <b>our choice</b> = no empirical basis, held fixed. Defaults are the model's starting values. Paper sections (§) refer to the working paper behind the model, which is a draft and is not published here.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Dial</th><th>Plain meaning</th><th>Default</th><th>Where the value comes from</th></tr></thead>
+<tbody>
+<tr><td colspan="4"><b>Release: paying for childhood</b></td></tr>
+<tr><td><code>coop</code> Cooperative provisioning</td><td>Share of surplus that helpers can pool for other people's children. At zero only a mother's own household pays.</td><td class="num">0.6</td><td>Mechanism: Hrdy 2009. Value: our choice.</td></tr>
+<tr><td><code>devShare</code> Surplus sent to development</td><td>Share of the pooled surplus spent on the young instead of on births. This is the model's developmental carrying capacity.</td><td class="num">0.6</td><td>Mechanism: §4. Value: our choice.</td></tr>
+<tr><td><code>window</code> Dependency window (years)</td><td>Age at which a child becomes a full producer. A longer window raises what a child can learn and costs the band production.</td><td class="num">16</td><td>Mechanism: Kaplan et al. 2000. Value: our choice.</td></tr>
+<tr><td><code>explore</code> Adolescent exploring</td><td>Share of a teenager's free time spent trying new things; the rest goes to learning from others.</td><td class="num">0.3</td><td>Mechanism: Nowell and French 2020. Value: our choice.</td></tr>
+<tr><td><code>maint</code> Upkeep crowds out exploring</td><td>How far catching up on the band's common skills takes time away from exploring. At 1, a learner who knows none of the common skills does not explore at all.</td><td class="num">0.6</td><td>Our choice.</td></tr>
+<tr><td colspan="4"><b>Capture: making practices outlast people</b></td></tr>
+<tr><td><code>teach</code> Teaching</td><td>Speeds learning when a carrier lives in the learner's band and raises copy fidelity.</td><td class="num">0.2</td><td>Mechanism: Dean et al. 2012; Tomasello et al. 2005. Value: our choice.</td></tr>
+<tr><td><code>fidelity</code> Copy fidelity</td><td>Chance a finished learning attempt works. A failed attempt wastes all the time spent.</td><td class="num">0.75</td><td>Mechanism: Henrich 2016. Value: our choice.</td></tr>
+<tr><td><code>reach</code> Long-range ties</td><td>Chance per year that a tie to a distant band is in use. This is "release from proximity".</td><td class="num">0.25</td><td>Mechanism: Rodseth et al. 1991; Hill et al. 2014. Value: our choice.</td></tr>
+<tr><td><code>neighbor</code> Neighbour contact</td><td>Chance per year that a tie to a nearby band is in use.</td><td class="num">0.35</td><td>Our choice.</td></tr>
+<tr><td><code>storage</code> Material storage</td><td>Chance per year that a carried practice leaves a durable trace at the site, weighted by how material the practice is.</td><td class="num">0.03</td><td>Mechanism: d'Errico et al. 2026. Value: our choice.</td></tr>
+<tr><td><code>decay</code> Storage decay</td><td>Rate at which stored traces fade unless renewed by carriers.</td><td class="num">0.03</td><td>Our choice.</td></tr>
+<tr><td><code>traceUse</code> Stored traces usable</td><td>How easily a learner can relearn a practice from a trace compared with a living carrier. Low means records exist but are hard to read.</td><td class="num">0.7</td><td>Our choice.</td></tr>
+<tr><td colspan="4"><b>Pressure and feedback</b></td></tr>
+<tr><td><code>climateVar</code> Climate variability</td><td>Scales year-to-year swings in food and the chance the climate "regime" flips, which devalues practices tuned to the old regime.</td><td class="num">0.5</td><td>Mechanism: Potts 1998. Value: our choice.</td></tr>
+<tr><td><code>K0</code> Group size scale</td><td>Band density at which per-person production halves.</td><td class="num">fitted (about 45)</td><td>Fitted to median band size of about 30 (Marlowe 2005, as cited in the model's preregistration).</td></tr>
+<tr><td><code>G</code> Return to skill</td><td>Largest gain in output that skilled adults can reach.</td><td class="num">1.5</td><td>Our choice.</td></tr>
+<tr><td><code>innov</code> Innovation rate</td><td>Scales how often exploring time yields something new.</td><td class="num">1</td><td>Our choice.</td></tr>
+<tr><td><code>payoff</code> Payoff bias</td><td>How strongly learners favour practices with a high value per unit of learning cost.</td><td class="num">1.5</td><td>Mechanism: Henrich 2016. Value: our choice.</td></tr>
+<tr><td><code>conform</code> Conformity</td><td>Extra pull toward practices many people in the band already carry.</td><td class="num">0.5</td><td>Mechanism: Henrich 2016. Value: our choice.</td></tr>
+<tr><td><code>infraGain</code> Culture builds its own capture tools</td><td>How strongly retained teaching, storage and exchange practices raise teaching, storage and long-range ties.</td><td class="num">1</td><td>Our choice.</td></tr>
+<tr><td><code>cog</code> Cognition multiplier</td><td>A global multiplier on learning and inventing. This is the "cognition first" lever. It is not genetic evolution.</td><td class="num">1</td><td>Our choice.</td></tr>
+<tr><td colspan="4"><b>Land</b></td></tr>
+<tr><td><code>nBands</code>, <code>refugiaShare</code>, <code>refugiaRichness</code>, <code>poorRichness</code></td><td>Number of bands, how many are food-rich, and the food multiplier in rich and other bands.</td><td class="num">12 · 0.25 · 1.8 · 0.9 (refit to about 1.2)</td><td>Mechanism: Marean 2016 (refugia). Values: our choice, except richness of ordinary bands, which is refit in the grid-world runs.</td></tr>
+<tr><td colspan="4"><b>Grid-world and scripted experiments only (not in the browser lab)</b></td></tr>
+<tr><td><code>wfLow</code> Coastal windfall</td><td>Extra food on the coastal slots, not multiplied by skill (shellfish-like). A value of 1.6 means 60 percent of ordinary richness extra.</td><td class="num">off; 1.6 in tests</td><td>Mechanism: Marean 2016. Size: our choice.</td></tr>
+<tr><td><code>richMul</code> Shock</td><td>Multiplies richness everywhere. We use 0.6 for 1,200 years as a stand-in for an abrupt cold-dry spell.</td><td class="num">off</td><td>Our choice. Not tied to any particular event.</td></tr>
+<tr><td><code>pfInfert</code> Postpartum infertility (years)</td><td>Years after a birth before the next one is possible.</td><td class="num">fitted, 0.50</td><td>Fitted. Added in rev 7 to fix too-long birth spacing.</td></tr>
+<tr><td><code>mobCost</code>, <code>sedThresh</code>, <code>sedStore</code> Sedentism</td><td>A band whose food is abundant counts as "settled". Mobile bands lose a share of production (<code>mobCost</code>). Settled bands deposit storage traces more reliably (<code>sedStore</code>).</td><td class="num">0.2 · 1.3 × richness · ×2 in rev 7</td><td>Our choice. Stylised, added to represent "no longer following herds".</td></tr>
+<tr><td><code>adultTime</code> Adult time</td><td>Surplus buys adults extra learning and exploring time.</td><td class="num">1.0 in rev 7</td><td>Our choice.</td></tr>
+<tr><td><code>teenMul</code> Teenage innovators</td><td>Multiplies teenagers' innovation rate relative to adults.</td><td class="num">2 in rev 7</td><td>Mechanism: Nowell and French 2020. Value: our choice.</td></tr>
+</tbody></table></div>
+<p class="note">Fitted demography targets (grid world): median band about 30, survival to 15 about 0.57, first birth at about 19.5, completed fertility about 5.5, near-zero growth. The best rev 7 fit reached median band 32, survival to 15 of 0.50 (short of 0.57), first birth at 19.7, completed fertility 5.7 and a birth interval of 4.0 years against a target of 3.3. Child survival and birth spacing are therefore still off.</p></section>
+
+<section class="evidence"><h2>6 · What the model shows</h2>
+<p class="note">All results are <span class="tag sim">SIMULATED</span> and exploratory unless marked as preregistered. "[ ]" is a 95 percent interval across paired runs with the same random seed.</p>
+
+<h3>A. A coastal windfall: more people and more practices, not more skill</h3>
+<p>We gave the coastal row a permanent food windfall from year 1,500 and compared each run with a paired run with no windfall, 3,000 years later, adding mechanisms one rung at a time (rev 7, 8 paired seeds each).</p>
+<div class="table-scroll"><table><thead><tr><th>Model rung</th><th>Skill change</th><th>Population change</th><th>Complexity change</th><th>Coast origin ratio</th></tr></thead><tbody>
+<tr><td>L0 · recalibrated base</td><td class="num">−0.10 [−0.26, 0.07]</td><td class="num">+806 [−465, 2,077]</td><td class="num">+513 [−188, 1,214]</td><td class="num">1.12 [1.09, 1.16]</td></tr>
+<tr><td>L1 · + sedentism</td><td class="num">−0.17 [−0.45, 0.12]</td><td class="num">+830 [214, 1,446]</td><td class="num">+1,330 [792, 1,868]</td><td class="num">1.30 [1.26, 1.34]</td></tr>
+<tr><td>L2 · + adult time</td><td class="num">−0.45 [−0.77, −0.13]</td><td class="num">+207 [−328, 741]</td><td class="num">+806 [140, 1,471]</td><td class="num">1.26 [1.23, 1.30]</td></tr>
+<tr><td>L3 · + teenage innovators</td><td class="num">−0.23 [−0.67, 0.21]</td><td class="num">+48 [−905, 1,002]</td><td class="num">+538 [−447, 1,523]</td><td class="num">1.26 [1.21, 1.30]</td></tr>
+</tbody></table></div>
+<p><b>Reading it.</b> The windfall consistently leads to more complex practices being invented on the coast than its share of person-years would predict (a coast origin ratio above 1; 1 means no excess). So there is a coastal "spark" in the model, and it strengthens when bands settle. But the windfall did not make people more skilled. In the model, abundance mostly turns into more people and a larger catalogue of practices. One rung even lowers skill (L2, outside its interval).</p>
+<p class="note">Earlier preregistered runs with a temporary windfall (rev 5, grid world) agree on the origin effect: complex practices were born on the coast more than expected in 47 of 72 settings (average ratio 1.16). A lasting gain after the windfall ended appeared in only 16 of 72 settings and spread inland in 11 of 72. A low development share turned the windfall into population (392 against 371 more people). Some of the rev 5 tests failed their own validation, listed in Section 7.</p>
+
+<h3>B. Feeding the young matters; a longer childhood does not</h3>
+<p>We split the childhood package into three separate dials and varied them together with the coastal windfall on (rev 7, level L3, 8 paired seeds).</p>
+<div class="table-scroll"><table><thead><tr><th>Change (high minus low)</th><th>Population</th><th>Complexity</th><th>Deepest skill chain</th></tr></thead><tbody>
+<tr><td>Share of surplus sent to the young: 0.7 vs 0.4</td><td class="num">+893 [662, 1,125]</td><td class="num">+2,689 [2,303, 3,075]</td><td class="num">+3.1 [1.8, 4.4]</td></tr>
+<tr><td>Dependency window: 18 vs 16 years</td><td class="num">−374 [−704, −45]</td><td class="num">−215 [−585, 156]</td><td class="num">−0.2 [−0.7, 0.3]</td></tr>
+<tr><td>First birth tied to end of childhood: on vs off</td><td class="num">−109 [−330, 113]</td><td class="num">+225 [−18, 467]</td><td class="num">+0.4 [−0.3, 1.1]</td></tr>
+</tbody></table></div>
+<p><b>Reading it.</b> Spending more of the surplus on children raised population, complexity and the deepest chain of skills with intervals that are clearly above zero. Lengthening childhood from 16 to 18 years cost population and did not buy deeper skills. So in this model the lever is how well childhood is financed, not how long it lasts. That is only partly what we expected. Our teenage-years idea, in the form "a longer window helps", did not hold.</p>
+<p class="note">A separate model line in the repository (the Domus ABM, revision 16, preregistered, 192 runs) tested a package of window 16 to 18 plus development share 0.4 to 0.7, crossed with paid storage. Its registered prediction that the package would raise deep skills was not detected (−1.45, p = 0.53), and the package lowered population by about 335 and deep skills by about 5. Paid capture raised the share of practices that survived their inventor's death (+0.058, corrected p = 0.022), but not depth. That model and this one differ in code and in how population is handled, and they disagree about the sign of the development-share effect. We do not yet know why.</p>
+
+<h3>C. An abrupt climate shock did nothing obvious</h3>
+<p>We cut richness to 60 percent everywhere for 1,200 years (a Younger Dryas stand-in, not a reconstruction of it) and then restored it (rev 7, 8 paired seeds per cell).</p>
+<div class="table-scroll"><table><thead><tr><th>Model rung</th><th>Condition</th><th>Skill during shock</th><th>Complexity kept at end</th><th>Extinctions</th></tr></thead><tbody>
+<tr><td>L0</td><td>no shock</td><td class="num">1.13 [1.05, 1.21]</td><td class="num">1.03 [0.84, 1.23]</td><td class="num">0</td></tr>
+<tr><td>L0</td><td>shock</td><td class="num">1.66 [1.40, 1.91]</td><td class="num">1.15 [1.03, 1.27]</td><td class="num">0</td></tr>
+<tr><td>L3</td><td>no shock</td><td class="num">1.38 [1.23, 1.53]</td><td class="num">0.94 [0.75, 1.13]</td><td class="num">0</td></tr>
+<tr><td>L3</td><td>shock</td><td class="num">1.88 [1.67, 2.10]</td><td class="num">1.06 [0.89, 1.23]</td><td class="num">0</td></tr>
+</tbody></table></div>
+<p><b>Reading it.</b> No collapse, no loss of accumulated practices, no extinctions. Average skill was even higher during the shock, which we cannot yet explain. This matches earlier runs in which climate swings did not raise skill when childhood provisioning was low. Treat this as a limit of the model, not evidence about the Pleistocene: the shock may be too mild or the rules too forgiving.</p>
+</section>
+
+<section class="evidence"><h2>7 · What is missing, wrong or needs more thought</h2>
+<ul>
+<li><b>Preregistration.</b> Rev 7 was designed after seeing earlier results and is exploratory. The dial values it adds (travel cost 0.2, storage doubling for settled bands, adult-time 1.0, teenage multiplier 2) are our guesses, tested at one value each. The next step is a preregistered sweep over ranges with more seeds (we suggest 24) for the development-share and window result.</li>
+<li><b>The ladder is cumulative.</b> Each rung adds a mechanism on top of the last, so order and interactions are mixed together.</li>
+<li><b>Calibration.</b> Child survival (0.50 against 0.57) and birth spacing (4.0 years against 3.3) are still off.</li>
+<li><b>Failed earlier tests.</b> In rev 5, the climate-forcing test (Test 2) and the Henrich-versus-budget comparison (Test 3) failed their own validation checks, so their verdicts were reported as not testable. The browser lab also uses the older 12-band world; the grid-world coast, the windfall and the shock only run from the scripts.</li>
+<li><b>Not modelled.</b> Social stratification, language, ritual, specialisation beyond a simple capacity limit, genes, and the sea-level history of the coast. A person cannot be "reasonably well off" or "high status" in this model. Do not read anything in it as evidence about rank.</li>
+<li><b>Measures.</b> "Complexity" sums the learning cost of all practices present, so it grows when many practices are held at once, not necessarily when they are deep. We report the deepest chain separately. Population effects can drive both, and we do not yet divide everything by population.</li>
+<li><b>Two code lines disagree.</b> The Domus ABM and this release-and-capture model give opposite signs for the development-share effect. Resolving that comes before anything is claimed.</li>
+<li><b>Real evidence.</b> Nothing here is fitted to archaeology. The model asks what follows if certain rules held. It cannot say what happened.</li>
+</ul></section>
+
+<section class="evidence"><h2>8 · Run it and change the assumptions yourself</h2>
+<div class="source-links">
+<a href="release-capture/abm.html"><b>Open the browser lab</b></a>
+<a href="release-capture/release-capture-model.zip">Download the model, scripts and rev 7 results (zip)</a>
+<a href="release-capture/RESULTS_rev7.md">Rev 7 results table (text)</a>
+</div>
+<p>The browser lab lets you change the dials above, pause and step the simulation, crash or isolate a band, and run several seeds. In the lab the most informative dials are <code>devShare</code>, <code>window</code>, <code>coop</code>, <code>teach</code>, <code>storage</code> and <code>reach</code>.</p>
+<p>To run the experiments on your own computer you need Node 18 or newer and nothing else. After unzipping, <code>QUICK=1 bash run_rev7.sh</code> is a short check, and <code>WORKERS=4 bash run_rev7.sh</code> runs the full chain (calibration, then three experiments). A rev 7 run took about 40 minutes on a rented server with nine worker threads. Do not run it on a phone.</p>
+<p>You can also give the zip to ChatGPT, Claude or Gemini, ask it to change a dial and run the script, and read the numbers it prints. Because the code is run by a script, the result comes back as it is, including when it contradicts your idea.</p></section>
+
+<section class="evidence"><h2>9 · Sources</h2>
+<p class="note">Author-year citations as used in the model's working paper, which is a draft. Check original sources before relying on any claim. Items marked "as cited" are named in the model's preregistration and not yet checked here.</p>
+<ul class="note">
+<li>Boyd, R., and Richerson, P. J. (1985). <i>Culture and the Evolutionary Process.</i> University of Chicago Press.</li>
+<li>Collard, M., Kemery, M., and Banks, S. (2005). Causes of toolkit variation among hunter-gatherers. <i>Canadian Journal of Archaeology, 29</i>(1), 1–19.</li>
+<li>Dean, L. G., et al. (2012). Identification of the social and cognitive processes underlying human cumulative culture. <i>Science, 335</i>, 1114–1118.</li>
+<li>Derex, M., et al. (2013). Experimental evidence for the influence of group size on cultural complexity. <i>Nature, 503</i>, 389–391.</li>
+<li>d'Errico, F., Meneganzin, A., and Colagè, I. (2026). Scaffolding minds. <i>Philosophical Transactions of the Royal Society B, 381</i>, 20240448.</li>
+<li>Harari, Y. N. (2014). <i>Sapiens.</i> Harvill Secker.</li>
+<li>Hawkes, K., et al. (1998). Grandmothering, menopause, and the evolution of human life histories. <i>PNAS, 95</i>(3), 1336–1339.</li>
+<li>Henrich, J. (2004). Demography and cultural evolution: the Tasmanian case. <i>American Antiquity, 69</i>(2), 197–214.</li>
+<li>Henrich, J. (2016). <i>The Secret of Our Success.</i> Princeton University Press.</li>
+<li>Hidalgo, C. (2015). <i>Why Information Grows.</i> Basic Books.</li>
+<li>Hill, K. R., et al. (2014). Hunter-gatherer inter-band interaction rates: implications for cumulative culture. <i>PLoS ONE, 9</i>(7), e102806.</li>
+<li>Hrdy, S. B. (2009). <i>Mothers and Others.</i> Harvard University Press.</li>
+<li>Kaplan, H., Hill, K., Lancaster, J., and Hurtado, A. M. (2000). A theory of human life history evolution. <i>Evolutionary Anthropology, 9</i>(4), 156–185.</li>
+<li>Klein, R. G. (2000). Archeology and the evolution of human behavior. <i>Evolutionary Anthropology, 9</i>(1), 17–36.</li>
+<li>Kuhn, S. L., and Stiner, M. C. (2006). What's a mother to do? <i>Current Anthropology, 47</i>(6), 953–980.</li>
+<li>Marean, C. W. (2016). The transition to foraging for dense and predictable resources and its impact on the evolution of modern humans. <i>Philosophical Transactions of the Royal Society B, 371</i>, 20150239.</li>
+<li>Marlowe (2005), Gurven and Kaplan (2007): demographic targets, as cited in the preregistration.</li>
+<li>Muthukrishna, M., and Henrich, J. (2016). Innovation in the collective brain. <i>Philosophical Transactions of the Royal Society B, 371</i>, 20150192.</li>
+<li>Nowell, A., and French, J. C. (2020). Adolescence and innovation in the European Upper Palaeolithic. <i>Evolutionary Human Sciences, 2</i>.</li>
+<li>Potts, R. (1998). Variability selection in hominid evolution. <i>Evolutionary Anthropology, 7</i>(3), 81–96.</li>
+<li>Powell, A., Shennan, S., and Thomas, M. G. (2009). Late Pleistocene demography and the appearance of modern human behavior. <i>Science, 324</i>, 1298–1301.</li>
+<li>Rodseth, L., et al. (1991). The human community as a primate society. <i>Current Anthropology, 32</i>(3), 221–254.</li>
+<li>Sterelny, K. (2012). <i>The Evolved Apprentice.</i> MIT Press.</li>
+<li>Tomasello, M., et al. (2005). Understanding and sharing intentions. <i>Behavioral and Brain Sciences, 28</i>(5), 675–691.</li>
+<li>Turchin, P. (2026). What came first in human evolution: intelligence or culture? <i>Cliodynamica</i> (blog).</li>
+<li>Vaesen, K., et al. (2016). Population size does not explain past changes in cultural complexity. <i>PNAS, 113</i>(16), E2241–E2247.</li>
+</ul></section>
+</main>
+<script>(function(){var go=function(fallback){return function(e){if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}else{e.preventDefault();location.href=fallback;}};};document.querySelectorAll('[data-atlas-back]').forEach(function(a){a.addEventListener('click',go(a.getAttribute('href')));});})();</script></body>
+</html>

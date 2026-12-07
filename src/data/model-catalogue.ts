@@ -97,6 +97,8 @@ const shadow: CatalogueItemInput[] = [
 
 const deephistory: CatalogueItemInput[] = [
   { id: 'out-of-africa', family: 'deephistory', title: 'Coast or herds? The route out of Africa', question: 'Did the first people to reach Australia follow the shoreline or the big game? 800 simulated dispersals across a drowned Ice Age landscape.', method: 'Monte Carlo · least-cost dispersal', format: 'Write-up', href: 'research/out-of-africa.html', keywords: 'out of Africa dispersal coast megafauna Sahul Arabia sea level Monte Carlo ice age prehistory human evolution' },
+  { id: 'release-capture', family: 'deephistory', title: 'Release and Capture: where did the spark come from?', question: 'Did a coastal food windfall, feeding the young and better ways to keep knowledge alive start cumulative culture? An unfinished agent-based model, explained variable by variable.', method: 'Agent-based model · exploratory', format: 'Write-up', href: 'research/release-capture.html', keywords: 'release and capture cumulative culture agent-based model coast shellfish Marean teenagers provisioning Younger Dryas bow Henrich Sterelny deep history' },
+  { id: 'release-capture-lab', family: 'deephistory', title: 'Release and Capture lab and code', question: 'The browser lab with every dial, the scripts and the rev 7 results.', method: 'Interactive lab · code download', format: 'Code & data download', route: 'story-deephistory', downloadHref: 'research/release-capture/release-capture-model.zip', keywords: 'release capture lab agent-based model code download' },
   { id: 'out-of-africa-bundle', family: 'deephistory', title: 'Out of Africa model bundle', question: 'The Python model, the 800-run Monte Carlo results, the landscape grid and the static maps.', method: 'Code & data · download', format: 'Code & data download', route: 'story-deephistory', downloadHref: 'research/out-of-africa/coast-or-herds-model.zip', keywords: 'out of Africa code data download python' },
 ]
 
@@ -216,6 +218,8 @@ export const familyResearch: Record<ModelFamily, { label: string; href: string }
     { label: 'Guangzhou working paper', href: 'research/guangzhou/paper.pdf' },
   ],
   deephistory: [
+    { label: 'Release and Capture: plain-English write-up (unfinished)', href: 'research/release-capture.html' },
+    { label: 'Release and Capture lab (browser)', href: 'research/release-capture/abm.html' },
     { label: 'Coast or herds? Full write-up', href: 'research/out-of-africa.html' },
     { label: 'Model bundle · code, data & maps', href: 'research/out-of-africa/coast-or-herds-model.zip' },
   ],
