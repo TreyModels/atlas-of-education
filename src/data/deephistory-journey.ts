@@ -160,7 +160,7 @@ export const deepHistoryJourney: Journey = {
       "result": [
         {
           "claim": "open",
-          "text": "A separate release-and-capture hypothesis is being developed for this family. This page currently presents the dispersal model."
+          "text": "A separate release-and-capture model asks where the spark of cumulative culture came from. It is unfinished and exploratory: a coastal food windfall makes more people and more practices, and feeding the young matters more than a longer childhood. Read the plain-English page for every variable, the literature and what is still unsettled (research/release-capture.html)."
         }
       ],
       "limitation": [
