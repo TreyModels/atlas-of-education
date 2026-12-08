@@ -1,0 +1,35 @@
+Experimental recalibration - calibration filters
+draws: 20480
+
+all experimental draws                                   20480
+local_demand < 0.9                                       19710
+  + frozen targets pre_share/post_share/R2zk              1220
+
+CFPS moment m_noban_any: band [0.5085, 0.8475]
+CFPS moment m_postban_any: band [0.2812, 0.4688]
+CFPS moment m_noban_gap40: band [0.1991, 0.3318]
+  + three CFPS moments (both arms)                         660
+
+filter A (frozen 4 targets incl. CIEFR pre-ratio + CFPS moments): 206 kept
+filter B (CIEFR pre-ratio REPLACED by CFPS gradient + CFPS moments): 660 kept
+
+of the 660 filter-B settings, 206 also satisfy the frozen CIEFR pre-ratio window; filter A and B intersect in 206 settings
+
+kept-B moment medians: {
+"m_noban_any": 0.6578250000000001,
+"m_postban_any": 0.3798625,
+"m_noban_gap40": 0.2285,
+"m_postban_gap40_any": 0.385375,
+"m_adm_sens_local": 0.46640340544819536,
+"base_pre_share": 0.2458,
+"base_post_share": 0.3426513075658732,
+"base_R2zk": 0.12451585267998316,
+"base_pre_ratio": 4.881666081123182,
+"base_T": 1.7146275216170654,
+"base_S": 1.0461219965739152,
+"base_Sstar": 1.357140454005024,
+"base_poor40": 0.5648616777154514,
+"base_rich40": 0.8240742322576885,
+"base_poor10": 0.4480185280494081,
+"base_rich10": 0.8953985151982071
+}
