@@ -183,6 +183,9 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
   const navContent = <>
     <nav className="primary-nav" aria-label={t('Primary navigation')}>
       <p className="nav-label">{t('Start here')}</p>
+      <button className={family === 'shadow' ? 'active' : ''} aria-current={family === 'shadow' ? 'page' : undefined} onClick={() => go('story-shadow')}>
+        <School size={18} strokeWidth={1.7} /><span>{t('Featured: Guangzhou')}</span>{family === 'shadow' && <span className="nav-active-dot" />}
+      </button>
       <button className={route === 'about' ? 'active' : ''} aria-current={route === 'about' ? 'page' : undefined} onClick={() => go('about')}>
         <Landmark size={18} strokeWidth={1.7} /><span>{t('About')}</span>{route === 'about' && <span className="nav-active-dot" />}
       </button>
@@ -212,7 +215,7 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
       <button className={route === 'catalogue' ? 'active' : ''} onClick={() => go('catalogue')}><BookOpen size={17} /><span>{t('Research catalogue')}</span></button>
       <a href="research/index.html"><ArrowUpRight size={17} /><span>{t('Research library')}</span></a>
       <a href="research/fertility.html"><ArrowUpRight size={17} /><span>{t('Fertility collapse lab')}</span></a>
-      <button onClick={() => go('story-shadow')}><School size={17} /><span>Guangzhou model</span></button>
+      <a href="guangzhou-explorer/"><ArrowUpRight size={17} /><span>{t('Guangzhou Explorer')}</span></a>
       <a href="research/out-of-africa.html"><ArrowUpRight size={17} /><span>{t('Coast or herds? Out of Africa')}</span></a>
       <a href="reference/education/index.html"><ArrowUpRight size={17} /><span>{t('Full Education Atlas')}</span></a>
     </div>

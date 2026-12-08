@@ -480,3 +480,6 @@ h2[tabindex="-1"]:focus, #metric:focus, #explorer-title:focus { outline: none; }
 html { scrollbar-gutter: stable; interpolate-size: allow-keywords; }
 h1, h2, h3 { text-wrap: balance; }
 .paper-main p { text-wrap: pretty; }
+
+.story-links { margin: .8rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; font-size: .93rem; line-height: 1.5; }
+.story-links-title { margin: 1.1rem 0 0; font-size: 1rem; color: var(--navy); }

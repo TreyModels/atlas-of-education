@@ -1,0 +1,9 @@
+=== SPEC GATE ===
+Fri Dec  4 02:47:14 CST 2026
+reproduction: checked 400 settings
+pupil-level checks: done ( 7 cases, incl. negative POST_EFF)
+PASS
+=== DEFAULTS GATE ===
+Fri Dec  4 02:48:01 CST 2026
+checked 400 settings; PASS
+P2GATE_DONE

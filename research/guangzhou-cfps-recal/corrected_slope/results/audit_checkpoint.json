@@ -1,0 +1,21 @@
+{
+ "nearest_edges": {
+  "base_pre_share": 0.0,
+  "base_post_share": 9.703085581180826e-06,
+  "base_R2zk": 1.5323119231525073e-06,
+  "m_noban_any": 0.0002249999999999197,
+  "m_postban_any": 0.0,
+  "m_noban_gap40": 5.000000000421334e-07,
+  "local_demand": 1.8237065664061802e-05,
+  "pre_ratio": 0.0
+ },
+ "flag_flips": 0,
+ "max_field_diff": 4.163336342344337e-16,
+ "rows_within_1e9_of_edge": 8,
+ "perturbation_flag_flips": {
+  "1e-12": 0,
+  "1e-09": 0
+ },
+ "battery_rows": 80,
+ "battery_in_new_B": 80
+}
