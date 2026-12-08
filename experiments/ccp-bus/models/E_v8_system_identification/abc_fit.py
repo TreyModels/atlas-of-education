@@ -76,7 +76,10 @@ def main():
     for r in RULES_B:
         g = df[df.rule == r]; params = [c for c in g.columns if c.startswith('p_')]
         if len(g) < 50: continue
+        # parameters this rule never uses are all-NaN here; exclude them (they cannot be inert-tested)
+        unused = [p for p in params if g[p].isna().all()]; params = [p for p in params if p not in unused]
         t = prcc(g, params, list(STATS)); sens[r] = t
+        if unused: report.append(f'Not used by rule {r} (all NaN, excluded from PRCC): {", ".join(u[2:] for u in unused)}\n')
         inert = [p[2:] for p in t.index if (t.loc[p].abs() < .1).all()]
         report.append(f'### {r}\n```\n{t.round(2).to_string()}\n```\nInert: {", ".join(inert) or "none"}\n')
     # 2. self-test
