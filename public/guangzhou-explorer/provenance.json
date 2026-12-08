@@ -1,6 +1,6 @@
 {
-  "release": "Guangzhou Education Explorer and working paper, Revision 2.3 draft, 1 December 2026",
-  "saved_simulation_baseline": "Revision 1.4 model and saved cases, 28 November 2026",
+  "release": "Guangzhou Education Explorer, Revision 2.4 baseline (342 retained of 20,480 settings), 8 December 2026",
+  "saved_simulation_baseline": "Revision 2.4 working-paper design: 20,480 settings, four calibration targets plus a local-demand screen below 0.9, 342 retained; 40,000 pupils each. Earlier charts (original 1,024 settings, 150 paired settings, tutoring-choice runs) keep their own labels and Revision 1.4 to 2.3 data.",
   "atlas_collection_doi": "10.5281/zenodo.24369167",
   "original": "1,024 settings, 40,000 pupils each. Other original experiments are labeled by their own scope.",
   "choice": "40 settings and two legacy benchmarks, seeds 2201 to 2208, 40,000 pupils per seed.",
@@ -52,14 +52,26 @@
     "naive_vs_true.csv": "9e1653cef5c2311644040624eb96c05e0e0b738240d5d5ce4e1cd03c58f2828e",
     "naive_vs_true_summary.json": "bd32c5b7d9195f4390dda957355d6a61057b8c9e1b00503448b608a8bbe9e5c5",
     "paper_numbers.json": "1137183220d4336a1b4407264319944c490a77a493589507d80250e5421a7159",
-    "ANALYTIC.md": "886f802fc36776f91e3bc207d467ff24f521b7c66281d728344036a18dcfd3cf"
+    "ANALYTIC.md": "886f802fc36776f91e3bc207d467ff24f521b7c66281d728344036a18dcfd3cf",
+    "rev26_results_0_20480.csv": "e0f78d256b8371bd1afcbe2fb6dbbd29b473501c4ddd181bcd163eb519a00f5e"
   },
   "served_hashes": {
-    "data.json": "c85f58662f993647ab6794e6af9587024df20ec434432c3c9dcd357e6f847543",
+    "data.json": "32b413e935e90b18772c5592ade52720d98edefb932e7812d97e90ee31c19922",
     "assumptions.json": "0e843a40c87b15c29d86141083c38c7fc2a184c9ea6d37ab94a1f269342582e2",
     "story_paths.json": "be098697004dd84ffbb0149d721d6dfa46a2a8d547996fee2d361abbe16fcd03",
     "parameter-sweep.json": "f87aea4276bb5155d480216f60643fb9671f35f0dbe65ecafdef8485da6604f1",
-    "dials.json": "ec7ce2eed2761a8861ae0db11f343b06a4682e28858562137607f28805f87c1f"
+    "dials.json": "b84492c3a7a090dbf464c77fa67c1dcfe4fe09d3b7d115b3bed5f76c88577b70"
   },
-  "family_input": "Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing senior-high family input and boarding (research/guangzhou-revision-1.6-home-input)."
+  "family_input": "Revision 1.6 supplementary sweep: the published 1,024 settings and seeds plus continuing senior-high family input and boarding (research/guangzhou-revision-1.6-home-input).",
+  "revision_2_4_sources": {
+    "note": "Served from the deepseek/guangzhou-cfps-recal and research/guangzhou-revision-2.4 branches of the Atlas repository; headline values checked against the 8 December 2026 working paper.",
+    "rev26_results_0_20480.csv": "e0f78d256b8371bd1afcbe2fb6dbbd29b473501c4ddd181bcd163eb519a00f5e",
+    "summary_rev26.json": "422cc538736ae89af5058976571fcf8ca986149f465203f3158c224839698f87",
+    "final_numbers.json": "0a7529774d6c872bb851636a1286046f46b2280cc1a23dcc54f689643ec82887",
+    "final_shapley.csv": "0cb99ce1ab714af1f325fce76a715e7b18f476c1aaf2a9a8b533dd401f21c1c3",
+    "final_arms.csv": "5ac5aef232dbeacb9aa1c7944b57acbfcd91337c3a1127d6b2a0076995d91962",
+    "notut_all.csv (this repo, research/guangzhou-explorer-342)": "6d88a4558a51ec87af0b21da99ef1da8adfd60be313c79cd399097f94c355d54",
+    "notut_all.csv scope": "Paired no-tutoring arm (PRE_EFF = POST_EFF = 0) for all 20,480 settings, run with the saved seeds; base arm reproduces rev26 metrics exactly on 212 spot-checked settings and the no-tutoring arm matches final_arms.csv exactly on all 342 kept settings."
+  },
+  "still_earlier_runs": "The access, fairness, fade, inputs, restriction, ranks, grade, calendar, wealth, fulltime, schools, skills, hukou and boarding-home charts, parameter-sweep.json, story_paths.json and assumptions.json are unchanged from earlier revisions and are labelled as such."
 }

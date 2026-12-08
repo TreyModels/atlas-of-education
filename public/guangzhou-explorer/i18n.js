@@ -15,13 +15,13 @@ window.GZ_I18N = {
     heroLead: "I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?",
     researchersSummary: "For researchers: working paper, code and data",
     storyHint: "New here? The guided story below has nine short steps. Each one explains an idea before it shows a number. Want to test your own ideas? Go to “Set the dials yourself”, just after the story.",
-    heroMethod: "We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 735 that match what surveys observe, and looked at what holds in all of them.",
+    heroMethod: "We cannot follow real pupils from the high-school entrance exam to the university entrance exam, because those records are not open to researchers. So we built an imaginary city of 40,000 pupils and ran it through Guangzhou’s 2026 admission rules. We tried 20,480 different sets of plausible assumptions, kept the 342 that match what surveys observe, and looked at what holds in all of them.",
     bylineAuthor: 'James W. Menefee III',
-    bylineMeta: 'Revision 1.4 simulation baseline · companion to Revision 2.3 draft · 1 December 2026',
+    bylineMeta: 'Revision 2.4 baseline (342 retained settings) · explorer updated 8 December 2026',
     badgePrecomputed: 'Results from saved simulations',
     methodsLink: 'How we ran the study',
     mathLink: 'The math and the code',
-    heroAnswer: "What we found: the system finds talent, and family advantage gets through on top. Among talented pupils, about 56 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families. Whether richer pupils are ahead at the same entrance score depends on something we cannot yet measure: whether an early head start fades or keeps compounding. If it fades, poorer and richer pupils with the same score do about equally well. If it compounds, richer pupils pull ahead. At the same score and the same starting talent, richer pupils are ahead either way.",
+    heroAnswer: "What we found: the system finds talent, and family advantage gets through on top. Among talented pupils, about 57 in 100 from poorer families reach a selective university place, against about 83 in 100 from richer families. Whether richer pupils are ahead at the same entrance score depends on something we cannot yet measure: how fast an early head start fades. If it fades fast, poorer and richer pupils with the same score do about equally well. If it fades slowly, richer pupils pull ahead. At the same score and the same starting talent, richer pupils are ahead either way.",
     heroEvidence: "This is a model, not a measurement. It is a tool for thinking and for deciding what data to collect, not a prediction for any real pupil or school. Starting ability is a model construct, not something we can observe directly.",
     downloadPaper: 'Read the working paper (8 December 2026)',
     paper15: 'Revision 1.5 draft (PDF)',
@@ -116,7 +116,7 @@ window.GZ_I18N = {
         "paras": [
           "So we built a synthetic city of 40,000 imaginary pupils. Each has an ability, a family, a neighbourhood and a school. We run them through Guangzhou’s 2026 admission rules and see who reaches a selective university.",
           "Many facts are uncertain. How much does tutoring help? How fast do early advantages fade? We do not pick one guess. We run the city thousands of times, each time with different plausible values. That is all “Monte Carlo” means: repeating an experiment many times with random draws.",
-          "We tried 20,480 versions of the city. We kept the 735 that match what surveys observe: tutoring take-up of about 15% to 40% of pupils, depending on the stage, and family background explaining about 12% of the differences in 15-year-olds’ scores in PISA. Then we ask what holds across all 735.",
+          "We tried 20,480 versions of the city. We kept the 342 that match what surveys observe: tutoring take-up of about 15% to 40% of pupils, depending on the stage, richer families tutoring 2.5 to 6 times as often as poorer ones before high-school entry, and family background explaining about 12% of the differences in 15-year-olds’ scores in PISA. Then we ask what holds across all 342.",
           "Why this way? It is the best approach available here. It lets us ask what follows from each assumption, and it shows which assumptions matter most. It is a tool for thinking and for deciding what data to collect. It is not a measurement of real pupils."
         ],
         "callout": "Monte Carlo in one line: run the same imaginary city again and again with different plausible settings, and report what stays true."
@@ -137,7 +137,7 @@ window.GZ_I18N = {
           ],
           [
             "How many pupils take tutoring",
-            "Surveys in Guangzhou (Liu et al. 2024) and nationally (Wei 2026). We kept versions with 15% to 30% tutoring before high-school entry and 20% to 40% of academic-track pupils after it."
+            "Surveys in Guangzhou (Liu et al. 2024) and nationally (Wei 2026). We kept versions with 15% to 30% tutoring before high-school entry and 20% to 40% of academic-track pupils after it. We also asked that, before entry, pupils in the richest quarter of families tutor 2.5 to 6 times as often as those in the poorest quarter, and we set aside versions where local demand for public places looked too high (an assumed ceiling of 0.90)."
           ],
           [
             "How much tutoring helps",
@@ -180,11 +180,11 @@ window.GZ_I18N = {
           ],
           [
             "2 · Same score, same chance?",
-            "Take two pupils with the same zhongkao score, one poorer and one richer. Do they have the same chance of a selective place? It depends on whether an early head start fades or compounds, and we cannot yet tell which. If it mostly fades, the richer pupil’s chance divided by the poorer pupil’s is about 0.98, so the two do about equally well. If it compounds, the ratio is about 1.11. (1.00 means equal.)"
+            "Take two pupils with the same zhongkao score, one poorer and one richer. Do they have the same chance of a selective place? It depends on how fast an early head start fades, and we cannot yet tell how fast. If it fades fast, the richer pupil’s chance divided by the poorer pupil’s is about 0.96, so the two do about equally well. If it fades slowly, the ratio is about 1.10. (1.00 means equal.)"
           ],
           [
             "3 · Same talent, same chance?",
-            "Now take two pupils with the same score and the same starting ability. The richer pupil is about a third more likely to get in: the ratio is 1.37, whether early advantages fade or compound. Why the difference from the question above? At the same score, a poorer pupil has usually started with more ability, because the richer pupil’s score was lifted by help at home and in neighbourhood schools. Once ability is equal too, any head start that survives or compounds puts the richer pupil ahead."
+            "Now take two pupils with the same score and the same starting ability. The richer pupil is about a third more likely to get in: the ratio is 1.36, whether early advantages fade fast or slowly. Why the difference from the question above? At the same score, a poorer pupil has usually started with more ability, because the richer pupil’s score was lifted by help at home and in neighbourhood schools. Once ability is equal too, any head start that survives or compounds puts the richer pupil ahead."
           ],
           [
             "4 · An inequality index",
@@ -198,62 +198,62 @@ window.GZ_I18N = {
           "markLabel": "The dark line marks 1.00: equal chances.",
           "rows": [
             {
-              "label": "Same entrance score, early advantages fade",
-              "value": 0.98,
-              "text": "0.98"
+              "label": "Same entrance score, early advantages fade fast",
+              "value": 0.96,
+              "text": "0.96"
             },
             {
-              "label": "Same entrance score, early advantages compound",
-              "value": 1.11,
-              "text": "1.11"
+              "label": "Same entrance score, early advantages fade slowly",
+              "value": 1.1,
+              "text": "1.10"
             },
             {
               "label": "Same score and same talent",
-              "value": 1.37,
-              "text": "1.37"
+              "value": 1.36,
+              "text": "1.36"
             }
           ],
-          "note": "Middle values across the 735 versions. The first two bars use the lowest and highest third of versions by how much early skill compounds. Across versions, they range from 0.79 to 1.18 and from 0.92 to 1.30, and the third from 1.15 to 1.68."
+          "note": "Middle values across the 342 versions. The first two bars use the 94 versions where early advantages fade fast (fade rate 0.67 or more) and the 120 where they fade slowly (below 0.33). Across versions, they range from 0.80 to 1.21 and from 0.94 to 1.27, and the third from 1.15 to 1.69."
         }
       },
       {
         "kind": "choice",
         "tag": "STEP 7 · WHAT WE FOUND (1 OF 2)",
         "title": "The system finds talent. Whether it is fair at the same score depends on what we don’t know.",
-        "lead": "Take talented pupils: those who start in the top tenth for ability. About 56 in 100 of those from poorer families reach a selective university place. For richer families it is about 83 in 100.",
+        "lead": "Take talented pupils: those who start in the top tenth for ability. About 57 in 100 of those from poorer families reach a selective university place. For richer families it is about 83 in 100.",
         "paras": [
-          "So the system does find talent. Places go largely by ability: on a scale where 1 means places go strictly by ability, it scores 0.92. But family advantage gets through on top. About half of the concentration of places among richer families is what talent alone would produce. The other half is family advantage. The extra-concentration index is 0.16. It would be 0 if family made no difference beyond talent.",
-          "Whether richer pupils are ahead at the same entrance score is a conditional answer. It depends on whether an early head start fades or compounds, and no available data can tell us which. If it fades, the ratio of richer to poorer chances at the same score is about 0.98: poorer pupils do as well. If it compounds, it is about 1.11: richer pupils are ahead by about a tenth. At the same score and the same talent, richer pupils are ahead either way."
+          "So the system does find talent: many able pupils from every kind of family reach a selective place. But family advantage gets through on top. Selective places are more concentrated among richer families than ability alone would produce: a Gini-style concentration index of 0.32, against 0.16 if places went purely by starting ability. That comparison describes the model; it does not split the gap into causes.",
+          "Whether richer pupils are ahead at the same entrance score is a conditional answer. It depends on how fast an early head start fades, and no available data can tell us how fast. If it fades fast, the ratio of richer to poorer chances at the same score is about 0.96: poorer pupils do as well. If it fades slowly, it is about 1.10: richer pupils are ahead by about a tenth. At the same score and the same talent, richer pupils are ahead either way."
         ],
         "subNote": "Each dot is the middle result across versions of the city. The line shows the spread: 90 in 100 versions fall inside it.",
         "controlLabel": "Compare sets of versions:",
         "options": [
           {
-            "label": "All 735 versions",
+            "label": "All 342 versions",
             "topic": "fitted",
             "caseId": 1,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "All 735 versions that match the surveys",
-            "caption": "The middle result across all 735 versions: about 56 in 100 poorer pupils and 83 in 100 richer pupils reach a selective place."
+            "pill": "All 342 versions that match the surveys",
+            "caption": "The middle result across all 342 versions: about 57 in 100 poorer pupils and 83 in 100 richer pupils reach a selective place."
           },
           {
-            "label": "Early advantages fade",
+            "label": "Early advantages fade fast",
             "topic": "fitted",
             "caseId": 2,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "245 versions where early advantages mostly fade",
-            "caption": "When a head start mostly fades, poorer pupils do better: about 60 in 100, against 82 in 100 for richer pupils. At the same score the two groups do about equally well (ratio 0.98)."
+            "pill": "94 versions where early advantages fade fast",
+            "caption": "When a head start fades fast, poorer pupils do better: about 61 in 100, against 83 in 100 for richer pupils. At the same score the two groups do about equally well (ratio 0.96)."
           },
           {
-            "label": "Early advantages compound",
+            "label": "Early advantages fade slowly",
             "topic": "fitted",
             "caseId": 3,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "245 versions where early advantages compound",
-            "caption": "When a head start compounds, poorer pupils fall further behind: about 53 in 100, against 82 in 100 for richer pupils. At the same score richer pupils are ahead (ratio 1.11)."
+            "pill": "120 versions where early advantages fade slowly",
+            "caption": "When a head start fades slowly, poorer pupils fall further behind: about 53 in 100, against 83 in 100 for richer pupils. At the same score richer pupils are ahead (ratio 1.10)."
           },
           {
             "label": "Home advantage fades slowly",
@@ -261,7 +261,7 @@ window.GZ_I18N = {
             "caseId": 4,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "232 versions where home advantage fades slowly",
+            "pill": "101 versions where home advantage fades slowly",
             "caption": "When the advantage from home fades slowly, poorer pupils do a little worse: about 55 in 100, against 83 in 100 for richer pupils."
           },
           {
@@ -270,8 +270,8 @@ window.GZ_I18N = {
             "caseId": 5,
             "metric": "Share reaching a selective university place (%)",
             "interval": "Dot: middle result. Line: the range holding 90 in 100 versions.",
-            "pill": "239 versions where tutoring helps stronger pupils much more",
-            "caption": "Even when tutoring helps strong pupils much more than others, the answer barely moves: about 56 in 100 poorer pupils and 83 in 100 richer pupils."
+            "pill": "122 versions where tutoring helps stronger pupils much more",
+            "caption": "Even when tutoring helps strong pupils much more than others, the answer barely moves: about 57 in 100 poorer pupils and 83 in 100 richer pupils."
           }
         ]
       },
@@ -282,9 +282,9 @@ window.GZ_I18N = {
         "lead": "Most of the gap forms before and at the high-school entrance stage. It comes through home and neighbourhood schooling. Tutoring accounts for only a small part.",
         "paras": [
           "We ran each version of the city again with one thing switched off. Cutting the link between family wealth and help at home closed about half of the gap: 14 points of 26. Removing the neighbourhood differences in junior-school teachers closed about 4 points.",
-          "Tutoring accounts for around 9% of the gap, about 2 points. Boarding limits how much family money can add later: if every pupil lived at home, the gap would be about 2 points wider.",
-          "One more thing. In the model, families buy tutoring after they see how the child is doing. A simple comparison of tutored and untutored pupils can then show no benefit, or even a harm, although in every version tutoring really does raise scores (by about 0.06 of a standard deviation in the middle version). This is how studies can find null or negative effects even when tutoring helps.",
-          "What about Double Reduction? For the question asked here, whether talented poorer pupils are pushed out of selective places, a ban on tutoring before high school has no detectable effect: in 63 of the 64 versions we checked on nine cohorts, its estimated effect changed sign from one cohort to the next, so it cannot be told apart from chance variation. Its other aims, such as reducing the burden on pupils, are outside this question."
+          "Switched off on its own, tutoring closes about 2 points (1.6). Sharing out the overlaps between factors fairly (a Shapley split of 23.7 points), home before age 15 accounts for about 61% of the gap, neighbourhood junior-school teachers 20%, alternative admission routes 10%, all tutoring 9% (about 2 points), and premium kindergarten 3%, while boarding narrows it by 3%. Boarding limits how much family money can add later: if every pupil lived at home, the gap would be about 1 point wider.",
+          "One more thing. In the model, families buy tutoring after they see how the child is doing. A simple comparison of tutored and untutored pupils can then show no benefit, or even a harm, although in every version tutoring really does raise scores (by about 0.07 of a standard deviation in the middle version). A regression of senior-high exam scores on tutoring that controls for earlier scores finds zero or a negative effect in 53% of versions. This is how studies can find null or negative effects even when tutoring helps.",
+          "What about Double Reduction? For the question asked here, whether talented poorer pupils are pushed out of selective places, a ban on tutoring before high school has no detectable effect: in all 64 versions we checked on nine cohorts, its estimated effect changed sign from one cohort to the next, so it cannot be told apart from chance variation. Across all 342 versions its middle effect on the gap is about zero (+0.001 points). Its other aims, such as reducing the burden on pupils, are outside this question."
         ],
         "bars": {
           "title": "How many points of the 26-point gap does each factor account for?",
@@ -292,8 +292,8 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "Family wealth shaping help at home",
-              "value": 14.1,
-              "text": "14.1"
+              "value": 13.6,
+              "text": "13.6"
             },
             {
               "label": "Neighbourhood differences in junior-school teachers",
@@ -302,11 +302,11 @@ window.GZ_I18N = {
             },
             {
               "label": "The learning effect of tutoring",
-              "value": 2.4,
-              "text": "2.4"
+              "value": 1.6,
+              "text": "1.6"
             }
           ],
-          "note": "The middle gap is 26.3 points (the two middle rates, 82.7 and 56.3, differ by 26.5 because a middle of differences is not a difference of middles). Each factor is switched off on its own, and they overlap, so they do not add up."
+          "note": "The middle gap is 25.7 points (the two middle rates, 82.8 and 56.7, differ by 26.1 because a middle of differences is not a difference of middles). Each factor is switched off on its own, and they overlap, so they do not add up."
         }
       },
       {
@@ -375,10 +375,10 @@ window.GZ_I18N = {
     statPoor: "of talented pupils from poorer families reach a selective university place",
     statRich: "of equally talented pupils from richer families do",
     ratioLabel: "Richer pupils’ chance ÷ poorer pupils’ chance (1.00 = equal):",
-    ratioScore: "at the same entrance score: 0.98 if early advantages fade, 1.11 if they compound",
+    ratioScore: "at the same entrance score: 0.96 if early advantages fade fast, 1.10 if they fade slowly",
     ratioJoint: "at the same score and the same talent: about a third higher, either way",
-    ratioMeaning: "A ratio of 1.00 would mean equal chances. 1.37 means richer pupils are about 37% more likely to win a place, not 37 percentage points more.",
-    statNote: "Talented means starting in the top tenth for ability. Poorer and richer mean the lowest and highest 40% of local families by wealth. A selective university place is the model’s top 10% of the cohort, used as a stand-in for selective universities. Figures are middle values across the 735 versions of the simulated city. Across versions, the poorer rate runs from about 44 to 69 in 100 and the richer rate from about 73 to 90.",
+    ratioMeaning: "A ratio of 1.00 would mean equal chances. 1.36 means richer pupils are about 36% more likely to win a place, not 36 percentage points more.",
+    statNote: "Talented means starting in the top tenth for ability. Poorer and richer mean the lowest and highest 40% of local families by wealth. A selective university place is the model’s top 10% of the cohort, used as a stand-in for selective universities. Figures are middle values across the 342 versions of the simulated city. Across versions, the poorer rate runs from about 44 to 69 in 100 and the richer rate from about 74 to 90.",
     tabFindings: 'Explore results',
     tabAssumptions: 'Assumptions & tinker',
     tabSources: 'Sources, DOI & provenance',
@@ -471,13 +471,13 @@ window.GZ_I18N = {
     heroLead: "我在广州一所公办高中任教。我的学生住校，一整天都在学校。我问起周末补习，他们说没有。于是我想问一个更大的问题：这套体系能不能发现有天赋的孩子，不论家庭出身，并把他们托举到应有的位置？包括我自己的学生在内，每个孩子都得到公平的机会了吗？",
     researchersSummary: "研究者专区：工作论文、代码与数据",
     storyHint: "初次来访？下面的导览共九个简短步骤，每一步先把一个概念讲清楚，再给出数字。想试试自己的想法？导览之后就是“自己动手调旋钮”。",
-    heroMethod: "我们无法追踪真实学生从中考一路走到高考，因为这类衔接起来的记录并不向研究者开放。所以我们造了一座假想的城市：4 万名虚拟学生，按广州 2026 年的招生规则走一遍。我们尝试了 20,480 组不同的合理假设，只保留与调查观察相符的 735 组，再看哪些结论在所有这些版本里都成立。",
+    heroMethod: "我们无法追踪真实学生从中考一路走到高考，因为这类衔接起来的记录并不向研究者开放。所以我们造了一座假想的城市：4 万名虚拟学生，按广州 2026 年的招生规则走一遍。我们尝试了 20,480 组不同的合理假设，只保留与调查观察相符的 342 组，再看哪些结论在所有这些版本里都成立。",
     bylineAuthor: 'James W. Menefee III',
-    bylineMeta: '修订版 1.4 模拟基线 · 修订版 2.3 草稿交互伴侣 · 2026年12月1日',
+    bylineMeta: '修订版 2.4 基线（保留 342 组设定）· 浏览器更新于 2026年12月8日',
     badgePrecomputed: '展示已保存的模拟结果',
     methodsLink: '研究方法',
     mathLink: '数学公式与代码',
-    heroAnswer: "我们的发现：这套体系能发现人才，但在能力之外，家庭优势仍然起作用。在起点能力很高的学生中，家庭较贫困的每 100 人约有 56 人获得重点大学名额，家庭较富裕的约有 83 人。分数相同时富裕学生是否领先，取决于一件我们目前还无法测量的事：早期的领先优势是会逐渐消退，还是会不断累积。如果会消退，分数相同的贫困学生和富裕学生机会大致相当；如果会累积，富裕学生就会领先。而在分数和起始能力都相同的情况下，无论哪种情形，富裕学生都领先。",
+    heroAnswer: "我们的发现：这套体系能发现人才，但在能力之外，家庭优势仍然起作用。在起点能力很高的学生中，家庭较贫困的每 100 人约有 57 人获得重点大学名额，家庭较富裕的约有 83 人。分数相同时富裕学生是否领先，取决于一件我们目前还无法测量的事：早期的领先优势消退得有多快。如果消退得快，分数相同的贫困学生和富裕学生机会大致相当；如果消退得慢，富裕学生就会领先。而在分数和起始能力都相同的情况下，无论哪种情形，富裕学生都领先。",
     heroEvidence: "这是模型，不是实测。它是帮助我们思考、并判断该去收集哪些数据的工具，不是对任何真实学生或学校的预测。起始能力是模型里的构造，我们无法直接观察。",
     downloadPaper: '阅读工作论文（2026年12月8日，英文）',
     paper15: '修订版 1.5 草稿（PDF）',
@@ -572,7 +572,7 @@ window.GZ_I18N = {
         "paras": [
           "所以我们造了一座合成城市：4 万名虚拟学生，每人有能力、家庭、社区和学校。我们让他们按广州 2026 年的招生规则走一遍，看谁能进入重点大学。",
           "很多事实并不确定：补习到底能提多少分？早期优势消退得有多快？我们不去猜一个答案，而是把这座城市运行成千上万次，每次用不同的合理取值。这就是“蒙特卡洛”的全部含义：用随机抽取的取值，把一个实验重复很多次。",
-          "我们尝试了 20,480 个版本的城市，只保留其中 735 个与调查观察相符的版本：按阶段不同，补习参与率在 15% 至 40% 之间；家庭背景约解释 15 岁学生 PISA 成绩差异的 12%。然后再看，哪些结论在这 735 个版本里都成立。",
+          "我们尝试了 20,480 个版本的城市，只保留其中 342 个与调查观察相符的版本：按阶段不同，补习参与率在 15% 至 40% 之间；中考前最富裕与最贫困四分之一家庭的补习比例之比在 2.5 至 6 倍之间；家庭背景约解释 15 岁学生 PISA 成绩差异的 12%。然后再看，哪些结论在这 342 个版本里都成立。",
           "为什么这样做？因为在目前条件下，这是最好的办法。它让我们能问：每一个假设会带来什么结果？哪些假设最关键？它是帮助思考、帮助决定该收集哪些数据的工具，不是对真实学生的测量。"
         ],
         "callout": "一句话讲蒙特卡洛：把同一座假想城市，用不同的合理设定反复运行，然后报告始终成立的结论。"
@@ -593,7 +593,7 @@ window.GZ_I18N = {
           ],
           [
             "多少学生参加补习",
-            "广州调查（Liu 等，2024）和全国调查（Wei，2026）。我们保留的版本是：进入高中前 15% 至 30% 的学生补习，入学后学术方向学生中 20% 至 40% 补习。"
+            "广州调查（Liu 等，2024）和全国调查（Wei，2026）。我们保留的版本是：进入高中前 15% 至 30% 的学生补习，入学后学术方向学生中 20% 至 40% 补习；入学前最富裕四分之一家庭的补习比例是最贫困四分之一的 2.5 至 6 倍；并排除本地学位需求看起来过高的版本（设定的上限为 0.90）。"
           ],
           [
             "补习能提多少分",
@@ -636,11 +636,11 @@ window.GZ_I18N = {
           ],
           [
             "2 · 分数相同，机会相同吗？",
-            "取两个中考分数相同的学生，一个较贫困，一个较富裕。他们获得重点大学名额的机会一样吗？这取决于早期的领先优势是消退还是累积，而我们目前还无法判断是哪一种。如果大多消退，富裕学生的机会除以贫困学生的机会约为 0.98，两者的结果大致相当；如果累积，这个比值约为 1.11。（1.00 表示完全相同。）"
+            "取两个中考分数相同的学生，一个较贫困，一个较富裕。他们获得重点大学名额的机会一样吗？这取决于早期的领先优势消退得有多快，而我们目前还无法判断。如果消退得快，富裕学生的机会除以贫困学生的机会约为 0.96，两者的结果大致相当；如果消退得慢，这个比值约为 1.10。（1.00 表示完全相同。）"
           ],
           [
             "3 · 能力相同，机会相同吗？",
-            "再取两个分数和起始能力都相同的学生。无论早期优势是消退还是累积，富裕学生被录取的可能性都高约三分之一：比值为 1.37。为什么与上一个问题不同？因为分数相同时，贫困学生通常起点能力更高，而富裕学生的分数是靠家里和所在片区学校的助力抬上去的。一旦能力也相同，只要还有领先优势保留下来或不断累积，富裕学生就领先。"
+            "再取两个分数和起始能力都相同的学生。无论早期优势消退得快还是慢，富裕学生被录取的可能性都高约三分之一：比值为 1.36。为什么与上一个问题不同？因为分数相同时，贫困学生通常起点能力更高，而富裕学生的分数是靠家里和所在片区学校的助力抬上去的。一旦能力也相同，只要还有领先优势保留下来或不断累积，富裕学生就领先。"
           ],
           [
             "4 · 不平等指数",
@@ -654,62 +654,62 @@ window.GZ_I18N = {
           "markLabel": "深色竖线标出 1.00：机会相同。",
           "rows": [
             {
-              "label": "中考分数相同：早期优势消退",
+              "label": "中考分数相同：早期优势消退得快",
               "value": 0.98,
               "text": "0.98"
             },
             {
-              "label": "中考分数相同：早期优势累积",
+              "label": "中考分数相同：早期优势消退得慢",
               "value": 1.11,
               "text": "1.11"
             },
             {
               "label": "分数和能力都相同",
-              "value": 1.37,
-              "text": "1.37"
+              "value": 1.36,
+              "text": "1.36"
             }
           ],
-          "note": "735 个版本的中间值。前两项分别取“早期技能累积程度”最低和最高的三分之一版本。在不同版本之间，前两项分别在 0.79 至 1.18 和 0.92 至 1.30 之间，第三项在 1.15 至 1.68 之间。"
+          "note": "342 个版本的中间值。前两项分别取早期优势消退得快（消退速度 0.67 及以上，94 个版本）和消退得慢（低于 0.33，120 个版本）的版本。在不同版本之间，前两项分别在 0.80 至 1.21 和 0.94 至 1.27 之间，第三项在 1.15 至 1.69 之间。"
         }
       },
       {
         "kind": "choice",
         "tag": "第 7 步 · 我们的发现（1/2）",
         "title": "体系能发现人才；分数相同时是否公平，取决于我们不知道的事",
-        "lead": "取能力出众的学生，也就是起始能力排在前十分之一的人。其中家庭较贫困的每 100 人约有 56 人获得重点大学名额，家庭较富裕的约有 83 人。",
+        "lead": "取能力出众的学生，也就是起始能力排在前十分之一的人。其中家庭较贫困的每 100 人约有 57 人获得重点大学名额，家庭较富裕的约有 83 人。",
         "paras": [
-          "所以，体系确实能发现人才，名额大体按能力分配。在“1 表示名额严格按能力分配”的尺度上，它得到 0.92。但在此之上，家庭优势仍然渗入。名额向富裕家庭集中的程度中，约一半是单凭能力就会产生的，另一半是家庭优势。“额外集中指数”为 0.16；如果家庭在能力之外毫无影响，它就是 0。",
-          "分数相同时富裕学生是否领先，答案是有条件的：取决于早期的领先优势是消退还是累积，而现有数据无法告诉我们是哪一种。如果消退，分数相同时富裕学生与贫困学生的机会之比约为 0.98，贫困学生的结果同样好；如果累积，约为 1.11，富裕学生领先约十分之一。而在分数和能力都相同时，无论哪种情形，富裕学生都领先。"
+          "所以，体系确实能发现人才：各种家庭出身的许多优秀学生都能进入重点大学名额。但在此之上，家庭优势仍然渗入。名额向富裕家庭集中的程度，高于单凭能力会产生的程度：类似基尼系数的集中指数为 0.32，而如果名额完全按起始能力分配，则为 0.16。这一比较只是描述模型，并不把差距拆分为各个成因。",
+          "分数相同时富裕学生是否领先，答案是有条件的：取决于早期的领先优势消退得有多快，而现有数据无法告诉我们究竟有多快。如果消退得快，分数相同时富裕学生与贫困学生的机会之比约为 0.96，贫困学生的结果同样好；如果消退得慢，约为 1.10，富裕学生领先约十分之一。而在分数和能力都相同时，无论哪种情形，富裕学生都领先。"
         ],
         "subNote": "每个点是各版本城市的中间结果，横线表示离散程度：100 个版本中有 90 个落在线内。",
         "controlLabel": "比较不同组别的版本：",
         "options": [
           {
-            "label": "全部 735 个版本",
+            "label": "全部 342 个版本",
             "topic": "fitted",
             "caseId": 1,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "与调查相符的全部 735 个版本",
-            "caption": "735 个版本的中间结果：较贫困学生每 100 人约 56 人、较富裕学生约 83 人获得重点大学名额。"
+            "pill": "与调查相符的全部 342 个版本",
+            "caption": "342 个版本的中间结果：较贫困学生每 100 人约 57 人、较富裕学生约 83 人获得重点大学名额。"
           },
           {
-            "label": "早期优势逐渐消退",
+            "label": "早期优势消退得快",
             "topic": "fitted",
             "caseId": 2,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "245 个早期优势大多消退的版本",
-            "caption": "早期的领先优势大多消退时，较贫困学生的结果更好：约 60%，较富裕学生约 82%。分数相同时两组结果大致相当（比值 0.98）。"
+            "pill": "94 个早期优势消退得快的版本",
+            "caption": "早期的领先优势消退得快时，较贫困学生的结果更好：约 61%，较富裕学生约 83%。分数相同时两组结果大致相当（比值 0.96）。"
           },
           {
-            "label": "早期优势不断累积",
+            "label": "早期优势消退得慢",
             "topic": "fitted",
             "caseId": 3,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "245 个早期优势不断累积的版本",
-            "caption": "早期的领先优势不断累积时，较贫困学生落后更多：约 53%，较富裕学生约 82%。分数相同时富裕学生领先（比值 1.11）。"
+            "pill": "120 个早期优势消退得慢的版本",
+            "caption": "早期的领先优势消退得慢时，较贫困学生落后更多：约 53%，较富裕学生约 83%。分数相同时富裕学生领先（比值 1.10）。"
           },
           {
             "label": "家庭优势消退较慢",
@@ -717,7 +717,7 @@ window.GZ_I18N = {
             "caseId": 4,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "232 个家庭优势消退较慢的版本",
+            "pill": "101 个家庭优势消退较慢的版本",
             "caption": "家庭优势消退较慢时，较贫困学生的结果略差：约 55%，较富裕学生约 83%。"
           },
           {
@@ -726,8 +726,8 @@ window.GZ_I18N = {
             "caseId": 5,
             "metric": "进入重点大学名额的学生比例（%）",
             "interval": "圆点：中间结果。横线：100 个版本中 90 个所在的范围。",
-            "pill": "239 个补习对较强学生帮助大得多的版本",
-            "caption": "即使补习对较强学生的帮助远大于其他人，结果也几乎不变：较贫困学生约 56%，较富裕学生约 83%。"
+            "pill": "122 个补习对较强学生帮助大得多的版本",
+            "caption": "即使补习对较强学生的帮助远大于其他人，结果也几乎不变：较贫困学生约 57%，较富裕学生约 83%。"
           }
         ]
       },
@@ -738,9 +738,9 @@ window.GZ_I18N = {
         "lead": "差距大部分形成于中考之前和中考入学阶段，来自家庭和所在片区的学校教育，补习只占很小一部分。",
         "paras": [
           "我们把每个版本的城市重新运行一遍，每次关掉一个因素。切断家庭财富与家庭助力之间的联系，差距缩小约一半：26 个百分点中的 14 个。去掉初中师资的片区差异，差距缩小约 4 个百分点。",
-          "补习约占差距的 9%，约 2 个百分点。住校限制了家庭财力在之后还能增加多少：如果所有学生都走读，差距会再大约 2 个百分点。",
-          "还有一点。在模型里，家庭是在看到孩子的表现之后才去买补习。这样一来，把补习和没补习的学生简单一比，可能看不出任何好处，甚至显示为有害，尽管在每一个版本中补习实际上都能提高成绩（中间版本约提高 0.06 个标准差）。这就是为什么即使补习有帮助，研究也可能得出无效或负面的结果。",
-          "那么“双减”呢？就本研究提出的问题，即优秀的贫困学生是否被挤出重点大学名额而言，限制中考前补习没有可检测到的影响：在以九个队列检查的 64 个版本中，有 63 个版本其估计效应的正负号在不同队列之间发生了变化，因此无法与随机波动区分开。“双减”的其他目标，例如减轻学生负担，不在这个问题的范围之内。"
+          "单独关掉补习，差距缩小约 2 个百分点（1.6）。把各因素之间的重叠公平分摊（沙普利分解，共 23.7 个百分点），中考前的家庭环境约占差距的 61%，片区初中师资约 20%，其他录取途径约 10%，全部补习约 9%（约 2 个百分点），优质幼儿园约 3%，而住校使差距缩小 3%。住校限制了家庭财力在之后还能增加多少：如果所有学生都走读，差距会再大约 1 个百分点。",
+          "还有一点。在模型里，家庭是在看到孩子的表现之后才去买补习。这样一来，把补习和没补习的学生简单一比，可能看不出任何好处，甚至显示为有害，尽管在每一个版本中补习实际上都能提高成绩（中间版本约提高 0.07 个标准差）。在 53% 的版本中，把高中考试成绩对补习做回归并控制早先成绩，得到的是零或负效应。这就是为什么即使补习有帮助，研究也可能得出无效或负面的结果。",
+          "那么“双减”呢？就本研究提出的问题，即优秀的贫困学生是否被挤出重点大学名额而言，限制中考前补习没有可检测到的影响：在以九个队列检查的 64 个版本中，全部 64 个版本其估计效应的正负号在不同队列之间发生了变化，因此无法与随机波动区分开。在全部 342 个版本中，它对差距的中间影响约为零（+0.001 个百分点）。“双减”的其他目标，例如减轻学生负担，不在这个问题的范围之内。"
         ],
         "bars": {
           "title": "这 26 个百分点的差距，每个因素各占多少？",
@@ -748,8 +748,8 @@ window.GZ_I18N = {
           "rows": [
             {
               "label": "家庭财富塑造的家庭助力",
-              "value": 14.1,
-              "text": "14.1"
+              "value": 13.6,
+              "text": "13.6"
             },
             {
               "label": "初中师资的片区差异",
@@ -758,11 +758,11 @@ window.GZ_I18N = {
             },
             {
               "label": "补习带来的学习效果",
-              "value": 2.4,
-              "text": "2.4"
+              "value": 1.6,
+              "text": "1.6"
             }
           ],
-          "note": "中间差距为 26.3 个百分点（所示两个中间比例 82.7 与 56.3 相差 26.5，因为差值的中位数不等于中位数之差）。每个因素都是单独关掉的，彼此有重叠，所以相加不等于总差距。"
+          "note": "中间差距为 25.7 个百分点（所示两个中间比例 82.8 与 56.7 相差 26.1，因为差值的中位数不等于中位数之差）。每个因素都是单独关掉的，彼此有重叠，所以相加不等于总差距。"
         }
       },
       {
@@ -831,10 +831,10 @@ window.GZ_I18N = {
     statPoor: "起点能力很高、家庭较贫困的学生获得重点大学名额",
     statRich: "同样优秀、家庭较富裕的学生获得重点大学名额",
     ratioLabel: "富裕家庭学生的机会 ÷ 贫困家庭学生的机会（1.00 表示相同）：",
-    ratioScore: "中考分数相同：早期优势消退时 0.98，累积时 1.11",
+    ratioScore: "中考分数相同：早期优势消退得快时 0.96，消退得慢时 1.10",
     ratioJoint: "分数和能力都相同：无论哪种情形都高出约三分之一",
-    ratioMeaning: "比值 1.00 表示机会相同。1.37 表示富裕家庭的学生获得名额的可能性高约 37%，不是高 37 个百分点。",
-    statNote: "“起点能力很高”指起始能力排在前十分之一。“较贫困”和“较富裕”分别指本地家庭财富最低和最高的 40%。重点大学名额指模型中同龄人最终排名的前 10%，用来代替重点大学。数字是 735 个模拟城市版本的中间值；在不同版本之间，较贫困组的比例约为每 100 人 44 至 69 人，较富裕组约为 73 至 90 人。",
+    ratioMeaning: "比值 1.00 表示机会相同。1.36 表示富裕家庭的学生获得名额的可能性高约 36%，不是高 36 个百分点。",
+    statNote: "“起点能力很高”指起始能力排在前十分之一。“较贫困”和“较富裕”分别指本地家庭财富最低和最高的 40%。重点大学名额指模型中同龄人最终排名的前 10%，用来代替重点大学。数字是 342 个模拟城市版本的中间值；在不同版本之间，较贫困组的比例约为每 100 人 44 至 69 人，较富裕组约为 74 至 90 人。",
     tabFindings: '探索模拟结果',
     tabAssumptions: '假设清单与页内调试',
     tabSources: '文献、DOI 与数据溯源',
@@ -997,11 +997,11 @@ window.GZ_I18N = {
       },
       fitted: {
         label: '拟合观察到的补习参与率与成绩梯度',
-        description: '重新抽取设定，只保留能复现观察到的补习参与率以及家庭财富与中考成绩梯度的设定。在拟合设定中，贫困与富裕家庭进入模拟重点大学通道的差距依然很大，补习只解释其中一小部分；分数相同时富裕学生是否领先，则取决于早期优势是消退还是累积。',
+        description: '重新抽取设定，只保留能复现观察到的补习参与率以及家庭财富与中考成绩梯度的设定。在拟合设定中，贫困与富裕家庭进入模拟重点大学通道的差距依然很大，补习只解释其中一小部分；分数相同时富裕学生是否领先，则取决于早期优势消退得有多快。',
         metric: '进入模拟重点大学通道的比例（%）',
         series: ['收入后40%本地家庭', '收入前40%本地家庭'],
         interval: '各情境内设定的中位数与第5–95百分位区间',
-        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下的机会之比中位数 1.05，在 66% 的设定中高于 1；补习使富贫差距变化 +2.8 个百分点（中位数）。"}, {"label": "与调查相符：735 组设定", "caption": "735 组设定。中考前补习占同龄人 15–30%、入学后占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，三项目标都相符。同分数下的机会之比中位数 1.05，在 64% 的设定中高于 1；补习使富贫差距变化 +2.4 个百分点（中位数）。"}, {"label": "与调查相符，早期优势逐渐消退（累积很少）", "caption": "245 组设定。早期技能在后期学习中累积程度最低的三分之一：领先优势大多会消退。同分数下的机会之比中位数 0.98，在 43% 的设定中高于 1；补习使富贫差距变化 +2.0 个百分点（中位数）。"}, {"label": "与调查相符，早期优势不断累积", "caption": "245 组设定。早期技能在后期学习中累积程度最高的三分之一：领先优势会自我累积。同分数下的机会之比中位数 1.11，在 83% 的设定中高于 1；补习使富贫差距变化 +2.4 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "232 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 1.09，在 73% 的设定中高于 1；补习使富贫差距变化 +2.4 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "239 组设定。补习对能力较高学生的帮助远大于能力较低的学生。同分数下的机会之比中位数 1.05，在 65% 的设定中高于 1；补习使富贫差距变化 +2.9 个百分点（中位数）。"}]
+        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下的机会之比中位数 1.05，在 66% 的设定中高于 1；补习使富贫差距变化 +2.2 个百分点（中位数）。"}, {"label": "与调查相符：342 组设定", "caption": "342 组设定。中考前补习占同龄人 15–30%、中考前最富与最贫四分之一家庭的补习比例之比为 2.5–6.0，入学后补习占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，并要求本地学位需求低于 0.9。同分数下的机会之比中位数 1.05，在 63% 的设定中高于 1；补习使富贫差距变化 +1.6 个百分点（中位数）。"}, {"label": "与调查相符，早期优势消退得快", "caption": "94 组设定。早期优势消退速度不低于 0.67 的拟合设定：领先优势大多会消退。同分数下的机会之比中位数 0.96，在 37% 的设定中高于 1；补习使富贫差距变化 +1.3 个百分点（中位数）。"}, {"label": "与调查相符，早期优势消退得慢", "caption": "120 组设定。早期优势消退速度低于 0.33 的拟合设定：领先优势大多会保留。同分数下的机会之比中位数 1.10，在 85% 的设定中高于 1；补习使富贫差距变化 +2.1 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "101 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 1.08，在 70% 的设定中高于 1；补习使富贫差距变化 +1.4 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "122 组设定。补习对能力较高学生的帮助远大于能力较低的学生（能力斜率取值不低于三分之二）。同分数下的机会之比中位数 1.04，在 62% 的设定中高于 1；补习使富贫差距变化 +1.7 个百分点（中位数）。"}]
       },
       'boarding-home': {
         label: '高中阶段家庭支持是否仍然重要？',
@@ -1065,10 +1065,10 @@ Object.assign(window.GZ_I18N.en, {
   forResearchers: 'For researchers: code name',
   forResearchersNote: 'The name this assumption has in the model code and in the saved data files:',
   assumpSdNote: 'SD = standard deviation, a typical spread between pupils.',
-  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 735 runs that match survey data depends on whether early advantages fade or compound: at the same score it is 0.98 if they fade and 1.11 if they compound, and 1.37 at the same score and talent.',
+  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 342 runs that match survey data depends on how fast early advantages fade: at the same score it is 0.96 if they fade fast and 1.10 if they fade slowly, and 1.36 at the same score and talent.',
   fairnessJumpFitted: 'See the newer, survey-matched answer',
   fairnessJumpDials: 'Set the dials yourself',
-  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 735 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
+  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 342 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
   citeLead: 'Collection DOI:',
   dlDataLabel: 'All 16 topics and saved cases',
   dlDialsLabel: 'The 20,480 saved runs behind the dials',
@@ -1153,7 +1153,7 @@ Object.assign(window.GZ_I18N.en, {
         'We saved 20,480 runs of the imaginary city, each with its own mix of assumptions. For every dial you set, a run counts for more the closer its value is to yours. It is a bell-shaped weighting: a run whose value is a fifth of the dial’s range away counts about 60% as much. Dials you leave alone are ignored, so those assumptions are averaged over everything we tried.',
         'Each number shown is the weighted median: the middle value of the saved runs after weighting. Tutoring’s share of the gap compares each run with the same run when tutoring is switched off.',
         'The effective number of runs says how many equally weighted runs the answer is worth. When it is small, the answer rests on few runs and can jump around.',
-        'With “only versions that match real survey data” ticked, we use the 735 runs whose tutoring take-up and family-background effects match surveys. Unticked, we use all 20,480.'
+        'With “only versions that match real survey data” ticked, we use the 342 runs whose tutoring take-up and family-background effects match surveys. Unticked, we use all 20,480.'
       ]
     },
     items: {
@@ -1192,10 +1192,10 @@ Object.assign(window.GZ_I18N.zh, {
   forResearchers: '研究者专用：代码名称',
   forResearchersNote: '这项假设在模型代码和已保存数据文件中的名称：',
   assumpSdNote: 'SD 即标准差，指学生之间的典型差距。',
-  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 735 次模拟给出的新答案取决于早期优势是消退还是累积：分数相同时，消退为 0.98，累积为 1.11；分数和能力都相同时为 1.37。',
+  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 342 次模拟给出的新答案取决于早期优势消退得有多快：分数相同时，消退得快为 0.96，消退得慢为 1.10；分数和能力都相同时为 1.36。',
   fairnessJumpFitted: '查看与调查相符的新答案',
   fairnessJumpDials: '自己动手调旋钮',
-  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 735 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
+  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 342 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
   citeLead: '数据集 DOI：',
   dlDataLabel: '全部 16 个主题与已保存情境',
   dlDialsLabel: '“旋钮”背后的 20,480 次已保存模拟',
@@ -1280,7 +1280,7 @@ Object.assign(window.GZ_I18N.zh, {
         '我们保存了 20,480 次假想城市的模拟，每次的假设组合都不同。你设置的每一个旋钮，都会让取值越接近你设置的模拟占越大的权重。这是一种钟形加权：取值与你的设置相差旋钮范围五分之一的模拟，权重约为 60%。你不动的旋钮会被忽略，也就是对我们试过的所有取值取平均。',
         '页面上的每个数字都是加权中位数，即加权后各次已保存模拟的中间值。“补习在差距中所占的份额”，是把每次模拟与关掉补习的同一次模拟相比得出的。',
         '“有效模拟数”表示这个答案相当于多少次权重相同的模拟。数字很小时，答案只依赖少数几次模拟，可能忽高忽低。',
-        '勾选“只用与真实调查数据相符的版本”时，使用补习参与率和家庭背景影响与调查相符的 735 次模拟；取消勾选则使用全部 20,480 次。'
+        '勾选“只用与真实调查数据相符的版本”时，使用补习参与率和家庭背景影响与调查相符的 342 次模拟；取消勾选则使用全部 20,480 次。'
       ]
     },
     items: {
@@ -1311,7 +1311,7 @@ Object.assign(window.GZ_I18N.en, {
   skipLink: 'Skip to content',
   ariaLanguage: 'Language',
   ariaMode: 'Reading mode',
-  ariaHeadline: 'Headline results from the 735 fitted versions of the simulated city',
+  ariaHeadline: 'Headline results from the 342 fitted versions of the simulated city',
   ariaStorySteps: 'Storyboard steps',
   ariaSections: 'Explorer sections',
   ariaFilterTopics: 'Filter research questions by theme',
@@ -1330,7 +1330,7 @@ Object.assign(window.GZ_I18N.zh, {
   skipLink: '跳到正文',
   ariaLanguage: '语言',
   ariaMode: '阅读方式',
-  ariaHeadline: '与调查相符的 735 个模拟版本得出的主要结果',
+  ariaHeadline: '与调查相符的 342 个模拟版本得出的主要结果',
   ariaStorySteps: '故事步骤',
   ariaSections: '浏览器分区',
   ariaFilterTopics: '按主题筛选研究问题',
