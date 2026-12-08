@@ -4125,5 +4125,100 @@
  },
  "Evidence & assumptions": {
   "zh-Hans": "证据与假设"
+ },
+ "FEATURED MODEL · GUANGZHOU": {
+  "zh-Hans": "主打模型 · 广州",
+  "fr": "MODÈLE PHARE · GUANGZHOU",
+  "vi": "MÔ HÌNH NỔI BẬT · QUẢNG CHÂU"
+ },
+ "Does the sorting machine find talent?": {
+  "zh-Hans": "考试机器能找到人才吗？",
+  "fr": "La machine à trier trouve-t-elle les talents ?",
+  "vi": "Cỗ máy sàng lọc có tìm ra tài năng?"
+ },
+ "Of 20,480 simulated versions of Guangzhou’s schooling pipeline, 342 match four empirical benchmarks. In them, 57 in 100 able pupils from poorer local families reach a selective university seat, against 83 in 100 from richer ones. Explore where the gap opens and what home, teachers, tutoring and boarding contribute.": {
+  "zh-Hans": "在20,480个模拟的广州升学流程版本中，有342个符合四项实证基准。在这些版本中，较贫困本地家庭的高能力学生每100人中有57人获得优质大学名额，较富裕家庭为83人。探索差距在哪里出现，以及家庭、教师、补习和寄宿各起多大作用。",
+  "fr": "Sur 20 480 versions simulées du parcours scolaire de Guangzhou, 342 correspondent à quatre repères empiriques. Dans celles-ci, 57 élèves capables sur 100 issus de familles locales plus pauvres obtiennent une place universitaire sélective, contre 83 sur 100 pour les familles plus aisées. Découvrez où l’écart se creuse et ce qu’y apportent la famille, les enseignants, le soutien scolaire et l’internat.",
+  "vi": "Trong 20.480 phiên bản mô phỏng lộ trình học tập ở Quảng Châu, 342 phiên bản khớp với bốn chuẩn thực nghiệm. Trong đó, 57 trên 100 học sinh giỏi từ các gia đình địa phương nghèo hơn giành được suất đại học chọn lọc, so với 83 trên 100 ở các gia đình khá giả hơn. Khám phá khoảng cách mở ra ở đâu và gia đình, giáo viên, học thêm và nội trú đóng góp bao nhiêu."
+ },
+ "Open the Guangzhou Explorer": {
+  "zh-Hans": "打开广州探索器",
+  "fr": "Ouvrir l’explorateur de Guangzhou",
+  "vi": "Mở công cụ khám phá Quảng Châu"
+ },
+ "Guangzhou model overview": {
+  "zh-Hans": "广州模型概览",
+  "fr": "Présentation du modèle de Guangzhou",
+  "vi": "Tổng quan mô hình Quảng Châu"
+ },
+ "Read the working paper": {
+  "zh-Hans": "阅读工作论文",
+  "fr": "Lire le document de travail",
+  "vi": "Đọc bài nghiên cứu"
+ },
+ "Does Guangzhou’s examination pipeline find talented pupils regardless of family wealth?": {
+  "zh-Hans": "无论家庭财富如何，广州的考试体系能否找到有才能的学生？",
+  "fr": "Le parcours d’examens de Guangzhou repère-t-il les élèves talentueux quelle que soit la richesse familiale ?",
+  "vi": "Hệ thống thi cử ở Quảng Châu có tìm ra học sinh tài năng bất kể của cải gia đình?"
+ },
+ "Calibrated microsimulation · Guangzhou": {
+  "zh-Hans": "校准微观模拟 · 广州",
+  "fr": "Microsimulation calibrée · Guangzhou",
+  "vi": "Vi mô phỏng đã hiệu chỉnh · Quảng Châu"
+ },
+ "Shadow education · Guangzhou": {
+  "zh-Hans": "影子教育 · 广州",
+  "fr": "Éducation de l’ombre · Guangzhou",
+  "vi": "Giáo dục bóng tối · Quảng Châu"
+ },
+ "Guangzhou": {
+  "zh-Hans": "广州",
+  "fr": "Guangzhou",
+  "vi": "Quảng Châu"
+ },
+ "The Atlas’s featured model: 342 calibrated versions of Guangzhou’s schooling pipeline, with home, teachers, tutoring, boarding and admission routes separated by exact decomposition.": {
+  "zh-Hans": "本图集的主打模型：342个经过校准的广州升学流程版本，用精确分解区分家庭、教师、补习、寄宿和录取途径的作用。",
+  "fr": "Le modèle phare de l’Atlas : 342 versions calibrées du parcours scolaire de Guangzhou, où famille, enseignants, soutien scolaire, internat et voies d’admission sont séparés par une décomposition exacte.",
+  "vi": "Mô hình nổi bật của Atlas: 342 phiên bản đã hiệu chỉnh của lộ trình học tập Quảng Châu, tách riêng vai trò của gia đình, giáo viên, học thêm, nội trú và các con đường tuyển sinh bằng phân rã chính xác."
+ },
+ "Guangzhou Explorer": {
+  "zh-Hans": "广州探索器",
+  "fr": "Explorateur de Guangzhou",
+  "vi": "Công cụ khám phá Quảng Châu"
+ },
+ "Working paper (online)": {
+  "zh-Hans": "工作论文（在线）",
+  "fr": "Document de travail (en ligne)",
+  "vi": "Bài nghiên cứu (trực tuyến)"
+ },
+ "Working paper (PDF)": {
+  "zh-Hans": "工作论文（PDF）",
+  "fr": "Document de travail (PDF)",
+  "vi": "Bài nghiên cứu (PDF)"
+ },
+ "Model bundle · code and saved results": {
+  "zh-Hans": "模型包 · 代码和保存的结果",
+  "fr": "Archive du modèle · code et résultats enregistrés",
+  "vi": "Gói mô hình · mã và kết quả đã lưu"
+ },
+ "Featured model: 342 calibrated versions of Guangzhou’s schooling pipeline, with saved runs, exact decompositions, Lean checks and an interactive Explorer.": {
+  "zh-Hans": "主打模型：342个经过校准的广州升学流程版本，附保存的运行结果、精确分解、Lean检查和交互式探索器。",
+  "fr": "Modèle phare : 342 versions calibrées du parcours scolaire de Guangzhou, avec exécutions enregistrées, décompositions exactes, vérifications Lean et un explorateur interactif.",
+  "vi": "Mô hình nổi bật: 342 phiên bản đã hiệu chỉnh của lộ trình học tập Quảng Châu, kèm kết quả chạy đã lưu, phân rã chính xác, kiểm tra Lean và công cụ khám phá tương tác."
+ },
+ "Featured: Guangzhou": {
+  "zh-Hans": "主打：广州",
+  "fr": "À la une : Guangzhou",
+  "vi": "Nổi bật: Quảng Châu"
+ },
+ "Featured model · Guangzhou": {
+  "zh-Hans": "主打模型 · 广州",
+  "fr": "Modèle phare · Guangzhou",
+  "vi": "Mô hình nổi bật · Quảng Châu"
+ },
+ "Shadow education, boarding and family background in 342 calibrated versions of Guangzhou’s schooling pipeline.": {
+  "zh-Hans": "342个经过校准的广州升学流程版本中的影子教育、寄宿与家庭背景。",
+  "fr": "Éducation de l’ombre, internat et origine familiale dans 342 versions calibrées du parcours scolaire de Guangzhou.",
+  "vi": "Giáo dục bóng tối, nội trú và hoàn cảnh gia đình trong 342 phiên bản đã hiệu chỉnh của lộ trình học tập Quảng Châu."
  }
 }

@@ -92,7 +92,7 @@ const fertility: CatalogueItemInput[] = [
 ]
 
 const shadow: CatalogueItemInput[] = [
-  { id: 'shadow-education', family: 'shadow', title: 'Same score, same chance?', question: 'How do family resources and tutoring shape simulated opportunities in Guangzhou?', method: 'Monte Carlo · Guangzhou', format: 'Narrated journey', route: 'story-shadow', keywords: 'Guangzhou shadow education tutoring fairness zhongkao gaokao' },
+  { id: 'shadow-education', family: 'shadow', title: 'Does the sorting machine find talent?', question: 'Does Guangzhou’s examination pipeline find talented pupils regardless of family wealth?', method: 'Calibrated microsimulation · Guangzhou', format: 'Narrated journey', route: 'story-shadow', keywords: 'Guangzhou shadow education tutoring boarding fairness zhongkao gaokao sorting machine talent explorer' },
 ]
 
 const deephistory: CatalogueItemInput[] = [
@@ -137,7 +137,7 @@ export const modelFamilies: ModelFamily[] = ['education', 'systems', 'planning',
 
 /** Menu and homepage grouping (Trey, 19 Nov 2026). Families are research areas; the toolkit is methods, not models. */
 export const familyGroups: { id: string; title: string; families: ModelFamily[] }[] = [
-  { id: 'education', title: 'Education and schooling', families: ['education', 'shadow', 'systems', 'extension'] },
+  { id: 'education', title: 'Education and schooling', families: ['shadow', 'education', 'systems', 'extension'] },
   { id: 'society', title: 'Societies, history and evolution', families: ['angkor', 'deephistory', 'fertility', 'politics'] },
   { id: 'tools', title: 'Planning toolkit', families: ['planning'] },
 ]
@@ -172,9 +172,9 @@ export const familyInfo: Record<ModelFamily, { title: string; short: string; que
     description: 'Exploratory fertility models across six economies, with explicit assumptions about development, family formation, birth timing and period effects.',
   },
   shadow: {
-    title: 'Shadow education', short: 'Shadow ed',
-    question: 'Does the same score mean the same chance?',
-    description: 'Explore family resources, tutoring and fixed seats in an illustrative Guangzhou simulation.',
+    title: 'Shadow education · Guangzhou', short: 'Guangzhou',
+    question: 'Does the sorting machine find talent?',
+    description: 'The Atlas’s featured model: 342 calibrated versions of Guangzhou’s schooling pipeline, with home, teachers, tutoring, boarding and admission routes separated by exact decomposition.',
   },
   deephistory: {
     title: 'Deep history · Human dispersal', short: 'Deep history',
@@ -215,7 +215,10 @@ export const familyResearch: Record<ModelFamily, { label: string; href: string }
     { label: 'Research bundle · code, data & findings', href: 'research/fertility/fertility-research-full.zip' },
   ],
   shadow: [
-    { label: 'Guangzhou working paper', href: 'research/guangzhou/paper.pdf' },
+    { label: 'Guangzhou Explorer', href: 'guangzhou-explorer/' },
+    { label: 'Working paper (online)', href: 'guangzhou-explorer/paper.html' },
+    { label: 'Working paper (PDF)', href: 'research/guangzhou/paper.pdf' },
+    { label: 'Model bundle · code and saved results', href: 'research/guangzhou/model.zip' },
   ],
   deephistory: [
     { label: 'Release and Capture: plain-English write-up (unfinished)', href: 'research/release-capture.html' },

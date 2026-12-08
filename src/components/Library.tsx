@@ -76,10 +76,14 @@ export function Library({ t, navigate }: { t: Translate; navigate: (id: string) 
 
   return <main id="main-content">
     <section className="landing-hero shell">
-      <p className="eyebrow">FEATURED RESEARCH · GUANGZHOU</p>
-      <h2>Same score, same chance?</h2>
-      <p className="landing-lede">Explore how tutoring, family resources and fixed seats shape simulated opportunities in Guangzhou.</p>
-      <button className="button button-primary" onClick={() => navigate('story-shadow')}>Explore the Guangzhou model</button>
+      <p className="eyebrow">{t('FEATURED MODEL · GUANGZHOU')}</p>
+      <h2>{t('Does the sorting machine find talent?')}</h2>
+      <p className="landing-lede">{t('Of 20,480 simulated versions of Guangzhou’s schooling pipeline, 342 match four empirical benchmarks. In them, 57 in 100 able pupils from poorer local families reach a selective university seat, against 83 in 100 from richer ones. Explore where the gap opens and what home, teachers, tutoring and boarding contribute.')}</p>
+      <div className="hero-actions">
+        <a className="button button-primary" href="guangzhou-explorer/">{t('Open the Guangzhou Explorer')}<ArrowRight size={18} /></a>
+        <button className="button button-secondary" onClick={() => navigate('story-shadow')}>{t('Guangzhou model overview')}<ArrowRight size={18} /></button>
+        <a className="text-link" href="guangzhou-explorer/paper.html">{t('Read the working paper')}<ArrowUpRight size={16} /></a>
+      </div>
       <hr />
       <p className="eyebrow">{t('COMPUTATIONAL SOCIAL SCIENCE · BY TREY MENEFEE')}</p>
       <h1>{t('Social science you can run.')}</h1>

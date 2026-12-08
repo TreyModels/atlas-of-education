@@ -2,12 +2,29 @@ import { useState } from 'react'
 import type { Language } from '../types'
 import './guangzhou.css'
 
-const bins = [
-  { label: '0–15%', value: 1.668219 }, { label: '15–30%', value: 1.555876 },
-  { label: '30–45%', value: 1.488495 }, { label: '45–60%', value: 1.412554 },
-  { label: '60–75%', value: 1.292776 }, { label: '75–90%', value: 1.243324 },
+// All figures: final model, 342 of 20,480 settings kept (research/guangzhou-final/final_numbers.json,
+// research/guangzhou-revision-2.6/summary_rev26.json, final_shapley_summary.json), as reported in the 8 Dec 2026 paper.
+const links = {
+  explorer: 'guangzhou-explorer/',
+  paper: 'guangzhou-explorer/paper.html',
+  pdf: 'research/guangzhou/paper.pdf',
+  word: 'guangzhou-explorer/research/Does_the_Sorting_Machine_Find_Talent_Menefee_2026_12_08.docx',
+  zip: 'research/guangzhou/model.zip',
+  code: 'https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-final',
+}
+const fades = [
+  { en: 'Early advantages fade fast', zh: '早期优势消退较快', settings: 94, poor: 61.4, rich: 83.2, S: 0.96 },
+  { en: 'All kept settings', zh: '全部保留设定', settings: 342, poor: 56.7, rich: 82.8, S: 1.05 },
+  { en: 'Early advantages fade slowly', zh: '早期优势消退较慢', settings: 120, poor: 53.0, rich: 82.7, S: 1.10 },
 ]
-const release = 'https://github.com/TreyModels/atlas-of-education/releases/tag/v2026.11.27-guangzhou-r2'
+const shares = [
+  { en: 'Home environment', zh: '家庭环境', v: 60.5 },
+  { en: 'Neighbourhood junior-school teachers', zh: '就近初中的师资', v: 20.3 },
+  { en: 'Alternative admission routes', zh: '其他录取途径', v: 10.2 },
+  { en: 'Private tutoring', zh: '课外补习', v: 9.1 },
+  { en: 'Kindergarten', zh: '幼儿园', v: 2.6 },
+  { en: 'Weekday boarding', zh: '周内寄宿', v: -2.8 },
+]
 
 
 function Pathways({ chinese = false }: { chinese?: boolean }) {
@@ -34,74 +51,75 @@ function Pathways({ chinese = false }: { chinese?: boolean }) {
   </section>
 }
 
-function Enforcement({ chinese = false }: { chinese?: boolean }) {
-  const [index, setIndex] = useState(1)
-  const cases = [
-    { gradient: 0, delta: -0.007710, share: 58.6 },
-    { gradient: 0.5, delta: -0.004363, share: 56.3 },
-    { gradient: 1, delta: 0.000907, share: 48.0 },
-  ]
-  const selected = cases[index]
-  return <section className="gz-section gz-split"><div><p className="gz-kicker">{chinese ? '单独考察补习限制' : 'ISOLATING THE RESTRICTION'}</p><h2>{chinese ? '如果富裕家庭更容易规避限制？' : 'What if wealthier families evade more?'}</h2><p>{chinese ? '这里保持高二重新分班开启，只改变补习限制。每档使用相同的256组参数与种子。滑块选择已经完成的实验，并非实时估计。梯度0表示统一减少；梯度1表示最富裕家庭几乎不受影响，而最贫困家庭面临最高两倍的中央限制强度。' : 'Here, senior-2 re-banding stays on while tutoring restrictions change. Each setting uses the same 256 parameter vectors and seeds. The slider selects completed experiments. A gradient of 0 means a uniform reduction; at 1, the richest families face almost no reduction and the poorest face up to twice the central reduction.'}</p></div><div className="gz-explore"><label htmlFor="gz-gradient">{chinese ? '假设的规避梯度' : 'Assumed evasion gradient'} <strong>{selected.gradient}</strong></label><input id="gz-gradient" type="range" min="0" max="2" step="1" value={index} onChange={e => setIndex(Number(e.target.value))}/><div className="gz-big" aria-live="polite">{selected.delta > 0 ? '+' : ''}{selected.delta.toFixed(4)}</div><p>{chinese ? '同等模拟能力录取比例T的变化中位数；负值表示差距缩小。' : 'Median change in the equal-ability ratio T; negative means a smaller gap.'}</p><p>{selected.share.toFixed(1)}% {chinese ? '的模拟中T下降。最强梯度下中位数略为正值，但各组结果均跨越零，不能据此认定广州政策的实际效果。' : 'of draws have lower T. The strongest gradient has a small positive median, but the distribution spans zero at every setting. This does not establish Guangzhou’s actual policy effect.'}</p></div></section>
+function Ratios({ zh }: { zh: boolean }) {
+  const rows: [string, number, string, string][] = zh
+    ? [['中考成绩相同', 1.05, '0.85–1.24', '两组机会接近；63%的设定中较富裕组略占优势，方向取决于早期优势消退速度。'], ['成绩和初始能力都相同', 1.36, '1.15–1.69', '较富裕组获得名额的可能性高约36%。'], ['初始能力相同', 1.72, '1.27–2.38', '较富裕组获得名额的可能性约为1.7倍。']]
+    : [['Same entrance score', 1.05, '0.85–1.24', 'Close to equal. Richer pupils lead slightly in 63% of settings; the direction depends on how fast early advantages fade.'], ['Same score and same starting ability', 1.36, '1.15–1.69', 'Richer pupils are about 36% more likely to win a place.'], ['Same starting ability', 1.72, '1.27–2.38', 'Richer pupils are about 1.7 times as likely to win a place.']]
+  return <section className="gz-section"><p className="gz-kicker">{zh ? '一个系统，三个问题' : 'ONE SYSTEM, THREE QUESTIONS'}</p><h2>{zh ? '“同样”指什么？' : 'What does “the same” mean?'}</h2>
+    <p>{zh ? '每个比例比较广州户籍学生中家庭财富最高40%与最低40%的录取率。1表示两组相同。三个比例比较的人群不同，不能相加。' : 'Each ratio compares the selective-place rate of local pupils from the richest 40% of families with the poorest 40%. A value of 1 means equal rates. The three comparisons use different groups and cannot be added.'}</p>
+    <div className="gz-ratios">{rows.map(([label, value, range, text]) => <div className="gz-ratio" key={label}><div className="gz-ratio-label"><strong>{label}</strong><b>{value.toFixed(2)}</b></div><div className="gz-track"><div className="gz-bar" style={{ width: `${value / 2.4 * 100}%` }} /></div><p>{text} {zh ? `（5–95%区间：${range}）` : `(5th–95th percentile: ${range})`}</p></div>)}</div>
+    <p className="gz-caption">{zh ? '342组保留设定的中位数，每组40,000名模拟学生。“初始能力”是模型变量，无法直接观测。' : 'Medians across the 342 kept settings, 40,000 simulated pupils each. Starting ability is a model variable and cannot be observed directly.'}</p>
+  </section>
+}
+
+function Fade({ zh }: { zh: boolean }) {
+  const [i, setI] = useState(1)
+  const f = fades[i]
+  return <section className="gz-section gz-split"><div><p className="gz-kicker">{zh ? '关键未知数' : 'THE IMPORTANT UNKNOWN'}</p><h2>{zh ? '早期优势能持续多久？' : 'How long does an early advantage last?'}</h2>
+    <p>{zh ? '中国没有公开数据测量中考到高考之间早期优势的消退。滑块选择保留设定中的不同子集：消退快的94组、全部342组、消退慢的120组。这些是已完成模拟的结果，不是实时估计。' : 'No public Chinese dataset measures how much of an early advantage fades between the zhongkao and the gaokao. The slider picks subsets of the kept settings: the 94 where advantages fade fast, all 342, and the 120 where they fade slowly. These are completed runs, not live estimates.'}</p></div>
+    <div className="gz-explore"><label htmlFor="gz-fade">{zh ? f.zh : f.en} <strong>({f.settings})</strong></label><input id="gz-fade" type="range" min="0" max="2" step="1" value={i} onChange={e => setI(Number(e.target.value))} /><div className="gz-ends"><span>{zh ? '消退较快' : 'Fades fast'}</span><span>{zh ? '消退较慢' : 'Fades slowly'}</span></div>
+      <div className="gz-big" aria-live="polite">{f.poor.toFixed(1)}% <span>{zh ? `对比 ${f.rich.toFixed(1)}%` : `vs ${f.rich.toFixed(1)}%`}</span></div>
+      <p>{zh ? `高能力学生中，较贫困组与较富裕组获得优质大学名额的比例。中考成绩相同时的比例S为${f.S.toFixed(2)}。` : `Able poorer vs richer pupils reaching a selective seat. At equal entrance scores the ratio S is ${f.S.toFixed(2)}.`}</p></div></section>
+}
+
+function Shares({ zh }: { zh: boolean }) {
+  return <section className="gz-section"><p className="gz-kicker">{zh ? '差距从哪里来' : 'WHERE THE GAP COMES FROM'}</p><h2>{zh ? '六种机制对差距的贡献' : 'Six mechanisms, one gap'}</h2>
+    <p>{zh ? '精确Shapley分解把高能力学生的录取差距（平均23.7个百分点）分配给六种机制。家庭环境贡献最大，其次是就近初中的师资、其他录取途径和课外补习；周内寄宿略微缩小差距。' : 'An exact Shapley decomposition divides the able-pupil admission gap (a mean of 23.7 percentage points) among six mechanisms. Home environment contributes most, then neighbourhood junior-school teachers, alternative admission routes and private tutoring. Weekday boarding slightly narrows the gap.'}</p>
+    <div className="gz-ratios">{shares.map(m => <div className="gz-ratio" key={m.en}><div className="gz-ratio-label"><strong>{zh ? m.zh : m.en}</strong><b>{m.v > 0 ? '' : '−'}{Math.abs(m.v).toFixed(1)}%</b></div><div className="gz-track"><div className="gz-bar" style={{ width: `${Math.abs(m.v) / 65 * 100}%`, opacity: m.v < 0 ? 0.45 : 1 }} /></div></div>)}</div>
+    <p className="gz-caption">{zh ? '家庭环境的作用大小是在一个范围内假设的，并非测量所得。若把它设得较低并假设补习更有效，补习的排名可能超过家庭。' : 'The size of the home contribution is assumed within a range, not measured. When it is set low and tutoring is assumed more effective, tutoring can rank above home.'}</p>
+  </section>
+}
+
+function Findings({ zh }: { zh: boolean }) {
+  return <section className="gz-section"><p className="gz-kicker">{zh ? '其他主要结果' : 'OTHER FINDINGS'}</p><h2>{zh ? '模型还发现了什么' : 'What else the model finds'}</h2>
+    {zh ? <>
+      <p><strong>很大一部分差距在15岁前形成。</strong>中考成绩相同时，两组的机会接近；许多不平等在考试关口之前已经形成。</p>
+      <p><strong>两端差距更大。</strong>最贫困十分之一家庭的高能力学生中，44.3%获得名额，最富裕十分之一为89.7%。</p>
+      <p><strong>观察性研究可能低估补习。</strong>在全部342组设定中，高中补习的真实效果都是正的（中位数+0.066个标准差），但控制中考成绩的回归中位估计为−0.004，53%的设定中为零或负。</p>
+      <p><strong>“双减”式限制没有确定的效果。</strong>模拟的2021年式校外补习限制对差距没有确定方向的影响。</p>
+      <p><strong>学费负担。</strong>公办普通高中学费加空调寄宿费每年3,350元，约占最贫困十分之一高能力获胜者家庭收入中位数的4.7%。</p>
+    </> : <>
+      <p><strong>Much of the gap is built before age 15.</strong> At equal entrance scores the two groups have close to equal chances; much of the inequality arises before the examination gates.</p>
+      <p><strong>The tails are wider.</strong> Among top-tenth-ability pupils, 44.3% from the poorest tenth of local families reach a selective seat, against 89.7% from the richest tenth.</p>
+      <p><strong>Observational studies can miss tutoring.</strong> The true effect of senior-high tutoring is positive in all 342 settings (median +0.066 SD), yet a regression controlling for zhongkao scores returns a median of −0.004 SD and is zero or negative in 53% of settings.</p>
+      <p><strong>The 2021 restriction has no determinate effect.</strong> The modelled commercial-tutoring restriction does not move the gap in a consistent direction.</p>
+      <p><strong>Affordability.</strong> Public senior-high tuition plus air-conditioned boarding costs ¥3,350 a year, 4.7% of the median income of able winners from the poorest tenth of families, before any assistance.</p>
+    </>}
+  </section>
 }
 
 export function Guangzhou({ language }: { language: Language }) {
-  const [fade, setFade] = useState(3)
-  const current = bins[fade]
-  if (language === 'zh-Hans') return <main id="main-content" className="gz">
-    <header className="gz-hero"><div className="gz-wrap"><p className="gz-kicker">教育世界地图 · 广州</p><h1>同样的分数，<br/><em>同样的机会？</em></h1><p className="gz-lead">家庭资源、课外补习和升学竞争如何影响学生的机会？</p><div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">阅读工作论文（英文）</a><a href={release}>代码和模拟结果 ↗</a></div></div></header>
-    <div className="gz-wrap">
-      <aside className="gz-note"><strong>请先了解：</strong>这是模拟研究，并非对广州学生真实录取差距的测量。</aside>
-      <Pathways chinese />
-      <Enforcement chinese />
-      <section className="gz-section"><p className="gz-kicker">从小学到大学</p><h2>广州学生怎样升学？</h2><p>中国的义务教育通常包括六年小学和三年初中。学生完成初中后参加中考。广州的普通高中、职业学校和不同招生类别有不同的录取规则和志愿安排。</p><p>进入普通高中后，学生通常学习三年，参加高考申请大学。学校可能按照成绩分班，也可能在高中阶段重新编班。实际做法因学校和年份而异。户籍、居住地、学籍、志愿和招生计划也会影响可选择的学校。</p><p>我们的模型把复杂过程简化为几个步骤：初中前的家庭、学校和补习影响中考成绩；学生进入不同学校和班级；部分学生在高二重新分班；普通高中学生最后竞争有限的模拟大学名额。</p></section>
-      <section className="gz-section"><p className="gz-kicker">政策背景</p><h2>什么是“双减”？</h2><p>2021年，中国出台“双减”政策，旨在减轻义务教育阶段学生的作业负担和校外培训负担。政策对义务教育阶段的学科类培训机构、营利和培训时间作出限制，同时要求学校提高课后服务质量。高中不属于这项政策的主要义务教育阶段范围，不能把政策理解为禁止所有年龄学生的一切补习。</p><p>这项研究关心的是：减少中考前的校外补习，可能怎样改变家庭支出和学生机会？模型中的“政策前”情景还关闭了高二重新分班，因此两种机制同时变化。我们尚未证实高二重新分班在2021年后变得更常见。</p><p><a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202107/t20210724_546576.html">阅读2021年政策原文</a></p></section>
-      <section className="gz-section"><p className="gz-kicker">我们测量什么</p><h2>三个公平问题</h2><p>模型用一个有限的“优质大学名额”代表竞争结果，名额数相当于整个模拟年龄队列的10%。它不是实际大学录取数据。我们比较广州户籍学生中家庭财富最高的40%与最低的40%。比例1代表两组录取率相同。</p><div className="gz-ratios">{[['中考成绩相近',0.91,'两组机会比较接近'],['成绩和模拟初始能力相近',1.19,'较富裕组机会高约19%'],['模拟初始能力相近',1.41,'较富裕组机会高约41%']].map(([label,value,description]) => <div className="gz-ratio" key={label}><div className="gz-ratio-label"><strong>{label}</strong><b>{Number(value).toFixed(2)}</b></div><div className="gz-track"><div className="gz-bar" style={{width: `${Number(value)/1.6*100}%`}} /></div><p>{description}</p></div>)}</div><p>“初始能力”是模型设定，不能直接观察。三个比例比较的人群和分组方式不同，不能相加，也不是广州真实录取差距。</p></section>
-      <section className="gz-section gz-split"><div><p className="gz-kicker">探索假设</p><h2>早期优势能持续多久？</h2><p>拖动滑块，比较已完成模拟中不同的早期优势消退范围。其他假设也在变化，因此这不是单独改变一个因素得到的因果效果。</p></div><div className="gz-explore"><label htmlFor="gz-fade">早期优势消退比例 <strong>{current.label}</strong></label><input id="gz-fade" type="range" min="0" max="5" step="1" value={fade} onChange={e => setFade(Number(e.target.value))}/><div className="gz-ends"><span>消退较少</span><span>消退较多</span></div><div className="gz-big" aria-live="polite">{current.value.toFixed(2)} <span>倍的录取机会</span></div><div className="gz-track"><div className="gz-bar" style={{width:`${current.value/1.8*100}%`}}/></div><p>这个范围内模拟结果的中位数。</p></div></section>
-      <section className="gz-section"><p className="gz-kicker">主要结果和局限</p><h2>名额有限，政策效果需要数据检验</h2><p>在1,024组模拟中，598组（58.4%，比例变化中位数为−0.013）显示，假设的补习限制和重新分班共同实施后，同等模拟能力学生之间的机会差距缩小。家庭五年补习支出的模拟变化中位数为减少约4,159元。这不是对“双减”实际因果效果的估计。</p><p>在固定4,000个名额的比较中，模拟路线加分后，中位数为189个名额换了获得者。实际艺术类和联招有各自的资格与名额规则，模型将其简化为同一排名中的加分。</p><p>Lean检查了特定数学命题，包括两种排名录取人数相同时，新获得的名额数等于失去的名额数。它没有验证模型参数或广州的真实情况。</p><div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">阅读完整工作论文（英文）</a><a href={release}>代码、假设和数据 ↗</a><a href="research/guangzhou/model.zip">下载完整压缩包</a><a href="https://doi.org/10.5281/zenodo.24575246">早期版本 DOI ↗</a></div></section>
-    </div></main>
+  const zh = language === 'zh-Hans'
   return <main id="main-content" className="gz">
     <header className="gz-hero"><div className="gz-wrap">
-      <p className="gz-kicker">ATLAS OF EDUCATION · GUANGZHOU</p>
-      <h1>Same score,<br /><em>same chance?</em></h1>
-      <p className="gz-lead">A model of family resources, tutoring and the competition for university places.</p>
-      <p>When students reach the same entrance score by different routes, what does equal treatment at the next gate tell us about fairness?</p>
-      <div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">Read the working paper</a><a href={release}>Explore code and results ↗</a></div>
+      <p className="gz-kicker">{zh ? '教育世界地图 · 主打模型 · 广州' : 'ATLAS OF EDUCATION · FEATURED MODEL · GUANGZHOU'}</p>
+      <h1>{zh ? <>考试机器<br /><em>能找到人才吗？</em></> : <>Does the sorting machine<br /><em>find talent?</em></>}</h1>
+      <p className="gz-lead">{zh ? '影子教育、寄宿与家庭背景如何影响广州高能力学生的升学机会。' : 'Shadow education, boarding and family background in Guangzhou.'}</p>
+      <p>{zh ? '在20,480组参数设定中，有342组符合四项实证基准。在这些设定中，较贫困40%家庭的高能力本地学生有56.7%获得优质大学名额，较富裕40%为82.8%。' : 'Of 20,480 parameter settings, 342 match four empirical benchmarks. In them, a median 56.7% of able local pupils from the poorer 40% of families reach a selective university seat, against 82.8% from the richer 40%.'}</p>
+      <div className="gz-actions"><a className="gz-primary" href={links.explorer}>{zh ? '打开广州探索器' : 'Open the Guangzhou Explorer'}</a><a href={links.paper}>{zh ? '在线阅读论文（英文）' : 'Read the paper online'}</a><a href={links.pdf}>PDF</a><a href={links.word}>Word</a></div>
     </div></header>
     <div className="gz-wrap">
-      <aside className="gz-note"><strong>A simulation, not a survey.</strong> These results describe synthetic cohorts under explicit assumptions. They are not estimates of Guangzhou’s actual admission gaps or causal effects of policy.</aside>
-      <Pathways />
-      <Enforcement />
-      <section className="gz-section"><p className="gz-kicker">THE SCHOOL PATHWAY</p><h2>How students move through the system</h2><p>Compulsory education in China normally covers six years of primary school and three years of junior secondary school. At the end of junior secondary school, Guangzhou students take the zhongkao, an entrance examination used in admissions to senior secondary education. Students and families submit preferences, and admission depends on the relevant school plans, categories, scores and eligibility rules.</p><p>Senior secondary education includes general academic high schools and vocational routes. General high school usually lasts three years and leads toward the gaokao, the national university entrance examination. School and class assignment, residence, household registration (hukou), eligibility and available places can all affect a student’s path. Rules vary across schools and years.</p><p>This model follows a simplified pathway from family and junior-school inputs through the zhongkao, high-school placement, possible class reassignment, tutoring and competition for a simulated university place. It leaves important parts of the real system, including vocational outcomes and individual university preferences, outside its analysis.</p></section>
-      <section className="gz-section"><p className="gz-kicker">POLICY BACKGROUND</p><h2>What was Double Reduction?</h2><p>In 2021, China introduced Double Reduction to reduce homework and off-campus tutoring burdens for pupils in compulsory education. The policy restricted academic tutoring providers and when they could offer lessons, while calling for stronger school-based after-school services. Senior high school is outside the core compulsory-education scope. The policy did not prohibit all tutoring for every age group.</p><p>In our hypothetical comparison, the model reduces pre-gate tutoring and switches on senior-2 re-banding together. We do not have evidence that re-banding became more common after 2021, so this combined contrast cannot identify the policy’s causal effect.</p><p><a href="https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202107/t20210724_546576.html">Read the 2021 policy directive (Chinese)</a></p></section>
-      <section className="gz-section"><p className="gz-kicker">HOW TO READ THIS MODEL</p><h2>What you are looking at</h2>
-        <p>This page summarizes an exploratory simulation of students moving through Guangzhou’s education system. The computer creates synthetic pupils, gives them different family resources and school experiences, and follows their path from the zhongkao entrance exam through high school to a simulated university admission.</p>
-        <div className="gz-steps">
-          <div><strong>1. Before high school</strong><p>Family resources, junior-school teaching and tutoring contribute to a pupil’s exam score. Each pupil also has a simulated starting ability.</p></div>
-          <div><strong>2. High school</strong><p>Pupils are sorted into schools and classes. A school’s top band receives a modeled teaching and peer advantage. Some pupils are reassigned in senior 2. Half of the cumulative top-band teaching and peer premium is applied at each stage.</p></div>
-          <div><strong>3. The final competition</strong><p>Eligible academic-track pupils compete for places equal to 10% of the whole synthetic cohort. The model adds bonuses for two alternative routes in one simplified ranking.</p></div>
-        </div>
-        <p>Each of the 1,024 runs uses 40,000 newly generated pupils and a different set of 32 assumptions sampled from stated ranges. The figures below are medians across those runs. They describe a model of how a system could behave, not measured outcomes for Guangzhou.</p>
-        <p>For the richer–poorer comparisons, richer means the top 40% and poorer the bottom 40% of modeled family wealth among local-hukou pupils. The ratios include local pupils who do not enter the academic track, who have no chance of the modeled university place.</p>
+      <aside className="gz-note"><strong>{zh ? '这是模拟研究，不是调查。' : 'A simulation, not a survey.'}</strong> {zh ? '结果描述在明确假设下的合成队列，不是对广州真实录取差距或政策因果效果的估计。' : 'These results describe synthetic cohorts under stated assumptions. They are not estimates of Guangzhou’s actual admission gaps or causal effects of policy.'}</aside>
+      <Ratios zh={zh} />
+      <Fade zh={zh} />
+      <Shares zh={zh} />
+      <Findings zh={zh} />
+      <Pathways chinese={zh} />
+      <section className="gz-section"><p className="gz-kicker">{zh ? '方法' : 'HOW IT WAS BUILT'}</p><h2>{zh ? '透明的微观模拟' : 'A transparent microsimulation'}</h2>
+        <p>{zh ? '模型结合广州2025–2026年的招生规则、规定收费和已发表研究，生成40,000名合成学生，跟踪他们从家庭和初中到中考、高中分班、补习，再到相当于全队列10%的模拟优质大学名额。每组设定在规定范围内抽取参数；只有符合四项实证基准并通过本地需求筛选的342组被保留。' : 'The model combines Guangzhou’s 2025–2026 admission rules, regulated fees and published research. It creates 40,000 synthetic pupils and follows them from home and junior school through the zhongkao, senior-high placement and tutoring to a simulated selective-university place equal to 10% of the cohort. Each setting draws its inputs from stated ranges; only the 342 that match four empirical benchmarks and pass a local-demand screen are kept.'}</p>
+        <p>{zh ? '验证包括：简化线性版本的解析解、独立模拟器对照、Lean证明助手检查、对广州216所真实校园的核对，以及跨模型代码审查。每个数字都由保存的输出文件生成。' : 'Checks include an analytic solution of a simplified linear version, an independent simulator, the Lean proof assistant, comparison with Guangzhou’s 216 real campuses, and cross-model code review. Every number is written from saved output files.'}</p>
+        <div className="gz-actions"><a className="gz-primary" href={links.explorer}>{zh ? '在探索器中查看全部结果' : 'See every result in the Explorer'}</a><a href={links.code}>{zh ? '代码和保存的结果 ↗' : 'Code and saved results ↗'}</a><a href={links.zip}>{zh ? '下载模型压缩包' : 'Download the model (zip)'}</a></div>
       </section>
-      <section className="gz-section"><p className="gz-kicker">ONE SYSTEM, THREE QUESTIONS</p><h2>What does “the same” mean?</h2>
-        <p>Each ratio compares the admission rate of pupils from richer local families with the rate for pupils from poorer local families. A value of 1 means equal rates. The comparisons use different groups of pupils.</p>
-        <div className="gz-ratios">
-          {[['Similar entrance scores',0.91,'The rates are close, with a modest advantage for the poorer group.'],['Similar scores and starting ability',1.19,'The richer group is 19% more likely to win a place.'],['Similar starting ability',1.41,'The richer group is 41% more likely to win a place.']].map(([label,value,description]) => <div className="gz-ratio" key={label}><div className="gz-ratio-label"><strong>{label}</strong><b>{Number(value).toFixed(2)}</b></div><div className="gz-track"><div className="gz-bar" style={{width: `${Number(value)/1.6*100}%`}} /></div><p>{description}</p></div>)}
-        </div><p className="gz-caption">Medians across 1,024 independently sampled parameter settings, with 40,000 simulated pupils per setting. Starting ability is a model variable and cannot be observed directly.</p>
-      </section>
-      <section className="gz-section gz-split"><div><p className="gz-kicker">THE IMPORTANT UNKNOWN</p><h2>How long does an early advantage last?</h2><p>Home resources, teachers and tutoring can affect a pupil’s score before senior high school. The model combines these into one early advantage and varies how much fades later.</p><p>Move the slider to select one of six ranges for the share of early advantage that fades. The number shows the median rich-to-poor admission ratio among runs in that range. A ratio of 1 would mean equal rates. Other assumptions also vary within each range, so moving the slider compares existing groups of simulations; it does not run the model or isolate a causal effect.</p></div>
-        <div className="gz-explore"><label htmlFor="gz-fade">Early advantage that fades <strong>{current.label}</strong></label><input id="gz-fade" type="range" min="0" max="5" step="1" value={fade} onChange={e => setFade(Number(e.target.value))} /><div className="gz-ends"><span>Less fades</span><span>More fades</span></div><div className="gz-big" aria-live="polite">{current.value.toFixed(2)} <span>times the admission rate</span></div><div className="gz-track"><div className="gz-bar" style={{width: `${current.value/1.8*100}%`}} /></div><p>At equal simulated starting ability, richer pupils are {current.value.toFixed(2)} times as likely to win a slot in the median run in this group.</p></div>
-      </section>
-      <section className="gz-section"><p className="gz-kicker">FIXED SEATS</p><h2>When one pupil gains a place</h2><div className="gz-seat"><strong>189</strong><p>of 4,000 places changed hands in the median simulated cohort when route bonuses were added. Across the middle 90% of runs, about 52–422 places changed hands.</p></div><p>In the model, the number of places stays fixed. Lean checked the mathematical statement that every new admission is matched by a lost place when both rankings admit the same number of pupils. Real art and joint-exam admissions have separate rules and capacities; the simulation uses a single-ranking approximation.</p></section>
-      <section className="gz-section"><p className="gz-kicker">BEFORE AND AFTER</p><h2>What happens when the rules change?</h2><p>In a hypothetical paired comparison, the model switches on a pre-gate tutoring restriction and senior-2 re-banding together. The equal-ability gap narrowed in 598 of 1,024 runs (58.4%; median change in the ratio −0.013), and median modeled tutoring spending fell by about ¥4,159 per pupil across five school years.</p><p>We do not know whether performance-based re-banding became more common after 2021. This comparison is not an estimate of the causal effect of Double Reduction.</p></section>
-      <section className="gz-section"><p className="gz-kicker">WHAT IS ASSUMED</p><h2>Where the results come from</h2>
-        <p>The model fixes the number of university proxy places and assumes school and class placement depend partly on exam scores. It represents academic tutoring as more common among both low- and high-achieving pupils, with take-up influenced by wealth and classmates. It applies route bonuses within one common ranking, although actual admission routes have separate eligibility and capacities.</p>
-        <p>The size and persistence of home, school and tutoring advantages are uncertain. Parameters are drawn independently and uniformly over selected ranges, rather than fitted to Guangzhou pupil records. The 5th–95th percentile ranges in the paper describe variation under these chosen assumptions; they are not confidence intervals for the city.</p>
-        <p>Selected mathematical properties were checked in Lean, including the balance between pupils gaining and losing seats when both rankings fill the same number of places. The Python cutoff admits ties, so exact seat capacity is checked for each sampled run rather than guaranteed for every possible input.</p>
-        <p>Field context comes from the author’s observations and one confidential informant. The informant’s educational pathway is not included on this public page.</p>
-      </section>
-      <section className="gz-section"><p className="gz-kicker">OPEN RESEARCH</p><h2>Help improve the assumptions</h2><p>The model has no empirical moment-matching calibration or independent validation sample. Families do not re-optimize their budgets and prices do not adjust after a policy switch. Neutral-world tests and a complete 32-input rank-sensitivity table are bundled with the code.</p><p>The most valuable evidence would connect entrance scores, class and teacher assignments, tutoring, family resources and later results. The parameter register identifies the ranges and their sources. Contributions with a clear population, year, units and source are welcome.</p><div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">Read the paper</a><a href={release}>Code, proofs and synthetic data ↗</a><a href="research/guangzhou/model.zip">Download complete ZIP</a><a href="https://doi.org/10.5281/zenodo.24575246">Earlier archive DOI ↗</a><a href="https://github.com/TreyModels/atlas-of-education/issues">Suggest evidence ↗</a></div></section>
     </div>
   </main>
 }

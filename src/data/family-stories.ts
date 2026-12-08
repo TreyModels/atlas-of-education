@@ -221,9 +221,9 @@ export const familyStories: Record<ModelFamily, FamilyStory> = {
   },
 
   shadow: {
-    kicker: 'Guangzhou working paper',
-    title: 'Same score, same chance?',
-    lede: 'Explore how family resources and tutoring shape opportunities in a simulated Guangzhou cohort.',
+    kicker: 'Featured model · Guangzhou',
+    title: 'Does the sorting machine find talent?',
+    lede: 'Shadow education, boarding and family background in 342 calibrated versions of Guangzhou’s schooling pipeline.',
     sections: [],
     bottomLine: 'The outcomes are conditional on model assumptions.',
   },
