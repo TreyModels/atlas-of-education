@@ -55,7 +55,7 @@
   <p class="desktop-note" role="note"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-i18n="desktopNote">Best viewed on a desktop or tablet; it works on phones too.</span></p>
   <section class="intro">
     <div class="intro-copy">
-      <div class="kicker" data-i18n="kicker">A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.3 DRAFT</div>
+      <div class="kicker" data-i18n="kicker">A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · FINAL MODEL, 8 DECEMBER 2026</div>
       <h1 data-i18n="heroTitle">Is Guangzhou’s school system fair to talented children from poorer families?</h1>
       <figure class="flow-hero" id="flow-hero" aria-labelledby="flow-title">
         <figcaption class="flow-head">
@@ -76,7 +76,7 @@
       <p class="fine story-hint" data-i18n="storyHint">New here? The guided story below has nine short steps. Each one explains an idea before it shows a number.</p>
       <div class="mode-bar" role="group" aria-label="Reading mode" data-i18n-aria="ariaMode">
         <a href="#storyboard-shell" class="mode-btn" data-mode="storyboard" aria-current="location" data-i18n="modeStory">Guided story (9 short steps)</a>
-        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 141 Assumptions</button>
+        <button type="button" class="mode-btn" data-mode="explorer" aria-pressed="false" data-i18n="modeExplorer">Full Explorer &amp; 119 Assumptions</button>
         <a href="#dials" class="mode-btn mode-dials" id="dials-link" data-i18n="modeDials">Set the dials yourself</a>
         <a href="methods.html" class="mode-btn" id="methods-link" data-i18n="methodsLink">How we ran the study</a>
         <a href="math.html" class="mode-btn" id="math-link" data-i18n="mathLink">The math and the code</a>
@@ -183,7 +183,7 @@
       <span data-i18n="tabFindings">Explore results</span> <span class="tab-count" id="topic-count-badge">16</span>
     </button>
     <button type="button" data-tab="assumptions" aria-controls="assumptions" aria-pressed="false">
-      <span data-i18n="tabAssumptions">Assumptions &amp; tinker</span> <span class="tab-count" id="assumption-count-badge">141</span>
+      <span data-i18n="tabAssumptions">Assumptions &amp; tinker</span> <span class="tab-count" id="assumption-count-badge">119</span>
     </button>
     <button type="button" data-tab="sources" aria-controls="sources" aria-pressed="false">
       <span data-i18n="tabSources">Sources, DOI &amp; provenance</span>
@@ -252,7 +252,7 @@
     </div>
     <section class="sweep-panel parameter-map" aria-labelledby="map-title">
       <h3 id="map-title" data-i18n="mapTitle">How do two assumptions change the result?</h3>
-      <p data-i18n="mapLead">The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.</p>
+      <p data-i18n="mapLead">The main charts change one saved case at a time. Here you can compare two assumptions across the 342 fitted settings. Each square averages the saved outcomes in that pair of ranges.</p>
       <div class="map-controls">
         <label><span data-i18n="mapRows">Rows</span><select id="map-rows"></select></label>
         <label><span data-i18n="mapColumns">Columns</span><select id="map-columns"></select></label>
@@ -270,7 +270,7 @@
     <div class="assumption-head">
       <div>
         <h2 id="assumption-title" data-i18n="assumpTitle">Assumptions, and what happens if you change them</h2>
-        <p data-i18n="assumpLead">Inspect the default, tested range, and empirical basis for all 141 documented assumptions.</p>
+        <p data-i18n="assumpLead">Inspect the default, tested range, and empirical basis for all 119 documented assumptions.</p>
       </div>
     </div>
 
@@ -303,7 +303,7 @@
   <!-- TAB 3: SOURCES, DOI & PROVENANCE -->
   <section id="sources" class="panel source-panel" aria-labelledby="source-title" hidden>
     <h2 id="source-title" data-i18n="srcTitle">Sources, citation &amp; data provenance</h2>
-    <p data-i18n="srcLeadPlain">The main admissions experiment tried 1,024 sets of assumptions.</p>
+    <p data-i18n="srcLeadPlain">The final model tried 20,480 sets of assumptions and kept the 342 that match survey data.</p>
 
     <div class="citation-grid">
       <div class="cite-card">
@@ -320,9 +320,9 @@
       <div class="cite-card">
         <h3 data-i18n="dlHeading">Download verified data snapshots</h3>
         <ul class="download-list">
-          <li><a href="data.json" download><code>data.json</code> — <span data-i18n="dlDataLabel">All 16 topics and saved cases</span></a></li>
+          <li><a href="data.json" download><code>data.json</code> — <span data-i18n="dlDataLabel">All 15 topics and saved cases</span></a></li>
           <li><a href="dials.json" download><code>dials.json</code> — <span data-i18n="dlDialsLabel">The 20,480 saved runs behind the dials</span></a></li>
-          <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 141-parameter register</span></a></li>
+          <li><a href="assumptions.json" download><code>assumptions.json</code> — <span data-i18n="dlAssump">Full 119-parameter register</span></a></li>
           <li><a href="story_paths.json" download><code>story_paths.json</code> — <span data-i18n="dlStory">Real saved example-cohort results</span></a></li>
           <li><a href="provenance.json" download><code>provenance.json</code> — <span data-i18n="dlProvLabel">Experiment scope and SHA-256 fingerprints</span></a></li>
           <li><a href="./research/original-model-code-results-2026-11-28.zip" download data-i18n="originalPackageSource">Revision 1.4 baseline model code and outputs (28 Nov 2026)</a></li>
@@ -330,6 +330,7 @@
           <li><a href="./research/reassignment-analysis-revision-1.5.zip" download data-i18n="reassignmentPackageSource">Corrected independent-switch reassignment analysis code and results (Revision 1.5)</a></li>
           <li class="fine" data-i18n="packageScopeSource">The first two archives are preserved baselines and do not by themselves reproduce the corrected reassignment results in the Revision 1.5 draft.</li>
           <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-revision-1.6-home-input" target="_blank" rel="noopener" data-i18n="homeInputSource">Revision 1.6 family-input and boarding sweep: code and results (GitHub)</a></li>
+          <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-explorer-342" target="_blank" rel="noopener" data-i18n="linkExplorerFiles">Explorer rerun scripts and saved outputs on the 342 settings (GitHub)</a></li>
           <li><a href="https://github.com/TreyModels/atlas-of-education/tree/main/research/guangzhou-working-paper" target="_blank" rel="noopener" data-i18n="linkEarlierArchive">GitHub working-paper archive (earlier revision)</a></li>
           <li><a href="https://doi.org/10.5281/zenodo.24369167" target="_blank" rel="noopener" data-i18n="linkZenodo">Zenodo Atlas of Education collection</a></li>
         </ul>

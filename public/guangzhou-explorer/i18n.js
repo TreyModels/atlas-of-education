@@ -7,10 +7,10 @@ window.GZ_I18N = {
     brandTitle: 'Atlas of Education',
     githubRepo: 'Explorer source on GitHub',
     modeStory: "Guided story (9 short steps)",
-    modeExplorer: 'Full Explorer & 141 Assumptions',
+    modeExplorer: 'Full Explorer & 119 Assumptions',
     skipToExplorer: 'Skip → Full Explorer',
     backToStory: "← Guided story",
-    kicker: "A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · REVISION 2.3 DRAFT",
+    kicker: "A SIMULATION STUDY OF FAIRNESS IN SCHOOL ADMISSIONS · FINAL MODEL, 8 DECEMBER 2026",
     heroTitle: "Is Guangzhou’s school system fair to talented children from poorer families?",
     heroLead: "I teach at a public high school in Guangzhou. My students board and are at school all day. When I asked about weekend tutoring, they said no. So I asked a bigger question: does the system find talented children, whatever their family, and lift them to where they belong? Is everyone, including my own students, getting a fair shot?",
     researchersSummary: "For researchers: working paper, code and data",
@@ -70,39 +70,39 @@ window.GZ_I18N = {
           "Tutoring did not vanish. It shifted to the holidays, to one-to-one lessons and to formats that are harder to see. This is what Mark Bray calls the timescapes of tutoring: when it happens matters as much as whether it happens (Liu & Bray 2025).",
           "A national survey found about half as many pupils tutoring after the policy, but spending fell by much less (Wei 2026)."
         ],
-        "subNote": "Each dot is a share of pupils out of 100. In the simulation, boarders almost never tutor during term, because the timetable leaves them no time. Holidays are different. Try the buttons.",
+        "subNote": "Each dot is a share of pupils out of 100. In the simulation, boarders tutor in term far less than day pupils, because the timetable leaves them little time. Holidays are different. Try the buttons.",
         "controlLabel": "Choose a case from the saved simulation:",
         "options": [
           {
-            "label": "Boarders with 1 free hour a week",
+            "label": "Boarders and day pupils in term time",
             "topic": "calendar",
             "caseId": "main",
-            "pill": "Central case",
-            "caption": "Fewer than 1 in 1,000 boarders tutor during term, but about 28 in 100 buy tutoring in at least one holiday. Day pupils, who have free evenings, tutor during term far more often: about 25 in 100."
+            "pill": "Fitted settings",
+            "caption": "In term time about 13 in 100 boarders tutor, against about 28 in 100 day pupils, who have free evenings. About 23 in 100 boarders buy tutoring in at least one holiday."
           },
           {
-            "label": "Boarders with 3 free hours a week",
+            "label": "Settings with the most term-time tutoring",
             "topic": "calendar",
-            "caseId": "board_longer_term",
-            "pill": "More free time for boarders",
-            "caption": "With three usable hours a week, about 25 in 100 boarders tutor during term, and about 30 in 100 do so in a holiday."
+            "caseId": "term_high",
+            "pill": "Highest third on term-time tutoring",
+            "caption": "In the third of settings with the most term-time tutoring, about 18 in 100 boarders and 44 in 100 day pupils tutor in term, and about 19 in 100 boarders tutor in a holiday."
           },
           {
-            "label": "Over a whole year: central case",
+            "label": "Before and after the zhongkao: fitted settings",
             "topic": "grade",
             "caseId": "main",
-            "pill": "Central case",
-            "caption": "Over a whole year, about 24 in 100 pupils in Grade 9 and about 30 in 100 academic-track pupils in Grade 11 tutor at some point."
+            "pill": "Fitted settings",
+            "caption": "About 23 in 100 pupils are tutored before the zhongkao, and about 34 in 100 academic-track pupils after it."
           },
           {
-            "label": "If parents expect tutoring to work better",
+            "label": "If the 2021 restriction had not happened",
             "topic": "grade",
-            "caseId": "g11_belief_only_039",
-            "pill": "Higher parental expectations",
-            "caption": "If parents believe tutoring helps more, about 35 in 100 Grade 11 pupils tutor, even though what tutoring really does has not changed."
+            "caseId": "no_restriction",
+            "pill": "No 2021 restriction",
+            "caption": "Without the 2021 restriction about 34 in 100 pupils would be tutored before the zhongkao, instead of 23. After the zhongkao nothing changes: about 34 in 100."
           }
         ],
-        "callout": "These figures come from the model’s tutoring-choice runs. They show how the school calendar shapes tutoring, not how much tutoring there is in Guangzhou.",
+        "callout": "These figures come from the 342 fitted settings of the model. They show how the school calendar shapes tutoring in the simulation, not how much tutoring there is in Guangzhou.",
         "source": {
           "label": "Read the 2021 directive (Chinese)",
           "href": "https://www.mee.gov.cn/zcwj/zyygwj/202107/t20210724_849863.shtml"
@@ -156,7 +156,7 @@ window.GZ_I18N = {
             "Bed counts in the 2026 school list. Beds are not boarders: an empty or shared bed still counts, so the true share may be higher or lower."
           ]
         ],
-        "subNote": "The Assumptions tab lists all 141 assumptions, with the range tested and the evidence for each.",
+        "subNote": "The Assumptions tab lists all 119 assumptions, with the range tested and the evidence for each.",
         "ctas": [
           {
             "label": "See all assumptions",
@@ -314,7 +314,7 @@ window.GZ_I18N = {
         "tag": "STEP 9 · WHAT WE DO NOT KNOW",
         "title": "What we don’t know, and the data that would settle it",
         "lead": "The model is only as good as its assumptions. Some of them we cannot yet pin down. Two matter most: how fast early advantages fade, and whether early skill compounds.",
-        "subNote": "Slide to compare. In our earlier set of 1,024 baseline runs, when little of the early advantage fades, about 58 in 100 talented poorer pupils reach a selective place. When most of it fades, about 70 do.",
+        "subNote": "Slide to compare. Among the 342 fitted settings, when little of the early advantage fades, about 51 in 100 talented poorer pupils reach a selective place. When most of it fades, about 61 do.",
         "controlLabel": "Share of the early advantage that fades:",
         "topic": "fade",
         "startIdx": 3,
@@ -353,7 +353,7 @@ window.GZ_I18N = {
             "action": "explorer"
           },
           {
-            "label": "Check all 141 assumptions",
+            "label": "Check all 119 assumptions",
             "action": "assumptions"
           },
           {
@@ -363,11 +363,11 @@ window.GZ_I18N = {
         ]
       }
     ],
-    opening: {"chart": "One imaginary pupil, and others like her", "axis": "From starting ability to final rank", "cohort": "One example group", "scrub": "Scrub through the replay", "caption": "The bright trail follows one imaginary pupil from her starting rank in ability (91st percentile) to her final rank in the simulation (92nd percentile). The faint trails are other talented pupils from poorer families in the same example group. The curves between the two ends are drawn for illustration."},
+    opening: {"chart": "One imaginary pupil, and others like her", "axis": "From starting ability to final rank", "cohort": "One example group", "scrub": "Scrub through the replay", "caption": "The bright trail follows one imaginary pupil from her starting rank in ability (92nd percentile) to her final rank in the simulation (86th percentile). The faint trails are other talented pupils from poorer families in the same example group. The curves between the two ends are drawn for illustration."},
     gates: {"steps": [["Zhongkao (中考) · the high-school entrance exam", "Around age 15, scores and the number of places decide who enters an academic high school and who goes to vocational school."], ["Quota places for each junior school (指标到校)", "Elite high schools reserve some places for every junior school in their area. A strong pupil at a weaker school can win one of these places without beating the whole city."], ["Hukou (户口) · household registration", "Local registration opens more routes into public high schools than non-local registration does. In the model, local and non-local pupils face different rules."], ["Elite high schools", "A small number of top schools take the highest scorers. Their graduates often go on to selective universities."], ["Banded classes and re-banding", "Inside a school, pupils are placed in classes by level. Strong pupils can later be moved up a band. In a school in the city’s top fifth, re-banding can put a pupil into what is in effect a top-10% class."], ["Gaokao (高考) · the university entrance exam", "Pupils compete again, this time for university places."], ["A selective university place", "In the model, the top 10% of the cohort counts as winning one. This is a stand-in for selective universities, not a list of real ones."]], "source": "Guangzhou Education Bureau admissions guide (Chinese)", "compare": "Same city, two gates", "academic": "Entered an academic high school", "university": "Reached a selective university place", "poor": "Talented · poorer family (lowest 10% by wealth)", "midRich": "Middling ability · richest 10% by wealth", "highRich": "Talented · richest 10% by wealth", "cohortNote": "One example group of imaginary pupils. Getting into high school and getting into a selective university are different gates. Everyone shown here passes the first. Far fewer pass the second."},
     beat2CompareOptions: [{"id": "rich10_p60", "label": "Richer pupil, middling ability"}, {"id": "rich10_top10", "label": "Richer pupil, equally talented"}],
     mapTitle: 'How do two assumptions change the result?',
-    mapIntro: 'The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.',
+    mapIntro: 'The main charts change one saved case at a time. Here you can compare two assumptions across the 342 fitted settings. Each square averages the saved outcomes in that pair of ranges.',
     mapRows: 'Rows',
     mapColumns: 'Columns',
     mapOutcome: 'Outcome',
@@ -393,7 +393,7 @@ window.GZ_I18N = {
     casePos: (i, n) => `Case ${i} of ${n}`,
     deltaTitle: (label) => `Difference vs. baseline (${label}):`,
     assumpTitle: 'Assumptions, and what happens if you change them',
-    assumpLead: 'See the starting value, the range we tested and the evidence for all 141 documented assumptions across both models. Rows marked “Try it” have a small slider over saved runs, so you can see how changing that assumption shifts the outcome. You can also suggest a change to any row. “SD” means standard deviation: a typical spread between pupils. Researchers can open “For researchers: code name” on any row to find the matching name in the code.',
+    assumpLead: 'See the starting value, the range we tested and the evidence for all 119 documented assumptions in the final model. Rows marked “Try it” have a small slider over saved runs, so you can see how changing that assumption shifts the outcome. You can also suggest a change to any row. “SD” means standard deviation: a typical spread between pupils. Researchers can open “For researchers: code name” on any row to find the matching name in the code.',
     lblSearch: 'Search assumptions',
     phSearch: 'Try boarding, decay, income, hukou, or gain',
     lblGroup: 'Category',
@@ -420,7 +420,7 @@ window.GZ_I18N = {
     noteCopied: 'Copied structured note to clipboard.',
     permalink: 'Permalink',
     srcTitle: 'Sources, citation & data provenance',
-    srcLead: 'The principal admissions experiment spans 1,024 parameter settings with 40,000 synthetic pupils each (40.96M student-runs). The revised tutoring-choice experiment spans 40 settings plus 2 legacy benchmarks across 8 paired 40,000-pupil cohorts (seeds 2201–2208).',
+    srcLead: 'The final model was run on 20,480 parameter settings with 40,000 synthetic pupils each (819.2M student-runs). The 342 settings that match four survey-based targets and a local-demand screen are kept, and every chart is rerun on those 342 at their saved seeds. Files and code: research/guangzhou-explorer-342.',
     citeHeading: 'Cite this working paper & collection',
     citeDoiLabel: 'Collection DOI:',
     btnCopyApa: 'Copy APA citation',
@@ -428,8 +428,8 @@ window.GZ_I18N = {
     apaCopied: 'APA citation copied.',
     bibCopied: 'BibTeX copied.',
     dlHeading: 'Download verified data snapshots',
-    dlData: 'All 16 topics & saved cases',
-    dlAssump: 'Full 141-parameter register',
+    dlData: 'All 15 topics & saved cases',
+    dlAssump: 'Full 119-parameter register',
     dlStory: 'Real saved example-cohort results (story_paths.json)',
     dlProv: 'Experiment scope & SHA-256 hashes',
     dlGithub: 'GitHub repository (full Python simulation code)',
@@ -446,10 +446,10 @@ window.GZ_I18N = {
     footerRepo: 'Explorer source on GitHub',
     loadError: 'The saved results could not be loaded. Refresh the page to try again.',
     topicGroups: {
-      all: 'All questions (16)',
+      all: 'All questions (15)',
       core: 'Access & Equity',
       mech: 'Mechanisms & Restrictions',
-      choice: 'Tutoring Choice & Timescapes',
+      choice: 'Tutoring & Timescapes',
       sens: 'Institutional & Skill Sensitivity'
     },
     models: {},
@@ -463,10 +463,10 @@ window.GZ_I18N = {
     brandTitle: '教育图谱 · Atlas of Education',
     githubRepo: '在 GitHub 查看探索器源码',
     modeStory: "故事导览（9个简短步骤）",
-    modeExplorer: '完整数据浏览器与141项假设',
+    modeExplorer: '完整数据浏览器与119项假设',
     skipToExplorer: '跳过导览 → 完整浏览器',
     backToStory: "← 返回故事导览",
-    kicker: "关于招生公平的模拟研究 · 修订版 2.3 草稿",
+    kicker: "关于招生公平的模拟研究 · 最终模型，2026 年 12 月 8 日",
     heroTitle: "广州的教育体系，对家庭较贫困的优秀孩子公平吗？",
     heroLead: "我在广州一所公办高中任教。我的学生住校，一整天都在学校。我问起周末补习，他们说没有。于是我想问一个更大的问题：这套体系能不能发现有天赋的孩子，不论家庭出身，并把他们托举到应有的位置？包括我自己的学生在内，每个孩子都得到公平的机会了吗？",
     researchersSummary: "研究者专区：工作论文、代码与数据",
@@ -526,39 +526,39 @@ window.GZ_I18N = {
           "补习并没有消失。它转到了假期、一对一辅导，以及更难被看见的形式。这就是 Mark Bray 所说的补习“时间景观”：补习发生在什么时候，与补不补同样重要（Liu 和 Bray，2025）。",
           "一项全国调查发现，政策出台后参加补习的学生约减少了一半，但花费的下降幅度小得多（Wei，2026）。"
         ],
-        "subNote": "每个点表示每 100 名学生中的人数。在模拟中，住校生学期内几乎不补习，因为日程里没有空档；假期则不同。试试下面的按钮。",
+        "subNote": "每个点表示每 100 名学生中的人数。在模拟中，住校生学期内补习的比走读生少得多，因为日程里空档很少；假期则不同。试试下面的按钮。",
         "controlLabel": "选择一个已保存的模拟情境：",
         "options": [
           {
-            "label": "住校生每周有 1 小时空余",
+            "label": "学期内：住校生与走读生",
             "topic": "calendar",
             "caseId": "main",
-            "pill": "基准情境",
-            "caption": "住校生在学期内补习的不到千分之一，但约有 28% 至少在一个假期购买补习。走读生晚上有空，学期内补习的比例高得多：约 25%。"
+            "pill": "拟合设定",
+            "caption": "学期内约 13% 的住校生补习，走读生晚上有空，约 28% 补习。约 23% 的住校生至少在一个假期购买补习。"
           },
           {
-            "label": "住校生每周有 3 小时空余",
+            "label": "学期内补习最多的一批设定",
             "topic": "calendar",
-            "caseId": "board_longer_term",
-            "pill": "住校生空余时间更多",
-            "caption": "每周有 3 小时可用时间时，约 25% 的住校生在学期内补习，约 30% 在假期补习。"
+            "caseId": "term_high",
+            "pill": "学期内补习最高的三分之一",
+            "caption": "在学期内补习最多的三分之一设定中，约 18% 的住校生和 44% 的走读生在学期内补习，约 19% 的住校生在假期补习。"
           },
           {
-            "label": "全年来看：基准情境",
+            "label": "中考前后：拟合设定",
             "topic": "grade",
             "caseId": "main",
-            "pill": "基准情境",
-            "caption": "全年来看，初三约 24% 的学生、高二学术方向约 30% 的学生在某个时段参加补习。"
+            "pill": "拟合设定",
+            "caption": "中考前约 23% 的学生接受补习，中考后普通高中学术轨学生约 34%。"
           },
           {
-            "label": "如果家长认为补习更有效",
+            "label": "如果没有 2021 年的限制政策",
             "topic": "grade",
-            "caseId": "g11_belief_only_039",
-            "pill": "家长预期更高",
-            "caption": "如果家长相信补习更有用，高二约 35% 的学生会补习，尽管补习的真实效果并没有改变。"
+            "caseId": "no_restriction",
+            "pill": "没有 2021 年限制",
+            "caption": "没有 2021 年限制政策时，中考前约有 34% 的学生补习，而不是 23%。中考后没有变化：约 34%。"
           }
         ],
-        "callout": "这些数字来自模型中的补习选择模拟。它们说明校历如何影响补习，而不是广州实际有多少人补习。",
+        "callout": "这些数字来自模型的 342 组拟合设定。它们说明校历如何影响模拟中的补习，而不是广州实际有多少人补习。",
         "source": {
           "label": "阅读 2021 年政策原文",
           "href": "https://www.mee.gov.cn/zcwj/zyygwj/202107/t20210724_849863.shtml"
@@ -612,7 +612,7 @@ window.GZ_I18N = {
             "来自 2026 年学校名单的床位数。床位不等于住校生：空床或共用的床也计入，所以真实比例可能更高，也可能更低。"
           ]
         ],
-        "subNote": "“假设清单”页列出全部 141 项假设，以及各自测试的范围和依据。",
+        "subNote": "“假设清单”页列出全部 119 项假设，以及各自测试的范围和依据。",
         "ctas": [
           {
             "label": "查看全部假设",
@@ -770,7 +770,7 @@ window.GZ_I18N = {
         "tag": "第 9 步 · 我们不知道什么",
         "title": "我们不知道的，以及能解开疑问的数据",
         "lead": "模型的可靠程度取决于它的假设。有些假设我们目前还无法确定。其中最关键的有两个：早期优势消退得有多快，以及早期技能是否会累积。",
-        "subNote": "拖动比较。在我们早先的 1,024 次基准模拟中，早期优势消退很少时，能力出众的贫困学生每 100 人约有 58 人获得重点大学名额；消退大半时，约有 70 人。",
+        "subNote": "拖动比较。在 342 组拟合设定中，早期优势消退很少时，能力出众的贫困学生每 100 人约有 51 人获得重点大学名额；消退大半时，约有 61 人。",
         "controlLabel": "早期优势消退的比例：",
         "topic": "fade",
         "startIdx": 3,
@@ -809,7 +809,7 @@ window.GZ_I18N = {
             "action": "explorer"
           },
           {
-            "label": "查看全部 141 项假设",
+            "label": "查看全部 119 项假设",
             "action": "assumptions"
           },
           {
@@ -819,11 +819,11 @@ window.GZ_I18N = {
         ]
       }
     ],
-    opening: {"chart": "一名虚拟学生，和与她相似的同学", "axis": "从起始能力到最终排名", "cohort": "一组示例学生", "scrub": "拖动查看回放", "caption": "亮蓝色曲线连接这名虚拟学生在能力上的起始排名（第 91 百分位）和她在模拟中的最终排名（第 92 百分位）。浅蓝色是同一示例组中，其他家庭较贫困的优秀学生。曲线中间部分仅用于示意。"},
+    opening: {"chart": "一名虚拟学生，和与她相似的同学", "axis": "从起始能力到最终排名", "cohort": "一组示例学生", "scrub": "拖动查看回放", "caption": "亮蓝色曲线连接这名虚拟学生在能力上的起始排名（第 92 百分位）和她在模拟中的最终排名（第 86 百分位）。浅蓝色是同一示例组中，其他家庭较贫困的优秀学生。曲线中间部分仅用于示意。"},
     gates: {"steps": [["中考 · 高中阶段学校招生考试", "15 岁左右，分数和学位数量决定谁进入普通高中、谁进入职业学校。"], ["指标到校 · 分配给每所初中的名额", "优质高中会给辖区内每所初中留出一部分名额。薄弱学校里的优秀学生，不必在全市范围内竞争，也有机会拿到这样的名额。"], ["户口 · 户籍规则", "本地户籍比非本地户籍有更多进入公办高中的途径。在模型里，本地和非本地学生适用不同的规则。"], ["重点高中", "少数顶尖学校录取分数最高的学生，它们的毕业生往往升入重点大学。"], ["分层班级与重新分班", "学校内部按水平把学生分到不同的班。成绩突出的学生之后可以升入更高层级的班。在全市前 20% 的学校，重新分班可以让学生进入实际上相当于前 10% 的班级。"], ["高考 · 大学入学考试", "学生再次竞争，这一次争的是大学名额。"], ["重点大学名额", "在模型里，同龄人最终排名前 10% 视为获得名额。这只是重点大学的替代指标，不是真实大学名单。"]], "source": "广州市教育局招生指南", "compare": "同一座城市，两道关口", "academic": "进入普通高中", "university": "获得重点大学名额", "poor": "能力出众 · 家庭较贫困（财富最低 10%）", "midRich": "能力中等 · 财富最高 10%", "highRich": "能力出众 · 财富最高 10%", "cohortNote": "这是一组虚拟学生的例子。进入高中和进入重点大学是两道不同的关口：这里展示的学生都通过了第一道，通过第二道的要少得多。"},
     beat2CompareOptions: [{"id": "rich10_p60", "label": "较富裕 · 能力中等"}, {"id": "rich10_top10", "label": "较富裕 · 同样优秀"}],
     mapTitle: '两个假设如何共同影响结果？',
-    mapIntro: '主图一次切换一个已保存场景。这里可以在全部 1,024 组设定中同时比较两个假设。每个方格显示落入两个区间的模拟结果平均值。',
+    mapIntro: '主图一次切换一个已保存场景。这里可以在 342 组拟合设定中同时比较两个假设。每个方格显示落入两个区间的模拟结果平均值。',
     mapRows: '行变量',
     mapColumns: '列变量',
     mapOutcome: '结果指标',
@@ -848,8 +848,8 @@ window.GZ_I18N = {
     sweepSub: (n) => `共 ${n} 个已保存情境 · 点击任意行快速切换`,
     casePos: (i, n) => `第 ${i} / ${n} 个情境`,
     deltaTitle: (label) => `相对基准情境（${label}）的变化：`,
-    assumpTitle: '全部 141 项模型假设，以及改动它们会怎样',
-    assumpLead: '查看两套模型中每项假设的起始取值、测试范围和证据依据。标注“可动手试”的假设带有一个小滑块，可以看到调整该假设后结果如何变化；你也可以对任意一条假设提出修改建议。“SD”指标准差，即学生之间的典型差距。研究者可展开每条假设中的“研究者专用：代码名称”，对照代码里的名称。',
+    assumpTitle: '全部 119 项模型假设，以及改动它们会怎样',
+    assumpLead: '查看模型中每项假设的起始取值、测试范围和证据依据。标注“可动手试”的假设带有一个小滑块，可以看到调整该假设后结果如何变化；你也可以对任意一条假设提出修改建议。“SD”指标准差，即学生之间的典型差距。研究者可以在任意一行展开“研究者专用：代码名称”，查看它在代码中的对应名称。',
     lblSearch: '搜索假设或关键词',
     phSearch: '如：住校、消退、收入、户籍、补习',
     lblGroup: '参数类别',
@@ -876,7 +876,7 @@ window.GZ_I18N = {
     noteCopied: '已复制结构化反馈到剪贴板。',
     permalink: '固定链接',
     srcTitle: '文献锚点、引用格式与数据溯源',
-    srcLead: '主升学模型涵盖 1,024 组参数设定（每组 40,000 人 = 4,096 万学生次）；修订后的补习选择模型涵盖 40 组设定与 2 个旧版基准，共 8 组配对样本（种子 2201–2208）。',
+    srcLead: '最终模型在 20,480 组参数设定上运行，每组 40,000 名合成学生（共 8.192 亿学生次）。保留与四项调查目标及本地需求筛查相符的 342 组设定，每张图都在这 342 组设定、沿用已保存的种子重新运行。文件与代码见 research/guangzhou-explorer-342。',
     citeHeading: '引用本工作论文与数据集',
     citeDoiLabel: '数据集 DOI：',
     btnCopyApa: '复制 APA 引文',
@@ -884,8 +884,8 @@ window.GZ_I18N = {
     apaCopied: 'APA 引文已复制。',
     bibCopied: 'BibTeX 已复制。',
     dlHeading: '下载已校验的数据快照',
-    dlData: '全部 16 个主题与已保存情境数据',
-    dlAssump: '完整 141 项假设与参数清单',
+    dlData: '全部 15 个主题与已保存情境数据',
+    dlAssump: '完整 119 项假设与参数清单',
     dlStory: '示例队列的已保存结果（story_paths.json）',
     dlProv: '实验范围与 SHA-256 校验值',
     dlGithub: 'GitHub 开源仓库（完整 Python 模拟代码）',
@@ -902,142 +902,502 @@ window.GZ_I18N = {
     footerRepo: 'Atlas 开源仓库',
     loadError: '无法加载已保存的数据文件，请刷新页面重试。',
     topicGroups: {
-      all: '全部研究问题 (16)',
+      all: '全部研究问题 (15)',
       core: '升学机会与公平性',
       mech: '作用机制与补习限制',
-      choice: '补习选择与时间景观',
+      choice: '补习与时间景观',
       sens: '制度与能力敏感性'
     },
     models: {
-      'Original Guangzhou model': '主升学模拟模型（原始设计）',
-      'Revised tutoring choice': '家庭补习选择扩展模型'
+      'Final Guangzhou model': '广州最终模型'
     },
     groups: {
       'Simulation design and sensitivity': '模拟设计与敏感性',
       'Population and household resources': '人口结构与家庭资源',
       'School access and hukou': '入学通道与户籍规则',
       'School learning': '校内教学与同伴投入',
-      'Tutoring and household choices': '校外补习与家庭选择',
+      'Tutoring and full-time preparation': '校外补习与全日制备考',
       'Alternative university routes': '多元升学通道（艺考/联考）',
       'Outcomes and comparisons': '结果指标与比较口径'
     },
     topics: {
-      access: {
-        label: '谁能进入重点大学通道？',
-        description: '主模型显示，广州公办体系为贫困高能力本地生提供了可观的向上通道，但与富裕群体之间仍存在稳定的财富差距。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间',
-        cases: [{"label": "前 5% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 5% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 10% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 10% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 20% 能力 · 财富最低与最高 40%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}, {"label": "前 20% 能力 · 财富最低与最高 10%", "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"}]
+      "access": {
+        "label": "谁能进入重点大学通道？",
+        "description": "在本地户籍中能力最强的学生里，来自较贫困家庭的学生进入重点大学通道的比例，远低于来自较富裕家庭的学生。数字为 342 组拟合设定的中位数。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "前 5%能力 · 财富最低与最高 40%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          },
+          {
+            "label": "前 5%能力 · 财富最低与最高 10%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          },
+          {
+            "label": "前 10%能力 · 财富最低与最高 40%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          },
+          {
+            "label": "前 10%能力 · 财富最低与最高 10%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          },
+          {
+            "label": "前 20%能力 · 财富最低与最高 40%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          },
+          {
+            "label": "前 20%能力 · 财富最低与最高 10%",
+            "caption": "本地户籍学生。起始能力决定全队列的分数线。结果指标是重点大学名额的代理。"
+          }
+        ]
       },
-      fairness: {
-        label: '中考分数能反映全部公平性吗？（早期基线）',
-        description: '这是最初 1,024 次模拟的早期基线，当时尚未用调查数据校准模型。按学生已经考出的中考分数分组比较时，家庭优势显得很小；一旦改按起始能力比较，差距立刻拉大。与调查数据相符的 877 次模拟给出的新答案，请看“拟合观察到的补习参与率与成绩梯度”，或自己动手调旋钮。',
-        metric: '富贫重点大学通道比率（1.0 为完全均等）',
-        series: ['富贫比率'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间',
-        cases: [{"label": "分数相近", "caption": "本地学生，取中考分数最高的五分之一。在各分数段内做标准化。"}, {"label": "分数和起始能力都相近", "caption": "分数最高的五分之一。在有对应数据的“分数与能力”组合里联合标准化。"}, {"label": "起始能力相近", "caption": "本地学生，取起始能力最高的五分之一。在各能力段内做标准化。"}]
+      "fairness": {
+        "label": "中考分数能反映全部公平性吗？",
+        "description": "按学生已经考出的中考分数分组比较时，家庭优势显得很小；一旦改按起始能力比较，差距立刻拉大。在 342 组拟合设定中，富贫机会比的中位数在分数相同时为 1.05，分数和起始能力都相同时为 1.36，起始能力相同时为 1.72。",
+        "metric": "富贫重点大学通道比率（1.0 为完全均等）",
+        "series": [
+          "富贫比率"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "分数相近",
+            "caption": "本地学生，取中考分数最高的五分之一。在各分数段内做标准化。"
+          },
+          {
+            "label": "分数和起始能力都相近",
+            "caption": "分数最高的五分之一。在有对应数据的“分数与能力”组合里联合标准化。"
+          },
+          {
+            "label": "起始能力相近",
+            "caption": "本地学生，取起始能力最高的五分之一。在各能力段内做标准化。"
+          }
+        ]
       },
-      fade: {
-        label: '早期学习优势能持续多久？',
-        description: '在早期优势消退更多的参数组中，贫困高能力学生的升学机会显著上升。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '各消退区间内的中位数与第5–95百分位区间',
-        cases: [{"label": "0–15% 消退", "caption": "该区间内有 177 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "15–30% 消退", "caption": "该区间内有 171 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "30–45% 消退", "caption": "该区间内有 165 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "45–60% 消退", "caption": "该区间内有 177 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "60–75% 消退", "caption": "该区间内有 164 组已保存设定。其他抽样输入也在各区间内外变化。"}, {"label": "75–90% 消退", "caption": "该区间内有 170 组已保存设定。其他抽样输入也在各区间内外变化。"}]
+      "fade": {
+        "label": "早期学习优势能持续多久？",
+        "description": "在早期优势消退更多的参数组中，贫困高能力学生的升学机会显著上升。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "各消退区间内拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "0–15% 消退",
+            "caption": "342 组拟合设定中有 52 组落在该区间。其他抽样输入也在各区间内外变化。"
+          },
+          {
+            "label": "15–30% 消退",
+            "caption": "342 组拟合设定中有 58 组落在该区间。其他抽样输入也在各区间内外变化。"
+          },
+          {
+            "label": "30–45% 消退",
+            "caption": "342 组拟合设定中有 53 组落在该区间。其他抽样输入也在各区间内外变化。"
+          },
+          {
+            "label": "45–60% 消退",
+            "caption": "342 组拟合设定中有 59 组落在该区间。其他抽样输入也在各区间内外变化。"
+          },
+          {
+            "label": "60–75% 消退",
+            "caption": "342 组拟合设定中有 60 组落在该区间。其他抽样输入也在各区间内外变化。"
+          },
+          {
+            "label": "75–90% 消退",
+            "caption": "342 组拟合设定中有 60 组落在该区间。其他抽样输入也在各区间内外变化。"
+          }
+        ]
       },
-      inputs: {
-        label: '哪些投入对贫困学生影响最大？',
-        description: '在150组配对反事实实验中，家庭资源与初中片区师资差异的解释力远高于基准设定下的中考前补习。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '150组配对设定下的中位数与第5–95百分位区间'
+      "inputs": {
+        "label": "哪些投入对贫困学生影响最大？",
+        "description": "在同样的 342 组拟合设定和队列上逐项关闭各项投入：去掉与财富挂钩的家庭投入使贫困学生的通道率上升 9.8 个百分点，去掉社区师资差距上升 3.1 个，去掉中考后付费渠道上升 3.5 个，去掉中考前补习上升 0.5 个。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "基准情形",
+            "caption": "基准：342 个拟合设定，所有投入保持开启。"
+          },
+          {
+            "label": "去掉与财富挂钩的家庭投入",
+            "caption": "贫困学生的配对变化中位数：+9.8 个百分点。"
+          },
+          {
+            "label": "去掉社区之间的教师差距",
+            "caption": "贫困学生的配对变化中位数：+3.1 个百分点。"
+          },
+          {
+            "label": "去掉中考前补习的效果",
+            "caption": "贫困学生的配对变化中位数：+0.5 个百分点。"
+          },
+          {
+            "label": "同时去掉三项早期投入",
+            "caption": "贫困学生的配对变化中位数：+13.7 个百分点。"
+          },
+          {
+            "label": "去掉中考后的付费渠道",
+            "caption": "贫困学生的配对变化中位数：+3.5 个百分点。"
+          },
+          {
+            "label": "关闭高二重新分班",
+            "caption": "贫困学生的配对变化中位数：−3.4 个百分点。"
+          }
+        ]
       },
-      restriction: {
-        label: '如果限制校外补习会怎样？',
-        description: '限制政策的效果高度取决于补习的真实提分幅度，以及富裕家庭是否能够通过其他渠道规避限制。',
-        metric: '贫困高能力生重点大学通道率平均变化（百分点）',
-        series: ['各群体均等削减', '富裕家庭基本规避'],
-        interval: '已保存设定与队列下的均值'
+      "restriction": {
+        "label": "如果限制校外补习会怎样？",
+        "description": "限制政策的效果取决于补习的提分幅度，以及富裕家庭是否能够规避限制。每组设定自己的中考前与中考后补习提分幅度一并按倍数缩放。",
+        "metric": "贫困高能力生重点大学通道率平均变化（百分点）",
+        "series": [
+          "各群体均等削减",
+          "富裕家庭基本规避"
+        ],
+        "interval": "342 组拟合设定的均值",
+        "cases": [
+          {
+            "label": "补习提分幅度为拟合值的 0.5 倍",
+            "caption": "贫困高能力本地生（能力前 10%）的配对变化，单位为百分点。两组对早期补习预期参与率的总削减幅度相同，均为 40%。各设定间第5–95百分位：−2.0 至 +2.0（均等承担），−2.2 至 +1.6（富裕家庭基本规避）。"
+          },
+          {
+            "label": "补习提分幅度等于拟合值",
+            "caption": "贫困高能力本地生（能力前 10%）的配对变化，单位为百分点。两组对早期补习预期参与率的总削减幅度相同，均为 40%。各设定间第5–95百分位：−2.1 至 +2.5（均等承担），−2.6 至 +1.7（富裕家庭基本规避）。"
+          },
+          {
+            "label": "补习提分幅度为拟合值的 2 倍",
+            "caption": "贫困高能力本地生（能力前 10%）的配对变化，单位为百分点。两组对早期补习预期参与率的总削减幅度相同，均为 40%。各设定间第5–95百分位：−1.7 至 +3.3（均等承担），−3.0 至 +2.1（富裕家庭基本规避）。"
+          },
+          {
+            "label": "补习提分幅度为拟合值的 3 倍",
+            "caption": "贫困高能力本地生（能力前 10%）的配对变化，单位为百分点。两组对早期补习预期参与率的总削减幅度相同，均为 40%。各设定间第5–95百分位：−2.0 至 +3.4（均等承担），−3.8 至 +1.9（富裕家庭基本规避）。"
+          },
+          {
+            "label": "补习提分幅度为拟合值的 4 倍",
+            "caption": "贫困高能力本地生（能力前 10%）的配对变化，单位为百分点。两组对早期补习预期参与率的总削减幅度相同，均为 40%。各设定间第5–95百分位：−1.9 至 +4.2（均等承担），−4.0 至 +1.8（富裕家庭基本规避）。"
+          }
+        ]
       },
-      ranks: {
-        label: '谁会被挤落排位档次？（升级家庭选择模型）',
-        description: '在学校与班级分配固定的前提下，扣除富裕家庭的模拟补习加分，观察贫困高能力生排位下滑的比例。',
-        metric: '至少下滑一个排位档次的贫困高能力生比例（%）',
-        series: ['至少下滑一档的比例'],
-        interval: '8组配对队列种子的均值与最小–最大范围'
+      "ranks": {
+        "label": "谁会被挤落排位档次？",
+        "description": "在学校与班级分配固定的前提下，扣除富裕家庭的模拟补习与全日制加分，观察贫困高能力生排位下滑的比例。在拟合效果下，每 100 名贫困高能力生约有 4 人至少下滑一个排位档次；随着假定的补习效果增大，比例迅速上升（四倍拟合效果时约 17 人）。",
+        "metric": "至少下滑一个排位档次的贫困高能力生比例（%）",
+        "series": [
+          "至少下滑一档的比例"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "0.5 倍拟合效果",
+            "caption": "本地户籍、能力前 10% 的贫困学生，每个队列约 878 人。排位变化在学校与轨道分配固定的前提下计算。补习与全日制提分幅度按各设定自身拟合值的指定倍数缩放。"
+          },
+          {
+            "label": "1 倍拟合效果 · 中心情形",
+            "caption": "本地户籍、能力前 10% 的贫困学生，每个队列约 878 人。排位变化在学校与轨道分配固定的前提下计算。补习与全日制提分幅度按各设定自身拟合值的指定倍数缩放。"
+          },
+          {
+            "label": "2 倍拟合效果",
+            "caption": "本地户籍、能力前 10% 的贫困学生，每个队列约 878 人。排位变化在学校与轨道分配固定的前提下计算。补习与全日制提分幅度按各设定自身拟合值的指定倍数缩放。"
+          },
+          {
+            "label": "3 倍拟合效果 · 压力测试",
+            "caption": "本地户籍、能力前 10% 的贫困学生，每个队列约 878 人。排位变化在学校与轨道分配固定的前提下计算。补习与全日制提分幅度按各设定自身拟合值的指定倍数缩放。"
+          },
+          {
+            "label": "4 倍拟合效果 · 压力测试",
+            "caption": "本地户籍、能力前 10% 的贫困学生，每个队列约 878 人。排位变化在学校与轨道分配固定的前提下计算。补习与全日制提分幅度按各设定自身拟合值的指定倍数缩放。"
+          }
+        ]
       },
-      grade: {
-        label: '按年级划分的年度补习参与率',
-        description: '对比年度补习选择模型下的各已保存设定。每个阶段使用各自的分母，年度参与率按去重学生计算。',
-        metric: '年度补习参与率（%）',
-        series: ['初三（全部学生）', '高二（普通高中学术轨）'],
-        interval: '8组配对队列种子的均值与最小–最大范围'
+      "grade": {
+        "label": "中考前后的补习参与率",
+        "description": "在拟合设定中，中考前约有 23% 的学生接受补习，中考后普通高中学术轨学生约有 34%。若没有 2021 年的限制政策，中考前的比例约为 34%。",
+        "metric": "补习参与率（%）",
+        "series": [
+          "中考前（全部学生）",
+          "中考后（普通高中学术轨）"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "拟合设定（全部 342 组）",
+            "caption": "补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "没有 2021 年限制政策",
+            "caption": "每组设定都在关闭 2021 年中考前补习削减（BAN_RED = 0）的情况下重新运行。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最低的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不超过 5.4%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最高的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不低于 8.8%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最低的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不超过 11.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最高的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不低于 16.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          }
+        ]
       },
-      calendar: {
-        label: '住校制度与补习“时间景观”',
-        description: '对比住校生与走读生在学期内及寒暑假的补习参与率，观察作息窗口如何重塑校外补习的时间分布。',
-        metric: '分时段补习参与率（%）',
-        series: ['高二住校生（学期内）', '高二走读生（学期内）', '高二住校生（寒暑假）'],
-        interval: '8组配对队列种子的均值与最小–最大范围'
+      "calendar": {
+        "label": "住校制度与补习“时间景观”",
+        "description": "对比住校生与走读生在学期内的补习参与率，以及住校生在寒暑假的参与率。在拟合设定中，学期内补习的住校生约占 13%，走读生约占 28%，寒暑假任一时段补习的住校生约占 23%。",
+        "metric": "分时段补习参与率（%）",
+        "series": [
+          "住校生（学期内）",
+          "走读生（学期内）",
+          "住校生（寒暑假任一时段）"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "拟合设定（全部 342 组）",
+            "caption": "补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "没有 2021 年限制政策",
+            "caption": "每组设定都在关闭 2021 年中考前补习削减（BAN_RED = 0）的情况下重新运行。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最低的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不超过 5.4%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最高的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不低于 8.8%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最低的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不超过 11.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最高的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不低于 16.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          }
+        ]
       },
-      wealth: {
-        label: '哪些家庭在购买校外补习？',
-        description: '比较本地户籍收入后40%与前40%家庭的高二年度补习参与率。',
-        metric: '高二年度补习参与率（%）',
-        series: ['本地收入后40%高二学生', '本地收入前40%高二学生'],
-        interval: '8组配对队列种子的均值与最小–最大范围'
+      "wealth": {
+        "label": "哪些家庭在购买校外补习？",
+        "description": "中考后，本地收入前 40% 家庭的学术轨学生约有 43% 补习，收入后 40% 家庭约为 21%。",
+        "metric": "中考后补习参与率（%）",
+        "series": [
+          "本地收入后40%学术轨学生",
+          "本地收入前40%学术轨学生"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "拟合设定（全部 342 组）",
+            "caption": "补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "没有 2021 年限制政策",
+            "caption": "每组设定都在关闭 2021 年中考前补习削减（BAN_RED = 0）的情况下重新运行。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最低的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不超过 5.4%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "学期内补习输入最高的三分之一",
+            "caption": "114 组设定，学期内补习输入（TERM_SHARE）不低于 8.8%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最低的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不超过 11.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          },
+          {
+            "label": "假期补习输入最高的三分之一",
+            "caption": "114 组设定，假期补习输入（HOL_SHARE）不低于 16.1%。 补习学生的比例，各情形内设定的中位数。其他抽样输入也在变化。中考前的分母是整个队列；中考后是普通高中学术轨学生（学期内或假期有任一补习即计入）。"
+          }
+        ]
       },
-      fulltime: {
-        label: '家庭会购买全日制替代补习吗？',
-        description: '合成市场中存在少量全日制小班买家，但年费120万元的高端一对一买家为零（受合成收入尾部分布与无借贷假设制约）。',
-        metric: '每40,000人队列中的平均人数',
-        series: ['全日制小班买家', '高端一对一买家', '预算可负担的高端邀约数'],
-        interval: '8组配对队列种子的均值与最小–最大范围'
+      "fulltime": {
+        "label": "有多少学生接受全日制补习？",
+        "description": "在最终模型中，全日制路线是一项输入：队列中的一定比例（FT_SHARE，0–5%）从付得起学费的候选者中选出。在拟合设定中，每 40,000 人中位数约 1,076 人接受全日制备考，候选者约 1,878 人。模型中没有高端一对一市场。",
+        "metric": "每40,000人队列中的人数",
+        "series": [
+          "全日制备考学生",
+          "付得起的候选者"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "全部 342 组拟合设定",
+            "caption": "每 40,000 人队列中的人数；各设定的中位数与第5–95百分位。候选者指家庭支付年费不超过收入一半的、较弱一半的学术轨学生。"
+          },
+          {
+            "label": "全日制比例输入最低的三分之一",
+            "caption": "114 组设定，全日制比例（FT_SHARE）低于队列的 1.8%。 每 40,000 人队列中的人数；各设定的中位数与第5–95百分位。候选者指家庭支付年费不超过收入一半的、较弱一半的学术轨学生。"
+          },
+          {
+            "label": "全日制比例输入居中的三分之一",
+            "caption": "114 组设定，全日制比例（FT_SHARE）为队列的 1.8% 至 3.5%。 每 40,000 人队列中的人数；各设定的中位数与第5–95百分位。候选者指家庭支付年费不超过收入一半的、较弱一半的学术轨学生。"
+          },
+          {
+            "label": "全日制比例输入最高的三分之一",
+            "caption": "114 组设定，全日制比例（FT_SHARE）高于队列的 3.5%。 每 40,000 人队列中的人数；各设定的中位数与第5–95百分位。候选者指家庭支付年费不超过收入一半的、较弱一半的学术轨学生。"
+          }
+        ]
       },
-      fitted: {
-        label: '拟合观察到的补习参与率与成绩梯度',
-        description: '重新抽取设定，只保留能复现观察到的补习参与率以及家庭财富与中考成绩梯度的设定。在拟合设定中，贫困与富裕家庭进入模拟重点大学通道的差距依然很大，补习只解释其中一小部分；分数相同时富裕学生是否领先，则取决于早期优势消退得有多快。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '各情境内设定的中位数与第5–95百分位区间',
-        cases: [{"label": "全部 20,480 组设定", "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下的机会之比中位数 1.05，在 66% 的设定中高于 1；补习使富贫差距变化 +2.2 个百分点（中位数）。"}, {"label": "与调查相符：342 组设定", "caption": "342 组设定。中考前补习占同龄人 15–30%、中考前最富与最贫四分之一家庭的补习比例之比为 2.5–6.0，入学后补习占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，并要求本地学位需求低于 0.9。同分数下的机会之比中位数 1.05，在 63% 的设定中高于 1；补习使富贫差距变化 +1.6 个百分点（中位数）。"}, {"label": "与调查相符，早期优势消退得快", "caption": "94 组设定。早期优势消退速度不低于 0.67 的拟合设定：领先优势大多会消退。同分数下的机会之比中位数 0.96，在 37% 的设定中高于 1；补习使富贫差距变化 +1.3 个百分点（中位数）。"}, {"label": "与调查相符，早期优势消退得慢", "caption": "120 组设定。早期优势消退速度低于 0.33 的拟合设定：领先优势大多会保留。同分数下的机会之比中位数 1.10，在 85% 的设定中高于 1；补习使富贫差距变化 +2.1 个百分点（中位数）。"}, {"label": "与调查相符，家庭优势消退较慢", "caption": "101 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 1.08，在 70% 的设定中高于 1；补习使富贫差距变化 +1.4 个百分点（中位数）。"}, {"label": "与调查相符，补习对较强学生帮助大得多", "caption": "122 组设定。补习对能力较高学生的帮助远大于能力较低的学生（能力斜率取值不低于三分之二）。同分数下的机会之比中位数 1.04，在 62% 的设定中高于 1；补习使富贫差距变化 +1.7 个百分点（中位数）。"}]
+      "schools": {
+        "label": "引入216所真实校区清单是否改变结论？",
+        "description": "在同样的 342 组设定上，简化学校设定与基于广州 216 所校区的设计，贫困群体的中位数结果非常接近。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "简化的学校设计",
+            "caption": "简化的公办学校设定，学术轨比例调整到与校区设计一致（误差在 0.002 以内）。多项制度与学校输入不同；校区招生计划与床位数为暂定。"
+          },
+          {
+            "label": "216 个校区的设计",
+            "caption": "基于 216 个已汇编校区、151,000 人的队列；任何付得起的家庭都可选择民办学位。校区招生计划与床位数为暂定。"
+          }
+        ]
       },
-      'boarding-home': {
-        label: '高中阶段家庭支持是否仍然重要？',
-        description: '主模型只让家庭资源在中考前影响学习。这些模拟让家庭投入延续到高中。多数学生住校时结果几乎不变；若所有学生都走读，较贫困群体会进一步落后。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '1,024 组已保存参数设定下的中位数与第5–95百分位区间',
-        cases: [{"label": "主模型：中考后没有家庭投入", "caption": "修订版 1.4 在已发布的 1,024 组设定上的结果。同分数下的机会之比中位数 0.91；在 75% 的设定中低于 1。"}, {"label": "持续的家庭投入，84.6% 的学生住校", "caption": "同样的 1,024 组设定和队列。走读生恢复已消退的家庭优势的 0–100%，住校生得到其中的 0–50%。机会之比中位数 0.93；73% 的设定中低于 1。"}, {"label": "家庭投入全额，但住校生得不到", "caption": "走读生保留全部家庭优势；占 84.6% 的住校生得不到恢复的那部分。机会之比中位数 0.92；73% 的设定中低于 1。"}, {"label": "家庭投入全额，所有学生都走读", "caption": "没有住校：每名学生在高中阶段都保留全部家庭优势。机会之比中位数 0.99；55% 的设定中低于 1。"}]
+      "skills": {
+        "label": "如果纳入第二项非认知能力权重会怎样？",
+        "description": "主模型对额外非认知能力赋予零权重；此处展示逐步提高其权重后的敏感性变化。仅限贫困本地生；数字为 342 组拟合设定的中位数。",
+        "metric": "贫困本地生进入重点大学通道的比例（%）",
+        "series": [
+          "认知能力前10%",
+          "双项能力均在前10%"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "额外能力权重 0",
+            "caption": "拟合设计对额外能力赋予零权重。此处，随着这些被测量的投入获得更大权重，凭这些投入入选的学生受益。"
+          },
+          {
+            "label": "额外能力权重 0.125",
+            "caption": "拟合设计对额外能力赋予零权重。此处，随着这些被测量的投入获得更大权重，凭这些投入入选的学生受益。"
+          },
+          {
+            "label": "额外能力权重 0.25",
+            "caption": "拟合设计对额外能力赋予零权重。此处，随着这些被测量的投入获得更大权重，凭这些投入入选的学生受益。"
+          },
+          {
+            "label": "额外能力权重 0.375",
+            "caption": "拟合设计对额外能力赋予零权重。此处，随着这些被测量的投入获得更大权重，凭这些投入入选的学生受益。"
+          },
+          {
+            "label": "额外能力权重 0.5",
+            "caption": "拟合设计对额外能力赋予零权重。此处，随着这些被测量的投入获得更大权重，凭这些投入入选的学生受益。"
+          }
+        ]
       },
-      schools: {
-        label: '引入216所真实校区清单是否改变结论？',
-        description: '对比简化学校设定与基于广州216所校区招生计划的稳健性设计，贫困高能力群体的中位数结果非常接近。',
-        metric: '进入模拟重点大学通道的比例（%）',
-        series: ['收入后40%本地家庭', '收入前40%本地家庭'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间'
+      "hukou": {
+        "label": "非本地户籍学生的升学分流去向",
+        "description": "户籍名额限制影响公办普高录取，此处展示模型中非本地户籍学生在四类路径间的分布。",
+        "metric": "占非本地户籍学生的比例（%）",
+        "series": [
+          "非本地户籍学生"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "公办普通高中",
+            "caption": "分母是模拟队列中没有本地户籍的学生。各路径在不同设定间的中位数相加后可能不等于 100。"
+          },
+          {
+            "label": "民办普通高中",
+            "caption": "分母是模拟队列中没有本地户籍的学生。各路径在不同设定间的中位数相加后可能不等于 100。"
+          },
+          {
+            "label": "模型中的退出",
+            "caption": "分母是模拟队列中没有本地户籍的学生。各路径在不同设定间的中位数相加后可能不等于 100。"
+          },
+          {
+            "label": "职业教育",
+            "caption": "分母是模拟队列中没有本地户籍的学生。各路径在不同设定间的中位数相加后可能不等于 100。"
+          }
+        ]
       },
-      skills: {
-        label: '如果纳入第二项非认知能力权重会怎样？',
-        description: '主模型对额外非认知能力赋予零权重；此处展示逐步提高其权重后的敏感性变化。',
-        metric: '贫困本地生进入重点大学通道的比例（%）',
-        series: ['认知能力前10%', '双项能力均在前10%'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间'
+      "boarding-home": {
+        "label": "高中阶段家庭支持是否仍然重要？",
+        "description": "拟合设定会抽取中考后家庭帮助持续多少、住校生能保留多少。这些模拟分别把它设为零、只对走读生完整保留、以及所有学生都走读并完整保留。多数学生住校时结果变化不大；若所有学生都走读，高能力学生的差距比住校生得不到家庭投入时中位数宽 2.1 个百分点（第5–95百分位 -0.0 至 8.6）。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "342 组拟合设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "拟合设定：中考后的家庭投入按各设定抽取值",
+            "caption": "342 组拟合设定，中考后的家庭投入取各自抽取的数值（走读生恢复已消退家庭优势的 0–100%，住校生得到其中的 0–50%）。同分数下富贫机会比的中位数为 1.05；在 37% 的设定中低于 1。"
+          },
+          {
+            "label": "中考后没有家庭投入",
+            "caption": "同样的 342 组设定和队列，关闭中考后持续的家庭投入。同分数下富贫机会比的中位数为 1.04；在 39% 的设定中低于 1。"
+          },
+          {
+            "label": "完整的家庭投入，但住校生得不到",
+            "caption": "走读生保留全部家庭优势；住校生（84.6%）得不到恢复的那一部分。同分数下富贫机会比的中位数为 1.05；在 37% 的设定中低于 1。"
+          },
+          {
+            "label": "完整的家庭投入，所有学生走读",
+            "caption": "没有住校：每名学生在高中阶段都保留全部家庭优势。同分数下富贫机会比的中位数为 1.10；在 20% 的设定中低于 1。"
+          }
+        ]
       },
-      hukou: {
-        label: '非本地户籍学生的升学分流去向',
-        description: '户籍名额限制影响公办普高录取，此处展示模型中非本地户籍学生在四类路径间的分布。',
-        metric: '占非本地户籍学生的比例（%）',
-        series: ['非本地户籍学生'],
-        interval: '已保存参数设定下的中位数与第5–95百分位区间'
-      },
-      'ranks-legacy': {
-        label: '早期简化模型排位挤出（对比基准）',
-        description: '此前常被引用的“六分之一”（16.2%）来自早期简化强效压力测试；升级为家庭选择菜单后量级明显收窄。',
-        metric: '至少下滑一个排位档次的贫困高能力生比例（%）',
-        series: ['至少下滑一档的比例'],
-        interval: '早期参数设定下的均值与第5–95百分位区间'
+      "fitted": {
+        "label": "拟合观察到的补习参与率与成绩梯度",
+        "description": "重新抽取设定，只保留能复现观察到的补习参与率以及家庭财富与中考成绩梯度的设定。在拟合设定中，贫困与富裕家庭进入模拟重点大学通道的差距依然很大，补习只解释其中一小部分；分数相同时富裕学生是否领先，则取决于早期优势消退得有多快。",
+        "metric": "进入模拟重点大学通道的比例（%）",
+        "series": [
+          "收入后40%本地家庭",
+          "收入前40%本地家庭"
+        ],
+        "interval": "各情境内设定的中位数与第5–95百分位区间",
+        "cases": [
+          {
+            "label": "全部 20,480 组设定",
+            "caption": "20,480 组设定。所有抽取的设定，不论是否与调查相符。同分数下的机会之比中位数 1.05，在 66% 的设定中高于 1；补习使富贫差距变化 +2.2 个百分点（中位数）。"
+          },
+          {
+            "label": "与调查相符：342 组设定",
+            "caption": "342 组设定。中考前补习占同龄人 15–30%、中考前最富与最贫四分之一家庭的补习比例之比为 2.5–6.0，入学后补习占学术方向学生 20–40%，家庭财富解释中考成绩方差 8–17%，并要求本地学位需求低于 0.9。同分数下的机会之比中位数 1.05，在 63% 的设定中高于 1；补习使富贫差距变化 +1.6 个百分点（中位数）。"
+          },
+          {
+            "label": "与调查相符，早期优势消退得快",
+            "caption": "94 组设定。早期优势消退速度不低于 0.67 的拟合设定：领先优势大多会消退。同分数下的机会之比中位数 0.96，在 37% 的设定中高于 1；补习使富贫差距变化 +1.3 个百分点（中位数）。"
+          },
+          {
+            "label": "与调查相符，早期优势消退得慢",
+            "caption": "120 组设定。早期优势消退速度低于 0.33 的拟合设定：领先优势大多会保留。同分数下的机会之比中位数 1.10，在 85% 的设定中高于 1；补习使富贫差距变化 +2.1 个百分点（中位数）。"
+          },
+          {
+            "label": "与调查相符，家庭优势消退较慢",
+            "caption": "101 组设定。家庭优势的消退速度不到教师与早期补习优势的三分之一。同分数下的机会之比中位数 1.08，在 70% 的设定中高于 1；补习使富贫差距变化 +1.4 个百分点（中位数）。"
+          },
+          {
+            "label": "与调查相符，补习对较强学生帮助大得多",
+            "caption": "122 组设定。补习对能力较高学生的帮助远大于能力较低的学生（能力斜率取值不低于三分之二）。同分数下的机会之比中位数 1.04，在 62% 的设定中高于 1；补习使富贫差距变化 +1.7 个百分点（中位数）。"
+          }
+        ]
       }
     }
   }
@@ -1061,16 +1421,17 @@ Object.assign(window.GZ_I18N.en, {
   topicHeadingDefault: 'Who reaches a selective university',
   lblSlider: 'Saved case slider',
   sweepNote: 'Click any saved case to compare',
-  mapLead: 'The main charts change one saved case at a time. Here you can compare two assumptions across the full 1,024-setting sweep. Each square averages the saved outcomes in that pair of ranges.',
+  mapLead: 'The main charts change one saved case at a time. Here you can compare two assumptions across the 342 fitted settings. Each square averages the saved outcomes in that pair of ranges.',
+  linkExplorerFiles: 'Explorer rerun scripts and saved outputs on the 342 settings (GitHub)',
   forResearchers: 'For researchers: code name',
   forResearchersNote: 'The name this assumption has in the model code and in the saved data files:',
   assumpSdNote: 'SD = standard deviation, a typical spread between pupils.',
-  fairnessNote: 'This chart shows the earlier baseline from the first 1,024 runs: richer ÷ poorer chances of 0.91, 1.17 and 1.37. The newer answer from the 342 runs that match survey data depends on how fast early advantages fade: at the same score it is 0.96 if they fade fast and 1.10 if they fade slowly, and 1.36 at the same score and talent.',
-  fairnessJumpFitted: 'See the newer, survey-matched answer',
+  fairnessNote: 'This chart shows the median across the 342 fitted settings: richer ÷ poorer chances of 1.05 at the same score, 1.36 at the same score and talent, and 1.72 at the same talent. The first depends on how fast early advantages fade: it is 0.96 if they fade fast and 1.10 if they fade slowly.',
+  fairnessJumpFitted: 'See fast and slow fade-out',
   fairnessJumpDials: 'Set the dials yourself',
-  srcLeadPlain: 'The main admissions experiment tried 1,024 sets of assumptions, with 40,000 imaginary pupils in each. The tutoring-choice follow-up tried 40 sets plus 2 older benchmarks, each on 8 paired cohorts of 40,000. The newest runs (20,480 sets, of which 342 match survey data) power the dials. All of them use imaginary pupils, to show what follows from stated assumptions.',
+  srcLeadPlain: 'The final model tried 20,480 sets of assumptions, with 40,000 imaginary pupils in each. We kept the 342 that match survey data, and every chart on this page comes from those 342. All of them use imaginary pupils, to show what follows from stated assumptions.',
   citeLead: 'Collection DOI:',
-  dlDataLabel: 'All 16 topics and saved cases',
+  dlDataLabel: 'All 15 topics and saved cases',
   dlDialsLabel: 'The 20,480 saved runs behind the dials',
   dlProvLabel: 'Experiment scope and SHA-256 fingerprints',
   provPlain: 'A SHA-256 fingerprint is a long code that changes if even one character of a file changes, so you can check that the numbers on this page match the saved files.',
@@ -1188,16 +1549,17 @@ Object.assign(window.GZ_I18N.zh, {
   topicHeadingDefault: '谁能进入重点大学名额',
   lblSlider: '已保存情境滑块',
   sweepNote: '点击任一已保存情境进行比较',
-  mapLead: '主图一次切换一个已保存场景。这里可以在全部 1,024 组设定中同时比较两个假设。每个方格显示落入两个区间的模拟结果平均值。',
+  mapLead: '主图一次切换一个已保存场景。这里可以在 342 组拟合设定中同时比较两个假设。每个方格显示落入两个区间的模拟结果平均值。',
+  linkExplorerFiles: '在 342 组设定上重新运行的脚本与已保存输出（GitHub）',
   forResearchers: '研究者专用：代码名称',
   forResearchersNote: '这项假设在模型代码和已保存数据文件中的名称：',
   assumpSdNote: 'SD 即标准差，指学生之间的典型差距。',
-  fairnessNote: '这张图显示的是最初 1,024 次模拟的早期基线：富裕学生的机会 ÷ 贫困学生的机会为 0.91、1.17 和 1.37。与调查数据相符的 342 次模拟给出的新答案取决于早期优势消退得有多快：分数相同时，消退得快为 0.96，消退得慢为 1.10；分数和能力都相同时为 1.36。',
-  fairnessJumpFitted: '查看与调查相符的新答案',
+  fairnessNote: '这张图显示 342 组拟合设定的中位数：分数相同时，富裕学生的机会 ÷ 贫困学生的机会为 1.05；分数和能力都相同时为 1.36；能力相同时为 1.72。第一个数字取决于早期优势消退得有多快：消退得快为 0.96，消退得慢为 1.10。',
+  fairnessJumpFitted: '查看消退快与慢两种情形',
   fairnessJumpDials: '自己动手调旋钮',
-  srcLeadPlain: '主要的升学实验尝试了 1,024 组假设，每组有 4 万名虚拟学生。补习选择的后续实验尝试了 40 组假设和 2 个旧版基准，每组用 8 个配对队列，每个队列 4 万人。最新的 20,480 组模拟（其中 342 组与调查数据相符）为“旋钮”提供答案。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
+  srcLeadPlain: '最终模型尝试了 20,480 组假设，每组有 4 万名虚拟学生。我们保留了与调查数据相符的 342 组，本页的每张图都来自这 342 组。所有实验用的都是虚拟学生，用来展示在既定假设下会得出什么。',
   citeLead: '数据集 DOI：',
-  dlDataLabel: '全部 16 个主题与已保存情境',
+  dlDataLabel: '全部 15 个主题与已保存情境',
   dlDialsLabel: '“旋钮”背后的 20,480 次已保存模拟',
   dlProvLabel: '实验范围与 SHA-256 指纹',
   provPlain: 'SHA-256 指纹是一长串代码，文件哪怕改动一个字符它就会变，所以你可以核对本页的数字与已保存文件是否一致。',

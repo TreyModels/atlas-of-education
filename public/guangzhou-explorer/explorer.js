@@ -15,28 +15,23 @@ const fmtSigned = (x) => (x > 0 ? '+' : '') + fmt(x);
 const TOPIC_GROUP_DEFS = [
   { id: 'all', topics: null },
   { id: 'core', topics: ['access', 'fitted', 'fairness', 'fade', 'hukou'] },
-  { id: 'mech', topics: ['inputs', 'restriction', 'ranks', 'ranks-legacy'] },
+  { id: 'mech', topics: ['inputs', 'restriction', 'ranks'] },
   { id: 'choice', topics: ['grade', 'calendar', 'wealth', 'fulltime'] },
   { id: 'sens', topics: ['boarding-home', 'schools', 'skills'] }
 ];
 
 const topicsFor = {
-  HOME_HS: 'boarding-home', BOARD_HOME: 'boarding-home',
+  HOME_HS: 'boarding-home', BOARD_HOME: 'boarding-home', BOARD_SHARE: 'boarding-home',
   SCHOOLS: 'schools', N_WEIGHT: 'skills', NONHUKOU: 'hukou', QUOTA: 'hukou',
   DECAY: 'fade', HOME: 'inputs', TEACH_ZONE: 'inputs', PRE_EFF: 'restriction',
-  POST_EFF: 'restriction', REBAND: 'inputs', BAN_GRAD: 'restriction', BAN_RED: 'restriction',
-  gain: 'ranks', signal: 'grade', budget_share: 'fulltime', force_none: 'grade', board_term: 'calendar',
-  board_rule: 'calendar', boarding_rule: 'calendar', ses_coef: 'wealth', access: 'grade', hours: 'calendar',
-  part_price: 'grade', full_group_price: 'fulltime', premium_price: 'fulltime', premium_quality: 'fulltime'
+  POST_EFF: 'restriction', REBAND: 'inputs', BAN_GRAD: 'restriction', BAN_RED: 'grade',
+  TERM_SHARE: 'calendar', HOL_SHARE: 'calendar', FT_SHARE: 'fulltime'
 };
 
 const exactCasesFor = {
-  HOME: ['inputs', 1], TEACH_ZONE: ['inputs', 2], REBAND: ['inputs', 6], gain: ['ranks', 2],
-  signal: ['grade', 'g11_belief_only_039'], force_none: ['grade', 'no_tutoring'],
-  board_term: ['calendar', 'board_longer_term'], boarding_rule: ['calendar', 'senior_board_rank'],
-  ses_coef: ['wealth', 'ses_neutral'], access: ['grade', 'access_low'],
-  hours: ['calendar', 'higher_hours'], part_price: ['grade', 'part_price_high'],
-  full_group_price: ['fulltime', 1], premium_price: ['fulltime', 6], premium_quality: ['fulltime', 8]
+  HOME: ['inputs', 1], TEACH_ZONE: ['inputs', 2], REBAND: ['inputs', 6],
+  BAN_RED: ['grade', 'no_restriction'], TERM_SHARE: ['calendar', 'term_high'], HOL_SHARE: ['calendar', 'hol_high'],
+  FT_SHARE: ['fulltime', 3], BOARD_SHARE: ['boarding-home', 3]
 };
 
 let topics = null;
