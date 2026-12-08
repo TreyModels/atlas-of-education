@@ -7,4 +7,6 @@ python3 $X/build_gz_explorer_342_topics.py $X/explorer_342_numbers.json $RES $X/
 python3 $X/build_assumptions_342.py $E/paper.html $RES $X/assumptions_before_342.json $E/assumptions.json
 python3 $X/apply_i18n_342.py $E
 python3 $X/patch_pages_342.py $E $X/explorer_342_numbers.json $X/naive342.json
+# The guided story was then rewritten on top of the result (run once on the committed i18n.js; idempotent):
+python3 $X/build_storyboard_342.py $E
 python3 $X/build_provenance_342.py .

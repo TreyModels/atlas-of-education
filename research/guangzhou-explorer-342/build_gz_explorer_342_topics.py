@@ -49,6 +49,40 @@ topic('access',
       dict(label='谁能进入重点大学通道？', description='在本地户籍中能力最强的学生里，来自较贫困家庭的学生进入重点大学通道的比例，远低于来自较富裕家庭的学生。数字为 342 组拟合设定的中位数。',
            metric='进入模拟重点大学通道的比例（%）', series=SER_ZH, interval=INT_SET_ZH), cs, zc)
 
+# ---- extremes: able pupils from the poorest and richest tenth of families, with each early input switched off in turn (saved rerun_342_all.jsonl, 'inputs' arms)
+q = lambda a: [float(np.median(a)), float(np.percentile(a, 5)), float(np.percentile(a, 95))]
+HERE = os.path.dirname(os.path.abspath(__file__))
+RR = [json.loads(l) for l in open(os.path.join(HERE, 'rerun_342_all.jsonl'))]
+assert len(RR) == 342 and all(r['gate_ok'] for r in RR)
+def arm10(get):
+    p = 100 * np.array([get(r, 'floor10_poor10') for r in RR]); q_ = 100 * np.array([get(r, 'floor10_rich10') for r in RR])
+    return p, q_
+base_p, base_r = arm10(lambda r, f: r['floors'][f])
+EX = [('Reference: every input on', 'None', '基准：所有输入都保留', None, ''),
+      ('Remove wealth-linked home inputs', 'home', '去掉与财富相关的家庭投入', 'nohome', ''),
+      ('Remove neighborhood teacher gradient', 'zone', '去掉社区师资梯度', 'nozone', ''),
+      ('Remove pre-gate tutoring effects', 'pre', '去掉中考前补习的效果', 'nopre', ''),
+      ('Remove post-gate paid channels', 'post', '去掉中考后的付费渠道', 'nopost', ''),
+      ('Remove all three early inputs', 'all3', '去掉三项早期投入', 'all3', '')]
+exc, exz = [], []
+for en_l, _, zh_l, arm, _x in EX:
+    if arm is None:
+        pp, rr_ = base_p, base_r
+        cap = 'Able local pupils (top tenth of starting ability) from the poorest and richest tenths of families, with every input on. Medians across the 342 fitted settings.'
+        zcap = '起始能力位于前十分之一的本地学生中，来自最贫困与最富裕十分之一家庭者，所有输入都保留。342 组拟合设定的中位数。'
+    else:
+        pp, rr_ = arm10(lambda r, f, a=arm: r['inputs'][a][f])
+        dp = float(np.median(pp - base_p)); dr = float(np.median(rr_ - base_r))
+        cap = f'Median paired change: poorest tenth {sgn(dp)} percentage points, richest tenth {sgn(dr)}.'
+        zcap = f'配对变化的中位数：最贫困十分之一 {sgn(dp)} 个百分点，最富裕十分之一 {sgn(dr)} 个百分点。'
+    exc.append(dict(label=en_l, values=[v3(q(pp)), v3(q(rr_))], caption=cap)); exz.append((zh_l, zcap))
+SER10 = ['Poorest tenth of local families', 'Richest tenth of local families']; SER10_ZH = ['最贫困十分之一的本地家庭', '最富裕十分之一的本地家庭']
+topic('extremes',
+      dict(label='The poorest tenth against the richest tenth', description='Among able local pupils (the top tenth for starting ability), those from the poorest tenth of families reach a selective university place far less often than those from the richest tenth. Each early input is then switched off in turn on the same 342 fitted settings and cohorts.',
+           metric='Share securing a university proxy place (%)', series=SER10, domain=[0, 100], interval=INT_SET, default=0),
+      dict(label='最贫困十分之一与最富裕十分之一', description='在起始能力位于前十分之一的本地学生中，来自最贫困十分之一家庭者进入重点大学通道的比例，远低于来自最富裕十分之一家庭者。随后在同样的 342 组拟合设定和队列上，依次去掉每项早期投入。',
+           metric='进入模拟重点大学通道的比例（%）', series=SER10_ZH, interval=INT_SET_ZH), exc, exz)
+
 # ---- fairness (S, S*, T: rich-to-poor ratios at the same score, score and ability, ability)
 q = lambda a: [float(np.median(a)), float(np.percentile(a, 5)), float(np.percentile(a, 95))]
 S, SS, T = (q(k['rev26_' + x]) for x in ('S', 'Sstar', 'T'))
@@ -247,7 +281,7 @@ topic('boarding-home',
 
 # remove the legacy topic (comparison with the earlier simplified model)
 data.pop('ranks-legacy', None)
-order = ['access', 'fairness', 'fade', 'inputs', 'restriction', 'ranks', 'grade', 'calendar', 'wealth', 'fulltime', 'schools', 'skills', 'hukou', 'boarding-home', 'fitted']
+order = ['access', 'extremes', 'fairness', 'fade', 'inputs', 'restriction', 'ranks', 'grade', 'calendar', 'wealth', 'fulltime', 'schools', 'skills', 'hukou', 'boarding-home', 'fitted']
 assert set(order) == set(data), set(data) ^ set(order)
 data = {kk: data[kk] for kk in order}
 json.dump(data, open(f'{out}/data.json', 'w'), ensure_ascii=False, separators=(',', ':'))

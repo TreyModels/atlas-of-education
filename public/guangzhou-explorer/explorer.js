@@ -14,7 +14,7 @@ const fmtSigned = (x) => (x > 0 ? '+' : '') + fmt(x);
 
 const TOPIC_GROUP_DEFS = [
   { id: 'all', topics: null },
-  { id: 'core', topics: ['access', 'fitted', 'fairness', 'fade', 'hukou'] },
+  { id: 'core', topics: ['access', 'extremes', 'fitted', 'fairness', 'fade', 'hukou'] },
   { id: 'mech', topics: ['inputs', 'restriction', 'ranks'] },
   { id: 'choice', topics: ['grade', 'calendar', 'wealth', 'fulltime'] },
   { id: 'sens', topics: ['boarding-home', 'schools', 'skills'] }
@@ -544,6 +544,24 @@ function renderStoryBody(beat) {
     body.append(list);
   }
   if (beat.bars) body.append(renderStoryBars(beat.bars));
+  const linkList = (links) => {
+    const ul = make('ul', undefined, 'story-links');
+    for (const l of links) {
+      const li = make('li');
+      const a = make('a', l.label);
+      a.href = l.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      li.append(a);
+      if (l.note) li.append(make('span', ' – ' + l.note, 'fine'));
+      ul.append(li);
+    }
+    return ul;
+  };
+  if (beat.links) body.append(linkList(beat.links));
+  for (const g of beat.linkGroups || []) {
+    body.append(make('h3', g.title, 'story-links-title'), linkList(g.links));
+  }
 }
 
 function runStoryAction(action) {
