@@ -14,6 +14,7 @@ ability across the whole cohort) in the poorest and richest tenth of local famil
 Gaokao ranks use the effective score (skill at 18, exam-day luck and route bonuses) across the whole cohort, with
 pupils off the academic track counted as not sitting it. The bands are model percentiles, only loosely comparable
 to real university tiers (selective / ordinary undergraduate / short-cycle).
+Also records cum<t>_<group>: the share ranking in the top t of the cohort, t = 2.5% to 60% (figure_rungs.py).
 Writes decile_destinations.csv and decile_destinations_summary.json next to this file.
 """
 import csv, json, sys
@@ -28,6 +29,9 @@ sys.path.insert(0, str(MODEL)); sys.path.insert(0, str(R26))
 import gz_v5, sweep  # noqa: E402
 from fit_reality_v4 import setting  # noqa: E402
 from rev26_common import arms26  # noqa: E402
+
+
+GRID = np.round(np.arange(0.025, 0.6001, 0.025), 3)
 
 
 def share(mask, within):
@@ -56,6 +60,8 @@ def one(i):
         out[f't10_20_{g}'] = share(acad & ~uni & (rank < .2), m)
         out[f't20_40_{g}'] = share(acad & ~uni & (rank >= .2) & (rank < .4), m)
         out[f'below40_{g}'] = share(acad & ~uni & (rank >= .4), m)
+        for t in GRID:  # cumulative: share ranking in the top t of the cohort on the gaokao (for the rung figure)
+            out[f'cum{t:.3f}_{g}'] = share(acad & (rank < t), m)
     return out
 
 
