@@ -26,10 +26,10 @@ import { familyStories } from './data/family-stories'
 import './App.css'
 import './education.css'
 import './navigation.css'
-import { parseLocation, sectionHash, sections, preserveHandoff } from './lib/navigation'
+import { currentLocation, parseLocation, sectionHash, sections, preserveHandoff, urlFor } from './lib/navigation'
 
 export default function App() {
-  const [route, setRoute] = useState(() => parseLocation(window.location.hash).route)
+  const [route, setRoute] = useState(() => currentLocation().route)
   const [language, setLanguage] = useState<Language>(() => {
     try {
       const requested = new URLSearchParams(location.search).get('lang')
@@ -44,8 +44,10 @@ export default function App() {
   const storyFamily = route.startsWith('story-') && modelFamilies.includes(route.slice(6) as ModelFamily) ? route.slice(6) as ModelFamily : undefined
 
   useEffect(() => {
+    const legacy = parseLocation(window.location.hash)
+    if (legacy.route.startsWith('story-') && !legacy.section && urlFor(legacy.route) !== window.location.pathname + window.location.search + window.location.hash) history.replaceState(null, '', urlFor(legacy.route))
     const update = () => {
-      const location = parseLocation(window.location.hash)
+      const location = currentLocation()
       setRoute(location.route)
       if (location.section) requestAnimationFrame(() => {
         const el = document.getElementById(location.section)
@@ -63,7 +65,7 @@ export default function App() {
   }, [language, world, route, schoolRoute, storyFamily, t])
 
   useEffect(() => {
-    const section = parseLocation(window.location.hash).section
+    const section = currentLocation().section
     if (!section) return
     const focus = () => {
       const el = document.getElementById(section)
@@ -79,10 +81,10 @@ export default function App() {
   const navigate = useCallback((id: string) => {
     const target = parseLocation('#' + id)
     window.dispatchEvent(new CustomEvent('atlas:section', { detail: target.section }))
-    if (window.location.hash.slice(1) === id) {
-      setRoute(target.route)
-      if (target.section) requestAnimationFrame(() => document.getElementById(target.section)?.scrollIntoView({ block: 'start' }))
-    } else window.location.hash = id
+    const url = urlFor(id)
+    if (url !== window.location.pathname + window.location.search + window.location.hash) history.pushState(null, '', url)
+    setRoute(target.route)
+    if (target.section) requestAnimationFrame(() => document.getElementById(target.section)?.scrollIntoView({ block: 'start' }))
     if (!target.section) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
@@ -97,7 +99,7 @@ export default function App() {
     if (!link) return
     const section = link.getAttribute('href')!.slice(1)
     if (!sections.has(section)) return
-    event.preventDefault(); history.pushState(null, '', sectionHash(route, section))
+    event.preventDefault(); history.pushState(null, '', urlFor(sectionHash(route, section).slice(1)))
     const el = document.getElementById(section); el?.setAttribute('tabindex', '-1'); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' })
   }}>
     <a className="skip-link" href="#main-content">{t('Skip to content')}</a>

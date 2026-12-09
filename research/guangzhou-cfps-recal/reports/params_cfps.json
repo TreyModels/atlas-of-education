@@ -1,0 +1,83 @@
+{
+  "branch": "deepseek/guangzhou-cfps-recal",
+  "base_tag": "guangzhou-wp-2026-12-04",
+  "base_commit": "609b4c604b6cc06331dbc5560b4f665d6cf3581a",
+  "base_tree": "520fa3ab01e1bb1dffa299b9f68238f886a4a4ec",
+  "design": "The 20,480 frozen draws are reused unchanged (same SeedSequence streams); only the ranges of the three changed inputs are replaced, so the 39 unchanged inputs keep their frozen values exactly (verified: cfps_gate.py gate 2, 120/120).",
+  "declared_changes": [
+    {
+      "parameter": "PRE_SHARE",
+      "old_range": [0.2, 0.6],
+      "new_range": [0.5, 0.72],
+      "evidence": "Yang 2026, Economies 14(9):415, Table 3 Data column p.9; Figure 1 p.7; Sec. D.3.1 p.27: CFPS 2020 tutoring participation 0.678 (ages 12-18, national, any expenditure or class). Status: usable as a NATIONAL pre-ban anchor only; not a Guangzhou target (definitional drift: national, ages 12-18, class-only participants included).",
+      "rationale": "The frozen ensemble's no-ban any-stage participation median is 0.459; the national anchor is 0.678. Raising PRE_SHARE moves the no-ban counterfactual participation towards the anchor.",
+      "calibrated_check": "kept-A no-ban any-stage participation median 0.658 (p10 0.605, p90 0.732) against the CFPS 2020 band [0.509, 0.848]."
+    },
+    {
+      "parameter": "BAN_RED",
+      "old_range": [0.0, 0.6],
+      "new_range": [0.5, 0.7],
+      "evidence": "Yang 2026 Figure 1 p.7 / Sec. 3.2 p.8: participation 0.678 (2020) -> 0.375 (2022), relative decline 0.447. The paper calls this descriptive and confounded by both the Double Reduction and COVID-19 (NOT causal). Status: proxy, used only as a labelled restriction scenario and as a level-consistency check.",
+      "rationale": "Raising PRE_SHARE alone would push observed post-ban participation above the CFPS 2022 level and outside the frozen local pre_share window. The ban range is raised together so that the local post-ban pre-gate window (0.15-0.30) is preserved while the no-ban level rises; the implied effective reduction is consistent with the observed 0.447 relative fall.",
+      "calibrated_check": "kept-A post-ban any-stage participation median 0.377 against the CFPS 2022 band [0.281, 0.469]."
+    },
+    {
+      "parameter": "PRE_SLOPE",
+      "old_range": [0.2, 1.0],
+      "new_range": [0.1, 0.3],
+      "evidence": "Yang 2026 Table 3 Data column p.9; Sec. D.3.1 p.27 eq.(A26): income gradient in tutoring participation = 0.265416 = top-two minus bottom-two of five equal-width income bins, ages 12-18, weighted, CFPS 2018+2020 pooled. Status: usable; best candidate (definition reproducible line by line, and Yang's own model misses it: 0.400 vs 0.265).",
+      "rationale": "Model no-ban top-40 minus bottom-40 pre-gate gap is approximately 1.2 x PRE_SHARE x PRE_SLOPE; with PRE_SHARE ~ 0.6, PRE_SLOPE ~ 0.22 reproduces 0.265.",
+      "calibrated_check": "kept-A no-ban top40-bottom40 any-stage participation gap median 0.228 against the CFPS gradient band [0.199, 0.332]."
+    }
+  ],
+  "unchanged": {
+    "ranges": "the other 39 of 42 swept inputs keep their frozen ranges",
+    "model_code": "no model file edited; frozen modules imported unmodified",
+    "seeds": "all 20,480 cohort and design seeds unchanged"
+  },
+  "borrowed_assumptions_not_calibration_targets": [
+    {
+      "name": "omega",
+      "value": 0.30816,
+      "yang_location": "Table 2 p.9; Sec. D.2.1 pp.24-25 eq.(A13); calibration_estimation_submission.R L317-381",
+      "meaning": "ratio of OLS coefficients beta_skill/beta_exam on log tutoring expenditure, ages 6-15, z-scored exam vs broader-cognitive indices",
+      "use": "scenario arms omega0 / omega308 / omega1 scale the calibrated exam effect by 1/(1+omega) = 1.000 / 0.764 / 0.500 under the explicit assumption that the calibrated tutoring effect is a total cognitive gain while the broad-skill association is omega x the exam association. Not identified in a model with no broad-skill outcome; never used as a validation target."
+    },
+    {
+      "name": "theta",
+      "value": 0.189,
+      "yang_location": "Table 2 p.9; Sec. D.2.2 pp.25-26 eq.(A15)-(A16)",
+      "use": "NOT mapped to HOME or TAL_WEALTH (codex instruction 3). It is parent-to-adult-child completed-education persistence at ages 25-35 and bundles inherited, family, investment and institutional channels; no age-specific SES-to-skill-at-15 coefficient exists in Yang (crosswalk: NOT FOUND). The Guangzhou model is single-generation, so theta cannot be used as a downstream validation target either. Recorded as a non-mappable proxy; no scenario run."
+    },
+    {
+      "name": "tutoring intensity",
+      "value": 0.035,
+      "yang_location": "Table 3 p.9; Sec. D.3.1 p.27 eq.(A25)",
+      "use": "NOT usable: the Guangzhou model has no tutoring-expenditure channel (no money spent, no intensity), so there is no model counterpart. Reported as a diagnostic only."
+    }
+  ],
+  "calibration_filters": {
+    "frozen_targets_kept": {
+      "pre_share": [0.15, 0.30],
+      "post_share": [0.20, 0.40],
+      "R2zk": [0.08, 0.17],
+      "local_demand": "< 0.90"
+    },
+    "ciefr_ratio_kept_in_A": [2.5, 6.0],
+    "ciefr_ratio_dropped_in_B": true,
+    "cfps_moments_added": {
+      "m_noban_any": {"target": 0.678, "tolerance": "band [0.509, 0.848] (+/-25% relative; no SE/CI is published anywhere in Yang 2026)"},
+      "m_postban_any": {"target": 0.375, "tolerance": "band [0.281, 0.469]"},
+      "m_noban_gap40": {"target": 0.265416, "tolerance": "band [0.199, 0.332]"}
+    },
+    "admission_sensitivity_0_588": "diagnostic only (band [0.441, 0.735]): Yang's college attendance includes national capacity; the Guangzhou model's `uni` is a selective place. Not binding."
+  },
+  "counts": {
+    "draws": 20480,
+    "local_demand_lt_0_9": 19710,
+    "plus_frozen_three_targets": 1220,
+    "plus_cfps_three_moments": 660,
+    "filter_A_frozen_four_plus_cfps": 206,
+    "filter_B_ciefr_ratio_dropped_plus_cfps": 660
+  }
+}

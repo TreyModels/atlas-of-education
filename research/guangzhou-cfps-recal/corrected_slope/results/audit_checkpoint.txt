@@ -1,0 +1,24 @@
+merged rows 20480; unique 20480; range 0..20479
+error rows: 0
+checkpoint rows: 17055 (draws 0..17054)
+
+Distance to nearest acceptance edge (all 20,480 rows; platform noise observed <= 7.8e-16):
+  base_pre_share     band [0.150000, 0.300000]  min |value-edge| 0.000e+00
+  base_post_share    band [0.200000, 0.400000]  min |value-edge| 9.703e-06
+  base_R2zk          band [0.080000, 0.170000]  min |value-edge| 1.532e-06
+  m_noban_any        band [0.508500, 0.847500]  min |value-edge| 2.250e-04
+  m_postban_any      band [0.281250, 0.468750]  min |value-edge| 0.000e+00
+  m_noban_gap40      band [0.199062, 0.331770]  min |value-edge| 5.000e-07
+  local_demand       cut 0.900000          min |value-cut| 1.824e-05
+  pre_ratio          band [2.5, 6.0]      min |value-edge| 0.000e+00
+  tightest distance overall: 0.000e+00  (platform noise <= 7.8e-16)
+rows within 1e-9 of any band edge: 8
+flag flips under +eps perturbation of every acceptance input: 0 at 1e-12, 0 at 1e-9
+
+Stratified replay (30 settings spread over 0..20479):
+  fields differing >1e-12: 0; acceptance flag flips: 0; max abs numeric diff 4.163e-16
+
+checkpoint battery rows: 80; of these in new B (317 settings): 80
+checkpoint battery base-T vs merged sweep base-T: 80/80 within 1e-12
+
+RESULT: PASS

@@ -1,0 +1,774 @@
+{
+ "generated_at": "2026-12-04T13:41:54.983087+08:00",
+ "host": "autodl-container-zy4xhyrewc-f5b1d33e",
+ "python": "3.10.8",
+ "numpy": "2.2.6",
+ "pandas": "2.3.3",
+ "matplotlib": "3.10.9",
+ "mode": "CPU only (matplotlib Agg + multiprocessing bootstrap); no GPU, no repo edits",
+ "threads": {
+  "bootstrap_workers": 22,
+  "omp_threads_per_worker": "1"
+ },
+ "screen_threshold_main": 0.9,
+ "inputs": {
+  "rev25_results.csv": {
+   "path": "/root/autodl-tmp/work/research/guangzhou-revision-2.5/rev25_results.csv",
+   "bytes": 43397027,
+   "sha256": "7f7b21fdcd078e24060e264b58409e3a76e8387784e89c4a9077822ec53e3112",
+   "rows": 20480,
+   "cols": 120
+  },
+  "summary_rev25.json": {
+   "path": "/root/autodl-tmp/work/research/guangzhou-revision-2.5/summary_rev25.json",
+   "bytes": 46782,
+   "sha256": "4225d44c3b38457cb49495c2536cae752dbcfc62f49b5694636e4fa00231e215"
+  },
+  "sorting_losses_rev25_summary.json": {
+   "path": "/root/autodl-tmp/work/research/guangzhou-revision-2.5/sorting_losses_rev25_summary.json",
+   "bytes": 6636,
+   "sha256": "19f993b3fecce931b05f7fcf5b2a0f0b476f4a8b9aec598c31eec478aacbb1a6"
+  }
+ },
+ "context": {
+  "n_draws": 20480,
+  "screened_in": 19710,
+  "n_baseline_accepted": 708,
+  "accepted_per_arm": {
+   "baseline": 708,
+   "income": 710,
+   "kg": 725,
+   "kg_poor": 718,
+   "rev25": 732
+  },
+  "nonfinite_total": 0,
+  "summary_format": "median, p05, p95 across settings"
+ },
+ "bootstrap": {
+  "B": 2000,
+  "workers": 22,
+  "method": "settings resampled with replacement; median; 95% percentile CI",
+  "env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  },
+  "seconds": 0.07,
+  "tasks": 8
+ },
+ "figures": [
+  {
+   "title": "Accepted settings per arm at the 0.90 screen",
+   "shows": [
+    "bar chart: number of accepted settings for baseline, income, kg, kg_poor, rev25",
+    "labels give count and % of screened-in settings"
+   ],
+   "inputs": [
+    "summary_rev25.json"
+   ],
+   "data": {
+    "screened_in": 19710,
+    "accepted": {
+     "baseline": 708,
+     "income": 710,
+     "kg": 725,
+     "kg_poor": 718,
+     "rev25": 732
+    },
+    "n_draws": 20480
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig01_accepted_counts_090.png",
+   "bytes": 76903
+  },
+  {
+   "title": "Distribution of paired changes in S and Sstar among baseline-accepted settings",
+   "shows": [
+    "2x4 panel of histograms: rows = S / Sstar; columns = income, kg, kg_poor, rev25",
+    "each panel annotates median, p05, p95, n; red line = median, black = zero change"
+   ],
+   "inputs": [
+    "rev25_results.csv",
+    "summary_rev25.json"
+   ],
+   "data": {
+    "income": {
+     "S": {
+      "median": 0.0,
+      "p05": -0.004308826375211428,
+      "p95": 0.004849688666670897,
+      "n": 708
+     },
+     "Sstar": {
+      "median": 0.0,
+      "p05": -0.007365872162265408,
+      "p95": 0.00684250948514344,
+      "n": 708
+     }
+    },
+    "kg": {
+     "S": {
+      "median": -0.00652559994373092,
+      "p05": -0.05634557845394016,
+      "p95": 0.0357292764982257,
+      "n": 708
+     },
+     "Sstar": {
+      "median": 0.00439200684600316,
+      "p05": -0.07021350100688574,
+      "p95": 0.0776875225330684,
+      "n": 708
+     }
+    },
+    "kg_poor": {
+     "S": {
+      "median": -0.0016204340379690207,
+      "p05": -0.02281962554509152,
+      "p95": 0.019789156835232448,
+      "n": 708
+     },
+     "Sstar": {
+      "median": -0.0006289761464679522,
+      "p05": -0.03180589541248685,
+      "p95": 0.031499729181916125,
+      "n": 708
+     }
+    },
+    "rev25": {
+     "S": {
+      "median": -0.00673928513523353,
+      "p05": -0.05663554543720852,
+      "p95": 0.035038892848968876,
+      "n": 708
+     },
+     "Sstar": {
+      "median": 0.004055437170820908,
+      "p05": -0.067629575687441,
+      "p95": 0.08047692469475556,
+      "n": 708
+     }
+    }
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig02_paired_changes_S_Sstar.png",
+   "bytes": 152323,
+   "bootstrap_ci95_median_paired_change": {
+    "income": {
+     "S": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00013574200160704208
+     },
+     "Sstar": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00017646327802081023
+     }
+    },
+    "kg": {
+     "S": {
+      "ci95_lo": -0.008421556481707615,
+      "ci95_hi": -0.003989114435169361
+     },
+     "Sstar": {
+      "ci95_lo": 0.0014073731111077237,
+      "ci95_hi": 0.007956588248464014
+     }
+    },
+    "kg_poor": {
+     "S": {
+      "ci95_lo": -0.0024573623397751154,
+      "ci95_hi": -0.0008880888072003157
+     },
+     "Sstar": {
+      "ci95_lo": -0.0017160022731369518,
+      "ci95_hi": 0.0006171977168080817
+     }
+    },
+    "rev25": {
+     "S": {
+      "ci95_lo": -0.00887648972636701,
+      "ci95_hi": -0.004377034422476944
+     },
+     "Sstar": {
+      "ci95_lo": 0.00048127618157067786,
+      "ci95_hi": 0.00627306582069076
+     }
+    }
+   }
+  },
+  {
+   "title": "Income-recalibration comparison: baseline vs income arm levels and distribution shift",
+   "shows": [
+    "violin + median/p05-p95: S and Sstar levels among each arm's own accepted settings",
+    "histograms: paired change (income \u2212 baseline) among baseline-accepted settings"
+   ],
+   "inputs": [
+    "rev25_results.csv",
+    "summary_rev25.json"
+   ],
+   "data": {
+    "levels_among_own_accepted": {
+     "S": {
+      "baseline": {
+       "median": 1.0544384368873598,
+       "p05": 0.837181914639613,
+       "p95": 1.2624556349951506,
+       "n": 708
+      },
+      "income": {
+       "median": 1.055099881525193,
+       "p05": 0.8390857103422088,
+       "p95": 1.267196834809044,
+       "n": 710
+      }
+     },
+     "Sstar": {
+      "baseline": {
+       "median": 1.3661349920104282,
+       "p05": 1.151576404194164,
+       "p95": 1.6829885416743677,
+       "n": 708
+      },
+      "income": {
+       "median": 1.367755692761743,
+       "p05": 1.1522644780748232,
+       "p95": 1.6790804875831247,
+       "n": 710
+      }
+     }
+    },
+    "paired_change_income_minus_baseline": {
+     "S": {
+      "median": 0.0,
+      "p05": -0.004308826375211428,
+      "p95": 0.004849688666670897,
+      "n": 708
+     },
+     "Sstar": {
+      "median": 0.0,
+      "p05": -0.007365872162265408,
+      "p95": 0.00684250948514344,
+      "n": 708
+     }
+    },
+    "summary_own_accepted_medians": {
+     "S": {
+      "baseline": {
+       "median": 1.0544384368873598,
+       "p05": 0.837181914639613,
+       "p95": 1.2624556349951506,
+       "n": 708
+      },
+      "income": {
+       "median": 1.055099881525193,
+       "p05": 0.8390857103422088,
+       "p95": 1.267196834809044,
+       "n": 710
+      }
+     },
+     "Sstar": {
+      "baseline": {
+       "median": 1.3661349920104282,
+       "p05": 1.1515764041941638,
+       "p95": 1.6829885416743677,
+       "n": 708
+      },
+      "income": {
+       "median": 1.367755692761743,
+       "p05": 1.1522644780748235,
+       "p95": 1.6790804875831247,
+       "n": 710
+      }
+     }
+    }
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig03_income_recalibration.png",
+   "bytes": 176379,
+   "bootstrap_ci95_median_paired_change": {
+    "income": {
+     "S": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00013574200160704208
+     },
+     "Sstar": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00017646327802081023
+     }
+    },
+    "kg": {
+     "S": {
+      "ci95_lo": -0.008421556481707615,
+      "ci95_hi": -0.003989114435169361
+     },
+     "Sstar": {
+      "ci95_lo": 0.0014073731111077237,
+      "ci95_hi": 0.007956588248464014
+     }
+    },
+    "kg_poor": {
+     "S": {
+      "ci95_lo": -0.0024573623397751154,
+      "ci95_hi": -0.0008880888072003157
+     },
+     "Sstar": {
+      "ci95_lo": -0.0017160022731369518,
+      "ci95_hi": 0.0006171977168080817
+     }
+    },
+    "rev25": {
+     "S": {
+      "ci95_lo": -0.00887648972636701,
+      "ci95_hi": -0.004377034422476944
+     },
+     "Sstar": {
+      "ci95_lo": 0.00048127618157067786,
+      "ci95_hi": 0.00627306582069076
+     }
+    }
+   }
+  },
+  {
+   "title": "Kindergarten arms comparison (kg vs kg_poor vs rev25) on S and Sstar",
+   "shows": [
+    "violin + median/p05-p95: S and Sstar levels among each arm's own accepted settings",
+    "violin: paired change vs baseline among baseline-accepted settings for kg, kg_poor, rev25"
+   ],
+   "inputs": [
+    "rev25_results.csv",
+    "summary_rev25.json"
+   ],
+   "data": {
+    "S": {
+     "baseline": {
+      "median": 1.0544384368873598,
+      "p05": 0.837181914639613,
+      "p95": 1.2624556349951506,
+      "n": 708
+     },
+     "kg": {
+      "median": 1.0519450669971664,
+      "p05": 0.8332820252417859,
+      "p95": 1.2530561779571632,
+      "n": 725
+     },
+     "kg_poor": {
+      "median": 1.0533238887695164,
+      "p05": 0.8353364180270976,
+      "p95": 1.2573019887976484,
+      "n": 718
+     },
+     "rev25": {
+      "median": 1.0467879405564107,
+      "p05": 0.8369000594811631,
+      "p95": 1.254383163617235,
+      "n": 732
+     }
+    },
+    "Sstar": {
+     "baseline": {
+      "median": 1.3661349920104282,
+      "p05": 1.151576404194164,
+      "p95": 1.6829885416743677,
+      "n": 708
+     },
+     "kg": {
+      "median": 1.3683232628869666,
+      "p05": 1.1513931036318292,
+      "p95": 1.6631951273895624,
+      "n": 725
+     },
+     "kg_poor": {
+      "median": 1.3658421041939717,
+      "p05": 1.1488806226475483,
+      "p95": 1.6762814600144775,
+      "n": 718
+     },
+     "rev25": {
+      "median": 1.3609879834041632,
+      "p05": 1.150910196365076,
+      "p95": 1.6583272053031166,
+      "n": 732
+     }
+    },
+    "paired_change": {
+     "S": {
+      "kg": {
+       "median": -0.00652559994373092,
+       "p05": -0.05634557845394016,
+       "p95": 0.0357292764982257,
+       "n": 708
+      },
+      "kg_poor": {
+       "median": -0.0016204340379690207,
+       "p05": -0.02281962554509152,
+       "p95": 0.019789156835232448,
+       "n": 708
+      },
+      "rev25": {
+       "median": -0.00673928513523353,
+       "p05": -0.05663554543720852,
+       "p95": 0.035038892848968876,
+       "n": 708
+      }
+     },
+     "Sstar": {
+      "kg": {
+       "median": 0.00439200684600316,
+       "p05": -0.07021350100688574,
+       "p95": 0.0776875225330684,
+       "n": 708
+      },
+      "kg_poor": {
+       "median": -0.0006289761464679522,
+       "p05": -0.03180589541248685,
+       "p95": 0.031499729181916125,
+       "n": 708
+      },
+      "rev25": {
+       "median": 0.004055437170820908,
+       "p05": -0.067629575687441,
+       "p95": 0.08047692469475556,
+       "n": 708
+      }
+     }
+    }
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig04_kindergarten_arms.png",
+   "bytes": 258952,
+   "bootstrap_ci95_median_paired_change": {
+    "income": {
+     "S": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00013574200160704208
+     },
+     "Sstar": {
+      "ci95_lo": 0.0,
+      "ci95_hi": 0.00017646327802081023
+     }
+    },
+    "kg": {
+     "S": {
+      "ci95_lo": -0.008421556481707615,
+      "ci95_hi": -0.003989114435169361
+     },
+     "Sstar": {
+      "ci95_lo": 0.0014073731111077237,
+      "ci95_hi": 0.007956588248464014
+     }
+    },
+    "kg_poor": {
+     "S": {
+      "ci95_lo": -0.0024573623397751154,
+      "ci95_hi": -0.0008880888072003157
+     },
+     "Sstar": {
+      "ci95_lo": -0.0017160022731369518,
+      "ci95_hi": 0.0006171977168080817
+     }
+    },
+    "rev25": {
+     "S": {
+      "ci95_lo": -0.00887648972636701,
+      "ci95_hi": -0.004377034422476944
+     },
+     "Sstar": {
+      "ci95_lo": 0.00048127618157067786,
+      "ci95_hi": 0.00627306582069076
+     }
+    }
+   }
+  },
+  {
+   "title": "Screen-threshold sensitivity (0.85/0.90/0.95) of the paired changes",
+   "shows": [
+    "line plots with p05-p95 whiskers: median \u0394S and \u0394Sstar for income/kg/kg_poor/rev25 vs threshold",
+    "line plots: accepted settings per arm vs threshold"
+   ],
+   "inputs": [
+    "summary_rev25.json"
+   ],
+   "data": {
+    "S": {
+     "income": {
+      "0.85": {
+       "median": 0.0,
+       "p05": -0.004191176083220671,
+       "p95": 0.004813218106018489,
+       "n": 678
+      },
+      "0.90": {
+       "median": 0.0,
+       "p05": -0.004308826375211727,
+       "p95": 0.004849688666670897,
+       "n": 708
+      },
+      "0.95": {
+       "median": 7.160995974864193e-06,
+       "p05": -0.004311261975322855,
+       "p95": 0.00528764967328982,
+       "n": 727
+      }
+     },
+     "kg": {
+      "0.85": {
+       "median": -0.006479098992945187,
+       "p05": -0.05641396824478788,
+       "p95": 0.035959002094811496,
+       "n": 678
+      },
+      "0.90": {
+       "median": -0.006525599943731031,
+       "p05": -0.056345578453940226,
+       "p95": 0.03572927649822585,
+       "n": 708
+      },
+      "0.95": {
+       "median": -0.006634809856992829,
+       "p05": -0.056404830105735326,
+       "p95": 0.03530518782336166,
+       "n": 727
+      }
+     },
+     "kg_poor": {
+      "0.85": {
+       "median": -0.001569352628456977,
+       "p05": -0.022685370297037433,
+       "p95": 0.020460404406759093,
+       "n": 678
+      },
+      "0.90": {
+       "median": -0.0016204340379690207,
+       "p05": -0.022819625545091593,
+       "p95": 0.019789156835232375,
+       "n": 708
+      },
+      "0.95": {
+       "median": -0.0016353389414399677,
+       "p05": -0.02272550111986993,
+       "p95": 0.0196328110344524,
+       "n": 727
+      }
+     },
+     "rev25": {
+      "0.85": {
+       "median": -0.006477090815807884,
+       "p05": -0.05773470805157209,
+       "p95": 0.03584437662397704,
+       "n": 678
+      },
+      "0.90": {
+       "median": -0.006739285135233475,
+       "p05": -0.05663554543720852,
+       "p95": 0.03503889284896902,
+       "n": 708
+      },
+      "0.95": {
+       "median": -0.006393743695663701,
+       "p05": -0.05737144001236854,
+       "p95": 0.03505615546800569,
+       "n": 727
+      }
+     }
+    },
+    "Sstar": {
+     "income": {
+      "0.85": {
+       "median": 0.0,
+       "p05": -0.007023069400880777,
+       "p95": 0.006905858142122555,
+       "n": 678
+      },
+      "0.90": {
+       "median": 0.0,
+       "p05": -0.0073658721622655516,
+       "p95": 0.006842509485143585,
+       "n": 708
+      },
+      "0.95": {
+       "median": 1.943911039070656e-05,
+       "p05": -0.0073691525677626706,
+       "p95": 0.006976431436247063,
+       "n": 727
+      }
+     },
+     "kg": {
+      "0.85": {
+       "median": 0.00439200684600316,
+       "p05": -0.06831009681144869,
+       "p95": 0.07813683547347149,
+       "n": 678
+      },
+      "0.90": {
+       "median": 0.00439200684600316,
+       "p05": -0.07021350100688566,
+       "p95": 0.07768752253306833,
+       "n": 708
+      },
+      "0.95": {
+       "median": 0.004059302391464126,
+       "p05": -0.07410323763159835,
+       "p95": 0.07691884033178421,
+       "n": 727
+      }
+     },
+     "kg_poor": {
+      "0.85": {
+       "median": -0.000614395981342275,
+       "p05": -0.0317385618486517,
+       "p95": 0.0317232864864176,
+       "n": 678
+      },
+      "0.90": {
+       "median": -0.0006289761464680632,
+       "p05": -0.03180589541248685,
+       "p95": 0.031499729181916125,
+       "n": 708
+      },
+      "0.95": {
+       "median": -0.0006377320072612491,
+       "p05": -0.0316623161682678,
+       "p95": 0.03127512118162339,
+       "n": 727
+      }
+     },
+     "rev25": {
+      "0.85": {
+       "median": 0.004359554113362085,
+       "p05": -0.06856081247390744,
+       "p95": 0.08089456207716961,
+       "n": 678
+      },
+      "0.90": {
+       "median": 0.004055437170820908,
+       "p05": -0.06762957568744071,
+       "p95": 0.0804769246947557,
+       "n": 708
+      },
+      "0.95": {
+       "median": 0.004521267641072191,
+       "p05": -0.06844163618453503,
+       "p95": 0.0804922256901371,
+       "n": 727
+      }
+     }
+    }
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig05_screen_threshold_sensitivity.png",
+   "bytes": 167923
+  },
+  {
+   "title": "Sorting-losses summary bars: able poorer vs richer reaching a selective university; luck shares",
+   "shows": [
+    "A: selective-university reach for able local pupils overall, poorer 40%, richer 40% (bars + p05-p95); median over rev25-accepted settings; inset gives the academic-track conditional medians",
+    "B: gaokao exam-day luck lost/won shares and zhongkao-noise lost share, all as % of able local pupils",
+    "C: zhongkao-noise channel with its conditional denominator (able local pupils off the academic track); median 1.000, n=326 settings",
+    "D: offacad_local, zhongkao-noise loss and selective reach by NOISE third"
+   ],
+   "inputs": [
+    "sorting_losses_rev25_summary.json"
+   ],
+   "data": {
+    "wealth_groups": {
+     "uni_local": {
+      "median": 0.717084268049134,
+      "p05": 0.6243807358839719,
+      "p95": 0.8038558331565228,
+      "n": 732
+     },
+     "uni_local_poor": {
+      "median": 0.5625291133298427,
+      "p05": 0.4336431733203669,
+      "p95": 0.6900340706745459,
+      "n": 732
+     },
+     "uni_local_rich": {
+      "median": 0.8269507187198819,
+      "p05": 0.7336902020735819,
+      "p95": 0.8995444136637849,
+      "n": 732
+     },
+     "uni_given_acad_local_poor": {
+      "median": 0.5633218421790714,
+      "p05": 0.4350497220152462,
+      "p95": 0.6900340706745459,
+      "n": 732
+     },
+     "uni_given_acad_local_rich": {
+      "median": 0.8269582458759794,
+      "p05": 0.7339140766386025,
+      "p95": 0.8995444136637849,
+      "n": 732
+     }
+    },
+    "luck_shares": {
+     "gk_noise_lost_share_of_able_local": {
+      "median": 0.059693110767783227,
+      "p05": 0.037150959364017,
+      "p95": 0.09084790052661597,
+      "n": 732
+     },
+     "gk_noise_won_share_of_able_local": {
+      "median": 0.045639865101128343,
+      "p05": 0.029523871833755717,
+      "p95": 0.06425113190632538,
+      "n": 732
+     },
+     "noise_lost_share_of_able_local": {
+      "median": 0.0,
+      "p05": 0.0,
+      "p95": 0.004719444226251252,
+      "n": 732
+     },
+     "noise_lost_share_of_off_local": {
+      "median": 1.0,
+      "p05": 0.7329545454545454,
+      "p95": 1.0,
+      "n": 326
+     }
+    },
+    "by_NOISE_thirds": {
+     "third0": {
+      "noise_range": [
+       0.25025009802707743,
+       0.33103200854735926
+      ],
+      "n": 244,
+      "offacad_local": 0.0,
+      "noise_lost_share_of_able_local": 0.0,
+      "uni_local": 0.7363820016424052
+     },
+     "third1": {
+      "noise_range": [
+       0.3328219771779808,
+       0.42446494002416324
+      ],
+      "n": 244,
+      "offacad_local": 0.0,
+      "noise_lost_share_of_able_local": 0.0,
+      "uni_local": 0.7253766181431698
+     },
+     "third2": {
+      "noise_range": [
+       0.424492816244157,
+       0.4998483518542315
+      ],
+      "n": 244,
+      "offacad_local": 0.0003824940749626942,
+      "noise_lost_share_of_able_local": 0.0003824940749626942,
+      "uni_local": 0.6968310689779422
+     }
+    },
+    "n_settings": 732
+   },
+   "file": "/root/autodl-tmp/r25_plots/fig06_sorting_losses_bars.png",
+   "bytes": 168879
+  }
+ ],
+ "missing_or_failed": {
+  "inputs": [],
+  "figures": {}
+ },
+ "render_note": "Generated on the AutoDL box (autodl-container-zy4xhyrewc-f5b1d33e at 2026-12-04T13:41:54+08:00) by /root/autodl-tmp/r25_plot.py into /root/autodl-tmp/r25_plots. These files are the copies kept on the Mac. fig06 was re-rendered locally from this manifest's own data (identical numbers) to improve readability; fig01-fig05 are byte-identical copies of the box output. The box became SSH-unreachable at ~13:43 CST (powered off externally, not by the plotting task), before a cosmetic fig05/fig06 update could be pushed back.",
+ "boxes": {
+  "generated_on": "AutoDL box, /root/autodl-tmp/r25_plots",
+  "local_copy": "/Users/treymenefee/Library/Mobile Documents/com~apple~CloudDocs/Downloads/DeepSeek/r25_plots",
+  "recreate_on_box": "OMP_NUM_THREADS=1 /root/autodl-tmp/venv/bin/python /root/autodl-tmp/r25_plot.py --dir /root/autodl-tmp/work/research/guangzhou-revision-2.5 --out /root/autodl-tmp/r25_plots --workers 22 --boot 2000"
+ }
+}

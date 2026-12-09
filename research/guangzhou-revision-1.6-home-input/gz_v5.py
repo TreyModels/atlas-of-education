@@ -75,7 +75,35 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
          # Revision 2.3 extensions (defaults reproduce Revision 2.2 exactly)
          BOARD_LINK=False,  # True (SCHOOLS None): term-tutoring demand follows each pupil's boarder flag (boarder_hs): x1 boarders, x3 day pupils
          ROUTE_STD=False,   # True: ART_BONUS and HK_BONUS are in gaokao-SD units (multiplied by sd_gk0, the SD used for post-gate tutoring)
-         DYN_COMP=0.0)      # w in [0,1]: senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 standardized to tal's mean and SD
+         DYN_COMP=0.0,      # self-productivity, w in [0,1]: senior-high growth = GROW*((1-w)*tal + w*z15), z15 = skill at 15 standardized to tal's mean and SD
+         # Revision 2.4 full-run extensions (defaults reproduce Revision 2.3 exactly; none of them draws random numbers)
+         TUT_FLOOR=None,    # minimum tutoring-effect multiplier: no tutored pupil gets less than TUT_FLOOR x the standard gain
+         BOARD_TAL=0.0,     # extra senior-1 gain for academic boarders: BOARD_TAL*(2*talent rank - 1)
+         COMP_INV=0.0,      # dynamic complementarity: senior-2 school inputs and post-gate tutoring scaled by 1 + COMP_INV*clip(z, -2, 2), z = standardized skill at 15 among academic pupils
+                            #   (distinct from DYN_COMP, which is self-productivity: skill at 15 feeding its own growth)
+         # Revision 2.4 spec switches (Trey's spec, bridge d77ea0c6; defaults reproduce Revision 2.3 exactly; none draws random numbers)
+         QF_CUT=None,       # quality floor (Loyalka & Zakharov 2016): post-gate term/holiday tutoring gives NO BENEFIT (harm kept) to pupils whose
+         QF_BASIS='wealth', #   quality index (wealth rank 'wealth' = spend/tier proxy, or talent rank 'talent' = low achievers) is below QF_CUT
+         BOARD_LAG=0.0,     # lagged boarding x ability (Behaghel et al. 2017): senior-2/3 gain for academic boarders,
+                            #   BOARD_LAG * max(0, 2*talent rank - 1) * (1 - wealth rank); nothing in senior 1, no loss for weaker pupils
+         # Revision 2.5 switches (defaults reproduce Revision 2.4 exactly; none draws random numbers)
+         INC_SIGMA=0.7,     # log-income spread: income = MED_INCOME * exp(INC_SIGMA * logw); 0.7 = Revision 2.4. Official Guangzhou data imply ~0.53
+                            #   (range 0.48-0.58) with MED_INCOME ~163,000 (research/guangzhou-income/MODEL_CHECK.md)
+         KG_SHARE=0.0874,   # share of families (top of wealth rank) buying a premium kindergarten; non-inclusive kindergartens held 8.74% of Guangzhou
+                            #   children in 2025 (Guangzhou Education Bureau; verify before citing). Inert while KG_EFF = 0
+         KG_EFF=0.0,        # early advantage still present at 15 for premium-kindergarten pupils, SD of skill. Literature: ~0 by Grade 2 (Shanghai/Guizhou),
+                            #   0-0.05 SD at ages 12-18 (assumed schedule, not measured). Enters the head start (fades at DECAY; feeds DYN_COMP via skill at 15)
+         KG_ACC_SHARE=0.0,  # share of families (bottom of wealth rank) without a quality preschool
+         KG_ACC_GAP=0.0,    # SD of skill at 15 those families lose relative to a competent ordinary kindergarten (poor-child channel; Open guess)
+         PRE_SLOPE=1.0,     # Revision 2.6: wealth slope of pre-gate demand; 1.0 = Revision 2.5 (demand proportional to 2*wealth rank)
+         # Revision 2.7 switches (defaults reproduce Revision 2.6 exactly; none draws random numbers)
+         BOARD_FADE=False,  # True: a boarder's home head start fades at least as fast as school/tutoring gains, max(DECAY_HOME, DECAY),
+                            #   because boarders live at school Sunday evening to Friday (Trey, fieldwork, 4 Dec 2026)
+         COMP_EFF=0.0,      # compensating channel after 15 (striver effort, school or teacher support): senior-high gain of
+                            #   COMP_EFF * (1 - wealth rank) SD for academic pupils; favours poorer pupils at equal score and ability. Open guess
+         BOARD_PEER=0.0,    # boarders' top-band peer premium is multiplied by (1 + BOARD_PEER): living at school means more time with peers
+                            #   (Trey, fieldwork, 4 Dec 2026). Applies to rich and poor boarders alike. Open guess
+         )
 
 
 def run(**kw):
@@ -88,7 +116,7 @@ def run(**kw):
     jr = rng_pop.integers(0, J, n)
     hukou = rng_pop.random(n) >= p['NONHUKOU']
     logw = p['SEG'] * zone_j[jr] + np.sqrt(1 - p['SEG'] ** 2) * rng_pop.normal(size=n) + p['NH_WEALTH'] * (~hukou)
-    income = p['MED_INCOME'] * np.exp(0.7 * logw)
+    income = p['MED_INCOME'] * np.exp(p['INC_SIGMA'] * logw)
     a = p['TAL_WEALTH']; e_tal = rng_pop.normal(size=n)
     logw_t = logw if p['NH_TALENT'] else logw - p['NH_WEALTH'] * (~hukou)
     tal = a * logw_t + np.sqrt(1 - a ** 2) * e_tal
@@ -105,7 +133,8 @@ def run(**kw):
     jteach = np.where(hukou, tq_j[jr, jcls], -p['MINBAN_PEN'] + p['TEACH_SD'] * rng_jr.normal(size=n))
     wr = (np.argsort(np.argsort(logw)) + .5) / n                  # wealth rank
     ban_eff = np.clip(p['BAN_RED'] * (1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr)), 0.0, 1.0)
-    pre_base = np.clip(p['PRE_SHARE'] * 2 * wr, 0, 1)
+    # Revision 2.6: PRE_SLOPE sets how steeply no-ban demand rises with wealth rank; 1.0 is the old 2*wr (exactly)
+    pre_base = np.clip(p['PRE_SHARE'] * (1.0 + p['PRE_SLOPE'] * (2 * wr - 1.0)), 0, 1)
     if p['BAN_TARGET'] is not None:
         shape = np.clip(1.0 + p['BAN_GRAD'] * (1.0 - 2.0 * wr), 0, None)
         cut = lambda k: (pre_base * np.clip(k * shape, 0, 1)).mean() / pre_base.mean()
@@ -121,6 +150,8 @@ def run(**kw):
                else logw >= np.quantile(logw[hukou], p['BLOCK_ABOVE']))
     pre = pre & ~blocked
     eff_mult = (1.0 + p['EFF_SLOPE'] * (2.0 * wr - 1.0)) * mult_tal
+    if p['TUT_FLOOR'] is not None:
+        eff_mult = np.maximum(eff_mult, p['TUT_FLOOR'])
     dh = p['DECAY'] if p['DECAY_HOME'] is None else p['DECAY_HOME']
     head_home = p['HOME'] * logw
     # SD of zk with no tutoring effect, from the same draws (noise is drawn once, below, from rng_zk)
@@ -128,7 +159,11 @@ def run(**kw):
     sd_zk0 = float(np.std(tal + jteach + p['HOME'] * logw + p['NOISE'] * eps_zk))
     s_pre = sd_zk0 if p['TUT_STD'] else 1.0
     pre_term = p['PRE_EFF'] * pre * eff_mult * s_pre
-    head_other = jteach + pre_term
+    kg_term = 0.0
+    if p['KG_EFF'] != 0.0 or p['KG_ACC_GAP'] != 0.0:
+        # Revision 2.5: kindergarten head start. Deterministic by wealth rank (no random draws), so paired runs stay paired.
+        kg_term = p['KG_EFF'] * (wr >= 1.0 - p['KG_SHARE']) - p['KG_ACC_GAP'] * (wr < p['KG_ACC_SHARE'])
+    head_other = jteach + pre_term + kg_term
     head = head_other + head_home
     skill15 = tal + head
     zk = skill15 + p['NOISE'] * eps_zk
@@ -225,7 +260,9 @@ def run(**kw):
     # Drawn for every pupil, before the post-gate step that BOARD_LINK needs it in.
     rng_board = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(9)[8])
     boarder_hs = rng_board.random(n) < p['BOARD_SHARE']
-    # Revision 2.3 DYN_COMP: growth builds on accumulated skill at 15 (family and school head start included), not only on talent.
+    if p['BOARD_PEER'] != 0.0:
+        peer1 = peer1 * np.where(boarder_hs, 1.0 + p['BOARD_PEER'], 1.0)   # Revision 2.7
+    # Revision 2.3 DYN_COMP (self-productivity, in Heckman et al.'s terms): growth builds on accumulated skill at 15 (family and school head start included), not only on talent.
     if p['DYN_COMP'] == 0.0:
         grow_base = tal
     else:
@@ -233,8 +270,12 @@ def run(**kw):
         grow_base = (1 - p['DYN_COMP']) * tal + p['DYN_COMP'] * z15
     # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
     # Teacher and early-tutoring components of the head start still fade at DECAY.
+    if p['BOARD_FADE']:
+        dh = np.where(boarder_hs, max(dh, p['DECAY']), dh)   # Revision 2.7: boarders' home head start fades at least at DECAY
     home_hs = p['HOME_HS'] * dh * p['HOME'] * logw * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
     skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    if p['BOARD_TAL'] != 0.0:
+        skill16 = skill16 + p['BOARD_TAL'] * (boarder_hs & acad) * (2.0 * tr - 1.0)
     obs16 = skill16 + p['NOISE'] * e16
     reassign_class = p['REBAND'] if p['REASSIGN_CLASS'] is None else p['REASSIGN_CLASS']
     persist_teacher = (not p['REBAND']) if p['TEACHER_PERSIST'] is None else p['TEACHER_PERSIST']
@@ -249,6 +290,8 @@ def run(**kw):
         teacher2 = teacher1 if persist_teacher else teacher_table(rng_hs2)
         hteach2 = teacher_effects(teacher2, cls2) + band2 * (0.5 * p['TOP_TEACH'])
     peer2 = band2 * (0.5 * p['PEER'])
+    if p['BOARD_PEER'] != 0.0:
+        peer2 = peer2 * np.where(boarder_hs, 1.0 + p['BOARD_PEER'], 1.0)   # Revision 2.7
     # post-gate tutoring: both tails of the academic skill distribution, wealth-weighted
     a_idx = acad
     sr = np.full(n, .5); sr[a_idx] = (np.argsort(np.argsort(skill16[a_idx])) + .5) / a_idx.sum()
@@ -289,12 +332,31 @@ def run(**kw):
     # Blocking removes only the blocked families' own purchases; other pupils keep their draws.
     term, hol, ft = term & ~blocked, hol & ~blocked, ft & ~blocked
     in_school = np.where(ft, 0.0, hteach2 + peer2)
+    if p['COMP_INV'] != 0.0:
+        z_inv = (skill15 - skill15[acad].mean()) / skill15[acad].std()
+        comp_mult = np.clip(1.0 + p['COMP_INV'] * np.clip(z_inv, -2.0, 2.0), 0.0, None)
+    else:
+        comp_mult = 1.0
+    in_school = in_school * comp_mult
+    # Revision 2.4 spec: lagged boarding gain in senior 2/3. Kept out of gk0 so it does not rescale tutoring or route units (TUT_STD, ROUTE_STD).
+    board_lag = (p['BOARD_LAG'] * (boarder_hs & acad) * np.maximum(0.0, 2.0 * tr - 1.0) * (1.0 - wr)
+                 if p['BOARD_LAG'] != 0.0 else 0.0)
+    # Revision 2.4 spec: quality floor. Below the cut, post-gate term/holiday tutoring gives no benefit; any harm
+    # (POST_EFF < 0: fatigue, "waiting time") is kept, so the floor never raises anyone's skill.
+    if p['QF_CUT'] is not None:
+        assert p['QF_BASIS'] in ('wealth', 'talent'), 'QF_BASIS must be wealth or talent'
+        qf_low = (wr if p['QF_BASIS'] == 'wealth' else tr) < p['QF_CUT']
     eps_gk = rng_gk.normal(size=n)
     # SD of gk among academic pupils with every tutoring term removed (pre-gate carry-over, term/holiday, full-time)
     gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school + p['NOISE'] * eps_gk
     sd_gk0 = float(np.std(gk0[acad]))
     s_post = sd_gk0 if p['TUT_STD'] else 1.0
-    skill18 = skill16 + in_school + p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * s_post + ft * p['FT_EFF'] * s_post
+    post_gain = p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * comp_mult * s_post
+    if p['QF_CUT'] is not None:
+        post_gain = np.where(qf_low, np.minimum(post_gain, 0.0), post_gain)
+    # Revision 2.7: compensating channel, deterministic in wealth rank (no draws), kept out of gk0 like board_lag
+    comp = p['COMP_EFF'] * acad * (1.0 - wr) if p['COMP_EFF'] != 0.0 else 0.0
+    skill18 = skill16 + in_school + board_lag + post_gain + ft * p['FT_EFF'] * s_post + comp
     gk = skill18 + p['NOISE'] * eps_gk
     # alternative gates bought by wealth: art-exam route and Hong Kong-status route (seats fixed; ranking on effective score)
     # Joint-exam eligibility proxy is sampled first. Art-route pupils are distinct.

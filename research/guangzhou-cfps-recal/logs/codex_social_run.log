@@ -1,0 +1,13 @@
+# Codex social-capital code — independent run log (region-9 box, Sat Dec  5 13:13:27 UTC 2026)
+# base commit fda4165809cc8926ac1871d1cfbaf2bd0fd78bb3; frozen gz_v5 sha256:
+96eef81e62edb40a543c86e56ed5a7dedf2351059661a0d675162964d005c6dc  /root/work/atlas-gz/research/guangzhou-revision-1.6-home-input/gz_v5.py
+
+## python test_social.py --repo /root/work/atlas-gz
+PASS: three-draw identity, no-ban access, boarder time, fixed ban target
+
+## python run_scenarios.py --repo /root/work/atlas-gz --ensemble A --count 206
+Identity PASS for 206 draws; wrote scenarios_A.json (observed, wall 1m56s, 2026-12-05T20:58Z)
+## python run_scenarios.py --repo /root/work/atlas-gz --ensemble B --count 660
+Identity PASS for 660 draws; wrote scenarios_B.json (observed, wall 6m18s, 2026-12-05T21:05Z)
+## python supp_social_scenarios.py --repo /root/work/atlas-gz --ensemble A --count 206
+identity mismatches: 0; wrote supp_social_A.json (observed, wall 6m48s, 2026-12-05T21:12Z)

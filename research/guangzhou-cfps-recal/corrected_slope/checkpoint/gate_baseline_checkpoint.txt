@@ -1,0 +1,11 @@
+Phase 0 gate - frozen main model vs saved 2.6 metrics
+source sweep: research/guangzhou-revision-2.6/rev26_results_0_20480.csv
+kept rows: 342 (rev26_accepted4==1 and local_demand<0.9)
+gate keys: S,Sstar,T,poor40,rich40 tol=1e-12; model=N_PUPILS=40000
+workers: 2
+checked 342 settings
+PASS 342/342
+max |diff| over finite diffs: 0.000e+00
+fail settings: none
+wall seconds: 32.5
+RESULT: PASS 342/342
