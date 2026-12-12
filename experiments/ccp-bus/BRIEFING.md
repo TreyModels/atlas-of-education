@@ -4,8 +4,8 @@ James W. Menefee III. Models built with Claude (Anthropic) and ChatGPT (OpenAI),
 
 ## The question
 
-*The Priest and the Bandit* argues that CCP corruption is the payroll of a clergy, not deviance, and that
-anti-corruption campaigns discipline the clergy without dismantling the benefice system. The "bus" is the
+Project hypothesis: corruption inside the Party is not deviance but a system of obligations, and anti-corruption
+campaigns discipline it without dismantling it. The "bus" is the
 mechanism: entry by sponsorship creates obligations and shared exposure that keep corruption going after
 enforcement changes. **In modelling terms, the claim is path dependence**: inherited networks should keep
 corruption high, or bring it back, after a campaign. A model in which this year's incentives fully determine
