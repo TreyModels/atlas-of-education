@@ -1,0 +1,3115 @@
+{
+ "script": "cfps_calibration.py (2026-12-13), aggregates only",
+ "2016": {
+  "diagnostics": {
+   "sources": {
+    "age": [
+     "person:cfps_age",
+     "proxy:cfps_age"
+    ],
+    "w": [
+     "person:rswt_natcs16",
+     "proxy:rswt_natcs16"
+    ],
+    "prov": [
+     "person:provcd16",
+     "proxy:provcd16"
+    ],
+    "urban": [
+     "person:urban16",
+     "proxy:urban16"
+    ],
+    "stage": [
+     "person:cfps2016sch",
+     "proxy:cfps2016sch"
+    ],
+    "rank": [
+     "person:kr425",
+     "proxy:kr425"
+    ],
+    "pg_math": [
+     "proxy:wf502"
+    ],
+    "pg_chn": [
+     "proxy:wf501"
+    ],
+    "tut1": [
+     "proxy:pt1",
+     "person:pt1"
+    ],
+    "hrs1": [],
+    "tut2": [
+     "proxy:pt2",
+     "person:pt2"
+    ],
+    "hrs2": [
+     "proxy:pt201",
+     "person:pt201"
+    ],
+    "tut3": [
+     "proxy:pt3",
+     "person:pt3"
+    ],
+    "hrs3": [
+     "proxy:pt301",
+     "person:pt301"
+    ],
+    "tut4": [
+     "proxy:pt4",
+     "person:pt4"
+    ],
+    "hrs4": [
+     "proxy:pt401",
+     "person:pt401"
+    ],
+    "tut5": [
+     "proxy:pt5",
+     "person:pt5"
+    ],
+    "hrs5": [
+     "proxy:pt501",
+     "person:pt501"
+    ],
+    "tut6": [
+     "proxy:pt6",
+     "person:pt6"
+    ],
+    "hrs6": [
+     "proxy:pt601",
+     "person:pt601"
+    ],
+    "tut7": [
+     "proxy:pt7",
+     "person:pt7"
+    ],
+    "hrs7": [
+     "proxy:pt701",
+     "person:pt701"
+    ],
+    "tut8": [],
+    "hrs8": [],
+    "board": [
+     "proxy:ps1001_b_1",
+     "proxy:ps1001_b_2",
+     "person:ps1001"
+    ],
+    "insch": [
+     "person:pc1",
+     "proxy:pc1_b_1",
+     "proxy:pc1_b_2"
+    ],
+    "iwr": [
+     "person:iwr",
+     "proxy:iwr"
+    ],
+    "dwr": [
+     "person:dwr",
+     "proxy:dwr"
+    ],
+    "ns_w": [
+     "person:ns_w",
+     "proxy:ns_w"
+    ]
+   },
+   "n_rows_age_12_15": 1660,
+   "share_12_15_with_weight": 0.982,
+   "share_12_15_with_income": 0.952,
+   "skip_logic_12_15": {
+    "tut2_answered_when_tut1_is_0": "<30",
+    "tut3_answered_when_tut1_is_0": "<30",
+    "tut4_answered_when_tut1_is_0": "<30",
+    "tut5_answered_when_tut1_is_0": "<30",
+    "tut6_answered_when_tut1_is_0": "<30",
+    "tut7_answered_when_tut1_is_0": "<30",
+    "tut8_answered_when_tut1_is_0": "<30"
+   },
+   "skip_logic_12_15_tut8_yes_when_tut1_is_0": "<30"
+  },
+  "national": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 1570,
+     "mean": 0.208,
+     "se": 0.016,
+     "bottom40": 0.081,
+     "top40": 0.317,
+     "q1": 0.07,
+     "q4": 0.319,
+     "gap40": 0.236,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 4.543
+    },
+    "tut1": {
+     "n": 1570,
+     "mean": 0.208,
+     "se": 0.016,
+     "bottom40": 0.081,
+     "top40": 0.317,
+     "q1": 0.07,
+     "q4": 0.319,
+     "gap40": 0.236,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 4.543
+    },
+    "acad": {
+     "n": 1570,
+     "mean": 0.165,
+     "se": 0.015,
+     "bottom40": 0.073,
+     "top40": 0.243,
+     "q1": 0.057,
+     "q4": 0.239,
+     "gap40": 0.17,
+     "gap40_se": 0.032,
+     "ratio_q4_q1": 4.166
+    },
+    "tut2": {
+     "n": 220,
+     "mean": 0.785,
+     "se": 0.038,
+     "bottom40": 0.896,
+     "top40": 0.758,
+     "q1": 0.817,
+     "q4": 0.735,
+     "gap40": -0.138,
+     "gap40_se": 0.067,
+     "ratio_q4_q1": 0.899
+    },
+    "tut3": {
+     "n": 220,
+     "mean": 0.028,
+     "se": 0.012,
+     "bottom40": 0.051,
+     "top40": 0.033,
+     "q1": 0.08,
+     "q4": 0.052,
+     "gap40": -0.019,
+     "gap40_se": 0.047,
+     "ratio_q4_q1": 0.648
+    },
+    "tut4": {
+     "n": 220,
+     "mean": 0.213,
+     "se": 0.036,
+     "bottom40": 0.169,
+     "top40": 0.26,
+     "q1": 0.104,
+     "q4": 0.32,
+     "gap40": 0.092,
+     "gap40_se": 0.09,
+     "ratio_q4_q1": 3.078
+    },
+    "tut5": {
+     "n": 220,
+     "mean": 0.0,
+     "se": 0.0,
+     "bottom40": 0.0,
+     "top40": 0.0,
+     "q1": 0.0,
+     "q4": 0.0,
+     "gap40": 0.0,
+     "gap40_se": 0.0
+    },
+    "tut6": {
+     "n": 220,
+     "mean": 0.02,
+     "se": 0.01,
+     "bottom40": 0.035,
+     "top40": 0.025,
+     "q1": 0.064,
+     "q4": 0.039,
+     "gap40": -0.011,
+     "gap40_se": 0.027,
+     "ratio_q4_q1": 0.607
+    },
+    "tut7": {
+     "n": 220,
+     "mean": 0.203,
+     "se": 0.037,
+     "bottom40": 0.154,
+     "top40": 0.192,
+     "q1": 0.275,
+     "q4": 0.228,
+     "gap40": 0.037,
+     "gap40_se": 0.081,
+     "ratio_q4_q1": 0.829
+    },
+    "nonacad_only": {
+     "n": 1570,
+     "mean": 0.02,
+     "se": 0.006,
+     "bottom40": 0.003,
+     "top40": 0.044,
+     "q1": 0.004,
+     "q4": 0.05,
+     "gap40": 0.041,
+     "gap40_se": 0.015,
+     "ratio_q4_q1": 11.396
+    },
+    "acad_weekly_hours_takers_median": 5.0
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 1140,
+     "mean": 0.513,
+     "se": 0.023,
+     "bottom40": 0.5,
+     "top40": 0.542,
+     "q1": 0.47,
+     "q4": 0.54,
+     "gap40": 0.042,
+     "gap40_se": 0.053,
+     "ratio_q4_q1": 1.149,
+     "r2_on_log_income": 0.003
+    },
+    "pg_math_good": {
+     "n": 1570,
+     "mean": 0.569,
+     "se": 0.019,
+     "bottom40": 0.506,
+     "top40": 0.617,
+     "q1": 0.463,
+     "q4": 0.628,
+     "gap40": 0.111,
+     "gap40_se": 0.044,
+     "ratio_q4_q1": 1.357,
+     "r2_on_log_income": 0.013
+    },
+    "iwr_z": {
+     "n": 1400,
+     "mean": -0.0,
+     "se": 0.041,
+     "bottom40": -0.208,
+     "top40": 0.183,
+     "q1": -0.26,
+     "q4": 0.128,
+     "gap40": 0.391,
+     "gap40_se": 0.091,
+     "ratio_q4_q1": -0.493,
+     "r2_on_log_income": 0.033
+    },
+    "dwr_z": {
+     "n": 1360,
+     "mean": 0.0,
+     "se": 0.043,
+     "bottom40": -0.142,
+     "top40": 0.192,
+     "q1": -0.199,
+     "q4": 0.185,
+     "gap40": 0.333,
+     "gap40_se": 0.095,
+     "ratio_q4_q1": -0.927,
+     "r2_on_log_income": 0.025
+    },
+    "ns_w_z": {
+     "n": 1410,
+     "mean": 0.0,
+     "se": 0.041,
+     "bottom40": -0.136,
+     "top40": 0.167,
+     "q1": -0.173,
+     "q4": 0.19,
+     "gap40": 0.303,
+     "gap40_se": 0.095,
+     "ratio_q4_q1": -1.094,
+     "r2_on_log_income": 0.014
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": 60,
+      "mean": 0.125,
+      "se": 0.068,
+      "below_median": {
+       "n": 30,
+       "mean": 0.164,
+       "se": 0.111
+      },
+      "above_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      }
+     },
+     "mid": {
+      "n": 450,
+      "mean": 0.108,
+      "se": 0.023,
+      "below_median": {
+       "n": 270,
+       "mean": 0.035,
+       "se": 0.017
+      },
+      "above_median": {
+       "n": 160,
+       "mean": 0.169,
+       "se": 0.043
+      }
+     },
+     "top25": {
+      "n": 630,
+      "mean": 0.218,
+      "se": 0.027,
+      "below_median": {
+       "n": 360,
+       "mean": 0.127,
+       "se": 0.029
+      },
+      "above_median": {
+       "n": 240,
+       "mean": 0.276,
+       "se": 0.042
+      }
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 480,
+      "mean": 0.121,
+      "se": 0.026,
+      "below_median": {
+       "n": 300,
+       "mean": 0.064,
+       "se": 0.026
+      },
+      "above_median": {
+       "n": 170,
+       "mean": 0.157,
+       "se": 0.042
+      }
+     },
+     "excellent_good": {
+      "n": 810,
+      "mean": 0.202,
+      "se": 0.021,
+      "below_median": {
+       "n": 420,
+       "mean": 0.102,
+       "se": 0.021
+      },
+      "above_median": {
+       "n": 340,
+       "mean": 0.263,
+       "se": 0.033
+      }
+     },
+     "poor": {
+      "n": 270,
+      "mean": 0.11,
+      "se": 0.035,
+      "below_median": {
+       "n": 180,
+       "mean": 0.063,
+       "se": 0.036
+      },
+      "above_median": {
+       "n": 80,
+       "mean": 0.201,
+       "se": 0.074
+      }
+     }
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 900,
+    "mean": 0.502,
+    "se": 0.026,
+    "bottom40": 0.56,
+    "top40": 0.368,
+    "q1": 0.586,
+    "q4": 0.359,
+    "gap40": -0.192,
+    "gap40_se": 0.062,
+    "ratio_q4_q1": 0.613
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 1730,
+     "mean": 0.445,
+     "se": 0.017,
+     "bottom40": 0.439,
+     "top40": 0.468,
+     "q1": 0.46,
+     "q4": 0.443,
+     "gap40": 0.029,
+     "gap40_se": 0.04,
+     "ratio_q4_q1": 0.961
+    },
+    "u_bachelor_plus": {
+     "n": 1730,
+     "mean": 0.237,
+     "se": 0.015,
+     "bottom40": 0.226,
+     "top40": 0.273,
+     "q1": 0.238,
+     "q4": 0.257,
+     "gap40": 0.048,
+     "gap40_se": 0.036,
+     "ratio_q4_q1": 1.078
+    }
+   }
+  },
+  "guangdong": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 150,
+     "mean": 0.307,
+     "se": 0.061
+    },
+    "tut1": {
+     "n": 150,
+     "mean": 0.307,
+     "se": 0.061
+    },
+    "acad": {
+     "n": 150,
+     "mean": 0.262,
+     "se": 0.06
+    },
+    "tut2": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut3": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut4": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut5": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut6": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut7": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "nonacad_only": {
+     "n": 150,
+     "mean": 0.035,
+     "se": 0.023
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 100,
+     "mean": 0.499,
+     "se": 0.072,
+     "r2_on_log_income": 0.002
+    },
+    "pg_math_good": {
+     "n": 150,
+     "mean": 0.571,
+     "se": 0.06,
+     "r2_on_log_income": 0.014
+    },
+    "iwr_z": {
+     "n": 120,
+     "mean": -0.224,
+     "se": 0.12,
+     "r2_on_log_income": 0.002
+    },
+    "dwr_z": {
+     "n": 120,
+     "mean": -0.183,
+     "se": 0.126,
+     "r2_on_log_income": 0.009
+    },
+    "ns_w_z": {
+     "n": 120,
+     "mean": -0.182,
+     "se": 0.11,
+     "r2_on_log_income": 0.04
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "mid": {
+      "n": 50,
+      "mean": 0.242,
+      "se": 0.112
+     },
+     "top25": {
+      "n": 50,
+      "mean": 0.284,
+      "se": 0.1
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 40,
+      "mean": 0.255,
+      "se": 0.115
+     },
+     "excellent_good": {
+      "n": 90,
+      "mean": 0.275,
+      "se": 0.077
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 70,
+    "mean": 0.497,
+    "se": 0.086
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 250,
+     "mean": 0.3,
+     "se": 0.039,
+     "bottom40": 0.332,
+     "top40": 0.278,
+     "q1": 0.362,
+     "q4": 0.321,
+     "gap40": -0.054,
+     "gap40_se": 0.091,
+     "ratio_q4_q1": 0.887
+    },
+    "u_bachelor_plus": {
+     "n": 250,
+     "mean": 0.121,
+     "se": 0.028,
+     "bottom40": 0.117,
+     "top40": 0.161,
+     "q1": 0.095,
+     "q4": 0.173,
+     "gap40": 0.044,
+     "gap40_se": 0.069,
+     "ratio_q4_q1": 1.823
+    }
+   }
+  },
+  "guangdong_urban": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 70,
+     "mean": 0.35,
+     "se": 0.073
+    },
+    "tut1": {
+     "n": 70,
+     "mean": 0.35,
+     "se": 0.073
+    },
+    "acad": {
+     "n": 70,
+     "mean": 0.303,
+     "se": 0.072
+    },
+    "tut2": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut3": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut4": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut5": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut6": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut7": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "nonacad_only": {
+     "n": 70,
+     "mean": 0.037,
+     "se": 0.027
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 50,
+     "mean": 0.497,
+     "se": 0.088,
+     "r2_on_log_income": 0.001
+    },
+    "pg_math_good": {
+     "n": 70,
+     "mean": 0.57,
+     "se": 0.073,
+     "r2_on_log_income": 0.015
+    },
+    "iwr_z": {
+     "n": 50,
+     "mean": -0.245,
+     "se": 0.15,
+     "r2_on_log_income": 0.005
+    },
+    "dwr_z": {
+     "n": 50,
+     "mean": -0.119,
+     "se": 0.152,
+     "r2_on_log_income": 0.0
+    },
+    "ns_w_z": {
+     "n": 50,
+     "mean": -0.147,
+     "se": 0.135,
+     "r2_on_log_income": 0.037
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "mid": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "top25": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "excellent_good": {
+      "n": 40,
+      "mean": 0.311,
+      "se": 0.093
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": "<30",
+    "mean": null,
+    "se": null
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 150,
+     "mean": 0.33,
+     "se": 0.055
+    },
+    "u_bachelor_plus": {
+     "n": 150,
+     "mean": 0.13,
+     "se": 0.04
+    }
+   }
+  }
+ },
+ "2020": {
+  "diagnostics": {
+   "sources": {
+    "age": [
+     "person:age",
+     "proxy:age"
+    ],
+    "w": [
+     "person:rswt_natcs20n",
+     "proxy:rswt_natcs20n"
+    ],
+    "prov": [
+     "person:provcd20",
+     "proxy:provcd20"
+    ],
+    "urban": [
+     "person:urban20",
+     "proxy:urban20"
+    ],
+    "stage": [
+     "person:cfps2020sch",
+     "proxy:cfps2020sch"
+    ],
+    "rank": [
+     "person:kr425"
+    ],
+    "pg_math": [
+     "proxy:wf502"
+    ],
+    "pg_chn": [
+     "proxy:wf501"
+    ],
+    "tut1": [
+     "proxy:wt1",
+     "person:pt1"
+    ],
+    "hrs1": [],
+    "tut2": [
+     "proxy:wt2",
+     "person:pt2"
+    ],
+    "hrs2": [
+     "proxy:wt201",
+     "person:pt201"
+    ],
+    "tut3": [
+     "proxy:wt3",
+     "person:pt3"
+    ],
+    "hrs3": [
+     "proxy:wt301",
+     "person:pt301"
+    ],
+    "tut4": [
+     "proxy:wt4",
+     "person:pt4"
+    ],
+    "hrs4": [
+     "proxy:wt401",
+     "person:pt401"
+    ],
+    "tut5": [
+     "proxy:wt5",
+     "person:pt5"
+    ],
+    "hrs5": [
+     "proxy:wt501",
+     "person:pt501"
+    ],
+    "tut6": [
+     "proxy:wt6"
+    ],
+    "hrs6": [
+     "proxy:wt601"
+    ],
+    "tut7": [
+     "proxy:wt7",
+     "person:pt7"
+    ],
+    "hrs7": [
+     "proxy:wt701",
+     "person:pt701"
+    ],
+    "tut8": [
+     "proxy:wt8",
+     "person:pt8"
+    ],
+    "hrs8": [],
+    "board": [
+     "person:qs1001",
+     "proxy:ws1001"
+    ],
+    "insch": [
+     "person:qc1",
+     "proxy:wc1"
+    ],
+    "hstype": [
+     "person:qs5",
+     "proxy:ws5"
+    ],
+    "hk_type": [
+     "person:qa301",
+     "proxy:wa301"
+    ],
+    "hk_prov": [
+     "person:qa302a_code",
+     "proxy:wa302a_code"
+    ],
+    "iwr": [
+     "person:iwr"
+    ],
+    "dwr": [
+     "person:dwr"
+    ],
+    "ns_w": [
+     "person:ns_w"
+    ]
+   },
+   "n_rows_age_12_15": 1650,
+   "share_12_15_with_weight": 0.956,
+   "share_12_15_with_income": 0.961,
+   "skip_logic_12_15": {
+    "tut2_answered_when_tut1_is_0": 1200,
+    "tut3_answered_when_tut1_is_0": 1210,
+    "tut4_answered_when_tut1_is_0": 1210,
+    "tut5_answered_when_tut1_is_0": 1210,
+    "tut6_answered_when_tut1_is_0": "<30",
+    "tut7_answered_when_tut1_is_0": 1220,
+    "tut8_answered_when_tut1_is_0": 1220
+   },
+   "skip_logic_12_15_tut8_yes_when_tut1_is_0": "<30"
+  },
+  "national": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 1530,
+     "mean": 0.349,
+     "se": 0.017,
+     "bottom40": 0.221,
+     "top40": 0.5,
+     "q1": 0.216,
+     "q4": 0.587,
+     "gap40": 0.279,
+     "gap40_se": 0.036,
+     "ratio_q4_q1": 2.721
+    },
+    "tut1": {
+     "n": 1530,
+     "mean": 0.249,
+     "se": 0.015,
+     "bottom40": 0.111,
+     "top40": 0.396,
+     "q1": 0.102,
+     "q4": 0.476,
+     "gap40": 0.285,
+     "gap40_se": 0.033,
+     "ratio_q4_q1": 4.648
+    },
+    "acad": {
+     "n": 1530,
+     "mean": 0.251,
+     "se": 0.015,
+     "bottom40": 0.174,
+     "top40": 0.357,
+     "q1": 0.169,
+     "q4": 0.407,
+     "gap40": 0.183,
+     "gap40_se": 0.035,
+     "ratio_q4_q1": 2.404
+    },
+    "tut2": {
+     "n": 1520,
+     "mean": 0.235,
+     "se": 0.014,
+     "bottom40": 0.169,
+     "top40": 0.325,
+     "q1": 0.175,
+     "q4": 0.361,
+     "gap40": 0.156,
+     "gap40_se": 0.033,
+     "ratio_q4_q1": 2.07
+    },
+    "tut3": {
+     "n": 1530,
+     "mean": 0.017,
+     "se": 0.004,
+     "bottom40": 0.012,
+     "top40": 0.027,
+     "q1": 0.01,
+     "q4": 0.036,
+     "gap40": 0.015,
+     "gap40_se": 0.009,
+     "ratio_q4_q1": 3.527
+    },
+    "tut8": {
+     "n": 1530,
+     "mean": 0.024,
+     "se": 0.008,
+     "bottom40": 0.01,
+     "top40": 0.043,
+     "q1": 0.004,
+     "q4": 0.06,
+     "gap40": 0.033,
+     "gap40_se": 0.02,
+     "ratio_q4_q1": 13.851
+    },
+    "tut4": {
+     "n": 1530,
+     "mean": 0.072,
+     "se": 0.01,
+     "bottom40": 0.035,
+     "top40": 0.12,
+     "q1": 0.04,
+     "q4": 0.157,
+     "gap40": 0.086,
+     "gap40_se": 0.025,
+     "ratio_q4_q1": 3.929
+    },
+    "tut5": {
+     "n": 1530,
+     "mean": 0.001,
+     "se": 0.001,
+     "bottom40": 0.002,
+     "top40": 0.002,
+     "q1": 0.002,
+     "q4": 0.0,
+     "gap40": 0.0,
+     "gap40_se": 0.002,
+     "ratio_q4_q1": 0.0
+    },
+    "tut7": {
+     "n": 1530,
+     "mean": 0.087,
+     "se": 0.009,
+     "bottom40": 0.036,
+     "top40": 0.138,
+     "q1": 0.027,
+     "q4": 0.183,
+     "gap40": 0.102,
+     "gap40_se": 0.021,
+     "ratio_q4_q1": 6.818
+    },
+    "nonacad_only": {
+     "n": 1530,
+     "mean": 0.037,
+     "se": 0.006,
+     "bottom40": 0.026,
+     "top40": 0.047,
+     "q1": 0.032,
+     "q4": 0.055,
+     "gap40": 0.021,
+     "gap40_se": 0.014,
+     "ratio_q4_q1": 1.73
+    },
+    "acad_weekly_hours_takers_median": 8.0
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 1080,
+     "mean": 0.528,
+     "se": 0.021,
+     "bottom40": 0.498,
+     "top40": 0.589,
+     "q1": 0.502,
+     "q4": 0.595,
+     "gap40": 0.091,
+     "gap40_se": 0.047,
+     "ratio_q4_q1": 1.184,
+     "r2_on_log_income": 0.004
+    },
+    "pg_math_good": {
+     "n": 1460,
+     "mean": 0.474,
+     "se": 0.018,
+     "bottom40": 0.406,
+     "top40": 0.539,
+     "q1": 0.408,
+     "q4": 0.597,
+     "gap40": 0.134,
+     "gap40_se": 0.04,
+     "ratio_q4_q1": 1.464,
+     "r2_on_log_income": 0.015
+    },
+    "iwr_z": {
+     "n": 200,
+     "mean": -0.0,
+     "se": 0.081,
+     "bottom40": 0.021,
+     "top40": -0.063,
+     "q1": 0.107,
+     "q4": null,
+     "gap40": -0.084,
+     "gap40_se": 0.207,
+     "r2_on_log_income": 0.0
+    },
+    "dwr_z": {
+     "n": 200,
+     "mean": -0.0,
+     "se": 0.087,
+     "bottom40": -0.064,
+     "top40": 0.057,
+     "q1": 0.006,
+     "q4": null,
+     "gap40": 0.121,
+     "gap40_se": 0.212,
+     "r2_on_log_income": 0.0
+    },
+    "ns_w_z": {
+     "n": 200,
+     "mean": -0.0,
+     "se": 0.083,
+     "bottom40": -0.227,
+     "top40": 0.135,
+     "q1": -0.295,
+     "q4": null,
+     "gap40": 0.362,
+     "gap40_se": 0.195,
+     "r2_on_log_income": 0.048
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": 80,
+      "mean": 0.139,
+      "se": 0.064,
+      "below_median": {
+       "n": 40,
+       "mean": 0.032,
+       "se": 0.021
+      },
+      "above_median": {
+       "n": 40,
+       "mean": 0.26,
+       "se": 0.128
+      }
+     },
+     "mid": {
+      "n": 410,
+      "mean": 0.232,
+      "se": 0.027,
+      "below_median": {
+       "n": 220,
+       "mean": 0.215,
+       "se": 0.036
+      },
+      "above_median": {
+       "n": 180,
+       "mean": 0.26,
+       "se": 0.042
+      }
+     },
+     "top25": {
+      "n": 590,
+      "mean": 0.312,
+      "se": 0.028,
+      "below_median": {
+       "n": 290,
+       "mean": 0.241,
+       "se": 0.035
+      },
+      "above_median": {
+       "n": 280,
+       "mean": 0.374,
+       "se": 0.042
+      }
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 490,
+      "mean": 0.225,
+      "se": 0.025,
+      "below_median": {
+       "n": 260,
+       "mean": 0.16,
+       "se": 0.031
+      },
+      "above_median": {
+       "n": 210,
+       "mean": 0.311,
+       "se": 0.041
+      }
+     },
+     "excellent_good": {
+      "n": 700,
+      "mean": 0.298,
+      "se": 0.025,
+      "below_median": {
+       "n": 310,
+       "mean": 0.226,
+       "se": 0.032
+      },
+      "above_median": {
+       "n": 390,
+       "mean": 0.352,
+       "se": 0.037
+      }
+     },
+     "poor": {
+      "n": 260,
+      "mean": 0.206,
+      "se": 0.032,
+      "below_median": {
+       "n": 150,
+       "mean": 0.172,
+       "se": 0.041
+      },
+      "above_median": {
+       "n": 110,
+       "mean": 0.244,
+       "se": 0.051
+      }
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 1480,
+     "mean": 0.794,
+     "se": 0.015,
+     "bottom40": 0.904,
+     "top40": 0.644,
+     "q1": 0.904,
+     "q4": 0.577,
+     "gap40": -0.26,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 0.638
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 920,
+    "mean": 0.686,
+    "se": 0.02,
+    "bottom40": 0.742,
+    "top40": 0.641,
+    "q1": 0.75,
+    "q4": 0.609,
+    "gap40": -0.101,
+    "gap40_se": 0.045,
+    "ratio_q4_q1": 0.812
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 600,
+     "mean": 0.403,
+     "se": 0.028,
+     "bottom40": 0.33,
+     "top40": 0.482,
+     "q1": 0.377,
+     "q4": 0.476,
+     "gap40": 0.152,
+     "gap40_se": 0.065,
+     "ratio_q4_q1": 1.263
+    },
+    "k_vocational": {
+     "n": 600,
+     "mean": 0.166,
+     "se": 0.019,
+     "bottom40": 0.165,
+     "top40": 0.158,
+     "q1": 0.156,
+     "q4": 0.141,
+     "gap40": -0.007,
+     "gap40_se": 0.043,
+     "ratio_q4_q1": 0.907
+    },
+    "k_not_in_school": {
+     "n": 600,
+     "mean": 0.145,
+     "se": 0.023,
+     "bottom40": 0.154,
+     "top40": 0.141,
+     "q1": 0.162,
+     "q4": 0.169,
+     "gap40": -0.013,
+     "gap40_se": 0.057,
+     "ratio_q4_q1": 1.048
+    },
+    "k_still_junior_or_below": {
+     "n": 600,
+     "mean": 0.228,
+     "se": 0.023,
+     "bottom40": 0.271,
+     "top40": 0.164,
+     "q1": 0.269,
+     "q4": 0.171,
+     "gap40": -0.107,
+     "gap40_se": 0.051,
+     "ratio_q4_q1": 0.634
+    },
+    "k_college_already": {
+     "n": 600,
+     "mean": 0.039,
+     "se": 0.015,
+     "bottom40": 0.069,
+     "top40": 0.021,
+     "q1": 0.022,
+     "q4": 0.027,
+     "gap40": -0.048,
+     "gap40_se": 0.038,
+     "ratio_q4_q1": 1.227
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 890,
+     "mean": 0.44,
+     "se": 0.023,
+     "bottom40": 0.394,
+     "top40": 0.497,
+     "q1": 0.428,
+     "q4": 0.484,
+     "gap40": 0.103,
+     "gap40_se": 0.053,
+     "ratio_q4_q1": 1.131
+    },
+    "k_vocational": {
+     "n": 890,
+     "mean": 0.144,
+     "se": 0.014,
+     "bottom40": 0.165,
+     "top40": 0.132,
+     "q1": 0.151,
+     "q4": 0.119,
+     "gap40": -0.033,
+     "gap40_se": 0.033,
+     "ratio_q4_q1": 0.787
+    },
+    "k_not_in_school": {
+     "n": 890,
+     "mean": 0.168,
+     "se": 0.019,
+     "bottom40": 0.163,
+     "top40": 0.167,
+     "q1": 0.184,
+     "q4": 0.2,
+     "gap40": 0.004,
+     "gap40_se": 0.044,
+     "ratio_q4_q1": 1.082
+    },
+    "k_still_junior_or_below": {
+     "n": 890,
+     "mean": 0.152,
+     "se": 0.016,
+     "bottom40": 0.208,
+     "top40": 0.097,
+     "q1": 0.188,
+     "q4": 0.11,
+     "gap40": -0.111,
+     "gap40_se": 0.037,
+     "ratio_q4_q1": 0.583
+    },
+    "k_college_already": {
+     "n": 890,
+     "mean": 0.077,
+     "se": 0.016,
+     "bottom40": 0.056,
+     "top40": 0.078,
+     "q1": 0.03,
+     "q4": 0.066,
+     "gap40": 0.022,
+     "gap40_se": 0.033,
+     "ratio_q4_q1": 2.186
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": 370,
+     "mean": 0.444,
+     "se": 0.034,
+     "bottom40": 0.35,
+     "top40": 0.516,
+     "q1": 0.325,
+     "q4": 0.549,
+     "gap40": 0.166,
+     "gap40_se": 0.073,
+     "ratio_q4_q1": 1.692
+    },
+    "acad": {
+     "n": 370,
+     "mean": 0.336,
+     "se": 0.032,
+     "bottom40": 0.273,
+     "top40": 0.382,
+     "q1": 0.247,
+     "q4": 0.396,
+     "gap40": 0.11,
+     "gap40_se": 0.069,
+     "ratio_q4_q1": 1.601
+    },
+    "tut2": {
+     "n": 370,
+     "mean": 0.332,
+     "se": 0.032,
+     "bottom40": 0.27,
+     "top40": 0.376,
+     "q1": 0.247,
+     "q4": 0.386,
+     "gap40": 0.107,
+     "gap40_se": 0.069,
+     "ratio_q4_q1": 1.561
+    },
+    "tut8": {
+     "n": 370,
+     "mean": 0.005,
+     "se": 0.003,
+     "bottom40": 0.006,
+     "top40": 0.007,
+     "q1": 0.0,
+     "q4": 0.011,
+     "gap40": 0.001,
+     "gap40_se": 0.009
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": 360,
+    "mean": 0.758,
+    "se": 0.03,
+    "bottom40": 0.839,
+    "top40": 0.648,
+    "q1": 0.824,
+    "q4": 0.657,
+    "gap40": -0.191,
+    "gap40_se": 0.066,
+    "ratio_q4_q1": 0.797
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 1280,
+     "mean": 0.69,
+     "se": 0.018,
+     "bottom40": 0.688,
+     "top40": 0.693,
+     "q1": 0.675,
+     "q4": 0.704,
+     "gap40": 0.005,
+     "gap40_se": 0.04,
+     "ratio_q4_q1": 1.042
+    },
+    "u_bachelor_plus": {
+     "n": 1280,
+     "mean": 0.36,
+     "se": 0.021,
+     "bottom40": 0.324,
+     "top40": 0.373,
+     "q1": 0.289,
+     "q4": 0.364,
+     "gap40": 0.048,
+     "gap40_se": 0.049,
+     "ratio_q4_q1": 1.257
+    }
+   }
+  },
+  "guangdong": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 170,
+     "mean": 0.225,
+     "se": 0.037,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut1": {
+     "n": 170,
+     "mean": 0.125,
+     "se": 0.027,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "acad": {
+     "n": 170,
+     "mean": 0.137,
+     "se": 0.029,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut2": {
+     "n": 170,
+     "mean": 0.133,
+     "se": 0.029,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut3": {
+     "n": 170,
+     "mean": 0.014,
+     "se": 0.007,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut8": {
+     "n": 170,
+     "mean": 0.009,
+     "se": 0.006,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut4": {
+     "n": 170,
+     "mean": 0.062,
+     "se": 0.02,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut5": {
+     "n": 170,
+     "mean": 0.0,
+     "se": 0.0,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut7": {
+     "n": 170,
+     "mean": 0.046,
+     "se": 0.017,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "nonacad_only": {
+     "n": 170,
+     "mean": 0.048,
+     "se": 0.019,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 100,
+     "mean": 0.343,
+     "se": 0.055,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30",
+     "r2_on_log_income": 0.004
+    },
+    "pg_math_good": {
+     "n": 150,
+     "mean": 0.497,
+     "se": 0.054,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30",
+     "r2_on_log_income": 0.018
+    },
+    "iwr_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "complement of urban split < 30",
+     "r2_on_log_income": null
+    },
+    "dwr_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "complement of urban split < 30",
+     "r2_on_log_income": null
+    },
+    "ns_w_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "complement of urban split < 30",
+     "r2_on_log_income": null
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      }
+     },
+     "mid": {
+      "n": 50,
+      "mean": 0.142,
+      "se": 0.047,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": 30,
+       "mean": 0.268,
+       "se": 0.087
+      }
+     },
+     "top25": {
+      "n": 40,
+      "mean": 0.204,
+      "se": 0.08,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      }
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 60,
+      "mean": 0.125,
+      "se": 0.043,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      }
+     },
+     "excellent_good": {
+      "n": 70,
+      "mean": 0.147,
+      "se": 0.051,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": 40,
+       "mean": 0.145,
+       "se": 0.063
+      }
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null,
+      "below_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      },
+      "above_median": {
+       "n": "<30",
+       "mean": null,
+       "se": null
+      }
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 160,
+     "mean": 0.764,
+     "se": 0.05,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "complement of urban split < 30"
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 90,
+    "mean": 0.726,
+    "se": 0.057
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 80,
+     "mean": 0.29,
+     "se": 0.07
+    },
+    "k_vocational": {
+     "n": 80,
+     "mean": 0.099,
+     "se": 0.034
+    },
+    "k_not_in_school": {
+     "n": 80,
+     "mean": 0.25,
+     "se": 0.065
+    },
+    "k_still_junior_or_below": {
+     "n": 80,
+     "mean": 0.311,
+     "se": 0.065
+    },
+    "k_college_already": {
+     "n": 80,
+     "mean": 0.034,
+     "se": 0.033
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 100,
+     "mean": 0.308,
+     "se": 0.062
+    },
+    "k_vocational": {
+     "n": 100,
+     "mean": 0.112,
+     "se": 0.031
+    },
+    "k_not_in_school": {
+     "n": 100,
+     "mean": 0.295,
+     "se": 0.072
+    },
+    "k_still_junior_or_below": {
+     "n": 100,
+     "mean": 0.216,
+     "se": 0.049
+    },
+    "k_college_already": {
+     "n": 100,
+     "mean": 0.024,
+     "se": 0.023
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": 30,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "acad": {
+     "n": 30,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut2": {
+     "n": 30,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut8": {
+     "n": 30,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": 30,
+    "mean": null,
+    "se": null,
+    "suppressed": "complement of urban split < 30"
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 160,
+     "mean": 0.456,
+     "se": 0.055,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "u_bachelor_plus": {
+     "n": 160,
+     "mean": 0.197,
+     "se": 0.044,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    }
+   }
+  },
+  "guangdong_urban": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 80,
+     "mean": 0.223,
+     "se": 0.052
+    },
+    "tut1": {
+     "n": 80,
+     "mean": 0.136,
+     "se": 0.04
+    },
+    "acad": {
+     "n": 80,
+     "mean": 0.106,
+     "se": 0.034
+    },
+    "tut2": {
+     "n": 80,
+     "mean": 0.096,
+     "se": 0.032
+    },
+    "tut3": {
+     "n": 80,
+     "mean": 0.01,
+     "se": 0.007
+    },
+    "tut8": {
+     "n": 80,
+     "mean": 0.006,
+     "se": 0.007
+    },
+    "tut4": {
+     "n": 80,
+     "mean": 0.076,
+     "se": 0.032
+    },
+    "tut5": {
+     "n": 80,
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "tut7": {
+     "n": 80,
+     "mean": 0.06,
+     "se": 0.026
+    },
+    "nonacad_only": {
+     "n": 80,
+     "mean": 0.07,
+     "se": 0.031
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 50,
+     "mean": 0.316,
+     "se": 0.077,
+     "r2_on_log_income": 0.058
+    },
+    "pg_math_good": {
+     "n": 70,
+     "mean": 0.591,
+     "se": 0.075,
+     "r2_on_log_income": 0.039
+    },
+    "iwr_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "r2_on_log_income": null
+    },
+    "dwr_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "r2_on_log_income": null
+    },
+    "ns_w_z": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "r2_on_log_income": null
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "mid": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "top25": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "excellent_good": {
+      "n": 40,
+      "mean": 0.108,
+      "se": 0.052
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 70,
+     "mean": 0.607,
+     "se": 0.08
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 40,
+    "mean": 0.721,
+    "se": 0.091
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 40,
+     "mean": 0.435,
+     "se": 0.108
+    },
+    "k_vocational": {
+     "n": 40,
+     "mean": 0.091,
+     "se": 0.044
+    },
+    "k_not_in_school": {
+     "n": 40,
+     "mean": 0.165,
+     "se": 0.065
+    },
+    "k_still_junior_or_below": {
+     "n": 40,
+     "mean": 0.243,
+     "se": 0.088
+    },
+    "k_college_already": {
+     "n": 40,
+     "mean": 0.065,
+     "se": 0.062
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 40,
+     "mean": 0.453,
+     "se": 0.099
+    },
+    "k_vocational": {
+     "n": 40,
+     "mean": 0.085,
+     "se": 0.037
+    },
+    "k_not_in_school": {
+     "n": 40,
+     "mean": 0.22,
+     "se": 0.075
+    },
+    "k_still_junior_or_below": {
+     "n": 40,
+     "mean": 0.191,
+     "se": 0.072
+    },
+    "k_college_already": {
+     "n": 40,
+     "mean": 0.051,
+     "se": 0.05
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "acad": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut2": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut8": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": "<30",
+    "mean": null,
+    "se": null
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 60,
+     "mean": 0.509,
+     "se": 0.104
+    },
+    "u_bachelor_plus": {
+     "n": 60,
+     "mean": 0.203,
+     "se": 0.072
+    }
+   }
+  }
+ },
+ "2022": {
+  "diagnostics": {
+   "sources": {
+    "age": [
+     "person:age",
+     "proxy:age"
+    ],
+    "w": [
+     "person:rswt_natcs22n",
+     "proxy:rswt_natcs22n"
+    ],
+    "prov": [
+     "person:provcd22",
+     "proxy:provcd22"
+    ],
+    "urban": [
+     "person:urban22",
+     "proxy:urban22"
+    ],
+    "stage": [
+     "person:cfps2022sch",
+     "proxy:cfps2022sch"
+    ],
+    "rank": [
+     "person:kr425"
+    ],
+    "pg_math": [
+     "proxy:wf502"
+    ],
+    "pg_chn": [
+     "proxy:wf501"
+    ],
+    "tut1": [
+     "proxy:wt1",
+     "person:pt1"
+    ],
+    "hrs1": [],
+    "tut2": [
+     "proxy:wt2",
+     "person:pt2"
+    ],
+    "hrs2": [
+     "proxy:wt201",
+     "person:pt201"
+    ],
+    "tut3": [
+     "proxy:wt3",
+     "person:pt3"
+    ],
+    "hrs3": [
+     "proxy:wt301",
+     "person:pt301"
+    ],
+    "tut4": [
+     "proxy:wt4",
+     "person:pt4"
+    ],
+    "hrs4": [
+     "proxy:wt401",
+     "person:pt401"
+    ],
+    "tut5": [
+     "proxy:wt5",
+     "person:pt5"
+    ],
+    "hrs5": [
+     "proxy:wt501",
+     "person:pt501"
+    ],
+    "tut6": [
+     "proxy:wt6"
+    ],
+    "hrs6": [
+     "proxy:wt601"
+    ],
+    "tut7": [
+     "proxy:wt7",
+     "person:pt7"
+    ],
+    "hrs7": [
+     "proxy:wt701",
+     "person:pt701"
+    ],
+    "tut8": [
+     "proxy:wt8",
+     "person:pt8"
+    ],
+    "hrs8": [],
+    "board": [
+     "person:qs1001",
+     "proxy:ws1001"
+    ],
+    "insch": [
+     "person:qc1",
+     "proxy:wc1"
+    ],
+    "hstype": [
+     "person:qs5",
+     "proxy:ws5"
+    ],
+    "hk_type": [
+     "person:qa301",
+     "proxy:wa301"
+    ],
+    "hk_prov": [
+     "person:qa302a_code",
+     "proxy:wa302a_code"
+    ],
+    "wordtest22": [
+     "person:wordtest22"
+    ],
+    "mathtest22": [
+     "person:mathtest22"
+    ]
+   },
+   "n_rows_age_12_15": 1510,
+   "share_12_15_with_weight": 0.936,
+   "share_12_15_with_income": 0.938,
+   "skip_logic_12_15": {
+    "tut2_answered_when_tut1_is_0": 1200,
+    "tut3_answered_when_tut1_is_0": 1210,
+    "tut4_answered_when_tut1_is_0": 1210,
+    "tut5_answered_when_tut1_is_0": 1210,
+    "tut6_answered_when_tut1_is_0": "<30",
+    "tut7_answered_when_tut1_is_0": 1210,
+    "tut8_answered_when_tut1_is_0": 1210
+   },
+   "skip_logic_12_15_tut8_yes_when_tut1_is_0": "<30"
+  },
+  "national": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 1380,
+     "mean": 0.343,
+     "se": 0.017,
+     "bottom40": 0.237,
+     "top40": 0.469,
+     "q1": 0.206,
+     "q4": 0.465,
+     "gap40": 0.232,
+     "gap40_se": 0.038,
+     "ratio_q4_q1": 2.255
+    },
+    "tut1": {
+     "n": 1380,
+     "mean": 0.188,
+     "se": 0.015,
+     "bottom40": 0.099,
+     "top40": 0.303,
+     "q1": 0.072,
+     "q4": 0.331,
+     "gap40": 0.205,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 4.593
+    },
+    "acad": {
+     "n": 1380,
+     "mean": 0.224,
+     "se": 0.015,
+     "bottom40": 0.173,
+     "top40": 0.298,
+     "q1": 0.142,
+     "q4": 0.307,
+     "gap40": 0.125,
+     "gap40_se": 0.035,
+     "ratio_q4_q1": 2.162
+    },
+    "tut2": {
+     "n": 1370,
+     "mean": 0.21,
+     "se": 0.014,
+     "bottom40": 0.173,
+     "top40": 0.267,
+     "q1": 0.141,
+     "q4": 0.277,
+     "gap40": 0.094,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 1.964
+    },
+    "tut3": {
+     "n": 1380,
+     "mean": 0.014,
+     "se": 0.005,
+     "bottom40": 0.008,
+     "top40": 0.018,
+     "q1": 0.005,
+     "q4": 0.025,
+     "gap40": 0.01,
+     "gap40_se": 0.011,
+     "ratio_q4_q1": 4.746
+    },
+    "tut8": {
+     "n": 1380,
+     "mean": 0.027,
+     "se": 0.007,
+     "bottom40": 0.004,
+     "top40": 0.058,
+     "q1": 0.005,
+     "q4": 0.045,
+     "gap40": 0.054,
+     "gap40_se": 0.017,
+     "ratio_q4_q1": 8.52
+    },
+    "tut4": {
+     "n": 1380,
+     "mean": 0.109,
+     "se": 0.011,
+     "bottom40": 0.056,
+     "top40": 0.177,
+     "q1": 0.058,
+     "q4": 0.179,
+     "gap40": 0.121,
+     "gap40_se": 0.027,
+     "ratio_q4_q1": 3.108
+    },
+    "tut5": {
+     "n": 1380,
+     "mean": 0.005,
+     "se": 0.002,
+     "bottom40": 0.006,
+     "top40": 0.008,
+     "q1": 0.005,
+     "q4": 0.009,
+     "gap40": 0.002,
+     "gap40_se": 0.005,
+     "ratio_q4_q1": 1.815
+    },
+    "tut6": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    },
+    "tut7": {
+     "n": 1380,
+     "mean": 0.067,
+     "se": 0.01,
+     "bottom40": 0.034,
+     "top40": 0.096,
+     "q1": 0.028,
+     "q4": 0.093,
+     "gap40": 0.062,
+     "gap40_se": 0.022,
+     "ratio_q4_q1": 3.351
+    },
+    "nonacad_only": {
+     "n": 1380,
+     "mean": 0.079,
+     "se": 0.01,
+     "bottom40": 0.04,
+     "top40": 0.128,
+     "q1": 0.042,
+     "q4": 0.128,
+     "gap40": 0.089,
+     "gap40_se": 0.023,
+     "ratio_q4_q1": 3.056
+    },
+    "acad_weekly_hours_takers_median": 6.0
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 1000,
+     "mean": 0.533,
+     "se": 0.02,
+     "bottom40": 0.539,
+     "top40": 0.582,
+     "q1": 0.541,
+     "q4": 0.628,
+     "gap40": 0.043,
+     "gap40_se": 0.047,
+     "ratio_q4_q1": 1.161,
+     "r2_on_log_income": 0.001
+    },
+    "pg_math_good": {
+     "n": 1320,
+     "mean": 0.54,
+     "se": 0.018,
+     "bottom40": 0.46,
+     "top40": 0.615,
+     "q1": 0.415,
+     "q4": 0.652,
+     "gap40": 0.155,
+     "gap40_se": 0.04,
+     "ratio_q4_q1": 1.569,
+     "r2_on_log_income": 0.027
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": 80,
+      "mean": 0.122,
+      "se": 0.035,
+      "below_median": {
+       "n": 50,
+       "mean": 0.127,
+       "se": 0.048
+      },
+      "above_median": {
+       "n": 30,
+       "mean": 0.13,
+       "se": 0.058
+      }
+     },
+     "mid": {
+      "n": 380,
+      "mean": 0.226,
+      "se": 0.027,
+      "below_median": {
+       "n": 210,
+       "mean": 0.154,
+       "se": 0.031
+      },
+      "above_median": {
+       "n": 150,
+       "mean": 0.291,
+       "se": 0.045
+      }
+     },
+     "top25": {
+      "n": 530,
+      "mean": 0.225,
+      "se": 0.023,
+      "below_median": {
+       "n": 290,
+       "mean": 0.204,
+       "se": 0.03
+      },
+      "above_median": {
+       "n": 230,
+       "mean": 0.247,
+       "se": 0.036
+      }
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 410,
+      "mean": 0.208,
+      "se": 0.025,
+      "below_median": {
+       "n": 250,
+       "mean": 0.149,
+       "se": 0.027
+      },
+      "above_median": {
+       "n": 140,
+       "mean": 0.285,
+       "se": 0.047
+      }
+     },
+     "excellent_good": {
+      "n": 710,
+      "mean": 0.259,
+      "se": 0.022,
+      "below_median": {
+       "n": 340,
+       "mean": 0.203,
+       "se": 0.029
+      },
+      "above_median": {
+       "n": 340,
+       "mean": 0.303,
+       "se": 0.034
+      }
+     },
+     "poor": {
+      "n": 200,
+      "mean": 0.159,
+      "se": 0.034,
+      "below_median": {
+       "n": 110,
+       "mean": 0.104,
+       "se": 0.033
+      },
+      "above_median": {
+       "n": 90,
+       "mean": 0.212,
+       "se": 0.06
+      }
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 1340,
+     "mean": 0.772,
+     "se": 0.016,
+     "bottom40": 0.868,
+     "top40": 0.64,
+     "q1": 0.894,
+     "q4": 0.562,
+     "gap40": -0.228,
+     "gap40_se": 0.037,
+     "ratio_q4_q1": 0.629
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null,
+     "bottom40": null,
+     "top40": null,
+     "q1": null,
+     "q4": null,
+     "suppressed": "income split dropped: middle income group < 30"
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 850,
+    "mean": 0.593,
+    "se": 0.022,
+    "bottom40": 0.647,
+    "top40": 0.497,
+    "q1": 0.649,
+    "q4": 0.431,
+    "gap40": -0.15,
+    "gap40_se": 0.052,
+    "ratio_q4_q1": 0.665
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 590,
+     "mean": 0.405,
+     "se": 0.026,
+     "bottom40": 0.37,
+     "top40": 0.466,
+     "q1": 0.287,
+     "q4": 0.484,
+     "gap40": 0.097,
+     "gap40_se": 0.059,
+     "ratio_q4_q1": 1.688
+    },
+    "k_vocational": {
+     "n": 590,
+     "mean": 0.207,
+     "se": 0.02,
+     "bottom40": 0.196,
+     "top40": 0.224,
+     "q1": 0.191,
+     "q4": 0.229,
+     "gap40": 0.028,
+     "gap40_se": 0.046,
+     "ratio_q4_q1": 1.198
+    },
+    "k_not_in_school": {
+     "n": 590,
+     "mean": 0.102,
+     "se": 0.018,
+     "bottom40": 0.1,
+     "top40": 0.112,
+     "q1": 0.113,
+     "q4": 0.114,
+     "gap40": 0.012,
+     "gap40_se": 0.045,
+     "ratio_q4_q1": 1.008
+    },
+    "k_still_junior_or_below": {
+     "n": 590,
+     "mean": 0.203,
+     "se": 0.022,
+     "bottom40": 0.286,
+     "top40": 0.157,
+     "q1": 0.333,
+     "q4": 0.122,
+     "gap40": -0.13,
+     "gap40_se": 0.052,
+     "ratio_q4_q1": 0.367
+    },
+    "k_college_already": {
+     "n": 590,
+     "mean": 0.007,
+     "se": 0.004,
+     "bottom40": 0.008,
+     "top40": 0.004,
+     "q1": 0.012,
+     "q4": 0.006,
+     "gap40": -0.003,
+     "gap40_se": 0.009,
+     "ratio_q4_q1": 0.518
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 920,
+     "mean": 0.399,
+     "se": 0.022,
+     "bottom40": 0.366,
+     "top40": 0.445,
+     "q1": 0.323,
+     "q4": 0.423,
+     "gap40": 0.079,
+     "gap40_se": 0.051,
+     "ratio_q4_q1": 1.311
+    },
+    "k_vocational": {
+     "n": 920,
+     "mean": 0.203,
+     "se": 0.017,
+     "bottom40": 0.221,
+     "top40": 0.173,
+     "q1": 0.19,
+     "q4": 0.179,
+     "gap40": -0.049,
+     "gap40_se": 0.038,
+     "ratio_q4_q1": 0.938
+    },
+    "k_not_in_school": {
+     "n": 920,
+     "mean": 0.16,
+     "se": 0.021,
+     "bottom40": 0.148,
+     "top40": 0.195,
+     "q1": 0.155,
+     "q4": 0.23,
+     "gap40": 0.047,
+     "gap40_se": 0.053,
+     "ratio_q4_q1": 1.483
+    },
+    "k_still_junior_or_below": {
+     "n": 920,
+     "mean": 0.128,
+     "se": 0.014,
+     "bottom40": 0.179,
+     "top40": 0.084,
+     "q1": 0.22,
+     "q4": 0.064,
+     "gap40": -0.096,
+     "gap40_se": 0.034,
+     "ratio_q4_q1": 0.292
+    },
+    "k_college_already": {
+     "n": 920,
+     "mean": 0.053,
+     "se": 0.01,
+     "bottom40": 0.039,
+     "top40": 0.08,
+     "q1": 0.052,
+     "q4": 0.069,
+     "gap40": 0.041,
+     "gap40_se": 0.026,
+     "ratio_q4_q1": 1.333
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": 400,
+     "mean": 0.488,
+     "se": 0.032,
+     "bottom40": 0.437,
+     "top40": 0.508,
+     "q1": 0.419,
+     "q4": 0.533,
+     "gap40": 0.071,
+     "gap40_se": 0.074,
+     "ratio_q4_q1": 1.273
+    },
+    "acad": {
+     "n": 400,
+     "mean": 0.353,
+     "se": 0.031,
+     "bottom40": 0.337,
+     "top40": 0.36,
+     "q1": 0.369,
+     "q4": 0.398,
+     "gap40": 0.023,
+     "gap40_se": 0.071,
+     "ratio_q4_q1": 1.078
+    },
+    "tut2": {
+     "n": 400,
+     "mean": 0.346,
+     "se": 0.031,
+     "bottom40": 0.327,
+     "top40": 0.36,
+     "q1": 0.358,
+     "q4": 0.398,
+     "gap40": 0.034,
+     "gap40_se": 0.071,
+     "ratio_q4_q1": 1.109
+    },
+    "tut8": {
+     "n": 400,
+     "mean": 0.009,
+     "se": 0.005,
+     "bottom40": 0.0,
+     "top40": 0.018,
+     "q1": 0.0,
+     "q4": 0.026,
+     "gap40": 0.018,
+     "gap40_se": 0.013
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": 370,
+    "mean": 0.721,
+    "se": 0.033,
+    "bottom40": 0.823,
+    "top40": 0.629,
+    "q1": 0.864,
+    "q4": 0.596,
+    "gap40": -0.194,
+    "gap40_se": 0.073,
+    "ratio_q4_q1": 0.69
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 1170,
+     "mean": 0.714,
+     "se": 0.02,
+     "bottom40": 0.676,
+     "top40": 0.759,
+     "q1": 0.636,
+     "q4": 0.778,
+     "gap40": 0.083,
+     "gap40_se": 0.038,
+     "ratio_q4_q1": 1.224
+    },
+    "u_bachelor_plus": {
+     "n": 1170,
+     "mean": 0.411,
+     "se": 0.028,
+     "bottom40": 0.354,
+     "top40": 0.454,
+     "q1": 0.324,
+     "q4": 0.466,
+     "gap40": 0.1,
+     "gap40_se": 0.046,
+     "ratio_q4_q1": 1.437
+    }
+   }
+  },
+  "guangdong": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 130,
+     "mean": 0.302,
+     "se": 0.055
+    },
+    "tut1": {
+     "n": 130,
+     "mean": 0.149,
+     "se": 0.048
+    },
+    "acad": {
+     "n": 130,
+     "mean": 0.18,
+     "se": 0.049
+    },
+    "tut2": {
+     "n": 120,
+     "mean": 0.118,
+     "se": 0.029
+    },
+    "tut3": {
+     "n": 130,
+     "mean": 0.061,
+     "se": 0.043
+    },
+    "tut8": {
+     "n": 130,
+     "mean": 0.018,
+     "se": 0.018
+    },
+    "tut4": {
+     "n": 130,
+     "mean": 0.11,
+     "se": 0.034
+    },
+    "tut5": {
+     "n": 130,
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "tut7": {
+     "n": 130,
+     "mean": 0.078,
+     "se": 0.028
+    },
+    "nonacad_only": {
+     "n": 130,
+     "mean": 0.102,
+     "se": 0.034
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 70,
+     "mean": 0.457,
+     "se": 0.068,
+     "r2_on_log_income": 0.005
+    },
+    "pg_math_good": {
+     "n": 120,
+     "mean": 0.548,
+     "se": 0.057,
+     "r2_on_log_income": 0.0
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "mid": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "top25": {
+      "n": 40,
+      "mean": 0.189,
+      "se": 0.081
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": 40,
+      "mean": 0.226,
+      "se": 0.076
+     },
+     "excellent_good": {
+      "n": 60,
+      "mean": 0.177,
+      "se": 0.084
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 120,
+     "mean": 0.67,
+     "se": 0.06
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 70,
+    "mean": 0.541,
+    "se": 0.067
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 70,
+     "mean": 0.342,
+     "se": 0.078
+    },
+    "k_vocational": {
+     "n": 70,
+     "mean": 0.156,
+     "se": 0.052
+    },
+    "k_not_in_school": {
+     "n": 70,
+     "mean": 0.135,
+     "se": 0.071
+    },
+    "k_still_junior_or_below": {
+     "n": 70,
+     "mean": 0.155,
+     "se": 0.053
+    },
+    "k_college_already": {
+     "n": 70,
+     "mean": 0.02,
+     "se": 0.02
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 110,
+     "mean": 0.365,
+     "se": 0.062
+    },
+    "k_vocational": {
+     "n": 110,
+     "mean": 0.121,
+     "se": 0.034
+    },
+    "k_not_in_school": {
+     "n": 110,
+     "mean": 0.2,
+     "se": 0.053
+    },
+    "k_still_junior_or_below": {
+     "n": 110,
+     "mean": 0.1,
+     "se": 0.032
+    },
+    "k_college_already": {
+     "n": 110,
+     "mean": 0.054,
+     "se": 0.028
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "acad": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut2": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
+    "tut8": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": 40,
+    "mean": null,
+    "se": null,
+    "suppressed": "complement of urban split < 30"
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 120,
+     "mean": 0.524,
+     "se": 0.057
+    },
+    "u_bachelor_plus": {
+     "n": 120,
+     "mean": 0.18,
+     "se": 0.041
+    }
+   }
+  },
+  "guangdong_urban": {
+   "T_tutoring_12_15": {
+    "any": {
+     "n": 70,
+     "mean": 0.365,
+     "se": 0.078
+    },
+    "tut1": {
+     "n": 70,
+     "mean": 0.188,
+     "se": 0.071
+    },
+    "acad": {
+     "n": 70,
+     "mean": 0.202,
+     "se": 0.072
+    },
+    "tut2": {
+     "n": 70,
+     "mean": 0.108,
+     "se": 0.037
+    },
+    "tut3": {
+     "n": 70,
+     "mean": 0.089,
+     "se": 0.067
+    },
+    "tut8": {
+     "n": 70,
+     "mean": 0.029,
+     "se": 0.028
+    },
+    "tut4": {
+     "n": 70,
+     "mean": 0.147,
+     "se": 0.051
+    },
+    "tut5": {
+     "n": 70,
+     "mean": 0.0,
+     "se": 0.0
+    },
+    "tut7": {
+     "n": 70,
+     "mean": 0.091,
+     "se": 0.039
+    },
+    "nonacad_only": {
+     "n": 70,
+     "mean": 0.147,
+     "se": 0.051
+    },
+    "acad_weekly_hours_takers_median": null
+   },
+   "S_scores_12_15": {
+    "rank_top25": {
+     "n": 40,
+     "mean": 0.482,
+     "se": 0.095,
+     "r2_on_log_income": 0.0
+    },
+    "pg_math_good": {
+     "n": 60,
+     "mean": 0.584,
+     "se": 0.079,
+     "r2_on_log_income": 0.001
+    }
+   },
+   "C_catchup_12_15": {
+    "acad_by_class_rank": {
+     "bottom24": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "mid": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "top25": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    },
+    "acad_by_parent_math_grade": {
+     "average": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     },
+     "excellent_good": {
+      "n": 40,
+      "mean": 0.264,
+      "se": 0.122
+     },
+     "poor": {
+      "n": "<30",
+      "mean": null,
+      "se": null
+     }
+    }
+   },
+   "H_hukou_12_15": {
+    "hk_agri": {
+     "n": 70,
+     "mean": 0.55,
+     "se": 0.082
+    },
+    "hk_other_prov": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    }
+   },
+   "B_boarding_12_15_in_school": {
+    "n": 40,
+    "mean": 0.356,
+    "se": 0.089
+   },
+   "K_track_16_17": {
+    "k_ordinary_hs": {
+     "n": 30,
+     "mean": 0.358,
+     "se": 0.137
+    },
+    "k_vocational": {
+     "n": 30,
+     "mean": 0.18,
+     "se": 0.089
+    },
+    "k_not_in_school": {
+     "n": 30,
+     "mean": 0.039,
+     "se": 0.028
+    },
+    "k_still_junior_or_below": {
+     "n": 30,
+     "mean": 0.117,
+     "se": 0.074
+    },
+    "k_college_already": {
+     "n": 30,
+     "mean": 0.0,
+     "se": 0.0
+    }
+   },
+   "K_track_16_18": {
+    "k_ordinary_hs": {
+     "n": 50,
+     "mean": 0.478,
+     "se": 0.118
+    },
+    "k_vocational": {
+     "n": 50,
+     "mean": 0.143,
+     "se": 0.057
+    },
+    "k_not_in_school": {
+     "n": 50,
+     "mean": 0.109,
+     "se": 0.048
+    },
+    "k_still_junior_or_below": {
+     "n": 50,
+     "mean": 0.085,
+     "se": 0.046
+    },
+    "k_college_already": {
+     "n": 50,
+     "mean": 0.002,
+     "se": 0.002
+    }
+   },
+   "T16_tutoring_ordinary_hs_16_18": {
+    "any": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "acad": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut2": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
+    "tut8": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    }
+   },
+   "B_boarding_ordinary_hs_16_18": {
+    "n": "<30",
+    "mean": null,
+    "se": null
+   },
+   "U_19_22": {
+    "u_college_plus": {
+     "n": 70,
+     "mean": 0.545,
+     "se": 0.077
+    },
+    "u_bachelor_plus": {
+     "n": 70,
+     "mean": 0.185,
+     "se": 0.051
+    }
+   }
+  }
+ }
+}
