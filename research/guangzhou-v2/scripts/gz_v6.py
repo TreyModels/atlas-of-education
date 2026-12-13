@@ -104,6 +104,7 @@ P = dict(n=60_000, seed=0, TAL_WEALTH=0.10, SEG=0.6, HOME=0.15,
                             #   COMP_EFF * (1 - wealth rank) SD for academic pupils; favours poorer pupils at equal score and ability. Open guess
          HOME_WSHARE=1.0,   # v2: share of home-input variance explained by log wealth; 1.0 = frozen v5
          BOARD_SEL=0.0,     # v2: wealth selection into boarding at fixed prevalence; 0.0 = frozen v5
+         TAKEUP_GAIN=0.0,   # v2 amendment 4: post-gate take-up tilted by expected gain rank; 0.0 = frozen v5
          BOARD_PEER=0.0,    # boarders' top-band peer premium is multiplied by (1 + BOARD_PEER): living at school means more time with peers
                             #   (Trey, fieldwork, 4 Dec 2026). Applies to rich and poor boarders alike. Open guess
          )
@@ -334,10 +335,15 @@ def run(**kw):
     def smallest(candidates, key, k):
         out = np.zeros(n, bool); out[candidates[np.argsort(key[candidates])[:k]]] = True
         return out
+    if p['TAKEUP_GAIN'] != 0.0:
+        _er = np.full(n, .5); _er[a_idx] = (np.argsort(np.argsort(eff_mult[a_idx])) + .5) / a_idx.sum()
+        _tilt = 1.0 + p['TAKEUP_GAIN'] * (2.0 * _er - 1.0)
+    else:
+        _tilt = 1.0
     p_term = np.where(a_idx, np.clip(base_t * (1 + p['RHO_DEMAND'] * pm_t / np.maximum(term_share, 1e-9)), 0, 1), 0.0) * (1.0 - p['POST_RED_TERM'])
-    term = a_idx & (u_term < p_term)
+    term = a_idx & (u_term < np.clip(p_term * _tilt, 0, 1))
     p_hol = np.where(a_idx, np.clip(base_h * (1 + p['RHO_DEMAND'] * pm_h / max(p['HOL_SHARE'], 1e-9)), 0, 1), 0.0) * (1.0 - p['POST_RED_HOL'])
-    hol = a_idx & (u_hol < p_hol)
+    hol = a_idx & (u_hol < np.clip(p_hol * _tilt, 0, 1))
     # full-time institution route: affordable (cost < 50% income), weaker half, chosen to reach FT_SHARE of cohort
     cand = a_idx & (p['FT_COST'] < 0.5 * income) & (sr < .5)
     ft = np.zeros(n, bool)
@@ -389,6 +395,6 @@ def run(**kw):
     uni = gk_acad >= np.sort(gk_acad)[::-1][int(.10 * n) - 1]
     sub = (np.where(hukou, 19_600, 5_000) * 6 + np.where(hukou, 32_100, 6_000) * 3
            + np.where(public, 41_500, np.where(private | exitp, 0, 38_400)) * 3.0)
-    return dict(sd_zk0=sd_zk0, sd_gk0=sd_gk0, boarder_hs=boarder_hs, home_hs=home_hs, blocked=blocked, pre_p=pre_p, pre_base=pre_base, p_term=p_term, p_hol=p_hol, ncog=ncog, art=art, hkr=hkr, gk_eff=gk_eff, wr=wr, sr=sr, pre=pre, term=term, hol=hol, ft=ft, ft_cand=cand, hukou=hukou, public=public, private=private, exitp=exitp, income=income, subsidy=sub, zhib=zhib, p=p, tal=tal, logw=logw, zone=zone_j[jr], jr=jr, jteach=jteach, head=head, skill15=skill15, zk=zk,
+    return dict(post_gain_v6=post_gain, sd_zk0=sd_zk0, sd_gk0=sd_gk0, boarder_hs=boarder_hs, home_hs=home_hs, blocked=blocked, pre_p=pre_p, pre_base=pre_base, p_term=p_term, p_hol=p_hol, ncog=ncog, art=art, hkr=hkr, gk_eff=gk_eff, wr=wr, sr=sr, pre=pre, term=term, hol=hol, ft=ft, ft_cand=cand, hukou=hukou, public=public, private=private, exitp=exitp, income=income, subsidy=sub, zhib=zhib, p=p, tal=tal, logw=logw, zone=zone_j[jr], jr=jr, jteach=jteach, head=head, skill15=skill15, zk=zk,
                 acad=acad, elite=elite, hs=hs, school_va=school_va, band1=band1, cls1=cls1, band2=band2, cls2=cls2,
                 hteach1=hteach1, hteach2=hteach2, peer2=peer2, skill18=skill18, gk=gk, uni=uni, n_elite_hs=n_elite_hs)

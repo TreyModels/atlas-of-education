@@ -46,6 +46,20 @@ SUBS = [
      "        boarder_hs = rng_board.random(n) < _bs + p['BOARD_SEL'] * _dl * (1.0 - 2.0 * wr)\n"),
     ("home_hs = p['HOME_HS'] * dh * p['HOME'] * logw *",
      "home_hs = p['HOME_HS'] * dh * p['HOME'] * h_unit *"),
+    # Amendment 4: selection into post-gate tutoring on expected gain (Paper C). Default 0 = v1/v2 behaviour.
+    ("         BOARD_SEL=0.0,     # v2: wealth selection into boarding at fixed prevalence; 0.0 = frozen v5\n",
+     "         BOARD_SEL=0.0,     # v2: wealth selection into boarding at fixed prevalence; 0.0 = frozen v5\n"
+     "         TAKEUP_GAIN=0.0,   # v2 amendment 4: post-gate take-up tilted by expected gain rank; 0.0 = frozen v5\n"),
+    ("    p_term = np.where(a_idx, np.clip(base_t",
+     "    if p['TAKEUP_GAIN'] != 0.0:\n"
+     "        _er = np.full(n, .5); _er[a_idx] = (np.argsort(np.argsort(eff_mult[a_idx])) + .5) / a_idx.sum()\n"
+     "        _tilt = 1.0 + p['TAKEUP_GAIN'] * (2.0 * _er - 1.0)\n"
+     "    else:\n"
+     "        _tilt = 1.0\n"
+     "    p_term = np.where(a_idx, np.clip(base_t"),
+    ("    term = a_idx & (u_term < p_term)", "    term = a_idx & (u_term < np.clip(p_term * _tilt, 0, 1))"),
+    ("    hol = a_idx & (u_hol < p_hol)", "    hol = a_idx & (u_hol < np.clip(p_hol * _tilt, 0, 1))"),
+    ("    return dict(sd_zk0=sd_zk0,", "    return dict(post_gain_v6=post_gain, sd_zk0=sd_zk0,"),
 ]
 
 if __name__ == '__main__':

@@ -117,3 +117,18 @@ main claim would fail. Thresholds are natural ones only (gap reaches zero; a mec
 3. Boarding selection: paired gap change by BOARD_SEL band. No new runs.
 Declared after the main v2 results were seen (this amendment is labelled accordingly); its definitions do not
 depend on those results.
+
+## Amendment 4 (13 Dec 2026, before any result of it): Paper C under selection on expected gain
+
+New gz_v6 switch TAKEUP_GAIN (default 0 = unchanged; gate G1 re-passed after rebuild). Take-up of post-gate
+tutoring tilted by the rank of each pupil's gain multiplier, g in {-1, -0.5, 0, 0.5, 1}, on every kept-B setting.
+Reported: count of settings where the observational coefficient is below (a) the F9c assigned-gain measure and
+(b) the exact mean gain of tutored pupils; take-up; gap. `battery/paperc_takeup.py`.
+
+## Docking with Yang (2026) (declared; run separately)
+
+Align the two models on one shared question (Axtell et al. 1996): the 2021 Double Reduction restriction. Shared
+outputs: tutoring participation before and after, and the rich-poor gap in participation and in outcomes. Yang's
+published parameters and code (supplement, sha256-verified) are run unmodified except for removing the
+notification call and, if no GPU is available, swapping CuPy for NumPy. Reported: where the two models agree and
+disagree, with no tuning of either model to the other.
