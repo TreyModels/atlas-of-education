@@ -67,3 +67,56 @@ Post-gate tutoring (term, holidays) keeps the v2 rule. This is a known limit: Ya
 6. Convergence: iterations, share converged.
 
 No threshold here is a pass/fail for the paper; results are reported as graded effects.
+
+## Correction 1 (after a 2-setting smoke test, before the full run)
+
+The first port mapped families onto Yang's *initial* parent distribution, lognormal(0.05, 0.4) (mean about 1.1),
+and his generation-0 consumption policy. His code uses that only to start the iteration; in his converged baseline
+parents' human capital has mean 3.49 (median 2.96). At initial incomes almost no family could afford tutoring:
+smoke-test participation was 0.3 to 2.6 % against 64 % in his own baseline. The port now uses his converged
+baseline (final generation of his own run, seed 20251001): wealth rank maps to the quantiles of his parents' human
+capital, parent tier is the tier of the household at that quantile, and the child-consumption policy is the one his
+code carries into the next generation (his final generation's hp, c_t, c_tt). The same parent cohort is used in all
+three regimes (a policy change for one cohort, matching our paired design). Nothing else changed. The smoke-test
+file is kept as `v2_1/results/v21_smoke_initial_dist.csv`.
+
+## Plan for amendment 1 (PROPOSED, not yet coded or run; awaiting blind review and Trey's go)
+
+Principle: Yang (2026) is national CFPS. Recalibrate what we have Guangzhou data for; label everything else as a
+borrowed national value.
+
+### Recalibrated to Guangzhou
+1. **Family income.** Use our model's own Guangzhou income (`income = MED_INCOME exp(INC_SIGMA logw)`, MED_INCOME
+   163,000 yuan, INC_SIGMA swept 0.48 to 0.58 from official Guangzhou statistics, `research/guangzhou-income/`), not
+   Yang's national distribution. Yang's extra wage shock is dropped (our income is already the data).
+   Conversion to Yang's units: `y = income / U`. U (Guangzhou yuan per Yang income unit) is the one scale that sets
+   affordability of tutoring relative to income; there is no Guangzhou tutoring-price series, so U is calibrated.
+2. **U is calibrated, per setting, to the local tutoring figure:** pre-zhongkao participation in the post-ban (bm)
+   regime = 0.20 (v1 Table B8 screen 15-30 %; 19.75 % at one Guangzhou school, 20.1 % nationally, 2025). Bisection
+   on U. This replaces Yang's national participation targets for our purposes.
+3. **Admission thresholds:** Guangzhou gates (zhongkao: academic and elite shares; gaokao: university places top
+   10 % of cohort), as already in the port.
+
+### Borrowed national values (labelled, not recalibrated: no Guangzhou data)
+Preferences (beta, gamma, rho), tutoring technology (A, lambda, mu), admission smoothness b, omega 0.308, school
+spending es 0.1826, price markup p0, child-consumption policy (his converged baseline), parent education tiers
+(his national tier at the same rank), black-market wedge phi 3.5 and a_j (his scenario assumptions, not data).
+
+### Additions to the port
+4. **Choice at the gaokao** (his model's own exam): academic pupils choose post-gate tutoring by the same rule,
+   ranked on gaokao score among academic pupils; tracks: Yang's q1 = 0.5 within academic pupils (no data for a
+   Guangzhou "any college" line) and q2 = university places (top 10 % of cohort). Replaces the v2 term/holiday rule.
+   Regimes at the gaokao follow v2: bm keeps post-gate tutoring unrestricted (Double Reduction targets compulsory
+   education), fullban sets the grid to {0}.
+5. **omega split:** the full pre-zhongkao tutoring gain counts in the zhongkao score; only omega = 0.308 of it carries
+   forward as skill into senior high (applied after the zhongkao score is formed).
+
+### Checks (reported as distances, not pass/fail)
+- Guangzhou (primary): senior-high participation 20-40 % (39.6 %, first-tier-city senior high, 2018-19, pre-ban:
+  noban regime); pre-zhongkao top/bottom wealth-quartile ratio 2.5-6.0; wealth share of zhongkao variance 8-17 %.
+  Pre-zhongkao participation is the calibration target, so it is not a check.
+- National reference only (not Guangzhou checks): CFPS participation 0.55 (2018), 0.678 (2020), 0.375 (2022);
+  income gradient 0.265; admission sensitivity 0.588; spending share among takers 0.035.
+
+### Tutoring effect sizes
+Variants Y (Yang's technology) and O (v2's calibrated effect, his shape) as before, both reported.
