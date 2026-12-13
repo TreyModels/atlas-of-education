@@ -46,10 +46,10 @@ def grid(regime):
     return np.concatenate([[0.0], np.linspace(p_min_pos, p_max, P - 1)])
 
 
-def admission(kappa, q1, q2):
-    sig = lambda z: 1.0 / (1.0 + np.exp(-z))
+def admission(kappa, q1, q2, xp=np):
+    sig = lambda z: 1.0 / (1.0 + xp.exp(-z))
     s1, s2 = sig((kappa - q1) / b_smooth), sig((kappa - q2) / b_smooth)
-    pi2 = s2; pi1 = np.maximum(s1 - s2, 0.0); pi0 = np.maximum(1.0 - s1, 0.0)
+    pi2 = s2; pi1 = xp.maximum(s1 - s2, 0.0); pi0 = xp.maximum(1.0 - s1, 0.0)
     tot = pi0 + pi1 + pi2 + 1e-12
     return pi0 / tot, pi1 / tot, pi2 / tot
 
@@ -64,51 +64,63 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
     pz = Y['p0']                                       # price markup, calibrated to the local participation target
     vt = np.asarray(Y['v_track'], float)              # value of (non-academic, academic, elite) via our college outcomes
     phi = Y.get('phi', 3.5) if regime == 'bm' else 0.0
-    cost = (1.0 + pz + phi * a_j_bm[jp])[:, None] * pg[None, :]
-    B = y[:, None] - es - cost
+    # GPU (CuPy) for the n x grid choice block when Y['gpu']; same arithmetic as the NumPy path
+    if Y.get('gpu'):
+        import cupy as xp
+    else:
+        xp = np
+    g = lambda a: xp.asarray(a)
+    pg_h = pg; pg = g(pg); hp_d = g(hp); y_d = g(y)
+    cost = (1.0 + pz + phi * g(a_j_bm[jp]))[:, None] * pg[None, :]
+    B = y_d[:, None] - es - cost
     feas = B > 0
-    Bp = np.maximum(B, 1e-8)
+    Bp = xp.maximum(B, 1e-8)
     c_t = Bp / (1.0 + _Xi); c_tt = (1.0 + r - deltaK) * (Bp - c_t)
     u_par = crra(c_t) + beta * crra(c_tt)
     del B, Bp, c_t, c_tt, cost
     # tutoring effect on our zhongkao score
     dT = T(pg) - T(0.0)
     if tech == 'Y':
-        eff = np.broadcast_to((sd_zk0 * dT / SD_HEXAM0)[None, :], (n, pg.size))
+        eff = xp.broadcast_to((sd_zk0 * dT / SD_HEXAM0)[None, :], (n, pg.size))
     else:
-        eff = (p['PRE_EFF'] * eff_mult * s_pre)[:, None] * (dT / (T(PBAR) - T(0.0)))[None, :]
-    zk_det = tal + jteach + kg_term + head_home
-    noise = p['NOISE'] * eps_zk
+        eff = g(p['PRE_EFF'] * eff_mult * s_pre)[:, None] * (dT / (T(PBAR) - T(0.0)))[None, :]
+    zk_det = g(tal + jteach + kg_term + head_home)
+    noise = g(p['NOISE'] * eps_zk)
     q1, q2 = 1.0 - p['ACAD'], 1.0 - p['ELITE']
-    hprep = theta * hp[:, None] + T(omega * pg)[None, :]
-    X = (zk_det[:, None] + eff).astype(np.float32)
-    R = np.sort(zk_det + noise)
+    hprep = theta * hp_d[:, None] + T(omega * pg)[None, :]
+    X = (zk_det[:, None] + eff).astype(xp.float32)
+    R = xp.sort(zk_det + noise)
+    HPg, CTg, CTTg = g(HP_S), g(CT_S), g(CTT_S)
     tol = tol_yang * sd_zk0 / SD_HEXAM0
-    rows = np.arange(n); it = 0; conv = False; dist = np.nan; prev = None; changed = np.nan
-    while it < max_iter:
-        kappa = np.searchsorted(R, X, side='right').astype(np.float32) / n
-        pi0, pi1, pi2 = admission(kappa, q1, q2)
+    rows = xp.arange(n); it = 0; conv = False; dist = np.nan; prev = None; changed = np.nan
+    while it < Y.get('max_iter', max_iter):
+        kappa = xp.searchsorted(R, X, side='right').astype(xp.float32) / n
+        pi0, pi1, pi2 = admission(kappa, q1, q2, xp)
         mult = pi0 * vt[0] + pi1 * vt[1] + pi2 * vt[2]
         h_exp = A_u * hprep * mult
-        cc = np.interp(h_exp, HP_S, CT_S) + beta * np.interp(h_exp, HP_S, CTT_S)
-        U = np.where(feas, u_par + gamma * crra(np.maximum(cc, 1e-8)), -np.inf)
-        k = np.argmax(U, axis=1)
+        cc = xp.interp(h_exp, HPg, CTg) + beta * xp.interp(h_exp, HPg, CTTg)
+        U = xp.where(feas, u_par + gamma * crra(xp.maximum(cc, 1e-8)), -xp.inf)
+        k = xp.argmax(U, axis=1)
         e_star = eff[rows, k]
-        Rnew = np.sort(zk_det + e_star + noise)
-        dist = float(np.mean(np.abs(Rnew - R)))
-        changed = np.nan if prev is None else float(np.mean(k != prev))
+        Rnew = xp.sort(zk_det + e_star + noise)
+        dist = float(xp.mean(xp.abs(Rnew - R)))
+        changed = np.nan if prev is None else float(xp.mean(k != prev))
         R = alpha_ref * Rnew + (1.0 - alpha_ref) * R
         prev = k; it += 1
         if dist < tol:
             conv = True
             break
-    p_star = pg[k]
+    hx = h_exp[rows, k]
+    oos = float(xp.mean((hx < HP_S.min()) | (hx > HP_S.max())))
+    inf0 = float(xp.mean(~feas[:, 0]))
+    host = (lambda a: a.get()) if xp is not np else (lambda a: a)
+    k, e_star = host(k), host(e_star)
+    del U, cc, h_exp, X, eff, u_par, feas, hprep
+    p_star = pg_h[k]
     pre = p_star > 0
     dTs = T(p_star) - T(0.0)
     carry = np.where(pre, (T(omega * p_star) - T(0.0)) / np.where(pre, dTs, 1.0), 0.0)   # CES omega carry-over
-    hx = h_exp[rows, k]
     info = {'p_star': p_star, 'iters': it, 'converged': conv, 'dist': dist, 'changed_last': changed,
             'effect': e_star, 'y': y, 'carry': carry, 'jp': jp,
-            'share_hexp_outside_support': float(np.mean((hx < HP_S.min()) | (hx > HP_S.max()))),
-            'share_infeasible_at_0': float(np.mean(~feas[:, 0]))}
+            'share_hexp_outside_support': oos, 'share_infeasible_at_0': inf0}
     return e_star, pre, pre.astype(float), info
