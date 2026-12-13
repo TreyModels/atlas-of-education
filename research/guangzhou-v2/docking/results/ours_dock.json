@@ -1,0 +1,28 @@
+{
+ "base": {
+  "participation": 0.374675,
+  "part_gap40": 0.3924375,
+  "uncond_gap_pp": 11.678543151227236,
+  "able_gap_pp": 22.020535619773472
+ },
+ "fullban": {
+  "participation": 0.082775,
+  "part_gap40": 0.2005,
+  "uncond_gap_pp": 11.496523388116307,
+  "able_gap_pp": 20.58732332576263
+ },
+ "noban": {
+  "participation": 0.64605,
+  "part_gap40": 0.26756250000000004,
+  "uncond_gap_pp": 11.55924353531455,
+  "able_gap_pp": 21.726926991268954
+ },
+ "paired_uncond_gap_pp_base_minus_noban": 0.08082440897150711,
+ "paired_uncond_gap_pp_fullban_minus_noban": -0.11806375442739281,
+ "paired_able_gap_pp_base_minus_noban": 0.4154622743268508,
+ "paired_able_gap_pp_fullban_minus_noban": -1.0962241169305749,
+ "paired_participation_base_minus_noban": -0.277025,
+ "paired_participation_fullban_minus_noban": -0.562525,
+ "n_settings": 297,
+ "numpy": "2.5.5"
+}

@@ -1,0 +1,1 @@
+high-ceiling gate: base arm reproduces saved 2.6 metrics: 297/297 PASS

@@ -1,0 +1,38 @@
+{
+ "n": 297,
+ "inputs": 44,
+ "source": "v2 kept settings (filter B)",
+ "narrowing_definition": "base_T - arm_T (positive = removing the source narrows the able gap)",
+ "priors": {
+  "uniform": {
+   "n": 297,
+   "kish_ess": 297.0,
+   "S": 1.056488219528057,
+   "Sstar": 1.2768208908130858,
+   "T": 1.5480708460145698,
+   "narrow_home_T": 0.26862048071608147,
+   "narrow_tutoring_T": 0.06764926398858928,
+   "share_tutoring_narrowing_gt_home": 0.10437710437710437
+  },
+  "triangular": {
+   "n": 297,
+   "kish_ess": 3.551399443800036,
+   "S": 1.0978221558189907,
+   "Sstar": 1.3318936340245897,
+   "T": 1.674866771528475,
+   "narrow_home_T": 0.4467644343505268,
+   "narrow_tutoring_T": 0.07991049624283364,
+   "share_tutoring_narrowing_gt_home": 0.02269506539525717
+  },
+  "edge_beta_0.5_0.5": {
+   "n": 297,
+   "kish_ess": 4.838684240719986,
+   "S": 1.0862474697156976,
+   "Sstar": 1.3983288801824598,
+   "T": 1.8835725262099592,
+   "narrow_home_T": 0.5131891022121373,
+   "narrow_tutoring_T": 0.13730893360793495,
+   "share_tutoring_narrowing_gt_home": 0.0277809964158376
+  }
+ }
+}
