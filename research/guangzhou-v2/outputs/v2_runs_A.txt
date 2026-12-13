@@ -1,0 +1,1 @@
+tag A: 90 settings, 78 runs each, wall 58s; shapley max |sum(phi)-total| 1.42e-14; cutoff uni10 gate 90/90
