@@ -103,3 +103,17 @@ The full v1 robustness battery is re-run on the v2 primary ensemble (filter B), 
   range halved). N_BASE = 2,048 in each (v1 used 4,096; 2,048 keeps the three designs comparable at one budget).
   Outcomes include the headline gap. Bootstrap 90% intervals reported.
 - Not re-run: Astra's F13 split and F14a (outside the v2 model); `final_summary`/paper build (reporting only).
+
+## Amendment 3 (13 Dec 2026, after the main v2 results, before any break-even result): break-even analysis
+
+Standard tipping-point practice: for each assumption the data cannot pin down, report the value at which the
+main claim would fail. Thresholds are natural ones only (gap reaches zero; a mechanism changes rank).
+`battery/breakeven_v2.py`:
+1. Home wealth share: gap by HOME_WSHARE among kept-B settings, bootstrap intervals, and the share at which the
+   gap would reach zero (linear extrapolation if outside [0, 1]). No new runs.
+2. Tutoring strength: PRE_EFF and POST_EFF multiplied by k = 1, 1.5, 2, 3, 4, 6, 8 on every kept-B setting; break-even
+   k = first k at which tutoring's one-at-a-time contribution to the gap reaches home's, overall and among settings
+   that still pass filter B (CFPS moments included).
+3. Boarding selection: paired gap change by BOARD_SEL band. No new runs.
+Declared after the main v2 results were seen (this amendment is labelled accordingly); its definitions do not
+depend on those results.
