@@ -151,3 +151,10 @@ I rebuilt the file from the original. All changes are still tracked. Reject-all 
 **Note on the 83.5% row.** The coordinator's first follow-up said not to quote this figure. YANG_ASSESSMENT §2.2 says the R-faithful rate lies between 0.700 and about 0.75. It is included now only on Astra's instruction, labelled "sensitivity only", and the note says it is not what his code does.
 
 | lead (round 2) | Table F5b | Verifier suggested deleting the 83.5% row | Kept, labelled a sensitivity and not his code | Astra asked for disclosure; the label already says what his R code does |
+
+## Round 3 (14 Dec 2026): F14r interpretation after Astra review 2
+
+| Where | Was | Now | Source |
+|---|---|---|---|
+| F14r "Remedial purchasing" para | ...not an identified upper bound: the profiled loss has no formal rejection threshold. | ...not an identified upper bound. With all twelve rules at zero too, 30/342 (9%) fit as well at 0.60 SD; bottom suppression best at zero in 337 | `reviews/astra_2026-12-14/f14r_chi2_bounds.py` on `f14r.csv` + CFPS 2022 covariance |
+| F14r "Large effects" para, appended | none | Post-hoc diagnostic: SPEC kept loss descriptive; chi-squared 2 df 95% point 5.99 for one rule, one setting; best-of-12 is lenient; met in 342/342 to 0.30, 290 at 0.60, 210 at 1.00, 1 at 1.50 (draw 16025, most remedial linear rule, loss 5.84); omitted error sources; within-setting likelihood ratios zero vs 0.60 (median 3.2 / 1.3 linear only, 5th-95th pct 0.9-22.8) not reported as overall evidence | same |

@@ -71,3 +71,10 @@ Rechecked after round 2: the validator passes with author Claude, and reject-all
 Rechecked after round 3: the validator passes with author Claude, reject-all text matches the original, inserted text has no em dashes, and textutil opens the file.
 
 | lead (round 2) | Section 5.4 | "Most important, CFPS ranks" | "First, CFPS ranks" | Verifier round 2: no evidence ranks the explanations |
+
+## Round 3 (14 Dec 2026): F14r interpretation after Astra review 2
+
+| Where | Was | Now | Source |
+|---|---|---|---|
+| §F14 summary para | 0.6 SD can fit that pattern nearly as well as no effect. | ...nearly as well as no effect under the same linear rules, and within a conventional survey-error benchmark in 85% of settings; only 9% fit as well as their own best no-effect rule | `reviews/astra_2026-12-14/f14r_chi2_bounds.py` on `f14r.csv` + CFPS 2022 covariance |
+| same | ...poor at 1.5 SD under every rule tested, although no formal threshold for rejection exists. | at 1.5 SD just one of 342 settings meets that post-hoc benchmark | same |

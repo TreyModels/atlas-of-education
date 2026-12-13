@@ -133,3 +133,13 @@ Checks on the accepted text: no em dashes; no "validated"; no "rules out", "does
 
 | lead (round 2) | Section 5.2 | "fits about as well as that (3.09)" | "fits nearly as well as that (3.09)" | Verifier round 2; matches 2026a/2026b |
 | lead (round 2) | Figure 3 | Panel B lower limit -0.05 | -0.08 (point no longer clipped) | figure/fig_f14r.py |
+
+## Round 3 (14 Dec 2026): F14r interpretation after Astra review 2
+
+Post-hoc chi-squared (2 df) benchmark added as a diagnostic only; F14r SPEC fixed the loss as descriptive and that is stated. No claim of formal rejection; no overall likelihood ratio. All edits are inside Claude's 13 Dec insertions, so reject-all still restores the circulated original.
+
+| Where | Was | Now | Source |
+|---|---|---|---|
+| Abstract | Yet an effect of 0.6 SD remains compatible with them if weaker pupils buy more, and a regression then misses most of it. | 0.6 SD within a conventional survey-error benchmark in 85% of settings, although only 9% fit as well as their own best zero-effect specification; a regression then misses most of that effect; at 1.5 SD one of 342 settings meets the benchmark (reviewer's wording plus the regression sentence) | `reviews/astra_2026-12-14/f14r_chi2_bounds.py` on `f14r.csv` + CFPS 2022 covariance: best-of-12 loss < 5.99 in 290/342 at 0.6, 1/342 at 1.5; 12-rule paired comparison 30/342 |
+| §1 intro | 0.6 SD remains compatible if weaker pupils buy more | 85% within benchmark, 9% fit as well as best zero-effect specification | same |
+| §5.2 F14r para | The loss has no formal rejection threshold. | 12-rule comparison (30/342; weakest-buy-less best at zero in 337); SPEC history; 5.99 benchmark explained as lenient post-hoc screen; 342/342 to 0.3 SD, 290 at 0.6, 210 at 1.0, 1 at 1.5; omitted error sources; 1.5 SD "incompatible in 341 of 342 settings rather than ruled out" | same |
