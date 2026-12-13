@@ -88,3 +88,18 @@ on 1.24.3 (Mac and server); they were stopped and discarded. The frozen v1 is re
 (`frozen_check.py`, 342 settings) and any difference from the archive is reported. Gate G2 (agreement with the
 1.24.3 archive) becomes a reported number, not a pass condition; G1 (v6 at v1 switches equals v5 on the same
 platform) and G3 still gate.
+
+## Amendment 2 (13 Dec 2026, before any v2 result was inspected): robustness battery on v2
+
+The full v1 robustness battery is re-run on the v2 primary ensemble (filter B), declared now:
+
+- `battery/`: verbatim copies of the frozen `guangzhou-final` scripts (arms, Appendix B, cut-off, tutoring ceiling,
+  no-routes, Shapley, stages, real campuses, fresh-cohort repeats). `battery/final_common.py` is a shim that gives
+  them the v2 setting, gz_v6, and the v2 kept set; each script's own gate now requires it to reproduce the v2
+  sweep metrics exactly. The ceiling script's refit check still applies the v1 screens (as frozen); reported as such.
+- `priors_v2.py`: the frozen triangular / edge prior re-weighting on the v2 input ranges.
+- `sobol_v2.py`: 44 inputs (42 + HOME_WSHARE + BOARD_SEL), frozen Saltelli/Jansen method and cohort seed, under
+  three prior designs: `v2`, `homehalf` (HOME range halved about its midpoint, the F16 rule), `allhalf` (every
+  range halved). N_BASE = 2,048 in each (v1 used 4,096; 2,048 keeps the three designs comparable at one budget).
+  Outcomes include the headline gap. Bootstrap 90% intervals reported.
+- Not re-run: Astra's F13 split and F14a (outside the v2 model); `final_summary`/paper build (reporting only).
