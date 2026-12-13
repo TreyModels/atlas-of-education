@@ -175,15 +175,17 @@ def run(**kw):
     if p['KG_EFF'] != 0.0 or p['KG_ACC_GAP'] != 0.0:
         # Revision 2.5: kindergarten head start. Deterministic by wealth rank (no random draws), so paired runs stay paired.
         kg_term = p['KG_EFF'] * (wr >= 1.0 - p['KG_SHARE']) - p['KG_ACC_GAP'] * (wr < p['KG_ACC_SHARE'])
-    _yinfo = None
+    _yinfo = None; _carry = None
     if p['YANG'] is not None:  # v2.1: pre-gate tutoring chosen by families (Yang 2026 decision rule)
         import yang_choice as _yc
         pre_term, pre, pre_p, _yinfo = _yc.choose(p, tal=tal, jteach=jteach, kg_term=kg_term, head_home=head_home,
                                                   eps_zk=eps_zk, wr=wr, eff_mult=eff_mult, s_pre=s_pre,
-                                                  sd_zk0=sd_zk0, n=n)
+                                                  sd_zk0=sd_zk0, n=n, income=income)
+        _carry = _yinfo['carry'] * pre_term   # amendment 1: CES omega carry-over replaces DECAY for tutoring
     head_other = jteach + pre_term + kg_term
     head = head_other + head_home
     skill15 = tal + head
+    _sk15 = skill15 if _carry is None else skill15 - pre_term + _carry   # skill (not exam) at 15
     zk = skill15 + p['NOISE'] * eps_zk
 
     # --- gate: academic seats; elite seats half by open ranking, half by each junior school's quota (zhibiao)
@@ -288,14 +290,14 @@ def run(**kw):
     if p['DYN_COMP'] == 0.0:
         grow_base = tal
     else:
-        z15 = (skill15 - skill15.mean()) / skill15.std() * tal.std() + tal.mean()
+        z15 = (_sk15 - _sk15.mean()) / _sk15.std() * tal.std() + tal.mean()
         grow_base = (1 - p['DYN_COMP']) * tal + p['DYN_COMP'] * z15
     # HOME_HS = 1 means a day pupil's home advantage does not fade at all; 0 is Revision 1.4.
     # Teacher and early-tutoring components of the head start still fade at DECAY.
     if p['BOARD_FADE']:
         dh = np.where(boarder_hs, max(dh, p['DECAY']), dh)   # Revision 2.7: boarders' home head start fades at least at DECAY
     home_hs = p['HOME_HS'] * dh * p['HOME'] * h_unit * np.where(boarder_hs, p['BOARD_HOME'], 1.0)
-    skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
+    skill16 = home_hs + tal + ((1 - p['DECAY']) * head_other if _carry is None else (1 - p['DECAY']) * (head_other - pre_term) + _carry) + (1 - dh) * head_home + p['GROW'] * grow_base + p['N_WEIGHT'] * ncog + school_va + hteach1 + peer1
     if p['BOARD_TAL'] != 0.0:
         skill16 = skill16 + p['BOARD_TAL'] * (boarder_hs & acad) * (2.0 * tr - 1.0)
     obs16 = skill16 + p['NOISE'] * e16
@@ -360,7 +362,7 @@ def run(**kw):
     term, hol, ft = term & ~blocked, hol & ~blocked, ft & ~blocked
     in_school = np.where(ft, 0.0, hteach2 + peer2)
     if p['COMP_INV'] != 0.0:
-        z_inv = (skill15 - skill15[acad].mean()) / skill15[acad].std()
+        z_inv = (_sk15 - _sk15[acad].mean()) / _sk15[acad].std()
         comp_mult = np.clip(1.0 + p['COMP_INV'] * np.clip(z_inv, -2.0, 2.0), 0.0, None)
     else:
         comp_mult = 1.0
@@ -375,7 +377,7 @@ def run(**kw):
         qf_low = (wr if p['QF_BASIS'] == 'wealth' else tr) < p['QF_CUT']
     eps_gk = rng_gk.normal(size=n)
     # SD of gk among academic pupils with every tutoring term removed (pre-gate carry-over, term/holiday, full-time)
-    gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school + p['NOISE'] * eps_gk
+    gk0 = skill16 - ((1 - p['DECAY']) * pre_term if _carry is None else _carry) + in_school + p['NOISE'] * eps_gk
     sd_gk0 = float(np.std(gk0[acad]))
     s_post = sd_gk0 if p['TUT_STD'] else 1.0
     post_gain = p['POST_EFF'] * (term.astype(float) + hol) * eff_mult * comp_mult * s_post

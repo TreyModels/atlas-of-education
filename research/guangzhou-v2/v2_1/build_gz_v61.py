@@ -6,13 +6,25 @@ src = (HERE.parent / 'scripts' / 'gz_v6.py').read_text()
 SUBS = [
     ("TAKEUP_GAIN=0.0,", "TAKEUP_GAIN=0.0, YANG=None,"),
     ("    head_other = jteach + pre_term + kg_term\n",
-     "    _yinfo = None\n"
+     "    _yinfo = None; _carry = None\n"
      "    if p['YANG'] is not None:  # v2.1: pre-gate tutoring chosen by families (Yang 2026 decision rule)\n"
      "        import yang_choice as _yc\n"
      "        pre_term, pre, pre_p, _yinfo = _yc.choose(p, tal=tal, jteach=jteach, kg_term=kg_term, head_home=head_home,\n"
      "                                                  eps_zk=eps_zk, wr=wr, eff_mult=eff_mult, s_pre=s_pre,\n"
-     "                                                  sd_zk0=sd_zk0, n=n)\n"
+     "                                                  sd_zk0=sd_zk0, n=n, income=income)\n"
+     "        _carry = _yinfo['carry'] * pre_term   # amendment 1: CES omega carry-over replaces DECAY for tutoring\n"
      "    head_other = jteach + pre_term + kg_term\n"),
+    ("    skill15 = tal + head\n",
+     "    skill15 = tal + head\n"
+     "    _sk15 = skill15 if _carry is None else skill15 - pre_term + _carry   # skill (not exam) at 15\n"),
+    ("z15 = (skill15 - skill15.mean()) / skill15.std() * tal.std() + tal.mean()",
+     "z15 = (_sk15 - _sk15.mean()) / _sk15.std() * tal.std() + tal.mean()"),
+    ("skill16 = home_hs + tal + (1 - p['DECAY']) * head_other + ",
+     "skill16 = home_hs + tal + ((1 - p['DECAY']) * head_other if _carry is None else (1 - p['DECAY']) * (head_other - pre_term) + _carry) + "),
+    ("z_inv = (skill15 - skill15[acad].mean()) / skill15[acad].std()",
+     "z_inv = (_sk15 - _sk15[acad].mean()) / _sk15[acad].std()"),
+    ("gk0 = skill16 - (1 - p['DECAY']) * pre_term + in_school",
+     "gk0 = skill16 - ((1 - p['DECAY']) * pre_term if _carry is None else _carry) + in_school"),
     ("    return dict(post_gain_v6=post_gain,", "    return dict(yang=_yinfo, post_gain_v6=post_gain,"),
 ]
 for old, new in SUBS:

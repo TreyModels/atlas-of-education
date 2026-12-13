@@ -120,3 +120,73 @@ spending es 0.1826, price markup p0, child-consumption policy (his converged bas
 
 ### Tutoring effect sizes
 Variants Y (Yang's technology) and O (v2's calibrated effect, his shape) as before, both reported.
+
+## Amendment 1, revised plan (13 Dec 2026, after the blind review; SUPERSEDES "Plan for amendment 1 (PROPOSED)")
+
+Addresses the five blockers Trey listed (review items 1, 8, 9, 17, 18/19). Everything not named here stays as in
+v2 and Correction 1. Labels: **[GZ]** recalibrated to Guangzhou/Guangdong data, **[NAT]** borrowed national value
+(Yang 2026 or CFPS national), **[EST]** our estimate.
+
+### 1. One income object (blocker 8)
+Each family's income in Yang's units is `y = income / (EQ x U26)`, and **hp = y** (permanent income = human
+capital, as in Yang, with his wage shock xi dropped because our income is already the data). hp enters the budget,
+`theta*hp` in the child's expected capital, and the x-axis of the policy interpolation. Nothing is read from his
+national parent distribution any more (`SS_HP` no longer used for hp).
+- `income`: our model's Guangzhou household income, `MED_INCOME exp(INC_SIGMA logw)`, as swept in the 297 settings **[GZ]**.
+- `EQ = 3.2`: Yang's equivalence scale as he ran it (every famconf member counted as an adult) for Guangdong-urban
+  households with a child aged 12-18, CFPS 2020 3.16, 2022 3.18 (Trey's run, Bridge 20261213074222-c23b3f73) **[GZ, Guangdong-urban]**.
+- Parent tier `jp` (enters only the black-market wedge a_j): from our wealth rank and CFPS Guangdong-urban parents
+  of 12-18 year olds, higher-educated parent, 2020 (attachment 20261213072355, old code scheme, which the value
+  labels confirm): bottom 80.8 % tier 0, next 5.6 % tier 1, top 13.6 % tier 2 **[GZ, Guangdong-urban]**.
+
+### 2. Income unit (blocker 9)
+`U26 = U2010 x CPI(2010->2026)`, U2010 = Yang's unit (2010 national weighted median of equivalised household wage
+income, real 2010 yuan). Trey has no CFPS 2010, so **U2010 = 6,900 yuan [EST]**: CFPS 2020 person-row median
+equivalised wage income (Yang's definition) 17,500 / national per-capita disposable income growth 2010-2020 (about
+2.53, NBS) = 6,900; the 2022 figure gives 20,000 / 2.90 = 6,900. CPI 2010->2026 about 1.32 (NBS), so **U26 = 9,100
+yuan per equivalent adult**. Check: CFPS 2020 national households with a child 12-18 (net income, Yang's eq) are at
+26,000 / 1.28 / 6,900 = 2.9 units; Yang's converged parent median is 2.96. Sensitivity: U26 x 0.8 and x 1.2.
+- es = 0.1826 stays Yang's value in his units **[NAT]**. Our CFPS es (pooled median about 400 yuan per eq adult)
+  is not comparable with his pooled 2016-2022 figure, so es is not used as the anchor.
+- **p0 (price markup) is calibrated** per setting and variant so that pre-zhongkao participation under bm = 0.20
+  (v1 screen: 19.75 % one Guangzhou school, 20.1 % national, 2025) **[GZ local target]**. Bisection on p0 after a
+  coarse monotonicity check; p0 is then held fixed across noban, bm, fullban and all Shapley coalitions (pairing).
+  Sensitivity targets 0.15 and 0.30. Report the p0 distribution against Yang's 0.873 and its correlation with PRE_EFF.
+  CFPS Guangdong 12-15 any tutoring class, 2022: 0.346 (n about 120); Guangdong-urban 0.473 (n about 60). This
+  counts any class (not only academic subjects), so it is reported as a check, not used as the target.
+
+### 3. Omega (blocker 1)
+Yang's skill gain is `T(es, omega p) - T(es, 0)`; the exam gain is `T(es, p) - T(es, 0)`. Per pupil,
+`carry = [T(omega p*) - T(0)] / [T(p*) - T(0)]` (about 0.50 at his parameters), and the tutoring part of the
+head start carried into senior high is `carry x pre_term` (variant O: same ratio applied to v2's calibrated
+effect). The full gain stays in the zhongkao score. DECAY then applies only to teachers and kindergarten (omega is
+the persistence of tutoring; applying both would double-discount, review item 20). Changed in all five places:
+skill16, DYN_COMP's z15, COMP_INV's z_inv (these two use skill15 with `carry x pre_term`), and gk0.
+
+### 4. Zhongkao value through our own college outcomes (blocker 17)
+Yang's Delta_j are college wage premia (j = no college, junior college, bachelor+) **[NAT]**. The family's value of
+an HS track is `V_track = sum_j P(j | track) (1 + Delta_j)`, with P(j | track) from OUR model, per setting, from a
+v2 baseline run (imposed tutoring, YANG off): j = 2 if the pupil is in `uni` (top 10 % of the cohort at the gaokao),
+j = 1 for other academic-track pupils, j = 0 for non-academic. `uni` is the model's university gate, narrower
+than "bachelor or above" **[EST mapping, stated]**. Families' admission probabilities over the three tracks
+(non-academic, academic, elite) stay Yang's logistic in percentile rank with b = 0.296 **[NAT]**, thresholds q1 =
+1 - ACAD, q2 = 1 - ELITE **[GZ gate]**. Child value: `h_exp = (theta*hp + T(omega p)) x sum_track pi_track V_track`.
+
+### 5. Dropped (blockers 18, 19)
+No gaokao choice in v2.1. Post-gate tutoring keeps the v2 term/holiday rule, so the post-gate inputs keep their roles.
+
+### Also fixed from the review
+- Stale text in "What changes" (initial lognormal, 50/40/10 tiers, generation-0 policy) is superseded by section 1.
+- The npz is "generation 10 at his iteration cap", not a converged steady state (W1 0.048 vs his 0.01); only its
+  child-consumption policy (c_t, c_tt on hp) is still used **[NAT]**. Logged per run: share of h_exp outside the
+  policy's support and share infeasible at p = 0.
+- Families know their child's ability and school when choosing (Yang's do not): a declared deviation; Paper C
+  output 5 is conditional on it.
+- Loop cap: 100 inner iterations at fixed parents, a v2.1 convention, not his 10 x 10.
+- The 297 settings were selected under imposed tutoring on national CFPS moments (review item 15); stated.
+
+### Runs (server, NumPy 2.5.5)
+Smoke test: 2 settings, both variants. Full: 297 settings x {Y, O} x {noban, bm, fullban, 8 Shapley coalitions under
+bm}, p0 calibrated once per setting-variant under bm. Outputs as declared above, plus: predicted noban pre-zhongkao
+participation against CFPS Guangdong 12-15 2020 (0.698, n about 150, pre-ban, any class) and national 12-15 gap40
+2020 (0.243), reported as distances, not pass/fail.

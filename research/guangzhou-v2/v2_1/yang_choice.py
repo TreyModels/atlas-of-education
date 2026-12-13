@@ -14,6 +14,12 @@ b_smooth = 0.29626305; p_min_pos = 0.07; p_max = 0.60; P = 500
 theta = 0.189; w = 1.0; r = 0.05; deltaK = 0.03; sigma_y = 0.25
 delta_j = np.array([0.0, 0.714, 0.974]); a_j_bm = np.array([1.0, 0.8, 0.6])
 alpha_ref = 0.1; tol_yang = 0.01; max_iter = 100
+# Amendment 1 (revised, V2_1_SPEC.md): one income object, hp = y = income / (EQ x U26)
+U2010 = 6900.0       # [EST] Yang's unit, 2010 yuan: CFPS 2020 median eq. wage 17,500 / NBS income growth 2010-20 (2.53)
+CPI_10_26 = 1.32     # NBS CPI 2010 -> 2026
+U26 = U2010 * CPI_10_26
+EQ = 3.2             # [GZ] Yang's eq scale as run, Guangdong-urban households with a child 12-18, CFPS 2020/2022
+JP_CUTS = (0.808, 0.864)   # [GZ] wealth-rank cuts for parent tier: CFPS Guangdong-urban 2020, 80.8 / 5.6 / 13.6 %
 SD_HEXAM0 = 0.6965740041794847     # SD of his exam index, full-ban run, seed 20251001 (computed 13 Dec 2026)
 PBAR = 0.10545069693098087         # his mean spend among takers, baseline run, seed 20251001
 
@@ -48,18 +54,17 @@ def admission(kappa, q1, q2):
     return pi0 / tot, pi1 / tot, pi2 / tot
 
 
-def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, sd_zk0, n):
+def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, sd_zk0, n, income):
     Y = p['YANG']; regime, tech = Y['regime'], Y['tech']
     pg = grid(regime)
-    # income and parent tier from wealth rank
-    rng = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(12)[11])
-    k_ss = np.minimum((wr * SS_HP.size).astype(int), SS_HP.size - 1)   # wealth rank -> his steady-state quantile
-    hp = SS_HP[k_ss]
-    xi = np.exp(rng.normal(-0.5 * sigma_y ** 2, sigma_y, size=n))
-    y = w * hp * xi
-    jp = SS_JP[k_ss]
+    # Amendment 1: Guangzhou income in Yang's units is both the budget and the parent's human capital (no xi)
+    y = income / (EQ * U26 * Y.get('u_mult', 1.0))
+    hp = y
+    jp = np.where(wr < JP_CUTS[0], 0, np.where(wr < JP_CUTS[1], 1, 2))
+    pz = Y['p0']                                       # price markup, calibrated to the local participation target
+    vt = np.asarray(Y['v_track'], float)              # value of (non-academic, academic, elite) via our college outcomes
     phi = Y.get('phi', 3.5) if regime == 'bm' else 0.0
-    cost = (1.0 + p0 + phi * a_j_bm[jp])[:, None] * pg[None, :]
+    cost = (1.0 + pz + phi * a_j_bm[jp])[:, None] * pg[None, :]
     B = y[:, None] - es - cost
     feas = B > 0
     Bp = np.maximum(B, 1e-8)
@@ -83,7 +88,7 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
     while it < max_iter:
         kappa = np.searchsorted(R, X, side='right').astype(np.float32) / n
         pi0, pi1, pi2 = admission(kappa, q1, q2)
-        mult = pi0 * (1 + delta_j[0]) + pi1 * (1 + delta_j[1]) + pi2 * (1 + delta_j[2])
+        mult = pi0 * vt[0] + pi1 * vt[1] + pi2 * vt[2]
         h_exp = A_u * hprep * mult
         cc = np.interp(h_exp, HP_S, CT_S) + beta * np.interp(h_exp, HP_S, CTT_S)
         U = np.where(feas, u_par + gamma * crra(np.maximum(cc, 1e-8)), -np.inf)
@@ -99,6 +104,11 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
             break
     p_star = pg[k]
     pre = p_star > 0
+    dTs = T(p_star) - T(0.0)
+    carry = np.where(pre, (T(omega * p_star) - T(0.0)) / np.where(pre, dTs, 1.0), 0.0)   # CES omega carry-over
+    hx = h_exp[rows, k]
     info = {'p_star': p_star, 'iters': it, 'converged': conv, 'dist': dist, 'changed_last': changed,
-            'effect': e_star, 'y': y}
+            'effect': e_star, 'y': y, 'carry': carry, 'jp': jp,
+            'share_hexp_outside_support': float(np.mean((hx < HP_S.min()) | (hx > HP_S.max()))),
+            'share_infeasible_at_0': float(np.mean(~feas[:, 0]))}
     return e_star, pre, pre.astype(float), info
