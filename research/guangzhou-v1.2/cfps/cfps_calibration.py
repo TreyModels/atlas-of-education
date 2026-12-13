@@ -190,6 +190,8 @@ def build(data, year):
         D['k_not_in_school'] = np.where(D['insch'].isna(), np.nan, (D['insch'] == 0).astype(float))
         D['k_still_junior_or_below'] = np.where(D['insch'].isna(), np.nan, (insc & st.between(1, 3)).astype(float))
         D['k_college_already'] = np.where(D['insch'].isna(), np.nan, (insc & (st >= 5)).astype(float))
+        past = ~((D['insch'] == 1) & st.between(1, 3)) & D['insch'].notna()      # left junior high (in school beyond it, or out)
+        D['k_acad_past_junior'] = np.where(past, (insc & ((hs == 1) | (st >= 5))).astype(float), np.nan)
         D['hk_agri'] = np.where(D['hk_type'].isin([1, 3, 7]), (D['hk_type'] == 1).astype(float), np.nan)
         D['hk_other_prov'] = np.where(D['hk_prov'].notna() & D['prov'].notna() & (D['hk_prov'] > 0),
                                       (D['hk_prov'] != D['prov']).astype(float), np.nan)
@@ -290,7 +292,7 @@ def cell(D, year):
         for lab, lo, hi in (('16_17', 16, 17), ('16_18', 16, 18)):
             k = D[D['age'].between(lo, hi)]
             Gk = groups(k)
-            R[f'K_track_{lab}'] = {y: rate(k, y, Gk) for y in ('k_ordinary_hs', 'k_vocational', 'k_not_in_school',
+            R[f'K_track_{lab}'] = {y: rate(k, y, Gk) for y in ('k_acad_past_junior', 'k_ordinary_hs', 'k_vocational', 'k_not_in_school',
                                                                 'k_still_junior_or_below', 'k_college_already')}
         o = D[D['age'].between(16, 18) & (D['k_ordinary_hs'] == 1)]
         Go = groups(o)

@@ -1203,6 +1203,18 @@
     "ratio_q4_q1": 0.812
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": 450,
+     "mean": 0.572,
+     "se": 0.033,
+     "bottom40": 0.547,
+     "top40": 0.601,
+     "q1": 0.546,
+     "q4": 0.607,
+     "gap40": 0.054,
+     "gap40_se": 0.077,
+     "ratio_q4_q1": 1.111
+    },
     "k_ordinary_hs": {
      "n": 600,
      "mean": 0.403,
@@ -1265,6 +1277,18 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 740,
+     "mean": 0.61,
+     "se": 0.025,
+     "bottom40": 0.568,
+     "top40": 0.636,
+     "q1": 0.564,
+     "q4": 0.617,
+     "gap40": 0.068,
+     "gap40_se": 0.057,
+     "ratio_q4_q1": 1.094
+    },
     "k_ordinary_hs": {
      "n": 890,
      "mean": 0.44,
@@ -1699,6 +1723,12 @@
     "se": 0.057
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
     "k_ordinary_hs": {
      "n": 80,
      "mean": 0.29,
@@ -1726,6 +1756,11 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 80,
+     "mean": 0.423,
+     "se": 0.079
+    },
     "k_ordinary_hs": {
      "n": 100,
      "mean": 0.308,
@@ -1947,6 +1982,11 @@
     "se": 0.091
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
     "k_ordinary_hs": {
      "n": 40,
      "mean": 0.435,
@@ -1974,6 +2014,11 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 40,
+     "mean": 0.624,
+     "se": 0.1
+    },
     "k_ordinary_hs": {
      "n": 40,
      "mean": 0.453,
@@ -2465,6 +2510,18 @@
     "ratio_q4_q1": 0.665
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": 480,
+     "mean": 0.517,
+     "se": 0.031,
+     "bottom40": 0.529,
+     "top40": 0.558,
+     "q1": 0.448,
+     "q4": 0.558,
+     "gap40": 0.029,
+     "gap40_se": 0.068,
+     "ratio_q4_q1": 1.247
+    },
     "k_ordinary_hs": {
      "n": 590,
      "mean": 0.405,
@@ -2527,6 +2584,18 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 810,
+     "mean": 0.518,
+     "se": 0.025,
+     "bottom40": 0.493,
+     "top40": 0.572,
+     "q1": 0.48,
+     "q4": 0.526,
+     "gap40": 0.079,
+     "gap40_se": 0.059,
+     "ratio_q4_q1": 1.095
+    },
     "k_ordinary_hs": {
      "n": 920,
      "mean": 0.399,
@@ -2798,6 +2867,12 @@
     "se": 0.067
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": 50,
+     "mean": null,
+     "se": null,
+     "suppressed": "complement of urban split < 30"
+    },
     "k_ordinary_hs": {
      "n": 70,
      "mean": 0.342,
@@ -2825,6 +2900,11 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 100,
+     "mean": 0.465,
+     "se": 0.073
+    },
     "k_ordinary_hs": {
      "n": 110,
      "mean": 0.365,
@@ -3018,6 +3098,11 @@
     "se": 0.089
    },
    "K_track_16_17": {
+    "k_acad_past_junior": {
+     "n": "<30",
+     "mean": null,
+     "se": null
+    },
     "k_ordinary_hs": {
      "n": 30,
      "mean": 0.358,
@@ -3045,6 +3130,11 @@
     }
    },
    "K_track_16_18": {
+    "k_acad_past_junior": {
+     "n": 40,
+     "mean": 0.525,
+     "se": 0.131
+    },
     "k_ordinary_hs": {
      "n": 50,
      "mean": 0.478,
