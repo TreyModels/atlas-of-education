@@ -1,0 +1,38 @@
+{
+ "2020": {
+  "n_population": 2370,
+  "n_tutor_spend_imputed": 1210,
+  "share_imputed_among_non_attenders": 0.843,
+  "share_imputed_positive_among_imputed": 0.733,
+  "ours_class_or_reported_spend": {
+   "weighted": 0.355,
+   "unweighted": 0.358
+  },
+  "yang_rule_NA_as_0": {
+   "weighted": 0.7,
+   "unweighted": 0.704
+  },
+  "yang_rule_R_NA_dropped": {
+   "weighted": 0.835,
+   "unweighted": 0.838
+  }
+ },
+ "2022": {
+  "n_population": 2170,
+  "n_tutor_spend_imputed": "<30",
+  "share_imputed_among_non_attenders": 0.002,
+  "share_imputed_positive_among_imputed": null,
+  "ours_class_or_reported_spend": {
+   "weighted": 0.397,
+   "unweighted": 0.386
+  },
+  "yang_rule_NA_as_0": {
+   "weighted": 0.366,
+   "unweighted": 0.368
+  },
+  "yang_rule_R_NA_dropped": {
+   "weighted": 0.402,
+   "unweighted": 0.391
+  }
+ }
+}

@@ -1,0 +1,19 @@
+rule,PRE_EFF,loss,lo,hi,under,ulo,uhi
+Wealth-only purchasing (frozen rule),0.0,2.473,2.135,2.877,0.002,-0.007,0.009
+Wealth-only purchasing (frozen rule),0.15,3.694,3.185,4.438,0.003,-0.006,0.011
+Wealth-only purchasing (frozen rule),0.3,7.343,5.762,9.341,0.004,-0.005,0.011
+Wealth-only purchasing (frozen rule),0.6,19.286,14.492,25.51,0.005,-0.004,0.013
+Wealth-only purchasing (frozen rule),1.0,38.871,28.879,52.223,0.007,-0.002,0.015
+Wealth-only purchasing (frozen rule),1.5,61.76,45.118,85.257,0.01,-0.001,0.019
+Best linear rule (remedial allowed),0.0,2.458,2.135,2.829,-0.0,-0.01,0.009
+Best linear rule (remedial allowed),0.15,3.138,2.569,3.648,0.147,0.007,0.172
+Best linear rule (remedial allowed),0.3,2.951,2.36,3.814,0.17,0.159,0.185
+Best linear rule (remedial allowed),0.6,3.095,1.509,5.002,0.433,0.343,0.504
+Best linear rule (remedial allowed),1.0,4.755,3.183,7.195,0.643,0.563,0.697
+Best linear rule (remedial allowed),1.5,14.45,10.222,26.856,0.679,0.641,0.717
+Best bottom-suppression rule (weakest buy less),0.0,0.679,0.491,0.956,-0.052,-0.075,-0.041
+Best bottom-suppression rule (weakest buy less),0.15,3.512,2.661,4.89,-0.044,-0.053,-0.035
+Best bottom-suppression rule (weakest buy less),0.3,8.465,6.347,11.792,-0.042,-0.05,-0.034
+Best bottom-suppression rule (weakest buy less),0.6,22.586,16.758,30.386,-0.04,-0.05,-0.033
+Best bottom-suppression rule (weakest buy less),1.0,44.384,32.807,59.39,-0.038,-0.048,-0.03
+Best bottom-suppression rule (weakest buy less),1.5,69.244,50.872,93.985,-0.035,-0.046,-0.028

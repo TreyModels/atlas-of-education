@@ -1,0 +1,12 @@
+# Review A of PLAN_v14 (research design; Opus subagent, 13 Dec 2026)
+
+Verdict: build with changes. Key must-changes (condensed; full text in session):
+1. Effect units: use TUT_STD so effects are in SD; POST_EFF applies per term and per holiday, so give it its own small axis (0, 0.05, 0.15, 0.30) or fix it. Option (i) for the prevalence definition, with the flag redefined as one year of term-time academic tutoring.
+2. Rank moment: the band is far too narrow (2022 ratio 95% CI roughly 1.0-3.3, bottom cell n=80); match 2020 to the no-ban arm and 2022 to the ban arm; selection and effect trade off on a ridge, so report a feasibility frontier, not an identified effect; save self-report noise as a drawn nuisance parameter.
+3. Measurement: rel is a loading, so noisy R2 = rel^2 x true R2. Three R2 sources conflict (PISA ESCS 0.08-0.17; paper's CFPS net assets 7-19%; CFPS test-on-income 0.00-0.05). Decide the primary socioeconomic filter before locking, and save enough to rebuild both a PISA-pegged and a CFPS-pegged kept set. Add test-score noise on the outcome side.
+4. Filters conflict: model local probit track gap has median 0.52 vs CFPS 0.18-0.20 (approx. 27% of worlds pass). Write the contingency rule now; lock before the smoke test.
+5. Save everything: decompose every feasible world; all 64 arm gaps; full paper metrics (10/10, gates, destinations, channel gaps, displacement, reweighted 10/10, income of poor winners); boarding-off, routes-off, ban x boarding; Table 7 variants in all wide-band worlds. Sobol and Table 4 stay on the v1 ensemble.
+6. Scenarios: Yang's income gradient is missing; CIEFR mixes Liu and uses an all-levels rate; rule for CFPS national 0.224 vs Guangdong 0.180; calibrate BAN_GRAD from the 2020 and 2022 ratios; resolve the Yang 2022 recomputation inconsistency (0.323 < 0.343).
+7. Regression: save both the pre-exam and the senior-high regressions; add a CFPS-style regression (score at 15 on tutoring plus survey income).
+Headline: pre-register the primary region (CFPS-academic x 0.05-0.30 SD; equal weights), the effect frontier per scenario, and Yang's own cell as the named alternative. Caveat: the gap's stability is largely enforced by the R2 filter (corr 0.70).
+Should-change: pin seat counts to the Guangzhou plan; flag CFPS as national and borrowed; report within-class rank by income in every cell; settle on 5,120 worlds; check the boarding gradient's age.

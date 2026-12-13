@@ -198,8 +198,11 @@ if __name__ == '__main__':
         ids = list(np.random.default_rng(7).permutation(ids)[:lim])
     else:
         ids = list(np.random.default_rng(7).permutation(ids))       # load balance; order does not affect results
+    part = sys.argv[4] if len(sys.argv) > 4 else ''          # 'a:b' = positions a..b of the permutation (split across servers)
+    if part:
+        a, b = (int(x) for x in part.split(':')); ids = ids[a:b]
     out = HERE / 'results'; out.mkdir(exist_ok=True)
-    fn = out / (f'v13_{which}.csv' if not lim else f'v13_{which}_sub{lim}.csv')
+    fn = out / (f'v13_{which}_part{a}_{b}.csv' if part else f'v13_{which}.csv' if not lim else f'v13_{which}_sub{lim}.csv')
     rows = []; t0 = time.time()
     with ProcessPoolExecutor(workers) as pool:
         for n_done, r in enumerate(pool.map(one, ids, chunksize=1), 1):
