@@ -79,3 +79,12 @@ Pass bands are descriptive (made-up bars). Near-misses and graded effects are re
 ## Compute
 
 MacBook (8 cores, 7 workers); AutoDL server unreachable on 13 Dec. NumPy 1.24.3 as in all frozen runs.
+
+## Amendment 1 (13 Dec 2026, before any v2 result was inspected)
+
+Platform: Trey's instruction. All v2 runs use current NumPy/pandas on the AutoDL server (NumPy 2.5.5,
+pandas 3.1.2), not the NumPy 1.24.3 of the December freeze. Nobody looked at results from the partial runs
+on 1.24.3 (Mac and server); they were stopped and discarded. The frozen v1 is re-run on the new NumPy
+(`frozen_check.py`, 342 settings) and any difference from the archive is reported. Gate G2 (agreement with the
+1.24.3 archive) becomes a reported number, not a pass condition; G1 (v6 at v1 switches equals v5 on the same
+platform) and G3 still gate.
