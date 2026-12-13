@@ -143,7 +143,7 @@ if __name__ == '__main__':
         ids = ids[:int(sys.argv[2])]
     tasks = [(i, t) for i in ids for t in ('Y', 'O')]
     out = HERE / 'results'; out.mkdir(exist_ok=True)
-    tag = 'smoke' if len(sys.argv) > 2 and int(sys.argv[2]) > 0 else 'runs'
+    tag = f'sub{sys.argv[2]}' if len(sys.argv) > 2 and int(sys.argv[2]) > 0 else 'runs'
     fn = out / f'v21a1_{tag}_t{TARGET:g}_u{U_MULT:g}.csv'
     rows = []; t0 = time.time()
     with ProcessPoolExecutor(int(sys.argv[1])) as pool:

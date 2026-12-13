@@ -1,0 +1,43 @@
+rows 5940, settings 297, techs ['O', 'Y']
+
+=== tech O (n settings 297) ===
+calibration status: {'ok': 297} | monotone share 1.0
+p0 median [p10, p90]: 13.01 [11.62, 14.33] | corr(p0, PRE_EFF) 0.08
+bm participation at p0 (full n): 0.20 [0.19, 0.20]
+converged share (all runs): 1.0 | hit iter cap: 0.0 | out of support max 5e-05 | infeasible at 0 max 0.0
+gap (rich40 - poor40, pp) by regime:
+   noban    22.46 [14.73, 31.46]
+   base     21.92 [14.13, 30.44]
+   fullban  19.96 [12.16, 28.55]
+   bm - fullban (tutoring under black market): 2.03 [-0.43, 4.72]
+   noban - bm (effect of the ban as enforced): 0.48 [-1.48, 2.35]
+   Shapley home  8.43 [2.44, 18.42]  share of total 0.55 [0.25, 0.83]
+   Shapley zone  4.64 [0.83, 9.90]  share of total 0.30 [0.06, 0.57]
+   Shapley tut   2.11 [0.34, 4.36]  share of total 0.13 [0.02, 0.30]
+noban participation: 0.27 [0.26, 0.28] (CFPS Guangdong 12-15 2020, any class: 0.698)
+bm participation gap40: 0.48 [0.47, 0.49] | noban gap40 0.61 [0.59, 0.62] (CFPS national 12-15 gap40 2020: 0.243)
+mean spending among takers (bm): 0.08 [0.08, 0.08] | carry among takers 0.50 [0.50, 0.50]
+Paper C: OLS beta 0.03 [-0.03, 0.08] | true effect 0.06 [0.01, 0.12] | bias -0.04 [-0.06, -0.01]
+         corr(p, talent) 0.02 [-0.05, 0.07] | corr(p, wealth) 0.61 [0.60, 0.62]
+track values: V_acad 1.73 [1.73, 1.74] V_elite 1.89 [1.87, 1.91] | P(uni|regular acad) 0.07 [0.05, 0.09] P(uni|elite) 0.68 [0.60, 0.75]
+
+=== tech Y (n settings 297) ===
+calibration status: {'ok': 297} | monotone share 1.0
+p0 median [p10, p90]: 15.11 [13.45, 16.90] | corr(p0, PRE_EFF) 0.043
+bm participation at p0 (full n): 0.20 [0.20, 0.21]
+converged share (all runs): 1.0 | hit iter cap: 0.0 | out of support max 5e-05 | infeasible at 0 max 0.0
+gap (rich40 - poor40, pp) by regime:
+   noban    41.13 [32.91, 48.55]
+   base     34.96 [27.85, 42.53]
+   fullban  19.96 [12.16, 28.55]
+   bm - fullban (tutoring under black market): 14.90 [10.88, 18.63]
+   noban - bm (effect of the ban as enforced): 5.77 [2.89, 8.71]
+   Shapley home  8.57 [2.38, 17.57]  share of total 0.29 [0.11, 0.51]
+   Shapley zone  4.22 [0.78, 9.05]  share of total 0.15 [0.03, 0.28]
+   Shapley tut   15.43 [12.23, 18.71]  share of total 0.54 [0.38, 0.73]
+noban participation: 0.27 [0.26, 0.29] (CFPS Guangdong 12-15 2020, any class: 0.698)
+bm participation gap40: 0.49 [0.47, 0.50] | noban gap40 0.63 [0.61, 0.64] (CFPS national 12-15 gap40 2020: 0.243)
+mean spending among takers (bm): 0.08 [0.08, 0.08] | carry among takers 0.50 [0.50, 0.50]
+Paper C: OLS beta 1.47 [1.44, 1.50] | true effect 1.53 [1.53, 1.54] | bias -0.06 [-0.10, -0.03]
+         corr(p, talent) -0.00 [-0.07, 0.05] | corr(p, wealth) 0.62 [0.61, 0.63]
+track values: V_acad 1.73 [1.73, 1.74] V_elite 1.89 [1.87, 1.91] | P(uni|regular acad) 0.07 [0.05, 0.09] P(uni|elite) 0.68 [0.60, 0.75]

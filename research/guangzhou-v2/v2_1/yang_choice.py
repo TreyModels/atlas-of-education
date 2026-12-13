@@ -69,7 +69,8 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
         import cupy as xp
     else:
         xp = np
-    g = lambda a: xp.asarray(a)
+    f32 = bool(Y.get('f32', False)) and xp is not np   # single precision on GPU (consumer cards run float64 at ~1/64 speed)
+    g = (lambda a: xp.asarray(a, dtype=xp.float32)) if f32 else (lambda a: xp.asarray(a))
     pg_h = pg; pg = g(pg); hp_d = g(hp); y_d = g(y)
     cost = (1.0 + pz + phi * g(a_j_bm[jp]))[:, None] * pg[None, :]
     B = y_d[:, None] - es - cost
@@ -84,6 +85,8 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
         eff = xp.broadcast_to((sd_zk0 * dT / SD_HEXAM0)[None, :], (n, pg.size))
     else:
         eff = g(p['PRE_EFF'] * eff_mult * s_pre)[:, None] * (dT / (T(PBAR) - T(0.0)))[None, :]
+    if Y.get('eff_scale', 1.0) != 1.0:          # v2.1 battery: scales Yang's effect with PRE_EFF (ceiling, break-even k)
+        eff = eff * Y['eff_scale']
     zk_det = g(tal + jteach + kg_term + head_home)
     noise = g(p['NOISE'] * eps_zk)
     q1, q2 = 1.0 - p['ACAD'], 1.0 - p['ELITE']
@@ -114,7 +117,7 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
     oos = float(xp.mean((hx < HP_S.min()) | (hx > HP_S.max())))
     inf0 = float(xp.mean(~feas[:, 0]))
     host = (lambda a: a.get()) if xp is not np else (lambda a: a)
-    k, e_star = host(k), host(e_star)
+    k, e_star = host(k), host(e_star).astype(np.float64)
     del U, cc, h_exp, X, eff, u_par, feas, hprep
     p_star = pg_h[k]
     pre = p_star > 0
