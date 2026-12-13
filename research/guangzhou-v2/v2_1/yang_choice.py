@@ -3,8 +3,9 @@
 Parameter values are copied verbatim from Yang's policy_simulation_submission.py (lines 18-56). Functions mirror his
 ces_school_tutoring, admission_probabilities, build_p_grid and the choice block of run_scenario (NumPy, not CuPy).
 """
+from pathlib import Path
+
 import numpy as np
-from scipy.special import ndtri
 
 beta = 0.84412301; gamma = 0.62733618; rho = 2.38847978
 es = 0.1826; p0 = 0.8726899; omega = 0.308160
@@ -16,14 +17,13 @@ alpha_ref = 0.1; tol_yang = 0.01; max_iter = 100
 SD_HEXAM0 = 0.6965740041794847     # SD of his exam index, full-ban run, seed 20251001 (computed 13 Dec 2026)
 PBAR = 0.10545069693098087         # his mean spend among takers, baseline run, seed 20251001
 
-# his generation-0 (bootstrap) child consumption policy, on his initial parent sample (rebuild_initial_snapshot)
-_rs = np.random.RandomState(20251001)
-_hp_boot = _rs.lognormal(mean=0.05, sigma=0.4, size=10000).astype(np.float32)
+# Correction after the smoke test (see V2_1_SPEC.md): parents, tiers and the child-consumption policy come from his
+# CONVERGED baseline (final generation of his own run, seed 20251001, docking/results/yang_baseline.csv), not his
+# initial lognormal(0.05, 0.4), which his code uses only to start the iteration.
+_ss = np.load(Path(__file__).resolve().parent / 'yang_steady_baseline.npz')
+SS_HP, SS_JP = _ss['hp'], _ss['jp']                        # sorted by parent human capital
+HP_S, CT_S, CTT_S = _ss['hp'], _ss['ct'], _ss['ctt']        # the policy his code carries into the next generation
 _Xi = float((beta * (1.0 + r - deltaK) ** (1.0 - rho)) ** (1.0 / rho))
-_B0 = np.maximum(w * _hp_boot - es, 1e-8)
-_ct = _B0 / (1.0 + _Xi); _ctt = (1.0 + r - deltaK) * (_B0 - _ct)
-_o = np.argsort(_hp_boot)
-HP_S, CT_S, CTT_S = _hp_boot[_o].astype(np.float64), _ct[_o].astype(np.float64), _ctt[_o].astype(np.float64)
 
 
 def T(x):
@@ -53,10 +53,11 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
     pg = grid(regime)
     # income and parent tier from wealth rank
     rng = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(12)[11])
-    hp = np.exp(0.05 + 0.4 * ndtri(wr))
+    k_ss = np.minimum((wr * SS_HP.size).astype(int), SS_HP.size - 1)   # wealth rank -> his steady-state quantile
+    hp = SS_HP[k_ss]
     xi = np.exp(rng.normal(-0.5 * sigma_y ** 2, sigma_y, size=n))
     y = w * hp * xi
-    jp = np.where(wr < 0.5, 0, np.where(wr < 0.9, 1, 2))
+    jp = SS_JP[k_ss]
     phi = Y.get('phi', 3.5) if regime == 'bm' else 0.0
     cost = (1.0 + p0 + phi * a_j_bm[jp])[:, None] * pg[None, :]
     B = y[:, None] - es - cost

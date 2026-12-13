@@ -1,0 +1,31 @@
+{
+ "baseline": {
+  "n": 10000,
+  "participation": 0.6433,
+  "part_gap40": 0.7595000000000001,
+  "elite_share": 0.2447,
+  "elite_gap40_pp": 24.700000000000003,
+  "elite_gap40_eqprep_pp": 5.165675446049278,
+  "mean_p": 0.06783643364906311
+ },
+ "ban_private": {
+  "n": 10000,
+  "participation": 0.0,
+  "part_gap40": 0.0,
+  "elite_share": 0.2546,
+  "elite_gap40_pp": 13.950000000000001,
+  "elite_gap40_eqprep_pp": 0.30755351431148714,
+  "mean_p": 0.0
+ },
+ "ban_blackmarket": {
+  "n": 10000,
+  "participation": 0.3337,
+  "part_gap40": 0.7202500000000001,
+  "elite_share": 0.2511,
+  "elite_gap40_pp": 22.749999999999996,
+  "elite_gap40_eqprep_pp": -2.0181537273078476,
+  "mean_p": 0.029955053701996803
+ },
+ "_numpy": "2.5.5",
+ "_cupy": "14.2.0"
+}
