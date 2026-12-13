@@ -94,6 +94,11 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
     X = (zk_det[:, None] + eff).astype(xp.float32)
     R = xp.sort(zk_det + noise)
     HPg, CTg, CTTg = g(HP_S), g(CT_S), g(CTT_S)
+    # v1.2: family taste for tutoring, lognormal multiplier on the weight on the child's future (mean 1, log sd
+    # Y['taste_sd']; 0 = Yang). Own random stream, independent of ability and wealth.
+    sd_t = float(Y.get('taste_sd', 0.0))
+    _z = np.random.default_rng(np.random.SeedSequence(p['seed']).spawn(13)[12]).normal(size=n)
+    taste = g(np.exp(sd_t * _z - 0.5 * sd_t ** 2))
     tol = tol_yang * sd_zk0 / SD_HEXAM0
     rows = xp.arange(n); it = 0; conv = False; dist = np.nan; prev = None; changed = np.nan
     while it < Y.get('max_iter', max_iter):
@@ -102,7 +107,7 @@ def choose(p, *, tal, jteach, kg_term, head_home, eps_zk, wr, eff_mult, s_pre, s
         mult = pi0 * vt[0] + pi1 * vt[1] + pi2 * vt[2]
         h_exp = A_u * hprep * mult
         cc = xp.interp(h_exp, HPg, CTg) + beta * xp.interp(h_exp, HPg, CTTg)
-        U = xp.where(feas, u_par + gamma * crra(xp.maximum(cc, 1e-8)), -xp.inf)
+        U = xp.where(feas, u_par + gamma * taste[:, None] * crra(xp.maximum(cc, 1e-8)), -xp.inf)
         k = xp.argmax(U, axis=1)
         e_star = eff[rows, k]
         Rnew = xp.sort(zk_det + e_star + noise)
