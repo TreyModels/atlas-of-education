@@ -1,0 +1,12 @@
+Guangzhou papers | 14 December 2026
+
+Clean contains the revised papers. Tracked shows this round of text changes against the Atlas Bridge drafts with earlier revisions accepted. Previous_tracked preserves the original Word files and their revision history.
+
+2026a
+Sections 5.1.1 and 5.4 give the gap between the richest and poorest tenths and the count behind 9% (30 of 342 settings).
+
+2026b
+C1 and C2 clarify the weights and university cutoff. F5b distinguishes the treatment of missing responses. F13b gives the gaps for splits A through G. F14b corrects the respondent counts. F14r clarifies which purchasing rules were available and adds the grade-rank comparison.
+
+2026c
+Section 5.2 clarifies the comparison across purchasing rules and reports grade rank separately. Figure 3 and its caption identify the dotted line as a shortfall equal to the base gain. The legend is embedded in the image, so rejecting the text edits in Word leaves the revised legend in place. The original figure is in Previous_tracked.
