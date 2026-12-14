@@ -1,0 +1,31 @@
+{'frozen': 342, 'noses': 753, 'absgap': 324}
+ran 844 settings in 1249 s
+gate: base coalition reproduces rev26 metrics in 844/844; frozen settings matching final_shapley.csv: 342/342 PASS
+{
+ "noses": {
+  "n": 753,
+  "median_T": 1.6419946912623324,
+  "median_gap": 24.126895461285358,
+  "shares_pct": {
+   "home": 58.80796242950545,
+   "zone": 20.86757363590651,
+   "routes": 10.943843076273154,
+   "tutoring": 9.402019739383084,
+   "kindergarten": 2.662990191634258,
+   "boarding": -2.6843890727024613
+  }
+ },
+ "absgap": {
+  "n": 324,
+  "median_T": 1.7236488300568555,
+  "median_gap": 25.57960121705092,
+  "shares_pct": {
+   "home": 58.64357296215143,
+   "zone": 21.247827084908206,
+   "routes": 10.731468285466395,
+   "tutoring": 9.464894478618081,
+   "kindergarten": 2.594394050870192,
+   "boarding": -2.6821568620143124
+  }
+ }
+}

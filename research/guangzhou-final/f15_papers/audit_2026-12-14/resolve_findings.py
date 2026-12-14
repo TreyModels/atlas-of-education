@@ -20,7 +20,7 @@ db.execute("""UPDATE findings SET claim=?, evidence=?, fix=? WHERE finding_id=50
     "Cite the OECD PISA 2015 volume and table that gives the 18% (and say B-S-J-G), or delete the clause."))
 
 DEST = "research/guangzhou-final/decile_destinations/ (Bridge 8 Dec 2026, byte-identical; git ac85759c earlier version)"
-RECON = "research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; saved outputs checked, scripts not re-executed: AutoDL unreachable)"
+RECON = "research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; re-executed on the MacBook 14 Dec: F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14)"
 FIVE = "Five-metric agreement (T, S, S*, poor40, rich40) checked against final_arms.csv: f14_ab.csv base arm and boarding_channel_check baseline both max |diff| = 0 in 342/342 (original 12 Dec audit output not located)."
 BE = "research/guangzhou-final/break_even_boarding_2026-12-06/ (Bridge attachment 5 Dec 2026, byte-identical)"
 R = {
@@ -37,14 +37,14 @@ R = {
  29: ("closed", "not_applicable", "Uncited entry deleted from 2026c bibliography."),
  30: ("closed", "not_applicable", "Uncited entry deleted from 2026c bibliography (Bray 1999a remains; letters are shared across the three papers)."),
  35: ("false_alarm", "not_applicable", "Letters are shared across the three companion papers: Admissions Office 2026d and Education Bureau 2026a are in 2026b. Consistent series lettering, no edit."),
- 36: ("open", "unresolved", "2.8 and 23.9 pp need paired poor10/rich10 gaps for the no-tutoring and no-home arms. No archived file holds them (final_arms.csv has 40% columns only); regeneration needs a simulator run on AutoDL, which is unreachable. Text unchanged."),
+ 36: ("closed", "regenerated", "Regenerated in research/guangzhou-final/regenerated_2026-12-14/extreme_decile_and_T.py (gate 342/342 vs final_arms.csv at 1e-12): paired median gap change -2.81 (no tutoring), -23.93 (no home). Text correct; 2026b provenance now cites the file."),
  37: ("closed", "original", "2026c now gives 34.1% under the ban and 34.2% without (final_arms / F14 outputs)."),
  38: ("closed", "original", "Added grade-rank share: cfps_export_v14.json code-6 shares 2020/2022 class 14.8%/15.9%, grade 28.7%/26.0%."),
  39: ("closed", "not_applicable", "'post-hoc' added in 2026c abstract and introduction."),
  40: ("closed", "original", "'retained 354 settings, 329 of them among the original 342'."),
  41: ("closed", "original", "'bracketing' replaced; sentence now calls the r² figures preliminary small-sample estimates and gives the design-based 0.014–0.033 from 2026b Section F14a."),
  42: ("closed", "original", "Destinations source restored to " + DEST + ": t10_20_poor10 35.08, t20_40_poor10 18.10, t10_20_rich10 9.14 (the 9.1%), t20_40_rich10 0.98. Cited in 2026b data-provenance sentence."),
- 43: ("open", "unresolved", "T range 1.59–1.78 is not in 2026b Table F9a nor in the reconstruction's F9a.csv (gaps only). Needs a T column from an F9a rerun on AutoDL, or Trey drops the range. Text unchanged."),
+ 43: ("closed", "regenerated", "Regenerated in research/guangzhou-final/regenerated_2026-12-14/extreme_decile_and_T.py: median T 1.588-1.784 across the eight F9a interventions, baseline 1.725; same cohorts as F9a.csv (gap changes equal to 3e-14). Source line now cites the regeneration."),
  44: ("closed", "not_applicable", "'Table F13b' -> 'Section F13b' (values are in the F13 text and supplement summary.csv: 57.58, 25.28)."),
  45: ("closed", "not_applicable", "Gap labelled '40/40'."),
  46: ("closed", "original", "Fade-out defined: DECAY above 0.7 / below 0.3. Recomputed medians from rev26_results + final_arms: 0.960 (n=85) and 1.102 (n=110)."),
@@ -64,7 +64,7 @@ R = {
  60: ("false_alarm", "original", "Table D1 uses population SDs: ratios 0.994, 0.985, 0.915, 1.004, 1.004 round exactly to the printed 0.99, 0.98, 0.91, 1.00, 1.00."),
  61: ("open", "unresolved", "Liu et al. (2024) full text is behind SAGE/Cloudflare bot protection (not bypassed). Abstract (Semantic Scholar) confirms 486 parent questionnaires and 23 interviews at one Guangzhou school but has no 19.75%. Not shown unsupported, so not removed. Trey to check the PDF."),
  62: ("closed", "original", "+4.83 -> +4.82 (final_shapley.csv mean shapley_zone_gap 4.82497)."),
- 63: ("closed", "original", "F7/F8 now cite " + BE + ". D2-D3 and F7b outputs remain 'available from the author' (not recovered; regeneration needs AutoDL)."),
+ 63: ("closed", "original", "F7 and F8 from research/guangzhou-final/break_even_boarding_2026-12-06/; F7b and D3 from cfps_boarding_filter_2026-12-07/ (Bridge 7 Dec, re-executed byte-identical / all values reproduced); D2 regenerated in research/guangzhou-final/regenerated_2026-12-14/d2_shapley.py (gate 844/844, every cell reproduced). Evidence basis is original for F7, F7b, F8, D3 and regenerated for D2."),
 }
 for fid, (res, basis, note) in R.items():
     db.execute("UPDATE findings SET resolution=?, evidence_basis=?, resolution_note=? WHERE finding_id=?", (res, basis, note, fid))

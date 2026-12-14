@@ -19,14 +19,16 @@ L += ["## Resolution (14 Dec 2026)", "",
       "Corrections were applied to Astra's Clean papers (final_2026-12-14/Clean) by apply_corrections.py: corrected_2026-12-14/Clean",
       "and corrected_2026-12-14/Tracked (author Claude). Accept-all of each tracked file equals the clean file and reject-all equals",
       "Astra's text (checked paragraph by paragraph). EDIT_LOG.tsv lists every edit with its finding ID.", "",
-      "Evidence basis: original = output archived at the time of the claim; reconstructed = Astra's independent 14 Dec reconstruction",
-      "(saved outputs checked, scripts not re-executed); unresolved = no archived or reconstructed evidence.", "",
+      "Evidence basis: original = output archived at the time of the claim (recovered from git or the Bridge); reconstructed = Astra's",
+      "independent 14 Dec reconstruction, re-executed here with identical outputs; regenerated = rerun on 14 Dec from the frozen design",
+      "with a gate that reproduces archived metrics at 1e-12 (research/guangzhou-final/regenerated_2026-12-14/); unresolved = none of these.", "",
       "| Resolution | Evidence basis | Findings |", "|---|---|---|"]
 for r in c.execute("SELECT resolution, evidence_basis, count(*) FROM findings GROUP BY 1,2 ORDER BY 1,2"):
     L.append("| " + " | ".join(str(x) for x in r) + " |")
-L += ["", "Not tied to one finding: the reconstruction's scripts (F9a.py, F9bc.py, F10.py) were not executed, because AutoDL was",
-      "unreachable and simulator runs are not allowed on the Mac. The five-metric 10^-12 claim was checked against two fresh",
-      "replays (f14_ab.csv base arm; boarding-channel baseline): max difference 0 in all 342 settings for T, S, S*, poor40, rich40.", ""]
+L += ["", "Not tied to one finding: the reconstruction's scripts (F9a.py, F9bc.py, F10.py) were executed on the MacBook on 14 Dec",
+      "(with Trey's permission): F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14. The five-metric 10^-12 claim was",
+      "checked against two fresh replays (f14_ab.csv base arm; boarding-channel baseline): max difference 0 in all 342 settings for",
+      "T, S, S*, poor40, rich40. F7b and D3 originals re-executed with identical results; D2 regenerated, every cell reproduced.", ""]
 for title, cond in [("Open findings", "resolution='open'"), ("Closed findings", "resolution='closed'")]:
     L += [f"## {title}", "", "| # | Paper | Sev | Sentence | Claim | Evidence basis | Resolution note |", "|---|---|---|---|---|---|---|"]
     for r in c.execute(f"SELECT finding_id, paper_id, coalesce(severity,''), coalesce(sent_id,''), claim, evidence_basis, resolution_note FROM findings WHERE {cond} ORDER BY {order}, paper_id, finding_id"):

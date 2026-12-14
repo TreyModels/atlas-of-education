@@ -1,0 +1,1 @@
+gate: base coalition reproduces rev26 metrics in 844/844; frozen settings matching final_shapley.csv: 342/342 PASS
