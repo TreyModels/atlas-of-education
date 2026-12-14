@@ -8,7 +8,7 @@ Auditors: sonnet-a, sonnet-b, sonnet-c (one per paper); coordinator Claude Opus.
 | Paper | Sentences checked | Fault | Needs Trey | False alarm |
 |---|---|---|---|---|
 | 2026a | 539 / 539 | 14 | 0 | 8 |
-| 2026b | 2452 / 2452 | 14 | 4 | 10 |
+| 2026b | 2452 / 2452 | 17 | 1 | 10 |
 | 2026c | 664 / 664 | 7 | 0 | 4 |
 
 Every main result recomputes from the run-level files (F13 splits, F14/F14r incl. the chi-squared counts
@@ -19,9 +19,6 @@ were never archived, or point to places that do not exist.
 
 | # | Paper | Sev | Category | Sentence | Claim | Fix |
 |---|---|---|---|---|---|---|
-| 5 | b | medium | dangling_reference | b-p1234-s03 | Guangzhou_additional_analyses_2026-12-12.zip | Say where it lives (Bridge attachment with SHA-256, or add to the public release), or remove the file name. |
-| 7 | b | medium | dangling_reference | b-p1890-s02 | Guangzhou_additional_analyses_2026-12-12.zip | As finding for the same zip: state the archive location or include it in the release. |
-| 55 | b | medium | number_untraceable | b-p1303-s05 | F10: standardised medians 47.7% and 88.9%, paired median gap 40.4 points (5th-95th 16.2-61.0); unstandardised 44.3/89.7 gap 44.5. | Archive the supplementary outputs (Bridge attach with SHA-256) so these tables can be checked, or state in G1 which tables rest on author-held files. |
 | 61 | b | low | other | b-p0607-s00 | B8 / Table B8 row 1: '19.75% at one Guangzhou school' attributed to Liu et al. (2024). | Confirm 19.75% against the full text of Liu et al. (2024) or cite the note. |
 
 ## Faults
@@ -46,12 +43,15 @@ were never archived, or point to places that do not exist.
 | 51 | a | low | number_untraceable | a-p0178-s03 | An estimated 5.03% fall below Guangzhou's minimum livelihood threshold for a three-person household (dibao, ¥47,772). | Add the Guangzhou dibao notice as a reference for the threshold and year. |
 | 52 | a | low | style | a-p0042-s01 | Guangzhou Admissions Office references are lettered 2026a, 2026b, 2026c, 2026e (no 2026d). | Re-letter to a, b, c, d and Bray 1999 (or restore the missing entries). |
 | 4 | b | low | dangling_reference | b-p1886-s02 | tive calibration-screen Shapley checks (Sections D2–D3), | Write 'Tables D2-D3 (Section D)'. |
+| 5 | b | low | dangling_reference | b-p1234-s03 | Guangzhou_additional_analyses_2026-12-12.zip | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
+| 7 | b | low | dangling_reference | b-p1890-s02 | Guangzhou_additional_analyses_2026-12-12.zip | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
 | 15 | b | low | bib_uncited |  | Bray, M. (2014). The impact of shadow education on student academic achievement: Why the research is inconclusive and what can be done about it. Asia Pacific Education Review, 15(3), 381–389. https://doi.org/10.1007/s12564-014-9326-9 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
 | 16 | b | low | bib_uncited |  | Bray, M. (2017). Schooling and its supplements: Changing global patterns and implications for comparative education. Comparative Education Review, 61(3), 469–491. https://doi.org/10.1086/692709 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
 | 17 | b | low | bib_uncited |  | Bray, M., Kobakhidze, M. N., Liu, J., & Zhang, W. (2016). The internal dynamics of privatised public education: Fee-charging supplementary tutoring provided by teachers in Cambodia. International Journal of Educational Development, 49, 291–299. https://doi.org/10.1016/j.ijedudev.2016.04.003 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
 | 18 | b | low | bib_uncited |  | Chan, C., & Bray, M. (2014). Marketized private tutoring as a supplement to regular schooling: Liberal Studies and the shadow sector in Hong Kong secondary education. Journal of Curriculum Studies, 46(3), 361–388. http://hdl.handle.net/10722/196809 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
 | 23 | b | low | bib_uncited |  | Liu, H. (2024). Meritocracy as authoritarian co-optation: Political selection and upward mobility in China. American Political Science Review, 118(4), 1856–1872. https://doi.org/10.1017/S000305542300120X | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
 | 28 | b | low | bib_uncited |  | Zhang, W., & Bray, M. (2018). Equalising schooling, unequalising private supplementary tutoring: Access and tracking through shadow education in China. Oxford Review of Education, 44(2), 221–238. https://doi.org/10.1080/03054985.2017.1389710 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
+| 55 | b | low | obsolete_reference | b-p1303-s05 | F10: standardised medians 47.7% and 88.9%, paired median gap 40.4 points (5th-95th 16.2-61.0); unstandardised 44.3/89.7 gap 44.5. | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
 | 56 | b | low | other | b-p0846-s00 | Table E1 row 1: 'three unimplemented policy levers are inactive' (BLOCK_ABOVE, ELITE_BUY, ZONE_ADMIT, Table B7 last row). | Say 'three policy levers that are off' instead of 'unimplemented'. |
 | 57 | b | low | equation_mismatch | b-p0644-s00 | Table C1 stage 5 gives term-time demand base_t,i with 'tw_i/mean(tw)' but no holiday equation, although HOL_SHARE is listed as an active parameter; mean(tw) is not defined. | Write mean over academic pupils, and add the parallel holiday line with HOL_SHARE and p_hol. |
 | 58 | b | low | internal_contradiction | b-p1096-s00 | Table F5b row 4 is labelled 'His imputation rule, residual missing excluded (sensitivity only)' (83.5% / 40.2%). | Relabel row 4 as 'Reconstructed rule, residual missing dropped (sensitivity, not his code)'. |
