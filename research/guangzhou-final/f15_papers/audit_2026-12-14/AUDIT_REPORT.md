@@ -24,18 +24,18 @@ Astra's text (checked paragraph by paragraph). EDIT_LOG.tsv lists every edit wit
 
 Evidence basis: original = output archived at the time of the claim (recovered from git or the Bridge); reconstructed = Astra's
 independent 14 Dec reconstruction, re-executed here with identical outputs; regenerated = rerun on 14 Dec from the frozen design
-with a gate that reproduces archived metrics at 1e-12 (research/guangzhou-final/regenerated_2026-12-14/); unresolved = none of these.
+with a gate that reproduces archived metrics at 1e-12 (research/guangzhou-final/regenerated_2026-12-14/); external_source = primary
+document located by Astra on 14 Dec (OECD 2016 p. 8; 穗民〔2026〕78号; Liu et al. 2024 Table 3); unresolved = none of these.
 
 | Resolution | Evidence basis | Findings |
 |---|---|---|
+| closed | external_source | 3 |
 | closed | not_applicable | 17 |
 | closed | original | 12 |
 | closed | reconstructed | 4 |
 | closed | regenerated | 2 |
-| closed | unresolved | 1 |
 | false_alarm | not_applicable | 24 |
 | false_alarm | original | 1 |
-| open | unresolved | 2 |
 
 Not tied to one finding: the reconstruction's scripts (F9a.py, F9bc.py, F10.py) were executed on the MacBook on 14 Dec
 (with Trey's permission): F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14. The five-metric 10^-12 claim was
@@ -46,8 +46,6 @@ T, S, S*, poor40, rich40. F7b and D3 originals re-executed with identical result
 
 | # | Paper | Sev | Sentence | Claim | Evidence basis | Resolution note |
 |---|---|---|---|---|---|---|
-| 51 | a | low | a-p0178-s03 | An estimated 5.03% fall below Guangzhou's minimum livelihood threshold for a three-person household (dibao, ¥47,772). | unresolved | ¥47,772 = ¥1,327 x 3 x 12. The 2025 Guangzhou dibao is ¥1,309 per person per month (gz.gov.cn post_10291577), giving ¥47,124. ¥1,327 may be the 2026 standard; not found. Needs Trey's source. Text unchanged. |
-| 61 | b | low | b-p0607-s00 | B8 / Table B8 row 1: '19.75% at one Guangzhou school' attributed to Liu et al. (2024). | unresolved | Liu et al. (2024) full text is behind SAGE/Cloudflare bot protection (not bypassed). Abstract (Semantic Scholar) confirms 486 parent questionnaires and 23 interviews at one Guangzhou school but has no 19.75%. Not shown unsupported, so not removed. Trey to check the PDF. |
 
 ## Closed findings
 
@@ -58,7 +56,7 @@ T, S, S*, poor40, rich40. F7b and D3 originals re-executed with identical result
 | 41 | a | medium | a-p0180-s01 | weighted correlations between log household net assets and youth cognitive scores in CFPS 2020 and 2022 yield r2 = 7.1% (n = 264) and 18.8% (n = 72), bracketing the frozen 8%-17% window | original | 'bracketing' replaced; sentence now calls the r² figures preliminary small-sample estimates and gives the design-based 0.014–0.033 from 2026b Section F14a. |
 | 42 | a | medium | a-p0132-s02 | Beyond the 44.3% ... a median 35.1% rank in the next tenth, 18.1% between the 20th and 40th percentiles, fewer than 1% below the top 40% (richest tenth: 89.7%, 9.1%, 1.0%); also median 0.0% academic exit and Figure 2. The 35.1% is repeated in the abstract (a-p0003-s03) and conclusion (a-p0237-s03). | original | Destinations source restored to research/guangzhou-final/decile_destinations/ (Bridge 8 Dec 2026, byte-identical; git ac85759c earlier version): t10_20_poor10 35.08, t20_40_poor10 18.10, t10_20_rich10 9.14 (the 9.1%), t20_40_rich10 0.98. Cited in 2026b data-provenance sentence. |
 | 45 | a | medium | a-p0137-s03 | The median placement gap among pupils in the top tenth fell from 34.90 to 13.99 points. | not_applicable | Gap labelled '40/40'. |
-| 50 | a | medium | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | unresolved | No primary source found for 18% (OECD PISA 2015 not in bibliography; web search found none). Clause deleted, per the finding's fix. Trey can restore it with an OECD citation. |
+| 50 | a | medium | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | external_source | Source located by Astra (14 Dec): OECD (2016) PISA 2015 Results in Focus, p. 8, Snapshot of equity: B-S-J-G (China) 18% of science variance explained by SES. Clause restored with subject, jurisdictions and citation; OECD (2016) added to the 2026a bibliography. |
 | 53 | b | medium | b-p1303-s06 | F10: 'The script and per-setting outputs are in the separate F10 archive identified in Section G1.' | reconstructed | F10 now points to the reconstruction in Section G2. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; re-executed on the MacBook 14 Dec: F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14) |
 | 54 | b | medium | b-p1891-s00 | Table F9c note: 'Under research/guangzhou-regression/, decompose.py reads audit_reference.csv ... The README gives replay instructions.' | original | F9c note now says research/guangzhou-regression/ is unlocated and cites Guangzhou_Seasonal_Audit.zip full.csv/demand.csv (mean shortfall 0.0767, residual -0.07577 recomputed) and the reconstruction's f9_replay.csv. |
 | 36 | c | medium | c-p0089-s01 | 'trimming the 44.5-point extreme-decile gap by 2.8 points' (no-tutoring arm) and 'cuts the extreme-decile gap by 23.9 points' (c-p0089-s02, no-home arm). | regenerated | Regenerated in research/guangzhou-final/regenerated_2026-12-14/extreme_decile_and_T.py (gate 342/342 vs final_arms.csv at 1e-12): paired median gap change -2.81 (no tutoring), -23.93 (no home). Text correct; 2026b provenance now cites the file. |
@@ -68,6 +66,7 @@ T, S, S*, poor40, rich40. F7b and D3 originals re-executed with identical result
 | 47 | a | low | a-p0221-s08 | an effect of 0.6 SD ... stays within a conventional survey-error benchmark in 85% of settings ... at 1.5 SD just one of 342 settings meets that post-hoc benchmark. | not_applicable | 'post-hoc' added. |
 | 48 | a | low | a-p0212-s00 | Table 6 row label: Yang (2026) CFPS Calibration B (income gap) | not_applicable | Row label -> 'Calibration B (CIEFR quartile ratio dropped)', matching the text. |
 | 49 | a | low | a-p0054-s02 | Every simulated quantity was executed directly in Python and verified against archived checksums | original | Checksum claim replaced with 'archived admission metrics were reproduced in all 342 retained settings'. Five-metric agreement (T, S, S*, poor40, rich40) checked against final_arms.csv: f14_ab.csv base arm and boarding_channel_check baseline both max /diff/ = 0 in 342/342 (original 12 Dec audit output not located). |
+| 51 | a | low | a-p0178-s03 | An estimated 5.03% fall below Guangzhou's minimum livelihood threshold for a three-person household (dibao, ¥47,772). | external_source | Source located by Astra (14 Dec): Guangzhou notice 穗民〔2026〕78号, 29 May 2026, ¥1,327 per person per month; x 3 x 12 = ¥47,772. Citation and bibliography entry added to 2026a. |
 | 4 | b | low | b-p1886-s02 | tive calibration-screen Shapley checks (Sections D2–D3), | not_applicable | 'Sections D2–D3' -> 'Tables D2–D3' (b-p1886-s02). |
 | 5 | b | low | b-p1234-s03 | Guangzhou_additional_analyses_2026-12-12.zip | reconstructed | b-p1234-s03 now says the 12 Dec zip is unlocated and cites the reconstruction. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; re-executed on the MacBook 14 Dec: F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14). Five-metric agreement (T, S, S*, poor40, rich40) checked against final_arms.csv: f14_ab.csv base arm and boarding_channel_check ba |
 | 7 | b | low | b-p1890-s02 | Guangzhou_additional_analyses_2026-12-12.zip | reconstructed | b-p1890-s02 now cites the reconstruction and says the original is unlocated. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; re-executed on the MacBook 14 Dec: F10.csv and F9a.csv byte-identical, f9_replay.csv within 5.7e-14) |
@@ -82,6 +81,7 @@ T, S, S*, poor40, rich40. F7b and D3 originals re-executed with identical result
 | 57 | b | low | b-p0644-s00 | Table C1 stage 5 gives term-time demand base_t,i with 'tw_i/mean(tw)' but no holiday equation, although HOL_SHARE is listed as an active parameter; mean(tw) is not defined. | original | C1 stage 5 now states the mean over academic pupils and adds the holiday base_h line, matching gz_v5.py lines 309-310. |
 | 58 | b | low | b-p1096-s00 | Table F5b row 4 is labelled 'His imputation rule, residual missing excluded (sensitivity only)' (83.5% / 40.2%). | not_applicable | Row relabelled 'Reconstructed rule ... not his code'. |
 | 59 | b | low | b-p1885-s04 | G1 says f14_ab.csv, f14_c.csv, f14r.csv and gz_v5r.py 'will accompany the public replication release'. | original | G1 now says the F14 files and gz_v5r.py are in the repository on claude/guangzhou-v2. |
+| 61 | b | low | b-p0607-s00 | B8 / Table B8 row 1: '19.75% at one Guangzhou school' attributed to Liu et al. (2024). | external_source | Source located by Astra (14 Dec): Liu et al. (2024) full text (Cardiff University repository), Table 3 p. 8: 96/486 academic tutoring after Double Reduction = 19.75%; primary and secondary pupils at one Guangzhou school. Table B8 cell now states the sample and table. |
 | 62 | b | low | b-p1072-s00 | Table F5, frozen baseline column: Mean Shapley Teachers '+4.83' | original | +4.83 -> +4.82 (final_shapley.csv mean shapley_zone_gap 4.82497). |
 | 63 | b | low | b-p1886-s02 | F7/F7b, F8 and D2-D3 scripts and aggregate outputs 'available from the author' | original | F7 and F8 from research/guangzhou-final/break_even_boarding_2026-12-06/; F7b and D3 from cfps_boarding_filter_2026-12-07/ (Bridge 7 Dec, re-executed byte-identical / all values reproduced); D2 regenerated in research/guangzhou-final/regenerated_2026-12-14/d2_shapley.py (gate 844/844, every cell reproduced). Evidence basis is original for F7, F7b, F8, D3 and regenerated for D2. |
 | 29 | c | low |  | Bray, M. (1996). Counting the full cost: Parental and community financing of education in East Asia. The World Bank in collaboration with UNICEF. | not_applicable | Uncited entry deleted from 2026c bibliography. |

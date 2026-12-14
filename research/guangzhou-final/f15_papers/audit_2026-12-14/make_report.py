@@ -21,7 +21,8 @@ L += ["## Resolution (14 Dec 2026)", "",
       "Astra's text (checked paragraph by paragraph). EDIT_LOG.tsv lists every edit with its finding ID.", "",
       "Evidence basis: original = output archived at the time of the claim (recovered from git or the Bridge); reconstructed = Astra's",
       "independent 14 Dec reconstruction, re-executed here with identical outputs; regenerated = rerun on 14 Dec from the frozen design",
-      "with a gate that reproduces archived metrics at 1e-12 (research/guangzhou-final/regenerated_2026-12-14/); unresolved = none of these.", "",
+      "with a gate that reproduces archived metrics at 1e-12 (research/guangzhou-final/regenerated_2026-12-14/); external_source = primary",
+      "document located by Astra on 14 Dec (OECD 2016 p. 8; 穗民〔2026〕78号; Liu et al. 2024 Table 3); unresolved = none of these.", "",
       "| Resolution | Evidence basis | Findings |", "|---|---|---|"]
 for r in c.execute("SELECT resolution, evidence_basis, count(*) FROM findings GROUP BY 1,2 ORDER BY 1,2"):
     L.append("| " + " | ".join(str(x) for x in r) + " |")

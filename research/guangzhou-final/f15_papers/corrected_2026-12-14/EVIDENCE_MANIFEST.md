@@ -2,7 +2,7 @@
 
 Paths are relative to research/guangzhou-final/ on branch claude/guangzhou-v2. SHA-256 of each file.
 
-Unresolved (no evidence archived, reconstructed or regenerated): the dibao threshold source (finding 51) and Liu et al. (2024) 19.75% (finding 61). The original Guangzhou_additional_analyses_2026-12-12.zip remains unlocated; its results are covered by the executed reconstruction.
+External primary sources located by Astra (14 Dec 2026), now cited in the papers: OECD (2016) PISA 2015 Results in Focus p. 8 (finding 50); Guangzhou notice 穗民〔2026〕78号, 29 May 2026 (51); Liu et al. (2024) Table 3 p. 8, Cardiff University repository (61). No finding remains unresolved. The original Guangzhou_additional_analyses_2026-12-12.zip remains unlocated; its results are covered by the executed reconstruction.
 
 ## Original evidence, restored from git and the Bridge
 

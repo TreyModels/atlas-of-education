@@ -14,7 +14,9 @@ AUTHOR, DATE = "Claude", "2026-12-14T00:00:00Z"
 
 EDITS = {
     "a": [
-        (50, " (and roughly 18% in the earlier PISA 2015 cycle that included Guangdong)", ""),
+        (50, " (and roughly 18% in the earlier PISA 2015 cycle that included Guangdong)",
+             " (and 18% of science-score variance for Beijing, Shanghai, Jiangsu and Guangdong in the earlier PISA 2015 cycle; OECD, 2016, p. 8)"),
+        (51, "(dibao, ¥47,772).", "(dibao, ¥47,772: ¥1,327 per person per month; Guangzhou Civil Affairs Bureau, 2026)."),
         (40, "retained 329 of the original 342 settings when", "retained 354 settings, 329 of them among the original 342, when"),
         (41, "r² = 18.8% (2022 mathematics, n = 72), bracketing the frozen 8%–17% window",
              "r² = 18.8% (2022 mathematics, n = 72). These preliminary national figures from small samples straddle the frozen 8%–17% window; a later design-based export gives an R² on log income of only 0.014–0.033 for the 2016 tests at ages 12 to 15 (Menefee, 2026b, Section F14a)"),
@@ -47,6 +49,8 @@ EDITS = {
         (56, "(the three unimplemented policy levers are inactive)", "(the three policy levers, coded but off by default, are inactive)"),
         (57, "base_t,i = clip(term_share_i·tw_i/mean(tw) + INSURE·term_share_i·gap_i, 0, 1) (day pupils 3× boarders under BOARD_LINK);",
              "base_t,i = clip(term_share_i·tw_i/mean_acad(tw) + INSURE·term_share_i·gap_i, 0, 1) (day pupils 3× boarders under BOARD_LINK; mean_acad is the mean over academic pupils); base_h,i = clip(HOL_SHARE·tw_i/mean_acad(tw) + INSURE·HOL_SHARE·gap_i, 0, 1);"),
+        (61, "19.75% at one Guangzhou school; 20.1% nationally in 2025",
+             "19.75% (96 of 486 parents of primary and secondary pupils at one Guangzhou school; academic tutoring after Double Reduction; Liu et al., 2024, Table 3); 20.1% nationally in 2025"),
         (58, "His imputation rule, residual missing excluded (sensitivity only)", "Reconstructed rule, residual missing excluded (sensitivity only, not his code)"),
         (59, "and the modified simulator (gz_v5r.py) will accompany the public replication release.",
              "and the modified simulator (gz_v5r.py) are in the repository on branch claude/guangzhou-v2 and will accompany the public replication release."),
@@ -63,6 +67,12 @@ EDITS = {
         (38, "15% to 16% of respondents say their school does not publish ranks.",
              "15% to 16% of respondents say their school does not publish class ranks, and 26% to 29% report no published grade rank."),
     ],
+}
+INSERT_BIB = {  # finding id, unique prefix of an existing reference, 'before'|'after', new reference text
+    "a": [(50, "OECD. (2019). PISA 2018 results", "before",
+           "OECD. (2016). PISA 2015 results in focus. OECD Publishing. https://www.oecd.org/pisa/pisa-2015-results-in-focus.pdf"),
+          (51, "Guangzhou Admissions Office. (2026e)", "after",
+           "Guangzhou Civil Affairs Bureau. (2026, May 29). 穗民〔2026〕78号 [Notice setting the Guangzhou minimum livelihood guarantee at ¥1,327 per person per month]. Guangzhou Municipal People's Government.")],
 }
 DELETE_BIB = {  # finding id, unique prefix of the reference paragraph
     "b": [(15, "Bray, M. (2014). The impact of shadow education"), (16, "Bray, M. (2017). Schooling and its supplements"),
@@ -164,6 +174,24 @@ def delete_para(p, tracked):
     return RUN.sub(wrap, p)
 
 
+def insert_para(anchor, text, tracked):
+    ppr = re.search(r"<w:pPr>.*?</w:pPr>", anchor, re.S)
+    ppr = ppr.group(0) if ppr else "<w:pPr></w:pPr>"
+    first = RUN.search(anchor).group(0)
+    head, rpr, _, _ = run_parts(first)
+    run = mk_run(head, rpr, text)
+    if tracked:
+        mark = f'<w:ins w:id="{nid()}" w:author="{AUTHOR}" w:date="{DATE}"/>'
+        if "<w:rPr>" in ppr:
+            ppr = ppr.replace("<w:rPr>", "<w:rPr>" + mark, 1) if re.search(r"<w:rPr>.*?</w:pPr>", ppr, re.S) else ppr
+        else:
+            ppr = ppr.replace("</w:pPr>", f"<w:rPr>{mark}</w:rPr></w:pPr>")
+        run = f'<w:ins w:id="{nid()}" w:author="{AUTHOR}" w:date="{DATE}">{run}</w:ins>'
+    ptag = re.match(r"<w:p(?:\s[^>]*)?>", anchor).group(0)
+    ptag = re.sub(r'\sw14:(paraId|textId)="[^"]*"', "", ptag)
+    return f"{ptag}{ppr}{run}</w:p>"
+
+
 def process(letter, tracked, log):
     src = F15 / "final_2026-12-14/Clean" / f"2026{letter}_clean.docx"
     work = OUT / ("_work_t" if tracked else "_work_c") / letter
@@ -179,6 +207,13 @@ def process(letter, tracked, log):
         m = paras[0]
         x = x[: m.start()] + edit_para(m.group(0), old, new, tracked) + x[m.end():]
         log.append((letter, fid, "edit", old, new))
+    for fid, prefix, where, text in INSERT_BIB.get(letter, []):
+        paras = [m for m in PARA.finditer(x) if ptext(m.group(0)).startswith(prefix)]
+        assert len(paras) == 1, (letter, fid, prefix)
+        m = paras[0]
+        newp = insert_para(m.group(0), text, tracked)
+        x = x[: m.start()] + (newp + m.group(0) if where == "before" else m.group(0) + newp) + x[m.end():]
+        log.append((letter, fid, "insert_reference", "", text))
     for fid, prefix in DELETE_BIB.get(letter, []):
         paras = [m for m in PARA.finditer(x) if ptext(m.group(0)).startswith(prefix)]
         assert len(paras) == 1, (letter, fid, prefix)
