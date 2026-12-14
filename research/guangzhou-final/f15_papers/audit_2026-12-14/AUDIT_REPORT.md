@@ -1,65 +1,118 @@
 # Guangzhou papers: sentence-level audit (Astra final, 14 Dec 2026)
 
 Lean / US tax code style: every citation, cross-reference, file and number was resolved against what exists.
+Original audit by sonnet-a, sonnet-b, sonnet-c; resolutions 14 Dec 2026 by Claude Opus.
 Auditors: sonnet-a, sonnet-b, sonnet-c (one per paper); coordinator Claude Opus. Database: gz_audit.sqlite.
 
 ## Coverage
 
 | Paper | Sentences checked | Fault | Needs Trey | False alarm |
 |---|---|---|---|---|
-| 2026a | 539 / 539 | 14 | 0 | 8 |
-| 2026b | 2452 / 2452 | 17 | 1 | 10 |
-| 2026c | 664 / 664 | 7 | 0 | 4 |
+| 2026a | 539 / 539 | 13 | 0 | 9 |
+| 2026b | 2452 / 2452 | 18 | 1 | 11 |
+| 2026c | 664 / 664 | 6 | 0 | 5 |
 
 Every main result recomputes from the run-level files (F13 splits, F14/F14r incl. the chi-squared counts
 290/210/1 and grade rank 237/22/0, Table 2/F9c, Shapley F1). The faults are mostly references to outputs that
 were never archived, or point to places that do not exist.
 
-## Needs Trey
+## Resolution (14 Dec 2026)
 
-| # | Paper | Sev | Category | Sentence | Claim | Fix |
+Corrections were applied to Astra's Clean papers (final_2026-12-14/Clean) by apply_corrections.py: corrected_2026-12-14/Clean
+and corrected_2026-12-14/Tracked (author Claude). Accept-all of each tracked file equals the clean file and reject-all equals
+Astra's text (checked paragraph by paragraph). EDIT_LOG.tsv lists every edit with its finding ID.
+
+Evidence basis: original = output archived at the time of the claim; reconstructed = Astra's independent 14 Dec reconstruction
+(saved outputs checked, scripts not re-executed); unresolved = no archived or reconstructed evidence.
+
+| Resolution | Evidence basis | Findings |
+|---|---|---|
+| closed | not_applicable | 17 |
+| closed | original | 12 |
+| closed | reconstructed | 4 |
+| closed | unresolved | 1 |
+| false_alarm | not_applicable | 24 |
+| false_alarm | original | 1 |
+| open | unresolved | 4 |
+
+Not tied to one finding: the reconstruction's scripts (F9a.py, F9bc.py, F10.py) were not executed, because AutoDL was
+unreachable and simulator runs are not allowed on the Mac. The five-metric 10^-12 claim was checked against two fresh
+replays (f14_ab.csv base arm; boarding-channel baseline): max difference 0 in all 342 settings for T, S, S*, poor40, rich40.
+
+## Open findings
+
+| # | Paper | Sev | Sentence | Claim | Evidence basis | Resolution note |
 |---|---|---|---|---|---|---|
-| 61 | b | low | other | b-p0607-s00 | B8 / Table B8 row 1: '19.75% at one Guangzhou school' attributed to Liu et al. (2024). | Confirm 19.75% against the full text of Liu et al. (2024) or cite the note. |
+| 36 | c | medium | c-p0089-s01 | 'trimming the 44.5-point extreme-decile gap by 2.8 points' (no-tutoring arm) and 'cuts the extreme-decile gap by 23.9 points' (c-p0089-s02, no-home arm). | unresolved | 2.8 and 23.9 pp need paired poor10/rich10 gaps for the no-tutoring and no-home arms. No archived file holds them (final_arms.csv has 40% columns only); regeneration needs a simulator run on AutoDL, which is unreachable. Text unchanged. |
+| 43 | a | low | a-p0103-s00 | Note: Across all single-assumption interventions, median equal-ability ratio T remains between 1.59 and 1.78 (baseline 1.72). Source: Menefee (2026b), Table F9a. | unresolved | T range 1.59–1.78 is not in 2026b Table F9a nor in the reconstruction's F9a.csv (gaps only). Needs a T column from an F9a rerun on AutoDL, or Trey drops the range. Text unchanged. |
+| 51 | a | low | a-p0178-s03 | An estimated 5.03% fall below Guangzhou's minimum livelihood threshold for a three-person household (dibao, ¥47,772). | unresolved | ¥47,772 = ¥1,327 x 3 x 12. The 2025 Guangzhou dibao is ¥1,309 per person per month (gz.gov.cn post_10291577), giving ¥47,124. ¥1,327 may be the 2026 standard; not found. Needs Trey's source. Text unchanged. |
+| 61 | b | low | b-p0607-s00 | B8 / Table B8 row 1: '19.75% at one Guangzhou school' attributed to Liu et al. (2024). | unresolved | Liu et al. (2024) full text is behind SAGE/Cloudflare bot protection (not bypassed). Abstract (Semantic Scholar) confirms 486 parent questionnaires and 23 interviews at one Guangzhou school but has no 19.75%. Not shown unsupported, so not removed. Trey to check the PDF. |
 
-## Faults
+## Closed findings
 
-| # | Paper | Sev | Category | Sentence | Claim | Fix |
+| # | Paper | Sev | Sentence | Claim | Evidence basis | Resolution note |
 |---|---|---|---|---|---|---|
-| 1 | a | medium | citation_unresolved | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | Cite OECD PISA 2015 or delete. |
-| 40 | a | medium | number_mismatch | a-p0222-s00 | A separate simplification exercise retained 329 of the original 342 settings when it screened the same 20,480 draws. | Say the reduced model retained 354 settings, 329 of them among the original 342 (rank correlation of placement gaps 0.94). |
-| 41 | a | medium | overclaim | a-p0180-s01 | weighted correlations between log household net assets and youth cognitive scores in CFPS 2020 and 2022 yield r2 = 7.1% (n = 264) and 18.8% (n = 72), bracketing the frozen 8%-17% window | State that these are preliminary national figures from small samples (n = 264 and 72), say they straddle rather than validate the window, and add that the 2016 export gives a lower figure (0.014-0.033). Supply the file the 7.1% and 18.8% come from. |
-| 42 | a | medium | obsolete_reference | a-p0132-s02 | Beyond the 44.3% ... a median 35.1% rank in the next tenth, 18.1% between the 20th and 40th percentiles, fewer than 1% below the top 40% (richest tenth: 89.7%, 9.1%, 1.0%); also median 0.0% academic exit and Figure 2. The 35.1% is repeated in the abstract (a-p0003-s03) and conclusion (a-p0237-s03). | Restore decile_destinations.py/.csv/summary.json into research/guangzhou-final and cite them in 2026b (F3 or G2); locate or recompute the 9.1%. |
-| 45 | a | medium | definition_drift | a-p0137-s03 | The median placement gap among pupils in the top tenth fell from 34.90 to 13.99 points. | Write 'the gap between the richest and poorest 40% of local families' in a-p0137-s03 and in the Figure 2a caption, and give the extreme-tenth pair alongside (57.58 to 25.28) so the abstract's range is visible in 5.1.1. |
-| 50 | a | medium | citation_unresolved | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | Cite the OECD PISA 2015 table that gives the 18%, with a bibliography entry, or remove the figure. |
-| 53 | b | medium | dangling_reference | b-p1303-s06 | F10: 'The script and per-setting outputs are in the separate F10 archive identified in Section G1.' | Point to Section G2, and say where the zip is stored (Bridge attachment with SHA-256, or the release). |
-| 54 | b | medium | dangling_reference | b-p1891-s00 | Table F9c note: 'Under research/guangzhou-regression/, decompose.py reads audit_reference.csv ... The README gives replay instructions.' | Name the real location of the F9c package (Atlas-F9c) or remove the path; if it lives only on the Bridge, say so. |
-| 36 | c | medium | number_untraceable | c-p0089-s01 | 'trimming the 44.5-point extreme-decile gap by 2.8 points' (no-tutoring arm) and 'cuts the extreme-decile gap by 23.9 points' (c-p0089-s02, no-home arm). | Add a row for the paired extreme-decile gap change (no tutoring, no home) to Table F3 in 2026b, or archive the paired poor10/rich10 output, and cite it; otherwise drop the two figures. |
-| 43 | a | low | number_untraceable | a-p0103-s00 | Note: Across all single-assumption interventions, median equal-ability ratio T remains between 1.59 and 1.78 (baseline 1.72). Source: Menefee (2026b), Table F9a. | Add a T column to 2026b Table F9a, or cite the archived additional-analyses file, or drop the T range from the note. |
-| 44 | a | low | dangling_reference | a-p0141-s02 | Across the extreme wealth tenths at 84.6% boarding, the median gap fell from 57.58 to 25.28 points (Menefee, 2026b, Table F13b). | Cite 'the text under Table F13b' or add an extreme-tenths column to Table F13b. Astra's Changes.txt says F13b gives the gaps for A to G; only the 40/40 and related gaps are in the table. |
-| 46 | a | low | number_untraceable | a-p0145-s04 | In the simulations, the median S is 0.96 with strong fade-out and 1.10 with weak fade-out. | Define strong and weak fade-out (for example DECAY above/below a stated value) and report the matching medians, ideally in 2026b. |
-| 47 | a | low | overclaim | a-p0221-s08 | an effect of 0.6 SD ... stays within a conventional survey-error benchmark in 85% of settings ... at 1.5 SD just one of 342 settings meets that post-hoc benchmark. | Introduce the benchmark as 'a post-hoc, lenient benchmark (best of twelve rules below the 95% point of a chi-squared with two degrees of freedom)' at first mention. |
-| 48 | a | low | definition_drift | a-p0212-s00 | Table 6 row label: Yang (2026) CFPS Calibration B (income gap) | Relabel as 'Calibration B (CIEFR quartile ratio dropped)'. |
-| 49 | a | low | overclaim | a-p0054-s02 | Every simulated quantity was executed directly in Python and verified against archived checksums | Say 'the archived admission metrics were reproduced in all 342 retained settings against saved checksums'. |
-| 51 | a | low | number_untraceable | a-p0178-s03 | An estimated 5.03% fall below Guangzhou's minimum livelihood threshold for a three-person household (dibao, ¥47,772). | Add the Guangzhou dibao notice as a reference for the threshold and year. |
-| 52 | a | low | style | a-p0042-s01 | Guangzhou Admissions Office references are lettered 2026a, 2026b, 2026c, 2026e (no 2026d). | Re-letter to a, b, c, d and Bray 1999 (or restore the missing entries). |
-| 4 | b | low | dangling_reference | b-p1886-s02 | tive calibration-screen Shapley checks (Sections D2–D3), | Write 'Tables D2-D3 (Section D)'. |
-| 5 | b | low | dangling_reference | b-p1234-s03 | Guangzhou_additional_analyses_2026-12-12.zip | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
-| 7 | b | low | dangling_reference | b-p1890-s02 | Guangzhou_additional_analyses_2026-12-12.zip | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
-| 15 | b | low | bib_uncited |  | Bray, M. (2014). The impact of shadow education on student academic achievement: Why the research is inconclusive and what can be done about it. Asia Pacific Education Review, 15(3), 381–389. https://doi.org/10.1007/s12564-014-9326-9 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 16 | b | low | bib_uncited |  | Bray, M. (2017). Schooling and its supplements: Changing global patterns and implications for comparative education. Comparative Education Review, 61(3), 469–491. https://doi.org/10.1086/692709 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 17 | b | low | bib_uncited |  | Bray, M., Kobakhidze, M. N., Liu, J., & Zhang, W. (2016). The internal dynamics of privatised public education: Fee-charging supplementary tutoring provided by teachers in Cambodia. International Journal of Educational Development, 49, 291–299. https://doi.org/10.1016/j.ijedudev.2016.04.003 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 18 | b | low | bib_uncited |  | Chan, C., & Bray, M. (2014). Marketized private tutoring as a supplement to regular schooling: Liberal Studies and the shadow sector in Hong Kong secondary education. Journal of Curriculum Studies, 46(3), 361–388. http://hdl.handle.net/10722/196809 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 23 | b | low | bib_uncited |  | Liu, H. (2024). Meritocracy as authoritarian co-optation: Political selection and upward mobility in China. American Political Science Review, 118(4), 1856–1872. https://doi.org/10.1017/S000305542300120X | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 28 | b | low | bib_uncited |  | Zhang, W., & Bray, M. (2018). Equalising schooling, unequalising private supplementary tutoring: Access and tracking through shadow education in China. Oxford Review of Education, 44(2), 221–238. https://doi.org/10.1080/03054985.2017.1389710 | Cite where used or delete from this paper's list (may be shared with 2026a/c). |
-| 55 | b | low | obsolete_reference | b-p1303-s05 | F10: standardised medians 47.7% and 88.9%, paired median gap 40.4 points (5th-95th 16.2-61.0); unstandardised 44.3/89.7 gap 44.5. | Replace the reference to Guangzhou_additional_analyses_2026-12-12.zip with the reconstruction package and say it is an independent reconstruction; keep the numbers. |
-| 56 | b | low | other | b-p0846-s00 | Table E1 row 1: 'three unimplemented policy levers are inactive' (BLOCK_ABOVE, ELITE_BUY, ZONE_ADMIT, Table B7 last row). | Say 'three policy levers that are off' instead of 'unimplemented'. |
-| 57 | b | low | equation_mismatch | b-p0644-s00 | Table C1 stage 5 gives term-time demand base_t,i with 'tw_i/mean(tw)' but no holiday equation, although HOL_SHARE is listed as an active parameter; mean(tw) is not defined. | Write mean over academic pupils, and add the parallel holiday line with HOL_SHARE and p_hol. |
-| 58 | b | low | internal_contradiction | b-p1096-s00 | Table F5b row 4 is labelled 'His imputation rule, residual missing excluded (sensitivity only)' (83.5% / 40.2%). | Relabel row 4 as 'Reconstructed rule, residual missing dropped (sensitivity, not his code)'. |
-| 59 | b | low | internal_contradiction | b-p1885-s04 | G1 says f14_ab.csv, f14_c.csv, f14r.csv and gz_v5r.py 'will accompany the public replication release'. | Say these files are in the repo on the working branch but not in the tagged release, and name the branch/commit when they are published. |
-| 60 | b | low | number_mismatch | b-p0702-s03 | D1 / Table D1: BAN_GRAD SD ratio 0.99 and 'DECAY 1.00, TEACH_ZONE 1.00, DYN_COMP 0.97'. | Optional: recheck last-digit rounding for BAN_GRAD, POST_EFF and BAN_RED ratios. |
-| 29 | c | low | bib_uncited |  | Bray, M. (1996). Counting the full cost: Parental and community financing of education in East Asia. The World Bank in collaboration with UNICEF. | Delete the Bray (1996) entry or cite it where Cambodia/East Asia household financing is discussed. |
-| 30 | c | low | bib_uncited |  | Bray, M. (1999b). The private costs of public schooling: Household and community financing of primary education in Cambodia. UNESCO International Institute for Educational Planning (IIEP) in collaboration with UNICEF. https://unesdoc.unesco.org/ark:/48223/pf0000117632 | Delete the 1999b entry and drop the 'a' suffix from Bray (1999a), or cite 1999b. |
-| 35 | c | low | citation_mismatch | c-p0292-s00 | Guangzhou Education Bureau (2026b) has no 2026a; Guangzhou Admissions Office series goes 2026a, b, c, e with no 2026d. | Re-letter (Education Bureau 2026 with no letter; Admissions Office 2026a-d) or restore the missing entries, and update the in-text citations to match. |
-| 37 | c | low | definition_drift | c-p0209-s04 | Section 5.4 says the model 'under the ban' matches tutoring levels at both stages and gives senior-high tutoring 34.2%; Section 5.3 (c-p0206-s03) gives the frozen ensemble's senior-high tutoring as 34.1%. | State that the senior-high comparisons use the no-ban arm, or change 'Under the ban it matches the level of tutoring at both stages'. Harmonise 34.1 versus 34.2. |
-| 38 | c | low | definition_drift | c-p0157-s10 | '15% to 16% of respondents say their school does not publish ranks' presented as a general caveat on CFPS rank reports. | Say 'class rank' and add that 26% to 29% report no published grade rank, or state the range for both. |
-| 39 | c | low | overclaim | c-p0003-s07 | Abstract: an effect of 0.6 SD comes 'within a conventional survey-error benchmark in 85% of settings'. | Add 'post-hoc' and 'lenient (best of twelve purchasing rules)' to the abstract sentence. |
+| 1 | a | medium | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | not_applicable | Duplicate of 50 (linter). Clause deleted in 2026a. |
+| 40 | a | medium | a-p0222-s00 | A separate simplification exercise retained 329 of the original 342 settings when it screened the same 20,480 draws. | original | 'retained 354 settings, 329 of them among the original 342'. |
+| 41 | a | medium | a-p0180-s01 | weighted correlations between log household net assets and youth cognitive scores in CFPS 2020 and 2022 yield r2 = 7.1% (n = 264) and 18.8% (n = 72), bracketing the frozen 8%-17% window | original | 'bracketing' replaced; sentence now calls the r² figures preliminary small-sample estimates and gives the design-based 0.014–0.033 from 2026b Section F14a. |
+| 42 | a | medium | a-p0132-s02 | Beyond the 44.3% ... a median 35.1% rank in the next tenth, 18.1% between the 20th and 40th percentiles, fewer than 1% below the top 40% (richest tenth: 89.7%, 9.1%, 1.0%); also median 0.0% academic exit and Figure 2. The 35.1% is repeated in the abstract (a-p0003-s03) and conclusion (a-p0237-s03). | original | Destinations source restored to research/guangzhou-final/decile_destinations/ (Bridge 8 Dec 2026, byte-identical; git ac85759c earlier version): t10_20_poor10 35.08, t20_40_poor10 18.10, t10_20_rich10 9.14 (the 9.1%), t20_40_rich10 0.98. Cited in 2026b data-provenance sentence. |
+| 45 | a | medium | a-p0137-s03 | The median placement gap among pupils in the top tenth fell from 34.90 to 13.99 points. | not_applicable | Gap labelled '40/40'. |
+| 50 | a | medium | a-p0014-s03 | and roughly 18% in the earlier PISA 2015 cycle that included Guangdong | unresolved | No primary source found for 18% (OECD PISA 2015 not in bibliography; web search found none). Clause deleted, per the finding's fix. Trey can restore it with an OECD citation. |
+| 53 | b | medium | b-p1303-s06 | F10: 'The script and per-setting outputs are in the separate F10 archive identified in Section G1.' | reconstructed | F10 now points to the reconstruction in Section G2. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; saved outputs checked, scripts not re-executed: AutoDL unreachable) |
+| 54 | b | medium | b-p1891-s00 | Table F9c note: 'Under research/guangzhou-regression/, decompose.py reads audit_reference.csv ... The README gives replay instructions.' | original | F9c note now says research/guangzhou-regression/ is unlocated and cites Guangzhou_Seasonal_Audit.zip full.csv/demand.csv (mean shortfall 0.0767, residual -0.07577 recomputed) and the reconstruction's f9_replay.csv. |
+| 44 | a | low | a-p0141-s02 | Across the extreme wealth tenths at 84.6% boarding, the median gap fell from 57.58 to 25.28 points (Menefee, 2026b, Table F13b). | not_applicable | 'Table F13b' -> 'Section F13b' (values are in the F13 text and supplement summary.csv: 57.58, 25.28). |
+| 46 | a | low | a-p0145-s04 | In the simulations, the median S is 0.96 with strong fade-out and 1.10 with weak fade-out. | original | Fade-out defined: DECAY above 0.7 / below 0.3. Recomputed medians from rev26_results + final_arms: 0.960 (n=85) and 1.102 (n=110). |
+| 47 | a | low | a-p0221-s08 | an effect of 0.6 SD ... stays within a conventional survey-error benchmark in 85% of settings ... at 1.5 SD just one of 342 settings meets that post-hoc benchmark. | not_applicable | 'post-hoc' added. |
+| 48 | a | low | a-p0212-s00 | Table 6 row label: Yang (2026) CFPS Calibration B (income gap) | not_applicable | Row label -> 'Calibration B (CIEFR quartile ratio dropped)', matching the text. |
+| 49 | a | low | a-p0054-s02 | Every simulated quantity was executed directly in Python and verified against archived checksums | original | Checksum claim replaced with 'archived admission metrics were reproduced in all 342 retained settings'. Five-metric agreement (T, S, S*, poor40, rich40) checked against final_arms.csv: f14_ab.csv base arm and boarding_channel_check baseline both max /diff/ = 0 in 342/342 (original 12 Dec audit output not located). |
+| 4 | b | low | b-p1886-s02 | tive calibration-screen Shapley checks (Sections D2–D3), | not_applicable | 'Sections D2–D3' -> 'Tables D2–D3' (b-p1886-s02). |
+| 5 | b | low | b-p1234-s03 | Guangzhou_additional_analyses_2026-12-12.zip | reconstructed | b-p1234-s03 now says the 12 Dec zip is unlocated and cites the reconstruction. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; saved outputs checked, scripts not re-executed: AutoDL unreachable). Five-metric agreement (T, S, S*, poor40, rich40) checked against final_arms.csv: f14_ab.csv base arm and boarding_channel_check baseline both max /diff/ = 0 in 342 |
+| 7 | b | low | b-p1890-s02 | Guangzhou_additional_analyses_2026-12-12.zip | reconstructed | b-p1890-s02 now cites the reconstruction and says the original is unlocated. research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; saved outputs checked, scripts not re-executed: AutoDL unreachable) |
+| 15 | b | low |  | Bray, M. (2014). The impact of shadow education on student academic achievement: Why the research is inconclusive and what can be done about it. Asia Pacific Education Review, 15(3), 381–389. https://doi.org/10.1007/s12564-014-9326-9 | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 16 | b | low |  | Bray, M. (2017). Schooling and its supplements: Changing global patterns and implications for comparative education. Comparative Education Review, 61(3), 469–491. https://doi.org/10.1086/692709 | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 17 | b | low |  | Bray, M., Kobakhidze, M. N., Liu, J., & Zhang, W. (2016). The internal dynamics of privatised public education: Fee-charging supplementary tutoring provided by teachers in Cambodia. International Journal of Educational Development, 49, 291–299. https://doi.org/10.1016/j.ijedudev.2016.04.003 | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 18 | b | low |  | Chan, C., & Bray, M. (2014). Marketized private tutoring as a supplement to regular schooling: Liberal Studies and the shadow sector in Hong Kong secondary education. Journal of Curriculum Studies, 46(3), 361–388. http://hdl.handle.net/10722/196809 | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 23 | b | low |  | Liu, H. (2024). Meritocracy as authoritarian co-optation: Political selection and upward mobility in China. American Political Science Review, 118(4), 1856–1872. https://doi.org/10.1017/S000305542300120X | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 28 | b | low |  | Zhang, W., & Bray, M. (2018). Equalising schooling, unequalising private supplementary tutoring: Access and tracking through shadow education in China. Oxford Review of Education, 44(2), 221–238. https://doi.org/10.1080/03054985.2017.1389710 | not_applicable | Uncited entry deleted from 2026b bibliography. |
+| 55 | b | low | b-p1303-s05 | F10: standardised medians 47.7% and 88.9%, paired median gap 40.4 points (5th-95th 16.2-61.0); unstandardised 44.3/89.7 gap 44.5. | reconstructed | F10 values reproduced by the reconstruction's F10.csv (47.71, 88.88, 40.37, 16.19-60.98). research/guangzhou-final/f9_f10_reconstructed/ (independent reconstruction, 14 Dec 2026; saved outputs checked, scripts not re-executed: AutoDL unreachable) |
+| 56 | b | low | b-p0846-s00 | Table E1 row 1: 'three unimplemented policy levers are inactive' (BLOCK_ABOVE, ELITE_BUY, ZONE_ADMIT, Table B7 last row). | not_applicable | 'unimplemented' -> 'coded but off by default'. |
+| 57 | b | low | b-p0644-s00 | Table C1 stage 5 gives term-time demand base_t,i with 'tw_i/mean(tw)' but no holiday equation, although HOL_SHARE is listed as an active parameter; mean(tw) is not defined. | original | C1 stage 5 now states the mean over academic pupils and adds the holiday base_h line, matching gz_v5.py lines 309-310. |
+| 58 | b | low | b-p1096-s00 | Table F5b row 4 is labelled 'His imputation rule, residual missing excluded (sensitivity only)' (83.5% / 40.2%). | not_applicable | Row relabelled 'Reconstructed rule ... not his code'. |
+| 59 | b | low | b-p1885-s04 | G1 says f14_ab.csv, f14_c.csv, f14r.csv and gz_v5r.py 'will accompany the public replication release'. | original | G1 now says the F14 files and gz_v5r.py are in the repository on claude/guangzhou-v2. |
+| 62 | b | low | b-p1072-s00 | Table F5, frozen baseline column: Mean Shapley Teachers '+4.83' | original | +4.83 -> +4.82 (final_shapley.csv mean shapley_zone_gap 4.82497). |
+| 63 | b | low | b-p1886-s02 | F7/F7b, F8 and D2-D3 scripts and aggregate outputs 'available from the author' | original | F7/F8 now cite research/guangzhou-final/break_even_boarding_2026-12-06/ (Bridge attachment 5 Dec 2026, byte-identical). D2-D3 and F7b outputs remain 'available from the author' (not recovered; regeneration needs AutoDL). |
+| 29 | c | low |  | Bray, M. (1996). Counting the full cost: Parental and community financing of education in East Asia. The World Bank in collaboration with UNICEF. | not_applicable | Uncited entry deleted from 2026c bibliography. |
+| 30 | c | low |  | Bray, M. (1999b). The private costs of public schooling: Household and community financing of primary education in Cambodia. UNESCO International Institute for Educational Planning (IIEP) in collaboration with UNICEF. https://unesdoc.unesco.org/ark:/48223/pf0000117632 | not_applicable | Uncited entry deleted from 2026c bibliography (Bray 1999a remains; letters are shared across the three papers). |
+| 37 | c | low | c-p0209-s04 | Section 5.4 says the model 'under the ban' matches tutoring levels at both stages and gives senior-high tutoring 34.2%; Section 5.3 (c-p0206-s03) gives the frozen ensemble's senior-high tutoring as 34.1%. | original | 2026c now gives 34.1% under the ban and 34.2% without (final_arms / F14 outputs). |
+| 38 | c | low | c-p0157-s10 | '15% to 16% of respondents say their school does not publish ranks' presented as a general caveat on CFPS rank reports. | original | Added grade-rank share: cfps_export_v14.json code-6 shares 2020/2022 class 14.8%/15.9%, grade 28.7%/26.0%. |
+| 39 | c | low | c-p0003-s07 | Abstract: an effect of 0.6 SD comes 'within a conventional survey-error benchmark in 85% of settings'. | not_applicable | 'post-hoc' added in 2026c abstract and introduction. |
+
+## False alarms
+
+| # | Paper | Claim | Note |
+|---|---|---|---|
+| 2 | a | As he explains in Appendix D.2.2, | Linter false alarm (cleared by auditor). |
+| 8 | a | Guangzhou Admissions Office. (2026a, June 5). 2026年广州市中考志愿填报准时结束 [2026 zhongkao applications closed on time]. https://gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post | Linter false alarm (cleared by auditor). |
+| 9 | a | Guangzhou Admissions Office. (2026b, April 27). 广州市招生考试委员会办公室关于做好2026年普通高中名额分配招生工作的通知 [Notice on 2026 quota allocation]. https://gzzk.gz.gov.cn/gkmlpt/content/1 | Linter false alarm (cleared by auditor). |
+| 10 | a | Guangzhou Admissions Office. (2026c, February 28). 广州市招生考试委员会办公室关于做好2026年广州市高中阶段学校考试招生报名工作的通知 [Notice on 2026 senior-high admission registration], Attachment 1  | Linter false alarm (cleared by auditor). |
+| 11 | a | Guangzhou Admissions Office. (2026e). 2026年广州市高中阶段学校招生报考指南 [2026 Guangzhou senior-high admissions guide]. https://gzzk.gz.gov.cn/attachment/8/8027/8027351/10816 | Linter false alarm (cleared by auditor). |
+| 12 | a | Guangzhou Statistics Bureau. (2026a, May 10). 2025年广州市国民经济和社会发展统计公报 [2025 statistical communiqué]. https://tjj.gz.gov.cn/zzfwzq/tjkx/content/post_10804061.html | Linter false alarm (cleared by auditor). |
+| 13 | a | Guangzhou Statistics Bureau. (2026b). Quarterly economic releases, Q1–Q3 2026 (per-capita disposable income). Q1: https://tjj.gz.gov.cn/stats_newtjyw/sjjd/conte | Linter false alarm (cleared by auditor). |
+| 14 | a | Ministry of Education of the People’s Republic of China. (2026, July 28). 介绍国家助学贷款等学生资助工作情况[图文直播] [Press conference on national student loans and other student  | Linter false alarm (cleared by auditor). |
+| 52 | a | Guangzhou Admissions Office references are lettered 2026a, 2026b, 2026c, 2026e (no 2026d). | Shared lettering across the companion papers (2026d in 2026b; Bray 1999a in 2026c). |
+| 3 | b | ch is why the exact pipeline behind his Figure 1 matt | Linter false alarm (cleared by auditor). |
+| 6 | b | QUESTIONS.md | Linter false alarm (cleared by auditor). |
+| 19 | b | Guangdong Provincial Department of Finance, Guangdong Provincial Department of Education, Guangdong Provincial Department of Human Resources and Social Security | Linter false alarm (cleared by auditor). |
+| 20 | b | Guangzhou Admissions Office. (2026a, June 5). 2026年广州市中考志愿填报准时结束 [2026 zhongkao applications closed on time]. https://gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post | Linter false alarm (cleared by auditor). |
+| 21 | b | Guangzhou Education Bureau. (2026a, June 15). 2025年广州市教育事业发展统计公报 [2025 statistical bulletin of education]. https://jyj.gz.gov.cn/gk/zfxxgkml/qt/tjsj/content/pos | Linter false alarm (cleared by auditor). |
+| 22 | b | Guangzhou Statistics Bureau. (various years). Guangzhou statistical yearbook (2022 table 8-4; 2024 table 8-5; 2025 tables 8-1 to 8-9). https://tjj.gz.gov.cn/ | Linter false alarm (cleared by auditor). |
+| 24 | b | Ministry of Education of the People’s Republic of China. (2026, July 28). 介绍国家助学贷款等学生资助工作情况[图文直播] [Press conference on national student loans and other student  | Linter false alarm (cleared by auditor). |
+| 25 | b | New Express [新快报]. (2026, May 20). 广州中考民办学校今年利好多多 [New developments at Guangzhou private schools this year]. https://ep.ycwb.com/epaper/xkb/html/2026-05/20/cont | Linter false alarm (cleared by auditor). |
+| 26 | b | Zhang, L. (2024). Can private tutoring improve academic performance? A meta-analysis based on 21 empirical studies. Frontiers of Education in China, 19(3), 335– | Linter false alarm (cleared by auditor). |
+| 27 | b | Zhang, R., Huang, X., & Lü, H. (2012). 基于千户调查的广州城乡居民基尼系数分析 [Gini coefficients of Guangzhou urban and rural residents from a thousand-household survey]. 城市观察 [Ur | Linter false alarm (cleared by auditor). |
+| 60 | b | D1 / Table D1: BAN_GRAD SD ratio 0.99 and 'DECAY 1.00, TEACH_ZONE 1.00, DYN_COMP 0.97'. | Table D1 uses population SDs: ratios 0.994, 0.985, 0.915, 1.004, 1.004 round exactly to the printed 0.99, 0.98, 0.91, 1.00, 1.00. |
+| 31 | c | Guangzhou Admissions Office. (2026a, June 5). 2026年广州市中考志愿填报准时结束 [2026 zhongkao applications closed on time]. https://gzzk.gz.gov.cn/zkzz/zkxx/zkzx/content/post | Linter false alarm (cleared by auditor). |
+| 32 | c | Guangzhou Admissions Office. (2026b, April 27). 广州市招生考试委员会办公室关于做好2026年普通高中名额分配招生工作的通知 [Notice on 2026 quota allocation]. https://gzzk.gz.gov.cn/gkmlpt/content/1 | Linter false alarm (cleared by auditor). |
+| 33 | c | Guangzhou Admissions Office. (2026c, February 28). 广州市招生考试委员会办公室关于做好2026年广州市高中阶段学校考试招生报名工作的通知 [Notice on 2026 senior-high admission registration], Attachment 1  | Linter false alarm (cleared by auditor). |
+| 34 | c | Guangzhou Education Bureau. (2026b). 广州市教育局关于印发2025年广州教育工作总结和2026年工作要点的通知 [2025 Guangzhou education work summary and 2026 work plan]. https://jyj.gz.gov.cn/gk/z | Linter false alarm (cleared by auditor). |
+| 35 | c | Guangzhou Education Bureau (2026b) has no 2026a; Guangzhou Admissions Office series goes 2026a, b, c, e with no 2026d. | Letters are shared across the three companion papers: Admissions Office 2026d and Education Bureau 2026a are in 2026b. Consistent series lettering, no edit. |
