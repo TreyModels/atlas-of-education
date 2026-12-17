@@ -405,7 +405,7 @@ A registry, built with `import.meta.glob`, lazy-loads them. A Vite `closeBundle`
 **Interfaces:**
 - `meta.json`: slug `blue-lightning`, listed, `legacyRoutes: ["about"]`. The old About article moves to `#about-classic`.
 - Content, condensed from the essay and shown rather than pasted:
-  - the bridge in Longdong
+  - the bridge
   - Bluey's jar (99-day median against his actual lifespan, as a retrospective explanation)
   - Bailei's release
   - "why model": sycophancy, verifiable computation, Page's many-model thinking, Wikipedia × GitHub
