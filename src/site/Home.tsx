@@ -6,7 +6,7 @@ import { loadHero, loadProject, metas } from '../projects/registry'
 import { chromeText, pick } from '../projects/text'
 import type { Project } from '../projects/types'
 import { EntryList } from './EntryList'
-import { entries, shelves } from './entries'
+import { coming, entries, shelves } from './entries'
 import '../projects/project.css'
 
 function useProject(slug: string) {
@@ -50,9 +50,13 @@ export function Home({ language }: { language: Language }) {
       <p className="shelf-blurb">{shelf.blurb}</p>
       <EntryList entries={entries.filter(entry => entry.shelf === shelf.id)} language={language} />
     </section>)}
+    <section className="home-coming">
+      <h2>{c('Coming')}</h2>
+      <ul className="coming-list">{coming.map(item => <li key={item.id}><span className="coming-question">{item.question}</span> <span className="coming-status">{item.status} Write-up in progress.</span></li>)}</ul>
+    </section>
     <section className="home-run">
-      <h2>{c('Run any of these yourself')}</h2>
-      <p>Every result here comes from code. Pages with a kit let you download it, drop it into ChatGPT, Claude, Kimi or DeepSeek, and ask the model to rerun it. The math works or it doesn’t, and you can see which.</p>
+      <h2>{c('Run the code yourself')}</h2>
+      <p>Every result here comes from code, and the code is on <a href="https://github.com/TreyModels/atlas-of-education">GitHub</a>: read it, rerun it, change an assumption. Download kits you can hand to ChatGPT, Claude, Kimi or DeepSeek are coming, page by page.</p>
     </section>
     <section className="home-about">
       <h2>{c('Why I model')}</h2>

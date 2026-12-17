@@ -10,6 +10,7 @@ export function EntryList({ entries, language }: { entries: (Entry & { lead?: bo
   return <ul className="entry-list">{entries.map(entry => <li key={entry.id} className={entry.href ? '' : 'is-pending'}>
     <p className="entry-question">{entry.href ? <a href={resolve(entry.href)}>{entry.question}</a> : entry.question}</p>
     <p className="entry-status">{entry.status}</p>
+    {entry.evidence && <p className="entry-evidence"><strong>{c('Evidence')}:</strong> {entry.evidence}</p>}
     <span className="entry-kind">{c(entry.kind)}</span>
   </li>)}</ul>
 }

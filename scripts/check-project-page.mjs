@@ -41,6 +41,16 @@ try {
   assert.equal(await gz.page.locator('[data-world="richest"] .agent-flow').getAttribute('data-counts'), '90,10')
   assert.equal(await gz.page.locator('[data-world][data-closest="true"]').getAttribute('data-world'), 'weak-buy-less')
   assert.deepEqual(await gz.page.locator('.project-page section > h2').allInnerTexts(), ORDER.filter(h => h !== 'Run it yourself'), 'guangzhou section order')
+  // Review fixes: honest Hero caption, named populations, fitted worlds labeled, no supervisor citation.
+  const gzText = await gz.page.evaluate(() => document.body.innerText)
+  assert.ok(!gzText.includes('same starting ability'), 'Hero does not claim identical starting ability')
+  assert.ok(gzText.includes('47.7%') && gzText.includes('88.9%'), 'ability-standardised rates shown')
+  assert.ok(gzText.includes('richest and poorest 40% of families'), '40/40 population named')
+  assert.ok(!/\bBray\b/.test(gzText), 'no supervisor citation')
+  assert.ok(gzText.includes('not a single lesson'), 'tutoring described as a program')
+  assert.deepEqual(await gz.page.locator('.scenarios [data-world]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-world'))), ['tutoring-drives', 'home-dominates', 'weak-buy-less', 'remedial'], 'guangzhou worlds')
+  assert.ok((await gz.page.locator('[data-world="weak-buy-less"]').innerText()).includes('not evidence about tutoring’s effect'), 'closest world labeled as fitted')
+  assert.ok((await gz.page.locator('a[href="guangzhou-explorer/"]').innerText()).includes('earlier version'), 'explorer labeled as earlier version')
   // Pinnacle Point: mechanism-only worlds (no closest badge), exact stored counts in the Hero,
   // the 12 Dec corrections, uncalibrated model years, and no link to the superseded Pinnacle site.
   const pp = await open(browser, `${BASE}pinnacle-point/`, { reducedMotion: 'reduce' })
@@ -57,6 +67,10 @@ try {
   assert.equal(await pp.page.locator('.corrections s', { hasText: '76%' }).count(), 1, 'old P9 figure struck through')
   const ppText = await pp.page.evaluate(() => document.body.innerText)
   assert.ok(ppText.includes('not calibrated to real dates'), 'model years labeled uncalibrated')
+  assert.ok(ppText.includes('little sustained growth') && !ppText.includes('growth after that is'), 'no claim of zero growth')
+  assert.ok(ppText.includes('5.45 times') && ppText.includes('about 170 times'), 'failure-cost range in the notes')
+  assert.ok(ppText.includes('good only to about a factor of 2'), 'precision warning above 10 times')
+  assert.ok(ppText.includes('may not be real') && ppText.includes('70%'), 'sampling caveat next to the flicker claim')
   assert.ok(!ppText.includes('De Vynck') && !ppText.includes('Bliege Bird'), 'disputed shellfish citation hidden')
   assert.equal(await pp.page.locator('a[href*="github.io/pinnacle-point-models"]').count(), 0, 'no link to the Pinnacle site')
   const ppRead = await pp.page.locator('section', { has: pp.page.locator('h2', { hasText: 'Read more' }) }).locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))
