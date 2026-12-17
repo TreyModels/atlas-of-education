@@ -26,10 +26,10 @@ import { familyStories } from './data/family-stories'
 import './App.css'
 import './education.css'
 import './navigation.css'
-import { parseLocation, sectionHash, sections, preserveHandoff } from './lib/navigation'
+import { parseLocation, resolveRoute, metaRoute, localHash, sectionHash, sections, preserveHandoff } from './lib/navigation'
 
 export default function App() {
-  const [route, setRoute] = useState(() => parseLocation(window.location.hash).route)
+  const [route, setRoute] = useState(() => resolveRoute(window.location.hash, metaRoute()).route)
   const [language, setLanguage] = useState<Language>(() => {
     try {
       const requested = new URLSearchParams(location.search).get('lang')
@@ -45,7 +45,7 @@ export default function App() {
 
   useEffect(() => {
     const update = () => {
-      const location = parseLocation(window.location.hash)
+      const location = resolveRoute(window.location.hash, metaRoute())
       setRoute(location.route)
       if (location.section) requestAnimationFrame(() => {
         const el = document.getElementById(location.section)
@@ -63,7 +63,7 @@ export default function App() {
   }, [language, world, route, schoolRoute, storyFamily, t])
 
   useEffect(() => {
-    const section = parseLocation(window.location.hash).section
+    const section = resolveRoute(window.location.hash, metaRoute()).section
     if (!section) return
     const focus = () => {
       const el = document.getElementById(section)
@@ -97,7 +97,7 @@ export default function App() {
     if (!link) return
     const section = link.getAttribute('href')!.slice(1)
     if (!sections.has(section)) return
-    event.preventDefault(); history.pushState(null, '', sectionHash(route, section))
+    event.preventDefault(); history.pushState(null, '', localHash(sectionHash(route, section)))
     const el = document.getElementById(section); el?.setAttribute('tabindex', '-1'); el?.focus({ preventScroll: true }); el?.scrollIntoView({ block: 'start' })
   }}>
     <a className="skip-link" href="#main-content">{t('Skip to content')}</a>
