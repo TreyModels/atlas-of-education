@@ -18,5 +18,8 @@ try {
   assert.equal(await catalogue.page.evaluate(() => document.title.startsWith('Atlas of Models') || document.title.includes('Atlas of Models')), true, 'route hash wins over the project')
   const root = await open(browser, BASE)
   assert.deepEqual(root.failed, [], 'root page has no failed requests')
+  const zh = await open(browser, `${BASE}?lang=zh-Hans`)
+  await zh.page.waitForFunction(() => /[\u4e00-\u9fff]{4,}/.test(document.querySelector('nav')?.textContent ?? ''), null, { timeout: 10000 })
+  assert.ok(await root.page.locator('nav').count() > 0, 'root page renders navigation')
   console.log('check-slug-boot: ok')
 } finally { await browser.close(); stop() }

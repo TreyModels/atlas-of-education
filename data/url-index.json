@@ -1,0 +1,962 @@
+[
+ {
+  "path": "index.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "LICENSE.txt",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/assumptions.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/data.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/dials.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/index.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/math.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/methods.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/paper-revision-1.6.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/paper-revision-2.0.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/paper-revision-2.1.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/paper-revision-2.2.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/paper.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/parameter-sweep.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/provenance.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/research/household-choice-model-and-results-2026-11-28.zip",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/research/original-model-code-results-2026-11-28.zip",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/research/reassignment-analysis-revision-1.5.zip",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/archive-2026-12-02-1700/story_paths.json",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/assumptions.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/data.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/dials.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/index.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/math.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/methods.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-1.6.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-2.0.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-2.1.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-2.2.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-2.3-as-sent.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper-revision-2.3-before-notice.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/paper.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/parameter-sweep.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/provenance.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/research-update-2026-12-03.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "guangzhou-explorer/research/Guangzhou-Educational-Opportunity-revision-1.5-draft.pdf",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/research/household-choice-model-and-results-2026-11-28.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/research/original-model-code-results-2026-11-28.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/research/reassignment-analysis-revision-1.5.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "guangzhou-explorer/story_paths.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "manifest.webmanifest",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/MODEL_CARD.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/README.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/BUILD_HISTORY.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/METHODS_AND_ASSUMPTIONS.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/RESEARCH_PAPER.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/RESULTS_README.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/SOURCES_AND_PROVENANCE.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/experiment_summary.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/angkor/research/scenario_results_seed42.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/credential-floor.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/CITY-NETWORKS.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/README.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-networks.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/2050_demand_sensitivities.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/backtests.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/guangzhou_default_scenarios.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/hong_kong_default_scenarios.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/hong_kong_primary_approvals_by_district.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/city-results/hong_kong_reported_school_plans.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/build.py",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/check.cjs",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/approvals.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/build.py",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/check.cjs",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/data.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/guangzhou.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/interface.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/plans.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/primary-profiles.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/city/results.cjs",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/interface.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/locales.tsv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/localization.py",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/package.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/population.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/prepare_population.py",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/east-asia-schools/source/systems.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/education/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/mandala/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/mandala/model_card.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/monte-carlo/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/relfloor_countries.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/relfloor_countries_v2.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "reference/relfloor_countries_v2_smoothliq.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/angkor-paired-results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/angkor-sequence-results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/angkor-sequence.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/buckley/START_HERE.txt",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/buckley/buckley-1250-1450.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/buckley/results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/buckley/run.cjs",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/control-audit.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/fertility.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "research/fertility/fertility-research-full.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/fertility/fertility-series.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/fertility/fertility_research.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/field-schools/README.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/field-schools/VALIDATION.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/field-schools/field-schools-models.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/guangzhou/model.zip",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "research/guangzhou/paper.pdf",
+  "kind": "download",
+  "mustKeep": true
+ },
+ {
+  "path": "research/index.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "research/institutions/RESULTS.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/angkor_institutions_v01.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/angkor_scott_flight_v02.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/annual_ledger.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/maintenance-repaired.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/runs.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/institutions/sensitivity.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/massification/actor-runs.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/massification/data.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/massification/index.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/massification/inequality-runs.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/massification/parent-runs.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/model-catalogue.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/monsoon.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/out-of-africa.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "research/out-of-africa/coast-or-herds-model.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/petri-results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/provisioning-paper.pdf",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/provisioning-periods.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/provisioning.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/release-capture.html",
+  "kind": "page",
+  "mustKeep": true
+ },
+ {
+  "path": "research/release-capture/RESULTS_rev7.md",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/release-capture/abm.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/release-capture/release-capture-model.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/relocation-results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/relocation-summary.json",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/relocation.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/shadow-education.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "research/shadow/credential_floor_dhs.zip",
+  "kind": "download",
+  "mustKeep": false
+ },
+ {
+  "path": "research/signalling-paired-results.csv",
+  "kind": "data",
+  "mustKeep": false
+ },
+ {
+  "path": "research/signalling.html",
+  "kind": "page",
+  "mustKeep": false
+ },
+ {
+  "path": "icons/icon-192.png",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "icons/icon-512.png",
+  "kind": "data",
+  "mustKeep": true
+ },
+ {
+  "path": "#home",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#catalogue",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#about",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#how-models-work",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#workflow",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#angkor-guide",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#school-futures",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#city-networks",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#cohort",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#sector",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#schoolmap",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#lays",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#absorption",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#teachers",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#provisioning",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#campaign",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#angkor",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#signalling",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#obligations",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#monsoon",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#mandala",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#accounts",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#institutions",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#flight",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#maintenance",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#relocation",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#petri",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#cambodia",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#china",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#credentials",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-education",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-systems",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-planning",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-angkor",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-fertility",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-shadow",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-deephistory",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#story-extension",
+  "kind": "route",
+  "mustKeep": true
+ },
+ {
+  "path": "#home/education-models",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/school-systems",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/planning-lab",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/angkor-case",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/fertility-models",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/shadow-models",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/deep-history",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#home/extension-field-schools",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#cambodia/method",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#cambodia/model-explanation",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#cambodia/controls-title",
+  "kind": "route",
+  "mustKeep": false
+ },
+ {
+  "path": "#cambodia/result-title",
+  "kind": "route",
+  "mustKeep": false
+ }
+]

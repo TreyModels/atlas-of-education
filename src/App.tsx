@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { worlds } from './models'
-import { translate } from './lib/i18n'
+import { translate, loadDictionary, dictionaryLoaded } from './lib/i18n'
 import type { Language, Values } from './types'
-import { Catalogue } from './components/Catalogue'
+const Catalogue = lazy(() => import('./components/Catalogue').then(module => ({ default: module.Catalogue })))
 import { SchoolFutures, schoolFutures, type SchoolFuturesRoute } from './components/SchoolFutures'
 import { Library } from './components/Library'
-import { Guide } from './components/Guide'
+const Guide = lazy(() => import('./components/Guide').then(module => ({ default: module.Guide })))
 import { Navigation } from './components/Navigation'
-import { Workbench } from './components/Workbench'
+const Workbench = lazy(() => import('./components/Workbench').then(module => ({ default: module.Workbench })))
 
-import { AngkorJourney } from './components/AngkorJourney'
+const AngkorJourney = lazy(() => import('./components/AngkorJourney').then(module => ({ default: module.AngkorJourney })))
 import { ccpJourney } from './data/ccp-journey'
-import { Guangzhou } from './components/Guangzhou'
+const Guangzhou = lazy(() => import('./components/Guangzhou').then(module => ({ default: module.Guangzhou })))
 import { educationJourney } from './data/education-journey'
 import { systemsJourney } from './data/systems-journey'
 import { ArticlePage } from './components/ArticlePage'
@@ -26,6 +26,8 @@ import { familyStories } from './data/family-stories'
 import './App.css'
 import './education.css'
 import './navigation.css'
+import { metaForRoute } from './projects/registry'
+const ProjectApp = lazy(() => import('./projects/ProjectApp'))
 import { parseLocation, resolveRoute, metaRoute, localHash, sectionHash, sections, preserveHandoff } from './lib/navigation'
 
 export default function App() {
@@ -38,10 +40,13 @@ export default function App() {
     } catch { return 'en' }
   })
   const [states, setStates] = useState<Record<string, Values>>({})
-  const t = useCallback((value: string) => translate(value, language), [language])
-  const world = worlds.find(item => item.id === route)
+  const [dictionaryReady, setDictionaryReady] = useState(dictionaryLoaded)
+  useEffect(() => { let live = true; loadDictionary(language).then(() => { if (live) setDictionaryReady(dictionaryLoaded()) }); return () => { live = false } }, [language])
+  const t = useCallback((value: string) => translate(value, language), [language, dictionaryReady]) // eslint-disable-line react-hooks/exhaustive-deps
+  const projectMeta = route ? metaForRoute(route) : undefined
+  const world = projectMeta ? undefined : worlds.find(item => item.id === route)
   const schoolRoute = Object.hasOwn(schoolFutures, route) ? route as SchoolFuturesRoute : undefined
-  const storyFamily = route.startsWith('story-') && modelFamilies.includes(route.slice(6) as ModelFamily) ? route.slice(6) as ModelFamily : undefined
+  const storyFamily = !projectMeta && route.startsWith('story-') && modelFamilies.includes(route.slice(6) as ModelFamily) ? route.slice(6) as ModelFamily : undefined
 
   useEffect(() => {
     const update = () => {
@@ -102,7 +107,8 @@ export default function App() {
   }}>
     <a className="skip-link" href="#main-content">{t('Skip to content')}</a>
     <Navigation route={route} navigate={navigate} t={t} language={language} setLanguage={setLanguage} />
-    <div className="app-main">
+    <div className="app-main"><Suspense fallback={<div className="app-loading" aria-busy="true" />}>
+      {projectMeta && <ProjectApp slug={projectMeta.slug} />}
       {!route && <Library t={t} navigate={navigate} />}
       {schoolRoute && <SchoolFutures key={schoolRoute} route={schoolRoute} navigate={navigate} t={t} language={language} />}
       {route === 'catalogue' && <Catalogue t={t} language={language} />}
@@ -121,8 +127,9 @@ export default function App() {
       {storyFamily === 'systems' && <AngkorJourney key="systems" t={t} navigate={navigate} journey={systemsJourney} />}
 
       {world && <Workbench key={world.id} world={world} values={states[world.id] ?? world.defaults} onChange={values => setStates(previous => ({ ...previous, [world.id]: values }))} onReset={() => setStates(previous => { const next = { ...previous }; delete next[world.id]; return next })} onHandoff={handoff} navigate={navigate} t={t} />}
-      {route && route !== 'angkor-guide' && route !== 'about' && route !== 'how-models-work' && route !== 'workflow' && route !== 'catalogue' && !storyFamily && !schoolRoute && !world && <Library t={t} navigate={navigate} />}
-      <footer className="site-footer"><div className="shell"><span>{t('Atlas Worlds')} · 2026</span><button className="text-link" onClick={() => navigate('workflow')}>{language === 'zh-Hans' ? '我的数字工作流程' : t('My digital workflow')}</button><p>{t('Settings remain in this tab. Language is saved in this browser only.')}</p><p>{language === 'zh-Hans' ? '© 2026 Dr. Trey Menefee。使用或复制本作品时请注明并引用 Dr. Trey Menefee。仅限非商业用途；商业用途须事先获得许可。第三方材料可能适用其他条款。' : language === 'vi' ? '© 2026 Dr. Trey Menefee. Vui lòng ghi công và trích dẫn Dr. Trey Menefee khi sử dụng hoặc sao chép tác phẩm. Chỉ sử dụng phi thương mại; sử dụng thương mại cần được cho phép trước. Điều khoản của bên thứ ba có thể được áp dụng.' : '© 2026 Dr. Trey Menefee. Credit and cite Dr. Trey Menefee when using or reproducing this work. Noncommercial use only; commercial use requires prior permission. Third-party terms may apply.'} <a href="LICENSE.txt">{language === 'zh-Hans' ? '使用条款' : language === 'vi' ? 'Điều khoản sử dụng' : 'Reuse terms'}</a> <a href="https://doi.org/10.5281/zenodo.24369167">DOI 10.5281/zenodo.24369167</a></p><a href="reference/education/index.html">{t('Full Education Atlas')}<ArrowUpRight size={14} /></a></div></footer>
+      {route && route !== 'angkor-guide' && route !== 'about' && route !== 'how-models-work' && route !== 'workflow' && route !== 'catalogue' && !storyFamily && !schoolRoute && !world && !projectMeta && <Library t={t} navigate={navigate} />}
+      </Suspense>
+      {projectMeta?.listed !== false && <footer className="site-footer"><div className="shell"><span>{t('Atlas Worlds')} · 2026</span><button className="text-link" onClick={() => navigate('workflow')}>{language === 'zh-Hans' ? '我的数字工作流程' : t('My digital workflow')}</button><p>{t('Settings remain in this tab. Language is saved in this browser only.')}</p><p>{language === 'zh-Hans' ? '© 2026 Dr. Trey Menefee。使用或复制本作品时请注明并引用 Dr. Trey Menefee。仅限非商业用途；商业用途须事先获得许可。第三方材料可能适用其他条款。' : language === 'vi' ? '© 2026 Dr. Trey Menefee. Vui lòng ghi công và trích dẫn Dr. Trey Menefee khi sử dụng hoặc sao chép tác phẩm. Chỉ sử dụng phi thương mại; sử dụng thương mại cần được cho phép trước. Điều khoản của bên thứ ba có thể được áp dụng.' : '© 2026 Dr. Trey Menefee. Credit and cite Dr. Trey Menefee when using or reproducing this work. Noncommercial use only; commercial use requires prior permission. Third-party terms may apply.'} <a href="LICENSE.txt">{language === 'zh-Hans' ? '使用条款' : language === 'vi' ? 'Điều khoản sử dụng' : 'Reuse terms'}</a> <a href="https://doi.org/10.5281/zenodo.24369167">DOI 10.5281/zenodo.24369167</a></p><a href="reference/education/index.html">{t('Full Education Atlas')}<ArrowUpRight size={14} /></a></div></footer>}
     </div>
   </div>
 }
