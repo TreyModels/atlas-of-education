@@ -9,6 +9,7 @@ const base = process.env.ATLAS_BASE ?? '/atlas-of-education/'
 export default defineConfig({
   base,
   publicDir: false,
+  define: { __ATLAS_FIXTURES__: JSON.stringify(process.env.ATLAS_FIXTURES === '1') },
   plugins: [
     react(),
     {

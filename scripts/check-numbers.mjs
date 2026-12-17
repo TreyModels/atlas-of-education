@@ -20,20 +20,46 @@ const projectFiles = existsSync(projectsDir)
   ? readdirSync(projectsDir).map(name => join(projectsDir, name, 'project.ts')).filter(existsSync)
   : []
 
-// 1. Source locators.
-const sourceRe = /source\s*:\s*\{([^{}]*)\}/g
-const field = (body, key) => body.match(new RegExp(`\\b${key}\\s*:\\s*(['"\`])((?:\\\\.|(?!\\1).)*)\\1`))?.[2]
-let checkedSources = 0
+// 1. Source locators. Every Num in every project (found by walking the module) must have a locator that is an
+//    exact substring of its source file at the stated commit (read with `git show`; .docx text is extracted).
+//    Sources whose commit is not in this clone (CI checkouts are shallow) are reported as skipped, not passed.
+import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+const isNum = value => value && typeof value === 'object' && typeof value.display === 'string' && value.source && typeof value.source.locator === 'string'
+const nums = (value, out = []) => { if (isNum(value)) out.push(value); else if (value && typeof value === 'object') for (const child of Object.values(value)) nums(child, out); return out }
+const texts = new Map()
+const docxText = buffer => {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-docx-')); const file = join(dir, 'doc.docx')
+  writeFileSync(file, buffer)
+  const xml = execFileSync('unzip', ['-p', file, 'word/document.xml'], { maxBuffer: 64 << 20 }).toString('utf8')
+  rmSync(dir, { recursive: true, force: true })
+  return xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+}
+const sourceText = ({ commit, path }) => {
+  const key = `${commit}:${path}`
+  if (!texts.has(key)) {
+    let text = null
+    try {
+      const buffer = commit === 'fixture' || commit === 'worktree' ? readFileSync(join(root, path)) : execFileSync('git', ['show', `${commit}:${path}`], { cwd: root, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] })
+      text = path.endsWith('.docx') ? docxText(buffer) : buffer.toString('utf8')
+    } catch { text = null }
+    texts.set(key, text)
+  }
+  return texts.get(key)
+}
+let checkedSources = 0, skippedSources = 0
 for (const file of projectFiles) {
-  const text = readFileSync(file, 'utf8')
-  for (const m of text.matchAll(sourceRe)) {
-    const repo = field(m[1], 'repo'), path = field(m[1], 'path'), locator = field(m[1], 'locator')
-    if (repo !== 'atlas-of-education' || !path) continue
-    const target = join(root, path)
-    if (!existsSync(target) || !statSync(target).isFile()) continue
+  const project = (await import(pathToFileURL(file).href)).default
+  for (const n of nums(project)) {
+    const { repo, path, locator } = n.source
+    if (repo !== 'atlas-of-education') { skippedSources++; continue }
+    const text = sourceText(n.source)
+    if (text === null) { skippedSources++; continue }
     checkedSources++
-    if (!locator) { failures.push(`${relative(root, file)}: source ${path} has no locator`); continue }
-    if (!readFileSync(target, 'utf8').includes(locator)) failures.push(`${relative(root, file)}: locator "${locator}" not found in ${path}`)
+    if (!locator) failures.push(`${relative(root, file)}: ${n.display} has no locator`)
+    else if (!text.includes(locator)) failures.push(`${relative(root, file)}: "${locator.slice(0, 80)}" not found in ${path}`)
   }
 }
 
@@ -70,4 +96,4 @@ if (failures.length) {
   for (const f of failures) console.error('check-numbers: FAIL ' + f)
   process.exit(1)
 }
-console.log(`check-numbers: ok (${checkedSources} sources checked, ${distFiles.length} dist files scanned)`)
+console.log(`check-numbers: ok (${checkedSources} sources checked, ${skippedSources} skipped, ${distFiles.length} dist files scanned)`)

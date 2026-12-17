@@ -30,7 +30,7 @@ export function ScenarioCompare({ scenarios, language }: { scenarios: Scenarios;
 
   return <div className="scenarios">
     <p className="scenarios-outcome">{p(scenarios.outcome)}</p>
-    <div className={`worlds${shown ? ' is-shown' : ''}`} ref={ref} style={observed ? { ['--observed' as string]: at(observed.value) } : undefined}>
+    <div className={`worlds${shown ? ' is-shown' : ''}${observed ? ' has-observed' : ''}`} ref={ref} style={observed ? { ['--observed' as string]: at(observed.value) } : undefined}>
       {observed && <div className="reality-line" aria-hidden="true"><span>{c('What we see')}: {observed.display}</span></div>}
       {scenarios.worlds.map(world => {
         const isClosest = !none && world.id === closest

@@ -30,5 +30,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src/main.tsx", "src/App.tsx", "src/models/globals.d.ts"], "exclude": ["src/components/ui", "src/hooks", "src/pages"]
+  "include": ["src/main.tsx", "src/App.tsx", "src/models/globals.d.ts", "src/globals.d.ts", "src/unlisted/*/main.tsx"], "exclude": ["src/components/ui", "src/hooks", "src/pages"]
 }

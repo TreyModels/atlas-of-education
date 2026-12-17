@@ -6,10 +6,8 @@ import type { Language } from '../types'
 import { RunItYourself } from './blocks/RunItYourself'
 import { ScenarioCompare } from './blocks/ScenarioCompare'
 import { chromeText, pick } from './text'
-import type { AnimKind, Link, Project, Text } from './types'
+import type { Link, Project, Text } from './types'
 import './project.css'
-
-const ANIM_LABEL: Record<AnimKind, string> = { 'stored-trajectory': 'Stored model run', 'stored-endpoint-reveal': 'Stored results, revealed', schematic: 'Diagram, no data' }
 
 export type HeroComponent = ComponentType<{ project: Project; language: string }>
 
@@ -26,7 +24,6 @@ export function ProjectPage({ project, Hero, language }: { project: Project; Her
       <li key={item.who + item.year}><span className="lit-who">{item.href ? <a href={item.href}>{item.who} ({item.year})</a> : `${item.who} (${item.year})`}</span> {p(item.claim)}</li>)}</ul>)}
     {section('How the model works', <>
       <ol className="steps">{project.howItWorks.steps.map((step, i) => <li key={i}>{p(step)}</li>)}</ol>
-      <p className="anim-kind">{c(ANIM_LABEL[project.howItWorks.anim])}</p>
     </>)}
     {project.scenarios && section('If you assume…', <ScenarioCompare scenarios={project.scenarios} language={language} />, 'wide')}
     {section('Why it matters', <p className="matters">{p(project.matters)}</p>)}

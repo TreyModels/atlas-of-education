@@ -11,7 +11,8 @@ const esc = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;'
 export function readMetas(projectsDir) {
   if (!existsSync(projectsDir)) return []
   return readdirSync(projectsDir, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && existsSync(join(projectsDir, entry.name, 'meta.json')))
+    // Folders starting with _ are test fixtures, built only when ATLAS_FIXTURES=1.
+    .filter(entry => entry.isDirectory() && existsSync(join(projectsDir, entry.name, 'meta.json')) && (!entry.name.startsWith('_') || process.env.ATLAS_FIXTURES === '1'))
     .map(entry => {
       const meta = JSON.parse(readFileSync(join(projectsDir, entry.name, 'meta.json'), 'utf8'))
       if (meta.slug !== entry.name) throw new Error(`meta.json slug "${meta.slug}" must match its folder "${entry.name}"`)

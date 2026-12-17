@@ -40,10 +40,10 @@ export function AgentFlow({ gates, particles, seed, label, tone = 'world' }: { g
       const gridLeft = width * 0.3, gridWidth = width - gridLeft
       const top = 26, usable = Math.max(8, rowHeight - top - 10)
       const most = Math.max(1, ...counts)
-      let pitch = Math.sqrt((usable * gridWidth) / most)
-      pitch = Math.min(pitch, 16)
-      while (Math.floor(usable / pitch) * Math.floor(gridWidth / pitch) < most) pitch *= 0.95
-      const rows = Math.max(1, Math.floor(usable / pitch))
+      // Few rows, many columns: each outcome reads as a bar whose length is its count.
+      let rows = Math.max(1, Math.min(5, Math.ceil(most / 20)))
+      let pitch = Math.min(16, usable / rows, gridWidth / Math.ceil(most / rows))
+      while (rows * Math.floor(gridWidth / pitch) < most) { rows++; pitch = Math.min(16, usable / rows, gridWidth / Math.ceil(most / rows)) }
       const radius = Math.max(1, Math.min(5, pitch * 0.36))
       context.strokeStyle = guide; context.lineWidth = 1
       for (let g = 1; g < gates.length; g++) { context.beginPath(); context.moveTo(gridLeft - pitch, g * rowHeight); context.lineTo(width, g * rowHeight); context.stroke() }

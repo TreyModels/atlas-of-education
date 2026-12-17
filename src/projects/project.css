@@ -81,8 +81,10 @@
 .world-gap { display: block; font-size: .9rem; color: var(--pp-muted); }
 .world-note { grid-area: note; font-size: .9rem; color: var(--pp-muted); margin: .25rem 0 0; }
 
-.reality-line { position: absolute; top: 0; bottom: -.5rem; left: calc(var(--label-px, 0px)); right: 0; pointer-events: none; }
-.reality-line::before { content: ""; position: absolute; top: 1.6rem; bottom: 0; left: var(--observed); border-left: 2px solid var(--pp-observed); }
+.reality-line { position: absolute; top: 0; bottom: 1.5rem; left: calc(var(--label-px, 0px)); right: 0; pointer-events: none; }
+.reality-line::before { content: ""; position: absolute; top: 1.6rem; bottom: 0; left: var(--observed); border-left: 1px dashed var(--pp-observed); opacity: .4; }
+.worlds.has-observed .world-track::after { content: ""; position: absolute; top: -.3rem; bottom: -.3rem; left: var(--observed); border-left: 2px solid var(--pp-observed); }
+.world-track { z-index: 1; }
 .reality-line span { position: absolute; top: 0; left: var(--observed); transform: translateX(-50%); white-space: nowrap; font-size: .85rem; font-weight: 600; color: var(--pp-observed); background: var(--pp-paper); padding: 0 .35rem; }
 @media (min-width: 720px) {
   .worlds { --label-px: calc(min(18rem, max(12rem, 30%)) + 1.5rem); }
@@ -97,7 +99,6 @@
   .reality-line::before { display: none; }
   .reality-line { position: static; margin-bottom: -1rem; }
   .reality-line span { position: static; transform: none; padding: 0; }
-  .world-track::after { content: ""; position: absolute; top: -.2rem; bottom: -.2rem; left: var(--observed); border-left: 2px solid var(--pp-observed); }
 }
 
 /* Kit */
