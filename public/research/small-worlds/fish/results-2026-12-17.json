@@ -1,0 +1,16 @@
+{
+  "about": "Counts from model.js in this folder at its default settings (seed 6971, 5,000 trials), changing one setting per row. Reproduce with: node -e \"console.log(require('./model.js').simulate({researchFirst: 1}).count)\".",
+  "caution": "Model-run counts under invented assumptions, not estimates of real event frequencies. Small counts are noisy.",
+  "seed": 6971,
+  "trials": 5000,
+  "scenarios": [
+    {"id": "default", "change": "none", "algaeEaterPurchased": 562, "releases": 159, "winterSurvivors": 90},
+    {"id": "research-first", "change": "researchFirst: 1", "algaeEaterPurchased": 60, "releases": 12, "winterSurvivors": 8},
+    {"id": "knows-non-native", "change": "nativeAssumption: 0", "algaeEaterPurchased": 562, "releases": 116, "winterSurvivors": 68}
+  ],
+  "jarAbout": "The 0.45 L jar lab in toy-models.js (jar function) at its default settings, changing only the water pH. Same numbers as the jar lab in labs.html.",
+  "jar": [
+    {"ph": 5.9, "medianSurvivalDay": 99, "peakNH3mgL": 0.0017},
+    {"ph": 7.4, "medianSurvivalDay": 22, "peakNH3mgL": 0.0534}
+  ]
+}

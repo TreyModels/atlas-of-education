@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The computational biography of a fish</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20332e;
+      --paper: #f5f5ed;
+      --muted: #566660;
+      --line: #d4d9ce;
+      --accent: #306a59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font: 16px/1.55 system-ui, -apple-system, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main { max-width: 1120px; margin: auto; padding: 32px 22px; }
+    h1 { font: 700 clamp(32px, 5vw, 56px)/1.05 Georgia, serif; margin: 10px 0; }
+    h2 { font-size: 20px; margin: 4px 0 14px; }
+    p { margin: 8px 0 16px; }
+    small, .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    .layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr); gap: 18px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    input[type=range] { width: 100%; accent-color: var(--accent); margin: 3px 0 12px; }
+    input[type=number] { width: 110px; padding: 6px; border: 1px solid var(--line); border-radius: 5px; }
+    button {
+      background: #245c4c;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button.secondary { background: #e7ece6; color: var(--ink); }
+    button.preset { padding: 6px 10px; font-size: 12px; font-weight: 600; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric { background: #f2f5f0; padding: 10px; border-radius: 8px; }
+    .metric strong { display: block; font: 700 29px Georgia, serif; }
+    .metric small { display: block; line-height: 1.3; }
+    .bar { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 8px 0; }
+    .bar span:first-child { width: 145px; flex: none; line-height: 1.2; }
+    .track { flex: 1; height: 11px; background: #e9ece7; border-radius: 5px; overflow: hidden; }
+    .fill { height: 100%; background: #477e6a; }
+    .bar b { width: 65px; text-align: right; font-variant-numeric: tabular-nums; }
+    canvas { width: 100%; height: auto; display: block; }
+    details { margin-top: 10px; border-top: 1px solid #eef1ea; padding-top: 8px; }
+    summary { cursor: pointer; font-weight: 650; font-size: 14px; margin-bottom: 8px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 6px; }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+    .tag { font-size: 11px; letter-spacing: .13em; text-transform: uppercase; color: #4d6b5e; font-weight: 700; }
+    .note { border-left: 3px solid #a28d58; padding-left: 12px; font-size: 13px; }
+    .photo-box img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); margin-top: 6px; }
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr 1fr; }
+      main { padding: 18px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="labs.html">Explore the standalone mechanism labs</a> · <a href="notes.html">Model notes</a></p>
+    <div class="tag">Computational turn · demonstration 01</div>
+    <h1>The computational biography of a fish</h1>
+    <p>From a Guangzhou aquarium shop to a river: overlapping decision systems, local sensory rules, and uncertain survival.</p>
+    <p class="note"><b>Illustrative only.</b> This is an uncalibrated toy model. It does not estimate the actual fish's fate, validate a release, reproduce the real stream, or use a live weather forecast. Never release aquarium fish into waterways.</p>
+
+    <div class="presets" aria-label="Counterfactual presets">
+      <button type="button" class="secondary preset" data-preset="default">Baseline (default)</button>
+      <button type="button" class="secondary preset" data-preset="research">Research before purchase</button>
+      <button type="button" class="secondary preset" data-preset="nonNative">Knows species non-native</button>
+      <button type="button" class="secondary preset" data-preset="shrimp">Online shrimp known (36 mo)</button>
+      <button type="button" class="secondary preset" data-preset="omniscient">Borges 1:1 map (Umwelt=12)</button>
+      <button type="button" class="secondary preset" data-preset="coldWinter">Cold winter (-1.5 °C)</button>
+    </div>
+
+    <div class="layout">
+      <aside>
+        <div class="panel">
+          <h2>0 · Before the fish shop</h2>
+          <label><span>Include upstream biography</span><input id="upstream" type="checkbox" checked></label>
+          <p><small>Starts with the observed street-vendor encounter. Prior family aquariums, Hong Kong shrimp experience, and current mobility shape initial preferences; the fish loss changes the budget, and seller assurances alter perceived compatibility risk. All probabilities are hypothetical.</small></p>
+          <details open>
+            <summary>Prior preferences &amp; budget</summary>
+            <div id="controlsHistoryPrefs"></div>
+          </details>
+          <details>
+            <summary>Aquarium, algae &amp; replacement</summary>
+            <div id="controlsHistoryTank"></div>
+          </details>
+          <details>
+            <summary>Shop &amp; compatibility</summary>
+            <div id="controlsHistoryShop"></div>
+          </details>
+          <details class="photo-box">
+            <summary>Origin: the ¥10 container</summary>
+            <img src="assets/original-container.jpeg" alt="Miniature betta container from the street vendor">
+            <small>The original ¥10 betta and miniature container that entered the perceived choice set.</small>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h2>1 · Human decision</h2>
+          <label><span>Condition on the observed shop closure</span><input id="observed" type="checkbox"></label>
+          <label><span>Assumes "Chinese algae eater" is native</span><input id="nativeAssumption" type="checkbox" checked></label>
+          <div id="controlsA"></div>
+          <label><span>River known and accessible</span><input id="riverKnown" type="checkbox" checked></label>
+          <small>Closure is a scenario assumption, not a measured shop-failure rate. Unchecking the native assumption adds the Mekong/Chao Phraya non-native ecological penalty.</small>
+        </div>
+
+        <div class="panel">
+          <h2>2 · River and fish</h2>
+          <div id="controlsB"></div>
+          <label><span>Pale ornamental coloration</span><input id="pale" type="checkbox" checked></label>
+          <details>
+            <summary>Neuroethology &amp; additional hazards</summary>
+            <div id="controlsC"></div>
+          </details>
+        </div>
+
+        <div class="panel">
+          <label>Seed <input id="seed" type="number" value="6971" step="1"></label>
+          <label>Trajectories <input id="n" type="number" value="5000" min="100" max="100000" step="100"></label>
+          <p>
+            <button id="run" type="button">Run simulation</button>
+            <button id="reset" type="button" class="secondary">Reset</button>
+          </p>
+          <small>Same seed makes comparisons reproducible. Changes take effect when you run.</small>
+        </div>
+      </aside>
+
+      <section>
+        <div class="panel">
+          <h2>How the biography narrows</h2>
+          <p class="muted">Share of all trials reaching each stage. A stopped path may have many other futures; these are outside the model.</p>
+          <div id="funnel"></div>
+          <small>With upstream biography off, every trial starts at the attempted shop return. First-fish mortality is a scenario assumption, not a diagnosis.</small>
+        </div>
+
+        <div class="panel">
+          <h2>Decision and survival</h2>
+          <div class="metrics">
+            <div class="metric"><small>Released into river</small><strong id="release">—</strong></div>
+            <div class="metric"><small>Survives if released</small><strong id="survival">—</strong></div>
+            <div class="metric"><small>Released and survives</small><strong id="joint">—</strong></div>
+          </div>
+          <p class="muted" id="summary"></p>
+          <p class="muted" id="bridgeSummary"></p>
+          <div id="decisions"></div>
+        </div>
+
+        <div class="panel">
+          <h2>One fish, local movement</h2>
+          <canvas id="map" width="660" height="385" aria-label="Hypothetical river cells with an example fish path"></canvas>
+          <div class="legend" id="legend"></div>
+          <p><label><span>Show occupancy instead of example path</span><input id="heat" type="checkbox"></label></p>
+          <small id="pathResult"></small>
+        </div>
+
+        <div class="panel">
+          <h2>Survival through the modeled winter</h2>
+          <canvas id="curve" width="660" height="260" aria-label="Conditional survival curve"></canvas>
+          <div id="causes"></div>
+          <small>Cause of first terminal event, among releases. Predation includes encounter and failure to escape; cold also slows Mauthner C-start burst speed and increases directional misfires.</small>
+        </div>
+
+        <div class="panel">
+          <h2>Synthetic weather &amp; water temperature (example run)</h2>
+          <canvas id="temp" width="660" height="210" aria-label="Synthetic air and water temperature for the example trajectory"></canvas>
+          <div class="legend">
+            <span><i class="sw" style="background:#7094af"></i>Air temperature (°C)</span>
+            <span><i class="sw" style="background:#306a59"></i>Water temperature (°C)</span>
+            <span><i class="sw" style="background:#b84940"></i>Cold stress threshold</span>
+          </div>
+          <small id="tempNote">Shows the first released trajectory until its terminal day (or day 85 if it survives).</small>
+        </div>
+
+        <div class="panel">
+          <h2>What this model knows</h2>
+          <p>The simulator holds a global habitat grid, while the fish samples only within its <b>Umwelt sensory radius</b> (1 cell = 3×3 neighborhood; 12 = Borges's 1:1 global map). Day/night alters activity and predator encounter intensity, and Mauthner-cell C-start latency and cooling-induced directional misfires govern escape. A synthetic weather trajectory feeds a water-temperature lag model.</p>
+          <p>Each probability or numerical coefficient is assumed unless explicitly stated. The illustrative cold-spell prior (14 events in 65 years) comes from a <a href="https://www.mdpi.com/2073-4433/8/2/37">historical Guangzhou air-temperature study</a>; the `+1.5°C` warming parameter is an illustrative ENSO-style scenario rather than a downscaled forecast. No independent empirical calibration has been performed.</p>
+          <p><button id="export" type="button" class="secondary">Export results and assumptions (JSON)</button></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="model.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const m = FishModel;
+    let last;
+
+    const defsHistoryPrefs = [
+      ['initialBudget', 'Impulse pet ceiling (CNY)', 10, 500, 10, 1, ' ¥'],
+      ['bettaPrice', 'Vendor betta + container (CNY)', 5, 100, 5, 1, ' ¥'],
+      ['stayMonths', 'Expected months in Guangzhou', 3, 60, 3, 1, ' months'],
+      ['shrimpAffinity', 'Preference for shrimp', 0, 1, 0.05, 100, '%'],
+      ['shrimpLocal', 'Shrimp locally available (0/1)', 0, 1, 1, 1, ''],
+      ['onlineAware', 'Knows online live animal supply (0/1)', 0, 1, 1, 1, ''],
+      ['shrimpSetup', 'Shrimp setup cost (assumed CNY)', 50, 600, 10, 1, ' ¥'],
+      ['departureConcern', 'Concern about leaving a colony', 0, 1, 0.05, 100, '%'],
+      ['experience', 'Prior aquarium experience / familiarity', 0, 1, 0.05, 100, '%'],
+      ['mobility', 'Relocation uncertainty', 0, 1, 0.05, 100, '%'],
+      ['space', 'Space constraint', 0, 1, 0.05, 100, '%'],
+      ['travel', 'Travel / low-care preference', 0, 1, 0.05, 100, '%'],
+      ['display', 'Attraction to betta at vendor', 0, 1, 0.05, 100, '%'],
+    ];
+    const defsHistoryTank = [
+      ['firstLoss', 'First fish dies in window', 0, 1, 0.05, 100, '%'],
+      ['replace', 'Replacement after loss', 0, 1, 0.05, 100, '%'],
+      ['tankPrice', 'Replacement aquarium (CNY)', 30, 300, 5, 1, ' ¥'],
+      ['budgetAfterLoss', 'Revised budget after loss (CNY)', 30, 500, 5, 1, ' ¥'],
+      ['upgrade', 'Larger aquarium after replacement', 0, 1, 0.05, 100, '%'],
+      ['lightHours', 'Hours of aquarium light', 0, 24, 1, 1, ' h'],
+      ['algae', 'Algae prompts intervention', 0, 1, 0.05, 100, '%'],
+      ['algaeNeed', 'Motivation to remove algae', 0, 10, 1, 1, '/10'],
+    ];
+    const defsHistoryShop = [
+      ['onlineSearchFailure', 'Online snail search fails', 0, 1, 0.05, 100, '%'],
+      ['localPurchase', 'Visits local shop if search fails', 0, 1, 0.05, 100, '%'],
+      ['suckerOffer', 'Baseline likelihood of being offered algae eater', 0, 1, 0.05, 100, '%'],
+      ['liquidation', 'Assumed liquidation pressure', 0, 1, 0.05, 100, '%'],
+      ['sellerAssurance', 'Seller assures compatibility (0/1)', 0, 1, 1, 1, ''],
+      ['sellerTrust', 'Trust in retailer', 0, 1, 0.05, 100, '%'],
+      ['compatRisk', 'Prior compatibility concern', 0, 1, 0.05, 100, '%'],
+      ['researchFirst', 'Species research before purchase (0/1)', 0, 1, 1, 1, ''],
+      ['conflict', 'Incompatibility noticed', 0, 1, 0.05, 100, '%'],
+      ['ruminationMonths', 'Months ruminating on risk', 0, 12, 1, 1, ' mo'],
+      ['removal', 'Removes fish given conflict', 0, 1, 0.05, 100, '%'],
+    ];
+    const defsA = [
+      ['storeCluster', 'Neighborhood store clustering', 0, 1, 0.05, 100, '%'],
+      ['onlineHollowing', 'E-commerce hollowing pressure', 0, 1, 0.05, 100, '%'],
+      ['closure', 'Baseline shop closure hazard', 0, 1, 0.05, 100, '%'],
+      ['effort', 'Extra travel / effort (minutes)', 0, 40, 1, 1, ' min'],
+      ['care', 'Weight of fish welfare', 0, 5, 0.1, 1, ''],
+      ['ecorisk', 'Baseline ecological penalty', 0, 5, 0.1, 1, ''],
+      ['invasionPenalty', 'Non-native invasion penalty', 0, 3, 0.1, 1, ''],
+    ];
+    const defsB = [
+      ['warming', 'ENSO / seasonal air anomaly', -3, 5, 0.5, 1, ' °C'],
+      ['baseline', 'Illustrative mean air baseline', 10, 25, 0.5, 1, ' °C'],
+      ['waterBuffer', 'Water equilibrium offset', -2, 5, 0.5, 1, ' °C'],
+      ['thermalInertia', 'Water thermal inertia (daily lag)', 0.05, 0.8, 0.02, 1, ''],
+      ['night', 'Night activity tendency', 0.5, 1, 0.05, 100, '%'],
+      ['coverBias', 'Shelter-seeking weight', 0, 4, 0.2, 1, ''],
+      ['sensoryRadius', 'Umwelt sensory radius (cells)', 1, 12, 1, 1, ''],
+      ['attack', 'Daily encounter scale', 0, 0.1, 0.002, 100, '%'],
+      ['warning', 'Early warning time', 0, 500, 10, 1, ' ms'],
+      ['speed', 'Burst speed', 0.2, 3, 0.1, 1, ' m/s'],
+    ];
+    const defsC = [
+      ['detect', 'Early detection probability', 0, 1, 0.05, 100, '%'],
+      ['neuralLatency', 'Mauthner C-start latency', 5, 30, 0.5, 1, ' ms'],
+      ['coldConfusion', 'Cold C-start directional misfire', 0, 0.5, 0.05, 100, '%'],
+      ['trauma', 'Delayed release mortality', 0, 0.6, 0.01, 100, '%'],
+      ['coldThreshold', 'Cold stress starts below', 10, 22, 0.5, 1, ' °C'],
+      ['coldRate', 'Cold hazard per degree-day', 0, 0.08, 0.005, 100, '%'],
+      ['other', 'Other daily mortality', 0, 0.02, 0.001, 100, '%'],
+    ];
+
+    const defs = [...defsHistoryPrefs, ...defsHistoryTank, ...defsHistoryShop, ...defsA, ...defsB, ...defsC];
+
+    function controls(list, where) {
+      for (const [key, label, min, max, step, factor, suffix] of list) {
+        const div = document.createElement('div');
+        div.innerHTML = `<label for="${key}"><span>${label}</span><output id="${key}V"></output></label><input id="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${m.defaults[key]}">`;
+        $(where).appendChild(div);
+        const update = () => {
+          $(key + 'V').textContent = (+$(key).value * factor).toFixed(factor === 100 ? 1 : step < 1 ? 2 : 0) + suffix;
+        };
+        $(key).oninput = update;
+        update();
+      }
+    }
+
+    controls(defsHistoryPrefs, 'controlsHistoryPrefs');
+    controls(defsHistoryTank, 'controlsHistoryTank');
+    controls(defsHistoryShop, 'controlsHistoryShop');
+    controls(defsA, 'controlsA');
+    controls(defsB, 'controlsB');
+    controls(defsC, 'controlsC');
+
+    const colors = { S: '#506b60', F: '#95ae75', O: '#a5cbd3', C: '#6ca1bf', D: '#416985' };
+    const names = { S: 'Rock shelter', F: 'Biofilm', O: 'Open water', C: 'Fast current', D: 'Deep pool' };
+    $('legend').innerHTML = Object.keys(colors)
+      .map(k => `<span><i class="sw" style="background:${colors[k]}"></i>${names[k]}</span>`)
+      .join('');
+
+    function pct(x, n) {
+      return n ? ((100 * x) / n).toFixed(1) + '%' : '—';
+    }
+
+    function bars(where, items, n) {
+      $(where).innerHTML = items
+        .map(
+          ([label, val]) =>
+            `<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${n ? (val / n) * 100 : 0}%"></div></div><b>${pct(val, n)}</b></div>`
+        )
+        .join('');
+    }
+
+    function drawMap() {
+      if (!last) return;
+      const c = $('map');
+      const ctx = c.getContext('2d');
+      const w = 55;
+      const h = 55;
+      ctx.clearRect(0, 0, c.width, c.height);
+      const max = Math.max(1, ...last.occ);
+
+      m.grid.forEach((row, y) =>
+        [...row].forEach((k, x) => {
+          ctx.fillStyle = colors[k];
+          ctx.fillRect(x * w, y * h, w - 1, h - 1);
+          if ($('heat').checked) {
+            ctx.fillStyle = `rgba(255,210,65,${(last.occ[y * 12 + x] / max) * 0.9})`;
+            ctx.fillRect(x * w, y * h, w - 1, h - 1);
+          } else if (k === 'S') {
+            ctx.fillStyle = '#304d44';
+            ctx.beginPath();
+            ctx.ellipse(x * w + 27, y * h + 27, 18, 13, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        })
+      );
+
+      const ex = last.example;
+      if (ex && !$('heat').checked) {
+        ctx.strokeStyle = '#fff5cf';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ex.path.forEach(([x, y], i) => (i ? ctx.lineTo(x * w + w / 2, y * h + h / 2) : ctx.moveTo(x * w + w / 2, y * h + h / 2)));
+        ctx.stroke();
+        const [x, y] = ex.path.at(-1);
+        ctx.fillStyle = ex.reason === 'alive' ? '#fff5cf' : '#b84940';
+        ctx.beginPath();
+        ctx.arc(x * w + w / 2, y * h + h / 2, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2 * w + 8, 1 * h + 8, w - 16, h - 16);
+      $('pathResult').textContent = ex
+        ? `White outline: release cell. First released trajectory: ${ex.reason}. Path shows all visited cells.`
+        : 'No simulated releases.';
+    }
+
+    function drawCurve() {
+      const c = $('curve');
+      const x = c.getContext('2d');
+      const n = last.count.river;
+      x.clearRect(0, 0, c.width, c.height);
+      const left = 55, top = 15, w = 580, h = 205;
+      x.font = '12px system-ui';
+      x.fillStyle = '#52665e';
+      for (let i = 0; i <= 4; i++) {
+        const y = top + (i * h) / 4;
+        x.strokeStyle = '#e1e5df';
+        x.beginPath();
+        x.moveTo(left, y);
+        x.lineTo(left + w, y);
+        x.stroke();
+        x.fillText(100 - i * 25 + '%', 5, y + 4);
+      }
+      if (n) {
+        x.strokeStyle = '#306a59';
+        x.lineWidth = 3;
+        x.beginPath();
+        last.curve.forEach((v, i) => {
+          const xx = left + (w * i) / last.params.days;
+          const yy = top + h * (1 - v / n);
+          i ? x.lineTo(xx, yy) : x.moveTo(xx, yy);
+        });
+        x.stroke();
+      }
+      x.fillText('Release', left, 247);
+      x.fillText('Day ' + last.params.days, left + w - 45, 247);
+    }
+
+    function drawTemp() {
+      const c = $('temp');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const ex = last.example;
+      if (!ex || !ex.temps || ex.temps.length < 2) {
+        $('tempNote').textContent = ex ? 'Example fish ended on day 0 (release injury), so no multi-day weather series was logged.' : 'No simulated releases.';
+        return;
+      }
+      $('tempNote').textContent = `Example run (${ex.reason} on day ${ex.temps.at(-1).day}). Synthetic AR(1) air temperature feeds lagged water temperature.`;
+      const left = 55, top = 15, w = 580, h = 155;
+      const allT = ex.temps.flatMap(t => [t.air, t.water]).concat([last.params.coldThreshold]);
+      const lo = Math.floor(Math.min(...allT) - 1);
+      const hi = Math.ceil(Math.max(...allT) + 1);
+      const range = Math.max(1, hi - lo);
+      const yOf = v => top + h * (1 - (v - lo) / range);
+
+      ctx.font = '12px system-ui';
+      ctx.fillStyle = '#52665e';
+      for (let i = 0; i <= 4; i++) {
+        const val = lo + (range * (4 - i)) / 4;
+        const y = top + (i * h) / 4;
+        ctx.strokeStyle = '#e1e5df';
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(left + w, y);
+        ctx.stroke();
+        ctx.fillText(val.toFixed(0) + '°C', 8, y + 4);
+      }
+
+      const ty = yOf(last.params.coldThreshold);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#b84940';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(left, ty);
+      ctx.lineTo(left + w, ty);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#7094af';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ex.temps.forEach((t, i) => {
+        const xx = left + (w * t.day) / last.params.days;
+        const yy = yOf(t.air);
+        i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
+      });
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#306a59';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ex.temps.forEach((t, i) => {
+        const xx = left + (w * t.day) / last.params.days;
+        const yy = yOf(t.water);
+        i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
+      });
+      ctx.stroke();
+
+      ctx.fillText('Day 0', left, 198);
+      ctx.fillText('Day ' + last.params.days, left + w - 45, 198);
+    }
+
+    function applyDefaults() {
+      for (const [k] of defs) {
+        $(k).value = m.defaults[k];
+        $(k).oninput();
+      }
+      for (const k of ['upstream', 'observed', 'riverKnown', 'pale', 'nativeAssumption']) {
+        $(k).checked = !!m.defaults[k];
+      }
+      $('seed').value = m.defaults.seed;
+      $('n').value = m.defaults.n;
+    }
+
+    function applyPreset(name) {
+      applyDefaults();
+      if (name === 'research') {
+        $('researchFirst').value = 1;
+        $('researchFirst').oninput();
+      } else if (name === 'nonNative') {
+        $('nativeAssumption').checked = false;
+      } else if (name === 'shrimp') {
+        $('onlineAware').value = 1;
+        $('onlineAware').oninput();
+        $('stayMonths').value = 36;
+        $('stayMonths').oninput();
+      } else if (name === 'omniscient') {
+        $('sensoryRadius').value = 12;
+        $('sensoryRadius').oninput();
+      } else if (name === 'coldWinter') {
+        $('warming').value = -1.5;
+        $('warming').oninput();
+      }
+      run();
+    }
+
+    function run() {
+      const p = {};
+      for (const [k] of defs) p[k] = +$(k).value;
+      for (const k of ['upstream', 'observed', 'riverKnown', 'pale', 'nativeAssumption']) p[k] = $(k).checked;
+      p.seed = +$('seed').value || 6971;
+      p.n = Math.min(100000, Math.max(100, Math.floor(+$('n').value || 5000)));
+      $('n').value = p.n;
+
+      last = m.simulate(p);
+      const c = last.count;
+      $('release').textContent = pct(c.river, p.n);
+      $('survival').textContent = pct(c.alive, c.river);
+      $('joint').textContent = pct(c.alive, p.n);
+      $('summary').textContent = `${p.n.toLocaleString()} biographies; ${c.river.toLocaleString()} released, ${c.alive.toLocaleString()} survive ${last.params.days} days.`;
+      $('bridgeSummary').textContent = c.river
+        ? `Zhuangzi bridge gap: ${c.bridgeAlive.toLocaleString()} (${pct(c.bridgeAlive, c.river)}) appear to swim away unharmed on Day 0; ${c.alive.toLocaleString()} (${pct(c.alive, c.river)}) survive winter.`
+        : '';
+
+      bars('funnel', [...last.stages.map(([k, label]) => [label, last.funnel[k]]), ['Released', c.river], ['Survives winter', c.alive]], p.n);
+      bars('decisions', [['Other biography', c.noChain], ['Return', c.return], ['Hold', c.hold], ['Dispose', c.dispose], ['River', c.river]], p.n);
+      bars('causes', [['Survives', c.alive], ['Cold', c.cold], ['Predation', c.predation], ['Release injury', c.trauma], ['Other', c.other]], c.river);
+
+      drawMap();
+      drawCurve();
+      drawTemp();
+    }
+
+    $('run').onclick = run;
+    $('heat').onchange = drawMap;
+    $('reset').onclick = () => { applyDefaults(); run(); };
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.onclick = () => applyPreset(btn.dataset.preset);
+    });
+    $('export').onclick = () => {
+      if (!last) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 2)], { type: 'application/json' }));
+      a.download = 'fish-simulation.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    };
+
+    run();
+  </script>
+</body>
+</html>

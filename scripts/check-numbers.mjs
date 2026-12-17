@@ -64,6 +64,8 @@ for (const file of projectFiles) {
   for (const n of nums(project)) {
     const { repo, path, locator } = n.source
     const text = sourceText(n.source)
+    // A file in this checkout ('worktree' or 'fixture') must exist: missing is a failure, not a skip.
+    if (text === null && repo === 'atlas-of-education' && (n.source.commit === 'worktree' || n.source.commit === 'fixture')) { failures.push(`${relative(root, file)}: ${n.display} cites ${path}, which is not in this checkout`); continue }
     if (text === null) { skippedSources++; tally(repo, 'skipped'); continue }
     checkedSources++; tally(repo, 'checked')
     if (!locator) failures.push(`${relative(root, file)}: ${n.display} has no locator`)
