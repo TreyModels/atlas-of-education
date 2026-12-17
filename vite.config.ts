@@ -2,9 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { writeSlugPages } from './scripts/slug-pages.mjs'
+
+const base = process.env.ATLAS_BASE ?? '/atlas-of-education/'
 
 export default defineConfig({
-  base: './',
+  base,
   publicDir: false,
   plugins: [
     react(),
@@ -21,6 +24,8 @@ export default defineConfig({
           mkdirSync(dirname(output), { recursive: true })
           writeFileSync(output, readFileSync(input))
         }
+        // One real page per project: own URL, title, preview card and robots rule.
+        writeSlugPages(resolve(__dirname, 'dist'), resolve(__dirname, 'src/projects'), base)
       },
     },
   ],
