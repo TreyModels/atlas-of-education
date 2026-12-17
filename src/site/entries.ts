@@ -41,7 +41,7 @@ export const entries: Entry[] = [
   // What didn't work
   { id: 'china-youth', shelf: 'didnt-work', question: 'Can a model of firms explain China’s youth unemployment?', status: 'It fit the past only with an unexplained jump, and lost to a naive guess on new data.', href: '#china', kind: 'Workbench', evidence: 'Out-of-sample test. There is no record that the test was set in advance.' },
   // Text fragment: jumps straight to the note on the pre-registered Domus experiment (revision 16).
-  { id: 'release-capture-null', shelf: 'didnt-work', question: 'Did a long, supported childhood help early humans keep new inventions?', status: 'No effect on the predicted boost to deep skills. Paid storage did raise the share of practices that survived their inventor’s death.', href: 'research/release-capture.html#:~:text=the%20Domus%20ABM', kind: 'Page', evidence: 'Pre-registered experiment (the Domus model).' },
+  { id: 'release-capture-null', shelf: 'didnt-work', question: 'Did a long, supported childhood help early humans keep new inventions?', status: 'No effect on the predicted boost to deep skills. Paid storage did raise the share of practices that survived their inventor’s death.', href: 'research/release-capture.html#domus-rev16', kind: 'Page', evidence: 'Pre-registered experiment (the Domus model).' },
 ]
 
 /** Write-ups with results but no page yet: listed compactly on the home page, not on a shelf. */

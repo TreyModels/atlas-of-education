@@ -46,7 +46,7 @@ try {
   assert.ok(!gzText.includes('same starting ability'), 'Hero does not claim identical starting ability')
   assert.ok(gzText.includes('47.7%') && gzText.includes('88.9%'), 'ability-standardised rates shown')
   assert.ok(gzText.includes('richest and poorest 40% of families'), '40/40 population named')
-  assert.ok(!/\bBray\b/.test(gzText), 'no supervisor citation')
+  assert.ok(!/supervis/i.test(gzText), 'no mention of a doctoral supervisor (citing his research is fine)')
   assert.ok(gzText.includes('not a single lesson'), 'tutoring described as a program')
   assert.deepEqual(await gz.page.locator('.scenarios [data-world]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-world'))), ['tutoring-drives', 'home-dominates', 'weak-buy-less', 'remedial'], 'guangzhou worlds')
   assert.ok((await gz.page.locator('[data-world="weak-buy-less"]').innerText()).includes('not evidence about tutoring’s effect'), 'closest world labeled as fitted')
@@ -109,5 +109,6 @@ try {
   await classic.page.waitForTimeout(1500)
   assert.equal(await classic.page.locator('.project-page').count(), 0, 'classic route shows the old view')
   assert.ok((await classic.page.evaluate(() => document.body.innerText)).includes('Guangzhou'), 'old view renders')
+  assert.equal(await classic.page.locator('main h1, h1').count(), 1, 'classic route renders one page, not the old view plus the library')
   console.log('check-project-page: ok')
 } finally { await browser.close(); stop() }

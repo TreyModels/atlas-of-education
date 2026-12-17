@@ -85,6 +85,7 @@ const project: Project = {
     { who: 'Cunha & Heckman', year: '2007', claim: { en: 'Skills build on earlier skills, so early family advantages can compound over time.' } },
     { who: 'Liu, Peng & Luo', year: '2020', claim: { en: `Across 78 Chinese samples, family status and school achievement correlate at about ${n.litSES.display}.` } },
     { who: 'Zhang & Xie', year: '2016', claim: { en: 'In Chinese survey data, tutoring shows small or mixed links with pupils’ results.' } },
+    { who: 'Bray', year: '2014', claim: { en: 'Studies of whether private tutoring raises achievement are inconclusive, partly because the families who buy it differ.' } },
     { who: 'Nickow, Oreopoulos & Quan', year: '2024', claim: { en: `In randomized experiments, structured tutoring programs (many sessions over a period, not a single lesson) raise scores by about ${n.nickow.display} standard deviations.` } },
   ],
   howItWorks: {
