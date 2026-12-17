@@ -38,6 +38,13 @@ try {
   await home.page.evaluate(() => { location.hash = '' })
   await home.page.waitForSelector('.home-intro h1')
 
+  // With a <base> tag, a bare "#main-content" link would jump to the home page.
+  const project = await open(browser, `${BASE}guangzhou/`)
+  await project.page.waitForSelector('.project-page h1')
+  await project.page.keyboard.press('Tab'); await project.page.keyboard.press('Enter')
+  assert.ok((await project.page.evaluate(() => location.pathname)).endsWith('/guangzhou/'), 'skip link stays on the page')
+  assert.equal(await project.page.evaluate(() => document.activeElement?.id), 'main-content', 'skip link moves focus')
+
   const phone = await open(browser, BASE, { viewport: { width: 375, height: 812 } })
   await phone.page.waitForSelector('.home-intro h1')
   assert.ok(await phone.page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'no sideways scroll on a phone')

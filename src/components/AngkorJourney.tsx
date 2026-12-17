@@ -72,7 +72,7 @@ export function AngkorJourney({ t, navigate, journey = angkorJourney }: { t: Tra
       <ul>
         {journey.chapters.map(c => <li key={c.id}>
           <a
-            href={`#ch-${c.id}`}
+            href={`${location.pathname}${location.search}#ch-${c.id}`}
             aria-current={active === c.id ? 'true' : undefined}
             onClick={event => {
               event.preventDefault()

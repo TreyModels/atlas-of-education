@@ -25,7 +25,7 @@ export function headFor(meta, base) {
   const url = `${ORIGIN}${base}${meta.slug}/`
   return [
     `<base href="${esc(base)}">`,
-    `<title>${esc(meta.title)} · Atlas Worlds</title>`,
+    `<title>${esc(meta.title)}${meta.listed === false ? '' : ' · Atlas Worlds'}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
     `<meta property="og:title" content="${esc(meta.title)}">`,
     `<meta property="og:description" content="${esc(meta.description)}">`,

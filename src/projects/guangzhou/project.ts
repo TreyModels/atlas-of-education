@@ -104,7 +104,6 @@ const project: Project = {
     { en: `Whether the 2021 ban narrowed or widened the gap depends on which families complied. Without that evidence, its direction is ${n.banSign.display}.` },
   ],
   explore: [
-    { label: { en: 'The earlier interactive model (3 December version)' }, href: '#story-shadow-classic' },
     { label: { en: 'Guangzhou Explorer: dials, methods and the math' }, href: 'guangzhou-explorer/' },
   ],
   readMore: [

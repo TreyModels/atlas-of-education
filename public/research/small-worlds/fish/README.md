@@ -20,6 +20,8 @@ The upstream switch starts the simulation conditional on the street-vendor encou
 
 ## Example results (seed 6971; 5,000 trials)
 
+> Update, 17 December 2026: the table below came from an earlier version of the code. The model.js in this folder, at its default settings (seed 6971, 5,000 trials), gives 159 releases by default, 12 when the buyer researches first and 116 when the buyer knows the fish is not native. See `results-2026-12-17.json`.
+
 | Scenario | Algae eater purchased | Releases | Winter survivors |
 |---|---:|---:|---:|
 | Default, all upstream gates sampled | 493 | 108 | 56 |

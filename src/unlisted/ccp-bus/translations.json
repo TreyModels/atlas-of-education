@@ -203,5 +203,324 @@
     "fr": "Bus PCC · Comparaison d’identification (v7)",
     "vi": "Bus CCP · So sánh nhận dạng (v7)",
     "zh-Hans": "CCP bus · 识别比较（v7）"
+  },
+  "Chapter 1 · The hypothesis and the filings": {
+    "fr": "Chapitre 1 · L’hypothèse et les dossiers",
+    "vi": "Chương 1 · Giả thuyết và các hồ sơ",
+    "zh-Hans": "第1章 · 假设与立案"
+  },
+  "National case counts are a coarse outcome. They cannot separate detection from behaviour, and seven annual training points cannot identify many behavioural parameters.": {
+    "fr": "Les décomptes nationaux d’affaires constituent un résultat grossier. Ils ne permettent pas de séparer la détection du comportement, et sept points d’entraînement annuels ne peuvent identifier de nombreux paramètres comportementaux.",
+    "vi": "Số liệu vụ việc toàn quốc là một kết quả thô. Chúng không thể tách phát hiện khỏi hành vi, và bảy điểm huấn luyện hằng năm không thể nhận dạng được nhiều tham số hành vi.",
+    "zh-Hans": "全国案件数是粗略的结果。它们无法将发现与行为区分开来，而七个年度训练点也无法识别许多行为参数。"
+  },
+  "Chapter 2 · v1 rival mechanisms": {
+    "fr": "Chapitre 2 · Mécanismes rivaux de v1",
+    "vi": "Chương 2 · Các cơ chế đối lập của v1",
+    "zh-Hans": "第2章 · v1 的对立机制"
+  },
+  "v1 is a small mechanism demonstration, not a calibrated model of China. The parameters are hypotheses to be estimated, not facts.": {
+    "fr": "v1 est une petite démonstration de mécanisme, non un modèle calibré de la Chine. Les paramètres sont des hypothèses à estimer, non des faits.",
+    "vi": "v1 là một minh họa cơ chế nhỏ, không phải một mô hình đã hiệu chỉnh về Trung Quốc. Các tham số là những giả thuyết cần được ước lượng, không phải sự kiện.",
+    "zh-Hans": "v1 是一个小型机制演示，而非经过校准的中国模型。这些参数是待估计的假设，而非事实。"
+  },
+  "Chapter 4 · v6 institutional kernel": {
+    "fr": "Chapitre 4 · Noyau institutionnel de v6",
+    "vi": "Chương 4 · Hạt nhân thể chế của v6",
+    "zh-Hans": "第4章 · v6 制度内核"
+  },
+  "v6 is illustrative and uncalibrated. Its outputs are not evidence about China; they are a platform for the v7 comparison.": {
+    "fr": "v6 est illustratif et non calibré. Ses résultats ne constituent pas des preuves sur la Chine ; ils forment une plateforme pour la comparaison de v7.",
+    "vi": "v6 mang tính minh họa và chưa được hiệu chỉnh. Các kết quả của nó không phải là bằng chứng về Trung Quốc; chúng là một nền tảng cho so sánh của v7.",
+    "zh-Hans": "v6 是示意性的且未经校准。其输出并非关于中国的证据；它们是用于 v7 比较的平台。"
+  },
+  "Chapter 5 · v7 retrospective comparison": {
+    "fr": "Chapitre 5 · Comparaison rétrospective de v7",
+    "vi": "Chương 5 · So sánh hồi cứu của v7",
+    "zh-Hans": "第5章 · v7 回顾性比较"
+  },
+  "Log RMSE at 50,000 agents, strict: current incentives 0.195, social trap 0.190, bus 0.190. Bus and social trap are indistinguishable (0.1898 vs 0.1896). At the fitted settings the extra bus mechanisms do nothing for case counts.": {
+    "fr": "Log RMSE à 50 000 agents, strict : incitations actuelles 0,195, piège social 0,190, bus 0,190. Bus et piège social sont indiscernables (0,1898 contre 0,1896). Aux réglages ajustés, les mécanismes supplémentaires du bus n’apportent rien aux décomptes d’affaires.",
+    "vi": "Log RMSE với 50.000 tác nhân, chế độ nghiêm ngặt: động cơ khuyến khích hiện tại 0,195, bẫy xã hội 0,190, xe buýt 0,190. Xe buýt và bẫy xã hội không thể phân biệt được (0,1898 so với 0,1896). Ở các thiết lập đã khớp, các cơ chế bổ sung của xe buýt không tác động gì đến số vụ việc.",
+    "zh-Hans": "50,000 个主体下的对数 RMSE，严格模式：当前激励 0.195，社会陷阱 0.190，bus 0.190。bus 与社会陷阱无法区分（0.1898 对 0.1896）。在拟合设置下，bus 的额外机制对案件数没有任何作用。"
+  },
+  "Retrospective: the 2020–25 outcomes were already known when the exercise was designed. An independent future period or organisational holdout is needed for an untouched test. The six yearly errors are highly correlated and too few for a reliable model ranking.": {
+    "fr": "Rétrospectif : les résultats de 2020–25 étaient déjà connus lors de la conception de l’exercice. Une période future indépendante ou un échantillon de rétention organisationnel est nécessaire pour un test non touché. Les six erreurs annuelles sont fortement corrélées et trop peu nombreuses pour un classement fiable des modèles.",
+    "vi": "Hồi cứu: các kết quả 2020–25 đã được biết khi bài tập này được thiết kế. Cần một giai đoạn tương lai độc lập hoặc một tập giữ lại theo tổ chức để có một kiểm định chưa bị chạm tới. Sáu sai số hằng năm có tương quan cao và quá ít để xếp hạng mô hình một cách đáng tin cậy.",
+    "zh-Hans": "回顾性：在设计该练习时，2020–25 年的结果已经已知。需要进行未受触碰的检验，就需要一个独立的未来时期或组织层面的留出集。六个年度误差高度相关，且数量太少，无法可靠地对模型进行排序。"
+  },
+  "forecast cases filed in year t": {
+    "fr": "prévoir les affaires enregistrées pour l’année t",
+    "vi": "dự báo số vụ việc được lập hồ sơ trong năm t",
+    "zh-Hans": "预测第 t 年立案的案件数"
+  },
+  "A forecast of 700 against an observation of 1,000 gives ln 700 − ln 1,000 ≈ −0.357; squared ≈ 0.127. Averaging over years and taking the square root gives the reported log RMSE.": {
+    "fr": "Une prévision de 700 face à une observation de 1 000 donne ln 700 − ln 1 000 ≈ −0,357 ; au carré ≈ 0,127. La moyenne sur les années puis la racine carrée donnent le log RMSE rapporté.",
+    "vi": "Một dự báo 700 so với quan sát 1.000 cho ln 700 − ln 1.000 ≈ −0,357; bình phương ≈ 0,127. Lấy trung bình qua các năm và lấy căn bậc hai cho ra log RMSE được báo cáo.",
+    "zh-Hans": "预测值为 700 而观测值为 1,000 时，得到 ln 700 − ln 1,000 ≈ −0.357；平方 ≈ 0.127。对各年取平均并取平方根，即得到所报告的对数 RMSE。"
+  },
+  "We follow a modular “model of models” design (Page, The Model Thinker): a broad framework whose pieces switch on and off, each tested against the pattern it bears on. Each added mechanism must earn its place against a pattern in data (Grimm et al. 2005, pattern-oriented modelling).": {
+    "fr": "Nous suivons une conception modulaire de « modèle de modèles » (Page, The Model Thinker) : un cadre général dont les pièces s'activent et se désactivent, chacune étant testée par rapport au motif qu'elle concerne. Chaque mécanisme ajouté doit justifier sa place par rapport à un motif dans les données (Grimm et al. 2005, modélisation orientée motifs).",
+    "vi": "Chúng tôi theo đuổi thiết kế mô-đun “mô hình của các mô hình” (Page, The Model Thinker): một khung tổng quát mà các thành phần có thể bật và tắt, mỗi thành phần được kiểm nghiệm dựa trên mẫu hình mà nó liên quan. Mỗi cơ chế được thêm vào phải chứng minh được vị trí của mình dựa trên một mẫu hình trong dữ liệu (Grimm et al. 2005, mô hình hóa định hướng mẫu hình).",
+    "zh-Hans": "我们采用模块化的“模型之模型”设计（Page, The Model Thinker）：一个宽泛的框架，其各组成部分可开启和关闭，每一部分都针对其所对应的模式进行检验。每一个新增机制都必须针对数据中的某一模式证明其存在的价值（Grimm et al. 2005，模式导向建模）。"
+  },
+  "Path dependence, and what the data can see": {
+    "fr": "La dépendance au sentier, et ce que les données peuvent voir",
+    "vi": "Sự phụ thuộc lộ trình, và những gì dữ liệu có thể thấy",
+    "zh-Hans": "路径依赖，以及数据所能看到的"
+  },
+  "Annual cases filed (thousands): 618 in 2020, 631 in 2021, 596 in 2022, 626 in 2023, 877 in 2024, 1,012 in 2025. The 2024–25 surge is the pattern any mechanism has to explain.": {
+    "fr": "Nombre annuel de dossiers déposés (en milliers) : 618 en 2020, 631 en 2021, 596 en 2022, 626 en 2023, 877 en 2024, 1 012 en 2025. La montée en flèche de 2024-25 est le motif que tout mécanisme doit expliquer.",
+    "vi": "Số vụ việc được thụ lý hằng năm (nghìn vụ): 618 vào năm 2020, 631 vào năm 2021, 596 vào năm 2022, 626 vào năm 2023, 877 vào năm 2024, 1.012 vào năm 2025. Sự gia tăng đột biến giai đoạn 2024–25 là mẫu hình mà bất kỳ cơ chế nào cũng phải giải thích.",
+    "zh-Hans": "每年立案数（千件）：2020年为618，2021年为631，2022年为596，2023年为626，2024年为877，2025年为1,012。2024–25年的激增是任何机制都必须解释的模式。"
+  },
+  "The models are synthetic. Agents are not real officials. The models do not claim that any real person was corrupt, was selected personally, or had any particular motive.": {
+    "fr": "Les modèles sont synthétiques. Les agents ne sont pas de véritables responsables. Les modèles n'affirment pas qu'une personne réelle ait été corrompue, ait été sélectionnée personnellement ou ait eu un motif particulier.",
+    "vi": "Các mô hình là tổng hợp. Các tác nhân không phải là quan chức thực. Các mô hình không khẳng định rằng bất kỳ người thật nào đã tham nhũng, đã được lựa chọn cá nhân, hay có bất kỳ động cơ cụ thể nào.",
+    "zh-Hans": "这些模型是合成性的。智能体并非真实的官员。这些模型并不声称任何真实的人曾腐败、曾被个人挑选，或具有任何特定动机。"
+  },
+  "Briefing for review (19 November 2026)": {
+    "fr": "Note d'information pour examen (19 novembre 2026)",
+    "vi": "Bản tóm tắt để xem xét (ngày 19 tháng 11 năm 2026)",
+    "zh-Hans": "供审阅的简报（2026年11月19日）"
+  },
+  "Three small families on the same snapshot": {
+    "fr": "Trois petites familles sur le même instantané",
+    "vi": "Ba họ nhỏ trên cùng một ảnh chụp trạng thái",
+    "zh-Hans": "同一快照上的三个小型族系"
+  },
+  "v1 model source and experiments": {
+    "fr": "Source et expériences du modèle v1",
+    "vi": "Mã nguồn và thí nghiệm của mô hình v1",
+    "zh-Hans": "v1模型源代码与实验"
+  },
+  "Pattern-oriented approximate Bayesian computation (ABC) against CCDI cases plus six qualitative patterns. The model is fitted to the patterns it is asked to reproduce.": {
+    "fr": "Calcul bayésien approximatif (ABC) orienté motifs par rapport aux affaires de la CCDI, plus six motifs qualitatifs. Le modèle est ajusté aux motifs qu'on lui demande de reproduire.",
+    "vi": "Tính toán Bayes xấp xỉ (ABC) định hướng mẫu hình dựa trên các vụ việc của CCDI cùng sáu mẫu hình định tính. Mô hình được khớp với các mẫu hình mà nó được yêu cầu tái tạo.",
+    "zh-Hans": "针对CCDI案件以及六个定性模式的模式导向近似贝叶斯计算（ABC）。该模型被拟合至要求其再现的模式。"
+  },
+  "v3 README": {
+    "fr": "README v3",
+    "vi": "README v3",
+    "zh-Hans": "v3 README"
+  },
+  "A larger kernel, uncalibrated": {
+    "fr": "Un noyau plus grand, non calibré",
+    "vi": "Một hạt nhân lớn hơn, chưa được hiệu chỉnh",
+    "zh-Hans": "更大的内核，未经校准"
+  },
+  "v6 results": {
+    "fr": "Résultats v6",
+    "vi": "Kết quả v6",
+    "zh-Hans": "v6结果"
+  },
+  "Three families on a common kernel": {
+    "fr": "Trois familles sur un noyau commun",
+    "vi": "Ba họ trên một hạt nhân chung",
+    "zh-Hans": "共同内核上的三个族系"
+  },
+  "Strict forecasts hold land receipts at their 2019 level. Conditional hindcasts use realized land receipts. The 2019 land figure was published in May 2020, so the information cutoff is 24 May 2020.": {
+    "fr": "Les prévisions strictes maintiennent les recettes foncières à leur niveau de 2019. Les rétroprévisions conditionnelles utilisent les recettes foncières réalisées. Le chiffre foncier de 2019 a été publié en mai 2020, de sorte que la date limite d'information est le 24 mai 2020.",
+    "vi": "Các dự báo nghiêm ngặt giữ doanh thu đất ở mức năm 2019. Các dự báo ngược có điều kiện sử dụng doanh thu đất thực tế. Con số đất đai năm 2019 được công bố vào tháng 5 năm 2020, do đó mốc cắt thông tin là ngày 24 tháng 5 năm 2020.",
+    "zh-Hans": "严格预测将土地收入保持在2019年水平。条件性回溯预测使用实际土地收入。2019年土地数据于2020年5月公布，因此信息截止日期为2020年5月24日。"
+  },
+  "All three miss the 2024–25 surge. They beat a last-value forecast on log RMSE (0.19 vs 0.25) mainly because last-value misses the surge by even more. On absolute error, last-value MAE is 115,667 against bus 118,066: there is no universal benchmark win.": {
+    "fr": "Les trois manquent la montée en flèche de 2024-25. Ils surpassent une prévision par dernière valeur sur le RMSE logarithmique (0,19 contre 0,25), principalement parce que la dernière valeur manque la montée en flèche encore davantage. En erreur absolue, la MAE de la dernière valeur est de 115 667 contre 118 066 pour bus : il n'y a pas de victoire universelle sur le référentiel.",
+    "vi": "Cả ba đều bỏ lỡ sự gia tăng đột biến giai đoạn 2024–25. Chúng vượt trội so với dự báo giá trị cuối trên log RMSE (0,19 so với 0,25), chủ yếu vì giá trị cuối bỏ lỡ sự gia tăng đột biến còn nhiều hơn. Về sai số tuyệt đối, MAE của giá trị cuối là 115.667 so với bus là 118.066: không có chiến thắng phổ quát trên mọi thước đo.",
+    "zh-Hans": "三者均未捕捉到2024–25年的激增。它们在对数RMSE上优于末值预测（0.19对0.25），主要是因为末值预测更严重地错过了激增。在绝对误差上，末值的MAE为115,667，而bus为118,066：并不存在普遍性的基准胜出。"
+  },
+  "These fits leave parameters weakly constrained; seven annual training targets provide little leverage for discriminating these mechanisms. Fitted values swing widely (rent −0.67 to 0.84, peer effect 0.17 to 4.0) with near-identical fit. The fitted case scale is an unknown observation coefficient; these are simulated minimum-distance fits, not posterior estimates.": {
+    "fr": "Ces ajustements laissent les paramètres faiblement contraints ; sept cibles d'entraînement annuelles offrent peu de levier pour discriminer ces mécanismes. Les valeurs ajustées varient fortement (rente de −0,67 à 0,84, effet de pair de 0,17 à 4,0) avec un ajustement quasi identique. L'échelle des affaires ajustée est un coefficient d'observation inconnu ; il s'agit d'ajustements simulés par distance minimale, et non d'estimations a posteriori.",
+    "vi": "Các khớp nối này để lại các tham số bị ràng buộc yếu; bảy mục tiêu huấn luyện hằng năm cung cấp ít đòn bẩy để phân biệt các cơ chế này. Các giá trị được khớp dao động mạnh (tiền thuê từ −0,67 đến 0,84, hiệu ứng đồng đẳng từ 0,17 đến 4,0) với độ khớp gần như giống hệt nhau. Quy mô vụ việc được khớp là một hệ số quan sát chưa biết; đây là các khớp nối mô phỏng theo khoảng cách tối thiểu, không phải các ước lượng hậu nghiệm.",
+    "zh-Hans": "这些拟合使参数受到较弱的约束；七个年度训练目标为区分这些机制提供的杠杆很小。拟合值大幅波动（租金从−0.67到0.84，同伴效应从0.17到4.0），而拟合结果几乎相同。拟合的案件规模是一个未知的观测系数；这些是模拟的最小距离拟合，而非后验估计。"
+  },
+  "Log RMSE compares forecasts with observations on a log scale, so a miss on a small number counts as much as the same proportional miss on a large one. It is the square root of the mean squared difference between the log of the forecast and the log of the observation.": {
+    "fr": "Le RMSE logarithmique compare les prévisions aux observations sur une échelle logarithmique, de sorte qu'un écart sur un petit nombre compte autant qu'un écart proportionnel identique sur un grand nombre. Il s'agit de la racine carrée de la différence quadratique moyenne entre le logarithme de la prévision et le logarithme de l'observation.",
+    "vi": "Log RMSE so sánh các dự báo với các quan sát trên thang logarit, do đó một sai lệch trên một con số nhỏ được tính ngang với một sai lệch theo tỷ lệ tương đương trên một con số lớn. Đó là căn bậc hai của hiệu bình phương trung bình giữa logarit của dự báo và logarit của quan sát.",
+    "zh-Hans": "对数RMSE在对数尺度上比较预测与观测，因此小数值上的偏差与大幅值上相同比例的偏差同等计权。它是预测值的对数与观测值的对数之间均方差的平方根。"
+  },
+  "observed cases filed in year t": {
+    "fr": "affaires observées déposées au cours de l'année t",
+    "vi": "số vụ việc quan sát được thụ lý trong năm t",
+    "zh-Hans": "第t年观测到的立案数"
+  },
+  "v7 code (zip)": {
+    "fr": "Code v7 (zip)",
+    "vi": "Mã v7 (zip)",
+    "zh-Hans": "v7代码（zip）"
+  },
+  "Three small rival families (current incentives, social trap, bus) set to the same 30% snapshot. Only models with complementarities show hysteresis; the memoryless model never kept a campaign effect (0 of 96 runs).": {
+    "fr": "Trois petites familles rivales (incitations actuelles, piège social, bus) réglées sur le même instantané à 30 %. Seuls les modèles avec complémentarités montrent une hystérésis ; le modèle sans mémoire n'a jamais conservé d'effet de campagne (0 sur 96 exécutions).",
+    "vi": "Ba họ đối thủ nhỏ (động cơ hiện hành, bẫy xã hội, bus) được đặt trên cùng một ảnh chụp trạng thái 30%. Chỉ các mô hình có bổ trợ mới thể hiện hiện tượng trễ; mô hình không có bộ nhớ không bao giờ giữ lại hiệu ứng chiến dịch (0 trên 96 lần chạy).",
+    "zh-Hans": "三个小型竞争族系（当前激励、社会陷阱、bus）设定于同一30%快照。只有具有互补性的模型才表现出滞后现象；无记忆模型从未保留运动效应（96次运行中为0次）。"
+  },
+  "The three rival families on the v6 kernel, fitted to 2013–19 filings and scored on 2020–25. Retrospective: outcomes were known when the exercise was designed. Bus and social trap are indistinguishable on case counts.": {
+    "fr": "Les trois familles rivales sur le noyau v6, ajustées aux dépôts de 2013-19 et évaluées sur 2020-25. Rétrospectif : les résultats étaient connus lors de la conception de l'exercice. Bus et piège social sont indiscernables sur le nombre d'affaires.",
+    "vi": "Ba họ đối thủ trên hạt nhân v6, được khớp với số vụ thụ lý giai đoạn 2013–19 và được chấm điểm trên giai đoạn 2020–25. Hồi cứu: các kết quả đã được biết khi bài tập được thiết kế. Bus và bẫy xã hội không thể phân biệt được về số lượng vụ việc.",
+    "zh-Hans": "v6内核上的三个竞争族系，拟合至2013–19年立案数据，并在2020–25年上评分。回溯性：在设计该练习时结果已为人所知。bus与社会陷阱在案件数量上无法区分。"
+  },
+  "The 2019 land figure was published in May 2020, so the information cutoff for the v7 exercise is 24 May 2020. The 2020–25 outcomes were already known when the exercise was designed; this is a retrospective holdout, not an untouched forecast.": {
+    "fr": "Le chiffre foncier de 2019 a été publié en mai 2020 ; la date limite d’information pour l’exercice v7 est donc le 24 mai 2020. Les résultats de 2020–25 étaient déjà connus lors de la conception de l’exercice ; il s’agit d’une validation rétrospective sur données retenues, et non d’une prévision sur données intactes.",
+    "vi": "Số liệu đất đai năm 2019 được công bố vào tháng 5 năm 2020, do đó mốc cắt thông tin cho bài tập v7 là ngày 24 tháng 5 năm 2020. Các kết quả giai đoạn 2020–25 đã được biết khi bài tập được thiết kế; đây là một phép kiểm định giữ lại hồi cứu, không phải một dự báo trên dữ liệu chưa bị chạm tới.",
+    "zh-Hans": "2019 年的土地数据于 2020 年 5 月发布，因此 v7 练习的信息截止日期为 2020 年 5 月 24 日。在设计该练习时，2020–25 年的结果已为人所知；这是一次回溯性的留出检验，而非未受触碰的预测。"
+  },
+  "The hypothesis is testable in principle. Whether the available data can distinguish it from simpler mechanisms is the question the four model versions address.": {
+    "fr": "L’hypothèse est en principe testable. La question à laquelle répondent les quatre versions de modèle est de savoir si les données disponibles permettent de la distinguer de mécanismes plus simples.",
+    "vi": "Về nguyên tắc, giả thuyết này có thể kiểm định được. Liệu dữ liệu sẵn có có thể phân biệt nó với các cơ chế đơn giản hơn hay không chính là câu hỏi mà bốn phiên bản mô hình giải quyết.",
+    "zh-Hans": "该假设原则上可检验。现有数据能否将其与更简单的机制相区分，正是四个模型版本所处理的问题。"
+  },
+  "v7 results and holdout scores": {
+    "fr": "Résultats v7 et scores de validation sur données retenues",
+    "vi": "Kết quả v7 và điểm số kiểm định giữ lại",
+    "zh-Hans": "v7 结果与留出检验得分"
+  },
+  "Can a memoryless model ever keep a campaign effect?": {
+    "fr": "Un modèle sans mémoire peut-il jamais conserver un effet de campagne ?",
+    "vi": "Một mô hình không có bộ nhớ liệu có bao giờ giữ được hiệu ứng của một chiến dịch không?",
+    "zh-Hans": "无记忆模型能否保留运动效应？"
+  },
+  "Only models with complementarities (finite investigators, peer reporting) show hysteresis. The memoryless model never kept a campaign effect: 0 of 96 runs.": {
+    "fr": "Seuls les modèles présentant des complémentarités (enquêteurs en nombre fini, signalement par les pairs) manifestent une hystérésis. Le modèle sans mémoire n’a jamais conservé d’effet de campagne : 0 sur 96 exécutions.",
+    "vi": "Chỉ những mô hình có tính bổ trợ (số điều tra viên hữu hạn, báo cáo giữa các đồng nghiệp) mới thể hiện hiện tượng trễ. Mô hình không có bộ nhớ không bao giờ giữ được hiệu ứng của một chiến dịch: 0 trên 96 lần chạy.",
+    "zh-Hans": "只有具有互补性的模型（有限的调查人员、同伴举报）才表现出滞后现象。无记忆模型从未保留运动效应：96 次运行中为 0 次。"
+  },
+  "v1 code (zip)": {
+    "fr": "Code v1 (zip)",
+    "vi": "Mã v1 (zip)",
+    "zh-Hans": "v1 代码（zip）"
+  },
+  "v3 code (zip)": {
+    "fr": "Code v3 (zip)",
+    "vi": "Mã v3 (zip)",
+    "zh-Hans": "v3 代码（zip）"
+  },
+  "Well engineered: 14 passing checks and exact accounting. These checks are implementation verification, not a scientific result. Uncalibrated: 42 hand-set parameters, several mechanisms inert, little memory.": {
+    "fr": "Bien conçu : 14 contrôles réussis et une comptabilité exacte. Ces contrôles relèvent de la vérification de l’implémentation, et non d’un résultat scientifique. Non calibré : 42 paramètres fixés manuellement, plusieurs mécanismes inertes, peu de mémoire.",
+    "vi": "Được thiết kế tốt: 14 kiểm tra đạt và hạch toán chính xác. Các kiểm tra này là xác minh triển khai, không phải một kết quả khoa học. Chưa hiệu chỉnh: 42 tham số được đặt thủ công, một số cơ chế không hoạt động, ít bộ nhớ.",
+    "zh-Hans": "工程设计良好：14 项检查通过，核算精确。这些检查属于实现验证，而非科学结果。未经校准：42 个手工设定参数，若干机制处于惰性状态，记忆性很弱。"
+  },
+  "v6 code (zip)": {
+    "fr": "Code v6 (zip)",
+    "vi": "Mã v6 (zip)",
+    "zh-Hans": "v6 代码（zip）"
+  },
+  "A shared case scale is profiled separately for each fit. The 64-draw search and three families generated 192 candidate evaluations, each with two screening seeds; the best four per family were re-ranked with eight independent training seeds. Five parameter dimensions were sampled, with peer gain and reporting capture inactive in the current-incentives family.": {
+    "fr": "Une échelle de cas commune est profilée séparément pour chaque ajustement. La recherche à 64 tirages et trois familles ont généré 192 évaluations de candidats, chacune avec deux graines de présélection ; les quatre meilleures par famille ont été reclassées avec huit graines d’entraînement indépendantes. Cinq dimensions de paramètres ont été échantillonnées, le gain entre pairs et la captation du signalement étant inactifs dans la famille des incitations actuelles.",
+    "vi": "Một thang đo trường hợp chung được lập hồ sơ riêng cho từng lần khớp. Tìm kiếm 64 lần rút và ba họ đã tạo ra 192 đánh giá ứng viên, mỗi đánh giá với hai hạt giống sàng lọc; bốn ứng viên tốt nhất mỗi họ được xếp hạng lại với tám hạt giống huấn luyện độc lập. Năm chiều tham số được lấy mẫu, với lợi ích giữa các đồng nghiệp và việc chiếm đoạt báo cáo ở trạng thái không hoạt động trong họ động cơ hiện hành.",
+    "zh-Hans": "共享的案件尺度针对每次拟合分别进行剖面分析。64 次抽取搜索与三个族共产生 192 次候选评估，每次评估使用两个筛选种子；每个族中最佳的四项以八个独立训练种子重新排序。共对五个参数维度进行抽样，其中同伴增益与举报俘获在当前激励族中处于非活动状态。"
+  },
+  "Memory test: four matched seeds per family began at 5% and 95% misconduct with identical external conditions. The fitted social and bus families show a large initial response (bus +0.8332 at step 1) followed by rapid convergence (≈0 by step 10). This is a state-initialization test only; head replacement and full network reset were not run.": {
+    "fr": "Test de mémoire : quatre graines appariées par famille ont débuté à 5 % et 95 % d’inconduite avec des conditions externes identiques. Les familles ajustées sociale et bus montrent une forte réponse initiale (bus +0,8332 à l’étape 1), suivie d’une convergence rapide (≈0 à l’étape 10). Il s’agit uniquement d’un test d’initialisation d’état ; le remplacement de tête et la réinitialisation complète du réseau n’ont pas été exécutés.",
+    "vi": "Kiểm tra bộ nhớ: bốn hạt giống được ghép cặp cho mỗi họ bắt đầu ở mức 5% và 95% hành vi sai trái với các điều kiện bên ngoài giống hệt nhau. Các họ xã hội và bus đã khớp cho thấy phản ứng ban đầu lớn (bus +0,8332 ở bước 1), sau đó hội tụ nhanh (≈0 ở bước 10). Đây chỉ là một kiểm tra khởi tạo trạng thái; việc thay thế phần đầu và đặt lại toàn bộ mạng chưa được chạy.",
+    "zh-Hans": "记忆检验：每个族的四个配对种子分别以 5% 和 95% 的不当行为水平起步，外部条件完全相同。拟合的社会族与 bus 族表现出较大的初始响应（bus 在第 1 步为 +0.8332），随后迅速收敛（到第 10 步约为 0）。这仅是状态初始化检验；头部替换与完整网络重置均未运行。"
+  },
+  "The memory test does not establish that other parameter regions or interventions lack memory. The replacement and full-reset tests described in the spec remain outstanding.": {
+    "fr": "Le test de mémoire n’établit pas que d’autres régions de paramètres ou interventions soient dépourvues de mémoire. Les tests de remplacement et de réinitialisation complète décrits dans la spécification restent à réaliser.",
+    "vi": "Kiểm tra bộ nhớ không chứng minh rằng các vùng tham số hay can thiệp khác không có bộ nhớ. Các kiểm tra thay thế và đặt lại toàn bộ được mô tả trong đặc tả vẫn còn chưa thực hiện.",
+    "zh-Hans": "记忆检验并不能证明其他参数区域或干预措施缺乏记忆。规范中所述的替换检验与完整重置检验仍有待完成。"
+  },
+  "number of forecast years (6 in v7)": {
+    "fr": "nombre d’années de prévision (6 dans v7)",
+    "vi": "số năm dự báo (6 trong v7)",
+    "zh-Hans": "预测年数（v7 中为 6）"
+  },
+  "natural logarithm": {
+    "fr": "logarithme naturel",
+    "vi": "lôgarit tự nhiên",
+    "zh-Hans": "自然对数"
+  },
+  "Briefing for review": {
+    "fr": "Note d’information pour examen",
+    "vi": "Bản tóm tắt để xem xét",
+    "zh-Hans": "供审阅的简报"
+  },
+  "Explore": {
+    "zh-Hans": "探索",
+    "fr": "Explore",
+    "vi": "Khám phá"
+  },
+  "Models": {
+    "zh-Hans": "模型",
+    "fr": "Models",
+    "vi": "Mô hình"
+  },
+  "Current": {
+    "zh-Hans": "当前",
+    "fr": "Actuel",
+    "vi": "Hiện tại"
+  },
+  "Angkor": {
+    "zh-Hans": "吴哥",
+    "fr": "Angkor",
+    "vi": "Angkor"
+  },
+  "data": {
+    "zh-Hans": "数据",
+    "vi": "dữ liệu",
+    "fr": "données"
+  },
+  "open": {
+    "zh-Hans": "待解",
+    "vi": "mở",
+    "fr": "ouvert"
+  },
+  "method": {
+    "zh-Hans": "方法",
+    "vi": "phương pháp",
+    "fr": "méthode"
+  },
+  "README": {
+    "zh-Hans": "README",
+    "fr": "README",
+    "vi": "README"
+  },
+  "Propose a version": {
+    "zh-Hans": "提交你的版本"
+  },
+  "Open workbench": {
+    "zh-Hans": "打开工作台"
+  },
+  "Notes": {
+    "zh-Hans": "说明"
+  },
+  "What the evidence says": {
+    "zh-Hans": "证据怎么说"
+  },
+  "The rule we wrote": {
+    "zh-Hans": "我们写下的规则"
+  },
+  "What the experiment shows": {
+    "zh-Hans": "实验显示了什么"
+  },
+  "How the maths works": {
+    "zh-Hans": "数学如何运作"
+  },
+  "Deeper experiments": {
+    "zh-Hans": "深入实验"
+  },
+  "Download and adapt": {
+    "zh-Hans": "下载并改编"
+  },
+  "Everything here, the models, their data and these notes, lives in one repository. Download it, run a model, and change a rule to see what carries the result.": {
+    "zh-Hans": "这里的一切——模型、数据与这些说明——都在同一个代码库中。下载它，运行一个模型，改动一条规则，看看结果由什么承载。"
+  },
+  "The repository on GitHub": {
+    "zh-Hans": "GitHub 上的代码库"
+  },
+  "Download the code (zip)": {
+    "zh-Hans": "下载代码（zip）"
+  },
+  "Download code": {
+    "zh-Hans": "下载代码"
+  },
+  "China": {
+    "zh-Hans": "中国",
+    "fr": "Chine",
+    "vi": "Trung Quốc"
+  },
+  "Mechanisms": {
+    "zh-Hans": "机制",
+    "fr": "Mécanismes",
+    "vi": "Cơ chế"
   }
 }

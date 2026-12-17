@@ -11,7 +11,7 @@ const num = (value: number, display: string, file: string, locator: string, unit
 const RESULTS = 'results-2026-12-17.json'
 
 const numbers = {
-  blueyLived: num(3, 'about three months', 'assumptions.md', 'First betta lived roughly three months.', 'months'),
+  blueyLived: num(3, 'about three months', 'assumptions.md', 'It lived roughly three months.', 'months'),
   jarVolume: num(0.45, '0.45 liters', 'toy-models.js', 'function jar({ volume = 0.45,', 'liters'),
   gantenPh: num(5.9, '5.9', 'sources.md', 'Ganten measured at `pH 5.9–5.93`'),
   jarMedianAcid: num(99, '99 days', RESULTS, '{"ph": 5.9, "medianSurvivalDay": 99', 'days'),
@@ -31,7 +31,7 @@ const project: Project = {
   order: 0,
   question: { en: 'Why would anyone build a model of a pet fish?' },
   answer: { en: 'Because code can be checked and a confident chatbot answer can’t. Dr. Trey Menefee on a betta in a jar, an algae eater dropped off a bridge, and the small models that came out of them.' },
-  why: { en: 'I tipped a plastic cup over a bridge rail in Longdong, Guangzhou, and watched a pale albino algae eater hit the creek and dart out of sight. The night before, I had planned to flush him, until ChatGPT walked me through what a brutal death that would be. He had started chasing my betta, Hongbao. The shop that sold him had shut, I had no second tank, and as a foreigner in China I had nobody to call. Only after he vanished did I name him Bailei (白雷), my broken-Chinese try at “White Lightning.” Walking back to my e-bike, I thought: I wonder what is actually going to happen to him, and I bet I can model it.' },
+  why: { en: 'I tipped a plastic cup over a bridge rail into a creek and watched a pale albino algae eater hit the creek and dart out of sight. The night before, I had planned to flush him, until ChatGPT walked me through what a brutal death that would be. He had started chasing my betta, Hongbao. The shop that sold him had shut, I had no second tank and nobody to call. Only after he vanished did I name him Bailei (白雷), my broken-Chinese try at “White Lightning.” Walking home, I thought: I wonder what is actually going to happen to him, and I bet I can model it.' },
   literature: [
     { who: 'Emerson et al.', year: '1975', claim: { en: 'Worked out how ammonia in water splits between a less toxic and a more toxic form as pH and temperature change. The jar model uses their equation.' }, href: 'https://ask.ifas.ufl.edu/publication/fa031' },
     { who: 'Jakob von Uexküll', year: '1934', claim: { en: 'Every animal lives inside its own sensory world, its Umwelt. In the creek model, Bailei senses only the patch of water right around him.' } },

@@ -12,5 +12,5 @@ const t = (value: string) => (language === 'en' ? value : dictionary[value]?.[la
 const navigate = (id: string) => { window.location.href = `${import.meta.env.BASE_URL}#${id}` }
 
 createRoot(document.getElementById('root')!).render(<StrictMode>
-  <div className="app project-app"><a className="skip-link" href="#main-content">Skip to content</a><AngkorJourney t={t} navigate={navigate} journey={ccpJourney} /></div>
+  <div className="app project-app"><a className="skip-link" href={`${location.pathname}${location.search}#main-content`} onClick={event => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus() }}>Skip to content</a><AngkorJourney t={t} navigate={navigate} journey={ccpJourney} /></div>
 </StrictMode>)

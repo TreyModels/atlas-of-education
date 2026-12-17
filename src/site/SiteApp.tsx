@@ -35,7 +35,7 @@ export default function SiteApp({ route }: { route: string }) {
   }, [meta, shelf, language])
   const current = meta ? (meta.listed ? meta.slug : '') : shelf ? `shelf-${shelf}` : ''
   return <div className="project-app site-app">
-    <a className="skip-link" href="#main-content">{chromeText('Skip to content', language)}</a>
+    <a className="skip-link" href={`${location.pathname}${location.search}#main-content`} onClick={event => { event.preventDefault(); const main = document.getElementById('main-content'); main?.setAttribute('tabindex', '-1'); main?.focus() }}>{chromeText('Skip to content', language)}</a>
     <SiteHeader language={language} current={current} setLanguage={setLanguage} />
     <main id="main-content">
       {meta ? <ProjectRoute slug={meta.slug} language={language} /> : shelf ? <ShelfPage shelf={shelf} language={language} /> : <Home language={language} />}

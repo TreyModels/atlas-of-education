@@ -78,7 +78,7 @@ const project: Project = {
   literature: [
     { who: 'Marean', year: '2014', claim: { en: 'Shellfish timed by the tides and the moon could have fed coastal people and sheltered them in cold times. Tide-timed collecting is a prediction no one has tested yet.' } },
     { who: 'Henrich', year: '2004', claim: { en: 'Small, cut-off groups lose complex skills; larger, connected ones keep them.' } },
-    { who: 'Morgan et al.', year: '2015', claim: { en: `In a stone-flaking experiment, learners taught by gesture or speech did about ${n.measuredLow.display} to ${n.measuredHigh.display} times better than learners left to work it out.` } },
+    { who: 'Morgan et al.', year: '2015', claim: { en: `In a stone-flaking experiment, learners taught by gesture or by talking did better than learners left to work it out: about ${n.measuredLow.display} times on most measures, up to ${n.measuredHigh.display} times on the chance that a strike works.` } },
     { who: 'Cataldo et al.', year: '2018', claim: { en: 'Gesture carried the teaching effect in stone flaking. Speech alone did no better than no instruction.' } },
     { who: 'Release and Capture (our earlier model)', year: '2026', claim: { en: 'A long, paid-for childhood plus a way to store what was learned should have deepened skills. Our pre-registered test did not find that boost, so we set the idea aside.' }, href: 'research/release-capture.html' },
   ],
@@ -97,7 +97,7 @@ const project: Project = {
     outcome: { en: 'How much better than trial and error teaching must be for a band to keep the recipe (times better).' },
     worlds: [
       { id: 'steps-4', assumption: { en: 'The recipe has 4 hidden steps' }, result: n.boostK4, spread: { low: n.boostK4Low, high: n.boostK4High }, tag: 'sim',
-        note: { en: `Just past the measured teaching boost (${n.measuredLow.display} to ${n.measuredHigh.display} times): a near-miss.` } },
+        note: { en: `Inside the measured range: not enough at ${n.measuredLow.display} times, enough at the upper ${n.measuredHigh.display} times.` } },
       { id: 'steps-5', assumption: { en: 'The recipe has 5 hidden steps' }, result: n.boostK5, spread: { low: n.boostK5Low, high: n.boostK5High }, tag: 'sim',
         note: { en: 'One more step multiplies the search by five. No measured teaching comes close.' } },
       { id: 'steps-6', assumption: { en: 'The recipe has 6 hidden steps' }, result: n.boostK6, spread: { low: n.boostK6Low, high: n.boostK6High }, tag: 'sim',
