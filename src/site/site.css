@@ -48,3 +48,8 @@
 .entry-list li.is-pending .entry-question { color: var(--pp-muted); }
 @media (max-width: 599px) { .entry-list li { grid-template-columns: 1fr; } .entry-kind { grid-column: 1; grid-row: auto; padding-top: .35rem; } }
 .home-run p, .home-about p { max-width: 60ch; }
+.entry-evidence { grid-column: 1; margin: .25rem 0 0 !important; font-size: .85rem; color: var(--pp-ink, #1b2725); max-width: 62ch; }
+.coming-list { list-style: none; padding: 0; margin: 0; max-width: 62ch; }
+.coming-list li { padding: .45rem 0; border-top: 1px solid rgba(0, 0, 0, .08); font-size: .95rem; }
+.coming-question { font-weight: 600; }
+.coming-status { color: var(--pp-muted); }

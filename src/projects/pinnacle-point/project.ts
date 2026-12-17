@@ -10,9 +10,10 @@ const src = (path: string, locator: string): Source => ({ repo: 'pinnacle-point-
 const num = (value: number, display: string, path: string, locator: string, unit?: string): Num => ({ value, display, unit, source: src(path, locator) })
 const blob = (path: string) => `https://github.com/TreyModels/pinnacle-point-models/blob/${COMMIT}/${path}`
 
-const K4 = '| 4 | 26 | 1.61 (1.55 to 1.66) | 2.47 (2.44 to 2.50)'
-const K5 = '| 5 | 130 | 9.0 (8.9 to 9.2) | 19 (18 to 20)'
-const K6 = '| 6 | 651 | 55 (54 to 56) | 104 (84 to 124)'
+const K4 = '| 4 | 26 | 1.61 (1.55 to 1.66) | 2.47 (2.44 to 2.50) | 5.45 (5.35 to 5.55) |'
+const K5 = '| 5 | 130 | 9.0 (8.9 to 9.2) | 19 (18 to 20) | 52 (49 to 54) |'
+const K6 = '| 6 | 651 | 55 (54 to 56) | 104 (84 to 124) | 173 (170 to 177) |'
+const INTERP = 'Values of m above 10 are interpolated between sparse grid points (15, 30, 100, 300, 1000). Read them to a factor of'
 const REUSE = '| 6 | 93 (67 to >100) | **4.0 (3.9 to 4.2)** |'
 const BARS = 'I use **2.0** as the central bar and **3.3** as'
 const CLIFF = 'm = 2 gives 0 of 100 persisting and m = 3 gives 96 of 100'
@@ -28,12 +29,16 @@ const numbers = {
   boostK4: num(2.47, '2.5 times', E3, K4, 'times'),
   boostK4Low: num(2.44, '2.44', E3, K4, 'times'),
   boostK4High: num(2.5, '2.50', E3, K4, 'times'),
-  boostK5: num(19, '19 times', E3, K5, 'times'),
-  boostK5Low: num(18, '18', E3, K5, 'times'),
-  boostK5High: num(20, '20', E3, K5, 'times'),
+  boostK4NoCost: num(1.61, '1.61 times', E3, K4, 'times'),
+  boostK4HighCost: num(5.45, '5.45 times', E3, K4, 'times'),
+  boostK5: num(19, 'about 20 times', E3, K5, 'times'),
+  boostK5NoCost: num(9, '9 times', E3, K5, 'times'),
+  boostK5HighCost: num(52, 'about 50 times', E3, K5, 'times'),
   boostK6: num(104, 'about 100 times', E3, K6, 'times'),
-  boostK6Low: num(84, '84', E3, K6, 'times'),
-  boostK6High: num(124, '124', E3, K6, 'times'),
+  boostK6NoCost: num(55, 'about 55 times', E3, K6, 'times'),
+  boostK6HighCost: num(173, 'about 170 times', E3, K6, 'times'),
+  interpAbove: num(10, '10 times', E3, INTERP, 'times'),
+  interpFactor: num(2, '2', E3, 'Read them to a factor of\nabout 2.'),
   measuredLow: num(2.0, '2', E3, BARS, 'times'),
   measuredHigh: num(3.3, '3.3', E3, BARS, 'times'),
   measuredCovers: num(4, '3 or 4', E3, 'So the measured teaching lift covers chains up to about 3 or 4 hidden steps.', 'hidden steps'),
@@ -45,8 +50,13 @@ const numbers = {
   reuseK6High: num(4.2, '4.2', E3B, REUSE, 'times'),
   standalonePayoff: num(0.5, 'half a day a year', E3B, 'A standalone payoff of 0.5 days a year (2.5% of a product', 'days'),
   // E3c: marks and traces.
-  noRatchet: num(0, 'zero', E3C, 'Growth from years 501 to 1,000 to years 1,501 to 2,000 is 0 in every cell'),
   wrongTraces: num(68, '68 in 100', E3C, 'worlds keeping 6 or more from 1.00 to 0.68', 'worlds'),
+  wrongShare: num(10, '10%', E3C, 'At m = 2, s = 0.5, a trace that names the wrong step 10% of the time', '%'),
+  wrongTeach: num(2, '2', E3C, 'At m = 2, s = 0.5, a trace that names the wrong step 10% of the time', 'times'),
+  wrongStrength: num(0.5, '0.5', E3C, 'At m = 2, s = 0.5, a trace that names the wrong step 10% of the time'),
+  wrongStepsKept: num(6, '6', E3C, 'worlds keeping 6 or more from 1.00 to 0.68', 'steps'),
+  wrongTraces3x: num(75, '75 in 100', E3C, 'Share of worlds keeping 6 or more, m = 2 / m = 3, s = 0.5: noise 0, 1.00 / 1.00; 0.1, 0.68 / 0.75;', 'worlds'),
+  wrongTeach3x: num(3, '3', E3C, 'Share of worlds keeping 6 or more, m = 2 / m = 3, s = 0.5: noise 0, 1.00 / 1.00; 0.1, 0.68 / 0.75;', 'times'),
   ladderCap: num(10, '10', E3C, 'Ladder control: K_kept = 10 at s = 0 and s = 0.5.', 'steps'),
   // The coast: food.
   shellfishAverage: num(1492, '1,492 kcal an hour', 'README.md', 'measured average Cape return (1,492 kcal/h', 'kcal/h'),
@@ -55,6 +65,8 @@ const numbers = {
   netsPeople: num(35, '35%', `${R}RESULTS_p5.md`, '1.5x +0.7 notch, +35% people; 2x +1.3 notch, +66% people.', '%'),
   castNetMeasured: num(1, 'about the same as', 'README.md', '(modern gear, a lake) is about 1x, where nets do nothing.', 'times'),
   falseGaps: num(70, '70%', `${R}RESULTS_INDEX.md`, 'a continuous trait shows 2+ apparent gaps of 5+ kyr in 70% of records', '%'),
+  digSites: num(17, '17', `${R}RESULTS_INDEX.md`, 'At mid digging effort (17 sites), a continuous trait shows 2+ apparent gaps of 5+ kyr in 70% of records', 'sites'),
+  gapYears: num(5000, '5,000 years', `${R}RESULTS_p18.md`, 'of 5,000 years or more** in:', 'years'),
   // The 12 Dec reruns.
   earnedQuarter: num(0.25, 'a quarter', RERUN, 'At 3x the earned value is a quarter of the typed-in value.'),
   p7New: num(0.1, '0.1%', RERUN, 'forecast 0.1%, tenure 2.1, succession 4%', '%'),
@@ -94,27 +106,26 @@ const project: Project = {
   },
   scenarios: {
     mode: 'mechanism-only',
-    outcome: { en: 'How much better than trial and error teaching must be for a band to keep the recipe (times better).' },
+    outcome: { en: 'How much better than trial and error teaching must be for a band to keep the recipe (times better), in the main runs where a failed try wastes its own cost again. The cost of failure moves the answer, as each note shows.' },
     worlds: [
       { id: 'steps-4', assumption: { en: 'The recipe has 4 hidden steps' }, result: n.boostK4, spread: { low: n.boostK4Low, high: n.boostK4High }, tag: 'sim',
-        note: { en: `Inside the measured range: not enough at ${n.measuredLow.display} times, enough at the upper ${n.measuredHigh.display} times.` } },
-      { id: 'steps-5', assumption: { en: 'The recipe has 5 hidden steps' }, result: n.boostK5, spread: { low: n.boostK5Low, high: n.boostK5High }, tag: 'sim',
-        note: { en: 'One more step multiplies the search by five. No measured teaching comes close.' } },
-      { id: 'steps-6', assumption: { en: 'The recipe has 6 hidden steps' }, result: n.boostK6, spread: { low: n.boostK6Low, high: n.boostK6High }, tag: 'sim',
-        note: { en: 'No known teaching is anywhere near this good.' } },
+        note: { en: `From ${n.boostK4NoCost.display} if a failure costs nothing extra to ${n.boostK4HighCost.display} if it costs a lot. In the main runs: not enough at ${n.measuredLow.display} times, enough at ${n.measuredHigh.display} times.` } },
+      { id: 'steps-5', assumption: { en: 'The recipe has 5 hidden steps' }, result: n.boostK5, tag: 'sim',
+        note: { en: `From ${n.boostK5NoCost.display} if a failure costs nothing extra to ${n.boostK5HighCost.display} if it costs a lot. One more step multiplies the search by five. No measured teaching comes close.` } },
+      { id: 'steps-6', assumption: { en: 'The recipe has 6 hidden steps' }, result: n.boostK6, tag: 'sim',
+        note: { en: `From ${n.boostK6NoCost.display} if a failure costs nothing extra to ${n.boostK6HighCost.display} if it costs a lot. No known teaching is anywhere near this good.` } },
       { id: 'steps-6-reuse', assumption: { en: 'The recipe has 6 hidden steps, but one part (cord) is already learned for a simpler tool, a net' }, result: n.reuseK6, spread: { low: n.reuseK6Low, high: n.reuseK6High }, tag: 'sim',
         note: { en: `Reused parts shrink the search. If a part pays even ${n.standalonePayoff.display} on its own, people learn it alone and no special teaching is needed.` } },
     ],
-    caveat: { en: `In experiments, teaching makes learners ${n.measuredLow.display} to ${n.measuredHigh.display} times better, so only the first world is within reach. All of this assumes newcomers cannot learn the recipe in stages. If they can climb one step at a time, no boost is needed at all.` },
+    caveat: { en: `The two benchmarks are different stone-flaking measures: taught learners made flakes about ${n.measuredLow.display} times as good, and a single strike was up to ${n.measuredHigh.display} times as likely to work. Reading either as a learning rate for a recipe with hidden steps is our assumption. Values above ${n.interpAbove.display} are good only to about a factor of ${n.interpFactor.display}. Only the first world is within reach. All of this assumes newcomers cannot learn the recipe in stages. If they can climb one step at a time, no boost is needed at all.` },
   },
-  matters: { en: `These are stories that are easy to tell and hard to check. The food story survives only in a narrow form: shellfish at the average measured return (${n.shellfishAverage.display}) add ${n.shellfishNothing.display} to band size. The know-how story explains flickering: past about four hidden steps, measured teaching cannot hold a recipe, so a small band can lose it. What rescues it, parts with uses of their own, is something archaeologists can look for.` },
+  matters: { en: `These are stories that are easy to tell and hard to check. The food story survives only in a narrow form: shellfish at the average measured return (${n.shellfishAverage.display}) add ${n.shellfishNothing.display} to band size. The know-how story can produce flickering: past about four hidden steps, measured teaching cannot hold a recipe, so a small band can lose it. But the flickering itself may not be real. With ${n.digSites.display} sites dug, a skill that never disappeared still shows repeated gaps of ${n.gapYears.display} or more in ${n.falseGaps.display} of simulated records. Parts with uses of their own, which rescue a recipe in the model, are something archaeologists can look for.` },
   unsure: [
     { en: 'Model years are not calibrated. The models say what happens in what order, not when.' },
     { en: 'The teaching boost was measured on stone flaking, where learners see how each strike went. Applying it to a recipe with hidden steps is our assumption.' },
-    { en: `Marks and leftover tools help a band keep more steps, but they lift a ceiling once and then stall: growth after that is ${n.noRatchet.display}. And if 1 mark in 10 points to the wrong step, the worlds keeping 6 steps fall from all to ${n.wrongTraces.display}.` },
+    { en: `Marks and leftover tools help a band keep more steps, but they lift a ceiling once, with little sustained growth after that. And they must be right: with teaching ${n.wrongTeach.display} times better and marks of strength ${n.wrongStrength.display}, if ${n.wrongShare.display} of marks point to the wrong step, the worlds keeping ${n.wrongStepsKept.display} steps fall from all to ${n.wrongTraces.display}. With teaching ${n.wrongTeach3x.display} times better it is ${n.wrongTraces3x.display}.` },
     { en: `Simple nets are the one coastal food that grows bands (+${n.netsPeople.display} people and ${n.netsSkill.display} when nets return 1.5 times inland food). The only measured net return is ${n.castNetMeasured.display} inland food, where nets do nothing.` },
     { en: 'The source of the average shellfish return is disputed in our own notes. We are checking it.' },
-    { en: `Some losses may not be real: patchy digging makes a skill that never disappeared look like it came and went in ${n.falseGaps.display} of simulated records.` },
     { en: `If bands cannot peek at the coming week’s tide when choosing camp, the shore’s gain falls to ${n.p14NoPeek.display}, and the range includes zero.` },
   ],
   corrections: [

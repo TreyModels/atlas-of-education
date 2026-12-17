@@ -14,9 +14,34 @@ try {
   const order = await home.page.locator('.home > header h1, .home > section h2').allInnerTexts()
   assert.ok(order[0].startsWith('Questions about schools'), 'mission first')
   assert.ok(order[1].startsWith('Why do able pupils'), 'Guangzhou second')
-  const shelfHeads = ['Research with results', 'Experimental', 'Teaching', 'What didn’t work', 'Run any of these yourself', 'Why I model']
+  const shelfHeads = ['Research with results', 'Experimental', 'Teaching', 'What didn’t work', 'Coming', 'Run the code yourself', 'Why I model']
   const rest = order.filter(text => shelfHeads.includes(text))
-  assert.deepEqual(rest, shelfHeads, 'shelves, kit and about in order')
+  assert.deepEqual(rest, shelfHeads, 'shelves, coming, code and about in order')
+  // Research entries with no destination sit in Coming, not on a shelf; no kit is promised that does not exist.
+  const findings = await home.page.locator('#home-findings .entry-list').innerText()
+  for (const q of ['primary school fees', 'places nobody dug', 'farm labor']) {
+    assert.ok(!findings.includes(q), `"${q}" is not on the Research shelf`)
+    assert.equal(await home.page.locator('.coming-list li', { hasText: q }).count(), 1, `"${q}" is in Coming`)
+  }
+  const homeText = await home.page.evaluate(() => document.body.innerText)
+  assert.ok(!homeText.includes('Pages with a kit'), 'no promise of kits that do not exist')
+  assert.ok(!homeText.includes('failed a test we set in advance'), 'What didn’t work blurb does not claim every test was set in advance')
+  assert.equal(await home.page.locator('#home-didnt-work .entry-evidence').count(), await home.page.locator('#home-didnt-work .entry-list li').count(), 'every What didn’t work entry has an evidence label')
+  const rc = await home.page.locator('#home-didnt-work a', { hasText: 'long, supported childhood' }).getAttribute('href')
+  assert.ok(rc.endsWith('research/release-capture.html#:~:text=the%20Domus%20ABM'), 'Release and Capture links to the Domus experiment')
+  // Everything opens the model catalogue, which lists and finds the project pages but never the unlisted one.
+  const everything = await home.page.locator('.site-nav a', { hasText: 'Everything' }).getAttribute('href')
+  assert.ok(everything.endsWith('#catalogue'), 'Everything goes to the catalogue')
+  const cat = await open(browser, `${BASE}#catalogue`)
+  await cat.page.waitForSelector('.catalogue-models li', { timeout: 20000 })
+  assert.equal(await cat.page.locator('h1').innerText(), 'Find a model')
+  for (const slug of ['guangzhou', 'pinnacle-point', 'blue-lightning']) assert.equal(await cat.page.locator(`[data-entry="page-${slug}"]`).count(), 1, `catalogue lists ${slug}`)
+  for (const [term, slug] of [['Guangzhou', 'guangzhou'], ['Pinnacle', 'pinnacle-point'], ['Blue Lightning', 'blue-lightning']]) {
+    await cat.page.locator('.catalogue-search input').fill(term)
+    assert.equal(await cat.page.locator(`[data-entry="page-${slug}"]`).count(), 1, `search "${term}" finds ${slug}`)
+  }
+  await cat.page.locator('.catalogue-search input').fill('zzzz-no-such-model')
+  assert.equal(await cat.page.locator('.catalogue-models li').count(), 0, 'search filters')
   assert.ok(await home.page.locator('[data-world="poorest"] .agent-flow').count() === 1, 'Guangzhou hero on home')
   for (const label of ['Home', 'Guangzhou', 'Research', 'Experimental', 'Teaching', 'What didn’t work', 'Everything', 'About'])
     assert.equal(await home.page.locator('.site-nav a', { hasText: label }).count() >= 1, true, `nav has ${label}`)
