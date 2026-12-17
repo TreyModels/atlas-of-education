@@ -107,7 +107,7 @@ export default function App() {
     <a className="skip-link" href="#main-content">{t('Skip to content')}</a>
     <Navigation route={route} navigate={navigate} t={t} language={language} setLanguage={setLanguage} />
     <div className="app-main"><Suspense fallback={<div className="app-loading" aria-busy="true" />}>
-      {projectMeta && <ProjectApp slug={projectMeta.slug} />}
+      {projectMeta && <ProjectApp slug={projectMeta.slug} language={language} />}
       {!route && <Library t={t} navigate={navigate} />}
       {schoolRoute && <SchoolFutures key={schoolRoute} route={schoolRoute} navigate={navigate} t={t} language={language} />}
       {route === 'catalogue' && <Catalogue t={t} language={language} />}

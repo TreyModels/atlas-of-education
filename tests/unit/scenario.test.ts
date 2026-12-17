@@ -19,3 +19,9 @@ test('gap text in plain words', () => {
   assert.equal(gapText(world('a', 13.4), num(13, 'points')), '0.4 points above what we see')
   assert.equal(gapText(world('a', 10), num(13)), '3 below what we see')
 })
+
+test('gapText uses the singular for a gap of exactly one unit', () => {
+  const observed = { value: 13, display: '13 points', unit: 'points', source: { repo: 'r', commit: 'c', path: 'p', locator: 'l' } }
+  const world = { id: 'w', assumption: { en: 'a' }, result: { ...observed, value: 14, display: '14 points' }, tag: 'sim' as const }
+  assert.equal(gapText(world, observed), '1 point above what we see')
+})

@@ -20,5 +20,7 @@ const trim = (n: number) => Number(n.toPrecision(3)).toString()
 export function gapText(world: World, observed: Num): string {
   const gap = world.result.value - observed.value
   if (Math.abs(gap) < 1e-9) return 'matches what we see'
-  return `${trim(Math.abs(gap))}${observed.unit ? ' ' + observed.unit : ''} ${gap > 0 ? 'above' : 'below'} what we see`
+  const amount = trim(Math.abs(gap))
+  const unit = observed.unit ? ' ' + (amount === '1' ? observed.unit.replace(/s$/, '') : observed.unit) : ''
+  return `${amount}${unit} ${gap > 0 ? 'above' : 'below'} what we see`
 }
