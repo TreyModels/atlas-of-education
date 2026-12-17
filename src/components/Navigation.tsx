@@ -1,3 +1,4 @@
+import { metas } from '../projects/registry'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Baby, BookOpen, Columns2, Footprints, ChevronDown, FlaskConical, Globe2, GraduationCap, Home, Landmark, Menu, Network, School, Search, X } from 'lucide-react'
 import { worlds } from '../models'
@@ -177,14 +178,24 @@ export function Navigation({ route, navigate, t, language, setLanguage }: Naviga
     { id: 'story-deephistory', label: familyInfo.deephistory.short, icon: Footprints, family: 'deephistory' },
     { id: 'story-extension', label: familyInfo.extension.short, icon: School, family: 'extension' },
   ]
+  // The new site's sections (model-free pages). Kept in step with src/site/SiteHeader.tsx.
+  const base = import.meta.env.BASE_URL
+  const siteLinks = [
+    { label: t('Home'), href: base },
+    { label: 'Guangzhou', href: `${base}guangzhou/` },
+    ...(metas.some(meta => meta.slug === 'pinnacle-point' && meta.listed) ? [{ label: 'Pinnacle Point', href: `${base}pinnacle-point/` }] : []),
+    { label: t('Research'), href: `${base}#shelf-findings` },
+    { label: t('Experimental'), href: `${base}#shelf-experimental` },
+    { label: t('Teaching'), href: `${base}#shelf-teaching` },
+    { label: t('What didn’t work'), href: `${base}#shelf-didnt-work` },
+    { label: t('About'), href: metas.some(meta => meta.slug === 'blue-lightning' && meta.listed) ? `${base}blue-lightning/` : `${base}#about` },
+  ]
   const workflowLabel = language === 'zh-Hans' ? '我的数字工作流程' : t('My digital workflow')
 
   const navContent = <>
     <nav className="primary-nav" aria-label={t('Primary navigation')}>
       <p className="nav-label">{t('Start here')}</p>
-      <button className={route === 'about' ? 'active' : ''} aria-current={route === 'about' ? 'page' : undefined} onClick={() => go('about')}>
-        <Landmark size={18} strokeWidth={1.7} /><span>{t('About')}</span>{route === 'about' && <span className="nav-active-dot" />}
-      </button>
+      {siteLinks.map(link => <a key={link.href} className="nav-site-link" href={link.href}><span>{link.label}</span></a>)}
       <button className={route === 'how-models-work' ? 'active' : ''} aria-current={route === 'how-models-work' ? 'page' : undefined} onClick={() => go('how-models-work')}>
         <FlaskConical size={18} strokeWidth={1.7} /><span>{t('How models work')}</span>{route === 'how-models-work' && <span className="nav-active-dot" />}
       </button>

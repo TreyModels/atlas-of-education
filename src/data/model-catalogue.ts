@@ -1,6 +1,7 @@
 import { worlds } from '../models'
 import { schoolFutures } from '../components/SchoolFutures'
 import { tagGroup, tagsFor } from './model-tags'
+import { shelfForCatalogue, type ShelfId } from '../site/entries'
 
 export type ModelFamily = 'education' | 'systems' | 'planning' | 'angkor' | 'fertility' | 'shadow' | 'deephistory' | 'extension'
 export type CatalogueItem = {
@@ -17,10 +18,12 @@ export type CatalogueItem = {
   keywords?: string
   /** Curated hashtags, e.g. ['angkor','workbench','water']. Family and kind tags are automatic. */
   tags: string[]
+  /** Which shelf of the new site this entry sits on (src/site/entries.ts). */
+  shelf: ShelfId
 }
 
 /** Entries as authored: tags are derived once, centrally, in `catalogue` below. */
-type CatalogueItemInput = Omit<CatalogueItem, 'tags'>
+type CatalogueItemInput = Omit<CatalogueItem, 'tags' | 'shelf'>
 
 const atlas = 'reference/education/index.html'
 const external = (id: string, family: ModelFamily, title: string, question: string, method: string, target: string, keywords = ''): CatalogueItemInput => ({
@@ -110,7 +113,7 @@ const extension: CatalogueItemInput[] = [
 ]
 
 const catalogueInput: CatalogueItemInput[] = [...education, ...systems, ...planning, ...angkor, ...fertility, ...shadow, ...deephistory, ...extension]
-export const catalogue: CatalogueItem[] = catalogueInput.map(item => ({ ...item, tags: tagsFor(item) }))
+export const catalogue: CatalogueItem[] = catalogueInput.map(item => ({ ...item, tags: tagsFor(item), shelf: shelfForCatalogue(item.id, item.family) }))
 
 /** Reverse index: tag -> entries. Family and kind tags included. */
 export const tagIndex: Record<string, CatalogueItem[]> = {}
@@ -227,7 +230,7 @@ const experimentalInput: CatalogueItemInput[] = [
     keywords: 'scenario theatre pinned comparison experimental planning sector',
   },
 ]
-export const experimentalInterfaces: CatalogueItem[] = experimentalInput.map(item => ({ ...item, tags: tagsFor(item) }))
+export const experimentalInterfaces: CatalogueItem[] = experimentalInput.map(item => ({ ...item, tags: tagsFor(item), shelf: 'experimental' as const }))
 
 export const classicLabs = [
   { title: 'Original Angkor Atlas', description: 'The unified offline experiment in rice, population, temples, labour and regional competition.', href: 'reference/angkor/index.html', label: 'Classic integrated lab' },

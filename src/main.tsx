@@ -2,21 +2,26 @@ import { StrictMode, Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { metaRoute, resolveRoute } from './lib/navigation'
+import { metaForRoute } from './projects/registry'
 
-// Per-project pages boot a light shell without the model code; everything else loads the full app.
+// Home, shelves and project pages boot a light site without model code; model routes load the full app.
 const App = lazy(() => import('./App.tsx'))
-const ProjectApp = lazy(() => import('./projects/ProjectApp.tsx'))
+const SiteApp = lazy(() => import('./site/SiteApp.tsx'))
 const ownRoute = metaRoute()
-const onOwnProject = () => ownRoute !== null && resolveRoute(window.location.hash, ownRoute).route === ownRoute
+// Old links to sections of the former home page (#home/education-models) still open the full app's library.
+const currentRoute = () => { const { route, section } = resolveRoute(window.location.hash, ownRoute); return route === '' && section && section !== 'main-content' ? `home/${section}` : route }
+const isLight = (route: string) => route === '' || /^shelf-(findings|experimental|teaching|didnt-work)$/.test(route) || metaForRoute(route) !== undefined
 
 function Root() {
-  const [light, setLight] = useState(onOwnProject)
+  const [route, setRoute] = useState(currentRoute)
   useEffect(() => {
-    const update = () => setLight(previous => previous && onOwnProject())
+    const update = () => setRoute(currentRoute())
     window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
+    window.addEventListener('popstate', update)
+    return () => { window.removeEventListener('hashchange', update); window.removeEventListener('popstate', update) }
   }, [])
-  return <Suspense fallback={<div className="app-loading" aria-busy="true" />}>{light && ownRoute ? <ProjectApp slug={ownRoute} /> : <App />}</Suspense>
+  useEffect(() => { if (isLight(route)) window.scrollTo(0, 0) }, [route])
+  return <Suspense fallback={<div className="app-loading" aria-busy="true" />}>{isLight(route) ? <SiteApp route={route} /> : <App />}</Suspense>
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode><Root /></StrictMode>)

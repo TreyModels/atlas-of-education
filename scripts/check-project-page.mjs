@@ -26,7 +26,7 @@ try {
   assert.equal(await zh.page.locator('h1').innerText(), '大班会降低考试成绩吗？')
   assert.ok(await zh.page.getByText('本页暂只有英文版。').isVisible(), 'zh fallback note')
   assert.ok(await zh.page.getByText('Parents see crowded rooms').isVisible(), 'body falls back to English')
-  assert.ok((await zh.page.locator('.project-header').innerText()).includes('全部项目'), 'header in Chinese')
+  assert.ok((await zh.page.locator('.site-header').innerText()).includes('首页'), 'header in Chinese')
   assert.equal(await zh.page.evaluate(() => document.documentElement.lang), 'zh-Hans')
 
   // Mobile: no sideways scroll.
