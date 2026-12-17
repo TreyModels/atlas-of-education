@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test:unit": "node --experimental-strip-types --test tests/unit/",
     "check:dist": "node scripts/check-dist.mjs && node scripts/check-bundle.mjs && node scripts/check-urls.mjs && node scripts/check-numbers.mjs",
-    "check:browser": "node scripts/check-slug-boot.mjs && node scripts/check-unlisted.mjs && node scripts/check-project-page.mjs",
+    "check:browser": "node scripts/check-slug-boot.mjs && node scripts/check-unlisted.mjs && node scripts/check-project-page.mjs && node scripts/check-anim.mjs",
     "test": "npm run test:unit && node test-worlds.cjs && node check-translations.cjs && node scripts/check-link-destinations.cjs"
   },
   "dependencies": {
