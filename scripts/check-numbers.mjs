@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Number checks. Run after `npm run build`.
-// 1. Every `source: { repo, commit, path, locator }` in src/projects/*/project.ts with
-//    repo === 'atlas-of-education' whose path exists in this worktree must contain the locator.
+// 1. Every `source: { repo, commit, path, locator }` in src/projects/*/project.ts must contain the locator.
+//    repo 'atlas-of-education' is read from this repo; repo 'pinnacle-point-models' from the clone at $PPM_REPO
+//    (default ~/pinnacle-point-models-exploratory). A missing clone or commit is counted as skipped, not passed.
 // 2. Superseded figures (denylist) must not appear in dist/assets/*.js or any dist/**/index.html.
 //    Exception: a denylisted string that appears on an `old:` line of a project.ts (a corrections
 //    block) is skipped in the dist scan, but it still fails if it appears on any project.ts line
@@ -26,7 +27,11 @@ const projectFiles = existsSync(projectsDir)
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
+const REPOS = {
+  'atlas-of-education': root,
+  'pinnacle-point-models': process.env.PPM_REPO || join(homedir(), 'pinnacle-point-models-exploratory'),
+}
 const isNum = value => value && typeof value === 'object' && typeof value.display === 'string' && value.source && typeof value.source.locator === 'string'
 const nums = (value, out = []) => { if (isNum(value)) out.push(value); else if (value && typeof value === 'object') for (const child of Object.values(value)) nums(child, out); return out }
 const texts = new Map()
@@ -37,12 +42,14 @@ const docxText = buffer => {
   rmSync(dir, { recursive: true, force: true })
   return xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
 }
-const sourceText = ({ commit, path }) => {
-  const key = `${commit}:${path}`
+const sourceText = ({ repo, commit, path }) => {
+  const cwd = REPOS[repo]
+  const key = `${repo}:${commit}:${path}`
+  if (!cwd || !existsSync(cwd)) return null
   if (!texts.has(key)) {
     let text = null
     try {
-      const buffer = commit === 'fixture' || commit === 'worktree' ? readFileSync(join(root, path)) : execFileSync('git', ['show', `${commit}:${path}`], { cwd: root, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] })
+      const buffer = commit === 'fixture' || commit === 'worktree' ? readFileSync(join(root, path)) : execFileSync('git', ['show', `${commit}:${path}`], { cwd, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] })
       text = path.endsWith('.docx') ? docxText(buffer) : buffer.toString('utf8')
     } catch { text = null }
     texts.set(key, text)
@@ -50,14 +57,15 @@ const sourceText = ({ commit, path }) => {
   return texts.get(key)
 }
 let checkedSources = 0, skippedSources = 0
+const perRepo = {}
+const tally = (repo, kind) => { perRepo[repo] ??= { checked: 0, skipped: 0 }; perRepo[repo][kind]++ }
 for (const file of projectFiles) {
   const project = (await import(pathToFileURL(file).href)).default
   for (const n of nums(project)) {
     const { repo, path, locator } = n.source
-    if (repo !== 'atlas-of-education') { skippedSources++; continue }
     const text = sourceText(n.source)
-    if (text === null) { skippedSources++; continue }
-    checkedSources++
+    if (text === null) { skippedSources++; tally(repo, 'skipped'); continue }
+    checkedSources++; tally(repo, 'checked')
     if (!locator) failures.push(`${relative(root, file)}: ${n.display} has no locator`)
     else if (!text.includes(locator)) failures.push(`${relative(root, file)}: "${locator.slice(0, 80)}" not found in ${path}`)
   }
@@ -96,4 +104,5 @@ if (failures.length) {
   for (const f of failures) console.error('check-numbers: FAIL ' + f)
   process.exit(1)
 }
-console.log(`check-numbers: ok (${checkedSources} sources checked, ${skippedSources} skipped, ${distFiles.length} dist files scanned)`)
+const byRepo = Object.entries(perRepo).map(([repo, t]) => `${repo} ${t.checked} checked, ${t.skipped} skipped`).join('; ')
+console.log(`check-numbers: ok (${checkedSources} sources checked, ${skippedSources} skipped, ${distFiles.length} dist files scanned; ${byRepo})`)
