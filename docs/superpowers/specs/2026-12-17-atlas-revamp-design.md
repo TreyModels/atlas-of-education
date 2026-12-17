@@ -50,7 +50,7 @@ The revamp makes the site:
 ## 5. Constraints
 
 - **Writing.** US English. No em dashes; use a spaced en dash, sparingly. Define terms on first use. Attribution is "Dr. Trey Menefee".
-- **Guangzhou.** Use the circulation version: the 2026a/b/c papers (13–14 Dec) on `claude/guangzhou-v2`, under `research/guangzhou-final/f15_papers/`. Use the six-mechanism decomposition: home 63%, teachers 19%, tutoring 5%. The 9.1% three-way figure is superseded. State the open issue that the academic-track wealth gradient is about 3.5 times national CFPS. The v1.4 recalibration is parked. No agent opens CFPS microdata.
+- **Guangzhou.** Use the circulation version: the 2026a/b/c papers (13–14 Dec) on `claude/guangzhou-v2`, under `research/guangzhou-final/f15_papers/`. Use the papers' Table F1 decomposition (mean Shapley shares at the frozen settings): home 60.5%, teachers 20.3%, tutoring 9.1% ("about a tenth"). The F14 run (home 63%, teachers 19%, tutoring 5%) is a median at zero pre-zhongkao tutoring effect and differs by construction; show it only as a sensitivity (tutoring 5–12% at 0–0.15 SD, 17% at 0.3 SD). State the open issue that the academic-track wealth gradient is about 3.5 times national CFPS. The v1.4 recalibration is parked. No agent opens CFPS microdata.
 - **Pinnacle Point.** Read the Pinnacle Point repo (main and `exploratory` branches (12 Dec reruns, E1–E3c). Tell the corrected story, and make the reversals part of it ("we were wrong, here's how we found out"). Copy numbers into `src/data/projects/pinnacle.ts` with the repo, commit hash and repo-relative path. Don't push to that repo.
 - **Unlisted pages.** No name, byline, global footer or DOI on an unlisted page. It is `noindex`, and it is excluded from the sitemap, search and catalogue.
 - **Privacy.** No private paths, machine names, emails or assistant names on pages or in kits. Commits use the no-reply identity.
@@ -206,7 +206,7 @@ All of them respect `prefers-reduced-motion` (static end state plus a "play" but
    - Kits are built from an allowlist and pass a privacy scan: no paths, hosts, emails, assistant or Bridge names, keys, or tracked-changes .docx. They contain aggregates only, never CFPS or DHS microdata.
 6. **Honest numbers.**
    - Every number is stored as `{value, repo, commit, path, locator}`, and a test re-reads local sources.
-   - A CI denylist blocks superseded figures: 9.1%, 61/64, 76%, P8 "2–5×", 68.75%, "0/0/0 certified".
+   - A CI denylist blocks superseded figures: 61/64, 76%, P8 "2–5×", 68.75%, "0/0/0 certified".
    - Corrections show as a visible changelog line on the page.
    - The scenario block gets a "mechanism result, no observed target" variant for Pinnacle.
    - Guangzhou is shown as a spread across the 342 settings, and the 3.5× miss sits on the card itself.

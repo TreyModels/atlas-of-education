@@ -23,7 +23,7 @@ A registry, built with `import.meta.glob`, lazy-loads them. A Vite `closeBundle`
   - Attribution "Dr. Trey Menefee".
   - No more than about 120 words between visuals.
   - Every claim carries a tag: `data` | `sim` | `ruled-out` | `open` | `method`.
-- Every displayed number is a `Num` with `source {repo, commit, path, locator}`. Superseded figures are denied: `9.1%`, `61/64`, `76%`, `2–5×` (Pinnacle P8), `68.75%`, `0/0/0 certified`.
+- Every displayed number is a `Num` with `source {repo, commit, path, locator}`. Superseded figures are denied: `61/64`, `76%`, `2–5×` (Pinnacle P8), `68.75%`, `0/0/0 certified`.
 - Guangzhou numbers come from the 13–14 Dec circulation papers (six-mechanism split: home 63%, teachers 19%, tutoring 5%) and are shown as a spread across 342 settings. The 3.5× academic-track wealth-gradient miss goes on the scenario card. Nothing comes from v1.4, and no CFPS microdata is touched.
 - Pinnacle numbers come from the main branch plus the `exploratory` branch (the 12 Dec reruns and E1–E3c). Use mechanism-only scenario mode. Time is labeled "model years (uncalibrated)".
 - Unlisted pages:
@@ -195,7 +195,7 @@ A registry, built with `import.meta.glob`, lazy-loads them. A Vite `closeBundle`
 
 - [ ] **Step 1:** Convert the index into `data/url-index.json`, dropping unlisted entries. Run `node scripts/check-urls.mjs` against the current build. Expected: PASS. If it fails, a URL is already broken: list it in the commit message and fix or mark it.
 - [ ] **Step 2:** Rename a public file temporarily and confirm `check-urls` fails, then restore it.
-- [ ] **Step 3:** Write `check-numbers.mjs`. Plant `9.1%` in a scratch build string and confirm it fails, then remove it.
+- [ ] **Step 3:** Write `check-numbers.mjs`. Plant `61/64` in a scratch build string and confirm it fails, then remove it.
 - [ ] **Step 4:** Add both checks to `build:check` and to `pages.yml` after the build. Commit.
 
 ### Task 5: Unlisted pages

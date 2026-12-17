@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const denylist = ['9.1%', '61/64', '76%', '2–5×', '68.75%', '0/0/0 certified']
+const denylist = ['61/64', '76%', '2–5×', '68.75%', '0/0/0 certified']
 const failures = []
 
 const projectsDir = join(root, 'src/projects')
