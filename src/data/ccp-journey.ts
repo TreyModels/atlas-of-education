@@ -8,7 +8,7 @@ import type { Journey, ModelCard } from './angkor-journey'
 const REPO = 'https://github.com/TreyModels/atlas-of-education'
 const COMMIT = '2e19f07'
 const MODELS = `${REPO}/blob/${COMMIT}/experiments/ccp-bus/models`
-const BRIEFING = `${REPO}/blob/${COMMIT}/experiments/ccp-bus/BRIEFING.md`
+const BRIEFING = `${REPO}/blob/main/experiments/ccp-bus/BRIEFING.md`
 
 const V1_RESULTS = `${REPO}/tree/${COMMIT}/experiments/ccp-bus/models/A_claude_v1_three_models`
 const V3_RESULTS = `${MODELS}/B_claude_v3_economy_factions/README.md`
@@ -62,13 +62,13 @@ const models: Record<string, ModelCard> = {
 export const ccpJourney: Journey = {
   kicker: 'Political systems · CCP bus',
   title: 'Does a sponsored entry route keep corruption going after a campaign?',
-  lede: 'Trey Menefee’s manuscript The Priest and the Bandit argues that Chinese Communist Party (CCP) corruption is the payroll of a clergy, not deviance: entry by sponsorship creates obligations and shared exposure that keep corruption going after enforcement changes. The manuscript is not peer reviewed, and nothing here treats its claims as established fact. In modelling terms, the claim is path dependence. This page follows four stored model versions that ask whether that claim can be told apart from simpler mechanisms in the data we have. All agents are synthetic.',
+  lede: 'This page asks whether corruption in the Chinese Communist Party (CCP) persists after enforcement changes because entry by sponsorship creates obligations and shared exposure. In modelling terms, the claim is path dependence. It is a hypothesis, not a finding, and nothing here treats it as established fact. This page follows four stored model versions that ask whether that claim can be told apart from simpler mechanisms in the data we have. All agents are synthetic.',
   repo: REPO,
   family: 'politics',
   why: [
     { text: 'If this year’s incentives fully determine this year’s corruption, then a campaign that changes incentives should change corruption, and history should not matter. If entry is sponsored, and sponsors and clients share exposure, then inherited networks can keep corruption high, or bring it back, after a campaign. The two views make different predictions about what happens after enforcement changes.' },
     { claim: 'method', text: 'We follow a modular “model of models” design (Page, The Model Thinker): a broad framework whose pieces switch on and off, each tested against the pattern it bears on. Each added mechanism must earn its place against a pattern in data (Grimm et al. 2005, pattern-oriented modelling).' },
-    { claim: 'open', text: 'The user manuscript The Priest and the Bandit is the source of the hypothesis. It is not peer reviewed. Nothing on this page treats its claims as established fact, and nothing here estimates the actual prevalence of corruption in China, identifies any real official as corrupt, or describes anyone’s personal motives.' },
+    { claim: 'open', text: 'The sponsorship hypothesis is the project’s own and is not peer reviewed. Nothing on this page treats it as established fact, and nothing here estimates the actual prevalence of corruption in China, identifies any real official as corrupt, or describes anyone’s personal motives.' },
   ],
   chapters: [
     {

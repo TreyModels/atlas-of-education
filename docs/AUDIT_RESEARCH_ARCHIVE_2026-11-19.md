@@ -26,7 +26,7 @@ None of the three source branches is an ancestor of `main` (`git merge-base --is
 |---|---|---|
 | CCP import file completeness | **PASS** | 287/287 manifest files present, all SHA-256 match; 0 files from `import/ccp-bus` missing from `main` |
 | CCP public ZIPs | **PASS (fidelity)** | 4/4 byte-identical to source dirs; 6/9/41/215 entries; no extra or foreign files |
-| CCP paper/manuscript exclusion | **PASS with one inconsistency** | `Priest and the Bandit` manuscript and white paper absent; but one "excluded" literature review is byte-identical to a kept file and ships inside `ccp-bus-v6.zip` (A4) |
+| CCP paper/manuscript exclusion | **PASS with one inconsistency** | the unpublished manuscript and white paper absent; but one "excluded" literature review is byte-identical to a kept file and ships inside `ccp-bus-v6.zip` (A4) |
 | Repo-wide third-party paper policy | **FAIL (high)** | Third-party published PDFs are published and linked (A1, A2); see also the co-authored working paper inside the fertility ZIPs (A3) |
 | research-rigor + research-track integration | **PASS** | 0 files from either branch missing from `main`; five conflict files coherent (C3 explains the one evidence.js divergence) |
 | Provenance labelling: reported vs verified | **GAP** | Results are reported, not reproduced; no document says so (B2); BRIEFING contradicts itself on the v7 "genuine holdout" (B3) |
@@ -69,7 +69,7 @@ Method: every ZIP member was hashed and compared with `git show origin/main:expe
 The three excluded papers are declared at `IMPORT_MANIFEST.json:1731-1746`:
 
 - `papers/CCP_corruption_literature_review_2026-11-18.md` (46,689 B) — **see A4: byte-identical copy is kept and published.**
-- `papers/The_Priest_and_the_Bandit_user_manuscript_2026.md` (39,325 B) — absent; no tracked file has that size or that SHA-256.
+- one excluded manuscript (39,325 B) — absent; no tracked file has that size or that SHA-256.
 - `papers/The_Bus_White_Paper_2026.md` (24,218 B) — absent; no tracked file has that size or that SHA-256.
 
 So the confidential handover parts (Trey's unreviewed manuscript and white paper) **did not leak into the public repo**. That part of the policy worked.
