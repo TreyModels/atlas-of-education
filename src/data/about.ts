@@ -21,7 +21,7 @@ export const about: Article = {
       'Many are based on draft papers. Those drafts will be published alongside the models as the next stage of this project.',
     ] },
     { heading: 'When a model doesn’t prove what I hoped', paras: [
-      'Several models here do not support the argument I started with, at least not yet. In one, two explanations of private tutoring turn out to be the same model under different labels. In another, national case counts cannot tell a theory of corruption apart from simpler rivals. That is not a failure of the site. It is the point: a model that can disagree with its author is a test, and a test that can fail is science.',
+      'Several models here do not support the argument I started with, at least not yet. In one, two explanations of private tutoring turn out to be the same model under different labels. In another, national case counts cannot tell a theory apart from simpler rivals. That is not a failure of the site. It is the point: a model that can disagree with its author is a test, and a test that can fail is science.',
       'Those results stay visible, labelled for what they are. They tell me where to go back and keep working, and they are an open invitation for anyone else to try.',
     ], quote: { text: 'All models are wrong, but some are useful.', who: 'George E. P. Box, statistician (1979)' } },
     { heading: 'Come and work on them', paras: [

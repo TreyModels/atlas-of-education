@@ -11,7 +11,6 @@ import { Navigation } from './components/Navigation'
 const Workbench = lazy(() => import('./components/Workbench').then(module => ({ default: module.Workbench })))
 
 const AngkorJourney = lazy(() => import('./components/AngkorJourney').then(module => ({ default: module.AngkorJourney })))
-import { ccpJourney } from './data/ccp-journey'
 const Guangzhou = lazy(() => import('./components/Guangzhou').then(module => ({ default: module.Guangzhou })))
 import { educationJourney } from './data/education-journey'
 import { systemsJourney } from './data/systems-journey'
@@ -118,7 +117,6 @@ export default function App() {
       {route === 'workflow' && <ArticlePage article={workflow} t={t} />}
       {storyFamily === 'angkor' && <AngkorJourney key="angkor" t={t} navigate={navigate} />}
       {storyFamily === 'shadow' && <Guangzhou language={language} />}
-      {storyFamily === 'politics' && <AngkorJourney key="politics" t={t} navigate={navigate} journey={ccpJourney} />}
       {storyFamily === 'extension' && <AngkorJourney key="extension" t={t} navigate={navigate} journey={extensionJourney} />}
       {storyFamily === 'fertility' && <AngkorJourney key="fertility" t={t} navigate={navigate} journey={fertilityJourney} />}
       {storyFamily === 'deephistory' && <AngkorJourney key="deephistory" t={t} navigate={navigate} journey={deepHistoryJourney} />}

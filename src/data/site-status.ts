@@ -3,7 +3,7 @@
 import type { ModelFamily } from './model-catalogue'
 import type { DevState, Purpose } from './angkor-journey'
 
-export interface FamilyStatus { family: ModelFamily | 'politics'; route: string; line: string; purposes: Purpose[]; states: DevState[]; narrated: boolean }
+export interface FamilyStatus { family: ModelFamily; route: string; line: string; purposes: Purpose[]; states: DevState[]; narrated: boolean }
 
 export const statusIntro = {
   kicker: 'Read this first',
@@ -14,7 +14,6 @@ export const statusIntro = {
 export const familyStatus: FamilyStatus[] = [
   { family: 'shadow', route: 'story-shadow', narrated: true, purposes: ['mechanism'], states: ['developing'], line: 'Guangzhou scenario analysis with transparent assumptions, synthetic cohorts and selected Lean proofs.' },
   { family: 'angkor', route: 'story-angkor', narrated: true, purposes: ['published', 'mechanism', 'teaching', 'accounting'], states: ['checked', 'developing', 'historical'], line: 'Built on a peer-reviewed study (Klassen et al. 2022); the extensions are mechanism explorations, labelled one by one.' },
-  { family: 'politics', route: 'story-politics', narrated: true, purposes: ['mechanism'], states: ['checked', 'developing', 'evaluated'], line: 'Four versions of a path-dependence model; a holdout test cannot yet tell it apart from simpler mechanisms. Synthetic agents only.' },
   { family: 'extension', route: 'story-extension', narrated: true, purposes: ['mechanism'], states: ['developing', 'historical'], line: 'Farmer field schools and food politics: two developing mechanism models and two historical mechanism cards. Observational motivation is not calibrated validation.' },
   { family: 'planning', route: 'story-planning', narrated: true, purposes: ['teaching', 'accounting'], states: ['checked', 'developing'], line: 'Planning methods in the UN education-planning tradition, with the arithmetic shown. Not official UNESCO software.' },
   { family: 'fertility', route: 'story-fertility', narrated: true, purposes: ['mechanism', 'teaching'], states: ['developing'], line: 'Exploratory models of six economies; the levels link to survival does not survive differencing.' },

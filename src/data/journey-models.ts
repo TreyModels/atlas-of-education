@@ -6,7 +6,6 @@ import { planningJourney } from './planning-journey'
 import { shadowJourney } from './shadow-journey'
 import { fertilityJourney } from './fertility-journey'
 import { deepHistoryJourney } from './deephistory-journey'
-import { ccpJourney } from './ccp-journey'
 import { extensionJourney } from './extension-journey'
 
 /**
@@ -25,7 +24,6 @@ export const journeyModels: Record<string, ModelCard> = {
   ...shadowJourney.models,
   ...fertilityJourney.models,
   ...deepHistoryJourney.models,
-  ...ccpJourney.models,
   ...extensionJourney.models,
 }
 

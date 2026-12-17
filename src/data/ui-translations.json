@@ -2869,30 +2869,10 @@
   "vi": "Gói mô hình · mã, dữ liệu và bản đồ",
   "fr": "Archive du modèle · code, données et cartes"
  },
- "Political systems · CCP bus": {
-  "fr": "Systèmes politiques · bus du PCC",
-  "vi": "Hệ thống chính trị · xe buýt CCP",
-  "zh-Hans": "政治制度 · CCP bus"
- },
- "If this year’s incentives fully determine this year’s corruption, then a campaign that changes incentives should change corruption, and history should not matter. If entry is sponsored, and sponsors and clients share exposure, then inherited networks can keep corruption high, or bring it back, after a campaign. The two views make different predictions about what happens after enforcement changes.": {
-  "fr": "Si les incitations de cette année déterminent entièrement la corruption de cette année, alors une campagne qui modifie les incitations devrait modifier la corruption, et l’histoire ne devrait pas compter. Si l’entrée est parrainée, et si les parrains et les clients partagent une même exposition, alors des réseaux hérités peuvent maintenir la corruption à un niveau élevé, ou la faire réapparaître, après une campagne. Les deux conceptions font des prédictions différentes sur ce qui se produit après un changement des dispositifs de répression.",
-  "vi": "Nếu các động cơ khuyến khích của năm nay quyết định hoàn toàn mức độ tham nhũng của năm nay, thì một chiến dịch làm thay đổi các động cơ khuyến khích lẽ ra phải làm thay đổi mức độ tham nhũng, và lịch sử lẽ ra không nên có vai trò gì. Nếu việc gia nhập diễn ra thông qua bảo trợ, và nếu người bảo trợ và người được bảo trợ cùng chia sẻ rủi ro phơi lộ, thì các mạng lưới kế thừa có thể giữ mức tham nhũng ở mức cao, hoặc làm nó quay trở lại, sau một chiến dịch. Hai quan điểm đưa ra những dự đoán khác nhau về điều gì xảy ra sau khi các biện pháp thực thi thay đổi.",
-  "zh-Hans": "如果今年的激励完全决定今年的腐败，那么改变激励的专项行动就应当改变腐败，而历史不应起作用。如果进入是通过赞助实现的，且赞助者与受庇护者共同承担暴露风险，那么继承下来的网络可以在专项行动之后使腐败维持在高位，或使其重新出现。这两种观点对执法变化之后会发生什么作出了不同的预测。"
- },
  "Chapter 1 · The hypothesis and the filings": {
   "fr": "Chapitre 1 · L’hypothèse et les dossiers",
   "vi": "Chương 1 · Giả thuyết và các hồ sơ",
   "zh-Hans": "第1章 · 假设与立案"
- },
- "The observable outcome is disciplinary cases filed by the Central Commission for Discipline Inspection (CCDI), reported annually. Cases are not corruption prevalence: they mix detection, reporting, enforcement capacity and the underlying behaviour. The v7 training window is 2013–2019; the evaluation window is 2020–2025.": {
-  "fr": "Le résultat observable est constitué des affaires disciplinaires enregistrées par la Commission centrale de contrôle de la discipline (CCDI), rapportées annuellement. Les affaires ne correspondent pas à la prévalence de la corruption : elles mêlent détection, signalement, capacité de répression et comportement sous-jacent. La fenêtre d’entraînement de v7 est 2013–2019 ; la fenêtre d’évaluation est 2020–2025.",
-  "vi": "Kết quả quan sát được là các vụ việc kỷ luật do Ủy ban Kiểm tra Kỷ luật Trung ương (CCDI) lập hồ sơ, được báo cáo hằng năm. Số vụ việc không phải là tỷ lệ phổ biến của tham nhũng: chúng trộn lẫn giữa phát hiện, báo cáo, năng lực thực thi và hành vi nền tảng. Cửa sổ huấn luyện của v7 là 2013–2019; cửa sổ đánh giá là 2020–2025.",
-  "zh-Hans": "可观察的结果是中央纪律检查委员会（CCDI）立案并逐年报告的纪律案件。案件数并不等于腐败发生率：它们混合了发现、报告、执法能力与底层行为。v7 的训练窗口为 2013–2019；评估窗口为 2020–2025。"
- },
- "The hypothesis is stated as a mechanism: entry by sponsorship selects pliable clients and wires them into a sponsor’s circle; shared exposure keeps the network together after enforcement changes. The rival view is that current incentives alone determine current behaviour, so history cannot matter in the long run.": {
-  "fr": "L’hypothèse est formulée comme un mécanisme : l’entrée par parrainage sélectionne des clients dociles et les intègre au cercle d’un parrain ; l’exposition partagée maintient le réseau uni après un changement des dispositifs de répression. La conception rivale est que les incitations actuelles déterminent à elles seules le comportement actuel, de sorte que l’histoire ne peut pas compter à long terme.",
-  "vi": "Giả thuyết được phát biểu như một cơ chế: việc gia nhập thông qua bảo trợ lựa chọn những người được bảo trợ dễ uốn nắn và gắn họ vào vòng quan hệ của một người bảo trợ; rủi ro phơi lộ chung giữ mạng lưới gắn kết sau khi các biện pháp thực thi thay đổi. Quan điểm đối lập cho rằng chỉ các động cơ khuyến khích hiện tại quyết định hành vi hiện tại, nên về lâu dài lịch sử không thể có vai trò gì.",
-  "zh-Hans": "该假设被表述为一种机制：通过赞助进入会筛选出易于摆布的受庇护者，并将其接入赞助者的圈子；共同的暴露风险使网络在执法变化之后仍保持凝聚。对立观点认为，仅当前的激励就决定了当前的行为，因此从长远看历史不可能起作用。"
  },
  "National case counts are a coarse outcome. They cannot separate detection from behaviour, and seven annual training points cannot identify many behavioural parameters.": {
   "fr": "Les décomptes nationaux d’affaires constituent un résultat grossier. Ils ne permettent pas de séparer la détection du comportement, et sept points d’entraînement annuels ne peuvent identifier de nombreux paramètres comportementaux.",
@@ -2904,40 +2884,15 @@
   "vi": "Chương 2 · Các cơ chế đối lập của v1",
   "zh-Hans": "第2章 · v1 的对立机制"
  },
- "v1 sets three small rival families to the same 30% corruption snapshot: current incentives (principal–agent, Markov), social trap (peer norms, detection that depends on honest peers, finite enforcement capacity), and bus (social trap plus sponsored entry and threat-driven rewiring).": {
-  "fr": "v1 applique trois petites familles rivales au même instantané de 30 % de corruption : incitations actuelles (principal–agent, Markov), piège social (normes des pairs, détection dépendant de pairs honnêtes, capacité de répression finie) et bus (piège social plus entrée parrainée et reconfiguration guidée par la menace).",
-  "vi": "v1 áp đặt ba nhóm cơ chế đối lập nhỏ lên cùng một ảnh chụp trạng thái tham nhũng 30%: động cơ khuyến khích hiện tại (ủy nhiệm–đại lý, Markov), bẫy xã hội (chuẩn mực đồng nghiệp, phát hiện phụ thuộc vào những người đồng cấp trung thực, năng lực thực thi hữu hạn), và xe buýt (bẫy xã hội cộng với gia nhập có bảo trợ và tái cấu trúc quan hệ do mối đe dọa thúc đẩy).",
-  "zh-Hans": "v1 将三个小型对立机制族设定为同一个 30% 腐败快照：当前激励（委托–代理、马尔可夫）、社会陷阱（同伴规范、依赖诚实同伴的发现、有限的执法能力）以及 bus（社会陷阱加上赞助式进入和威胁驱动的重新连线）。"
- },
  "v1 is a small mechanism demonstration, not a calibrated model of China. The parameters are hypotheses to be estimated, not facts.": {
   "fr": "v1 est une petite démonstration de mécanisme, non un modèle calibré de la Chine. Les paramètres sont des hypothèses à estimer, non des faits.",
   "vi": "v1 là một minh họa cơ chế nhỏ, không phải một mô hình đã hiệu chỉnh về Trung Quốc. Các tham số là những giả thuyết cần được ước lượng, không phải sự kiện.",
   "zh-Hans": "v1 是一个小型机制演示，而非经过校准的中国模型。这些参数是待估计的假设，而非事实。"
  },
- "Chapter 3 · v3 economy and factions": {
-  "fr": "Chapitre 3 · Économie et factions de v3",
-  "vi": "Chương 3 · Kinh tế và phe phái của v3",
-  "zh-Hans": "第3章 · v3 的经济与派系"
- },
- "v3 adds land revenue, credit, PLA procurement, four sectors and faction dynamics: patron protection, encirclement, hiding, bandwagoning and succession.": {
-  "fr": "v3 ajoute les recettes foncières, le crédit, les marchés publics de l’APL, quatre secteurs et une dynamique factionnelle : protection par un patron, encerclement, dissimulation, ralliement et succession.",
-  "vi": "v3 bổ sung nguồn thu từ đất, tín dụng, mua sắm của PLA, bốn khu vực và động lực phe phái: sự che chở của người bảo trợ, bao vây, ẩn náu, theo phe mạnh và kế vị.",
-  "zh-Hans": "v3 增加了土地收入、信贷、解放军采购、四个部门以及派系动态：庇护者保护、包围、隐匿、随大流和继承。"
- },
- "The 17 accepted fits are exploratory and fitted. They are not tested out of sample. The AUC comparison is a fitted association, not a causal claim about faction or corruption.": {
-  "fr": "Les 17 ajustements acceptés sont exploratoires et ajustés. Ils ne sont pas testés hors échantillon. La comparaison des AUC est une association ajustée, non une affirmation causale sur les factions ou la corruption.",
-  "vi": "17 kết quả khớp được chấp nhận là mang tính thăm dò và đã được khớp. Chúng chưa được kiểm định ngoài mẫu. So sánh AUC là một liên hệ đã được khớp, không phải một khẳng định nhân quả về phe phái hay tham nhũng.",
-  "zh-Hans": "17 个被接受的拟合是探索性的且经过拟合的。它们未经过样本外检验。AUC 比较是一种拟合关联，而非关于派系或腐败的因果主张。"
- },
  "Chapter 4 · v6 institutional kernel": {
   "fr": "Chapitre 4 · Noyau institutionnel de v6",
   "vi": "Chương 4 · Hạt nhân thể chế của v6",
   "zh-Hans": "第4章 · v6 制度内核"
- },
- "v6 is a 50,000-agent, 64-organisation, 5-rank kernel with Tilly-labelled mechanisms. It is the shared kernel on which v7 compares the three rival families.": {
-  "fr": "v6 est un noyau de 50 000 agents, 64 organisations et 5 rangs, doté de mécanismes étiquetés selon Tilly. C’est le noyau commun sur lequel v7 compare les trois familles rivales.",
-  "vi": "v6 là một hạt nhân gồm 50.000 tác nhân, 64 tổ chức, 5 cấp bậc, với các cơ chế được gắn nhãn theo Tilly. Đây là hạt nhân chung mà trên đó v7 so sánh ba nhóm cơ chế đối lập.",
-  "zh-Hans": "v6 是一个包含 50,000 个主体、64 个组织、5 个层级的内核，并带有以 Tilly 命名的机制。它是 v7 用来比较三个对立机制族的共享内核。"
  },
  "v6 is illustrative and uncalibrated. Its outputs are not evidence about China; they are a platform for the v7 comparison.": {
   "fr": "v6 est illustratif et non calibré. Ses résultats ne constituent pas des preuves sur la Chine ; ils forment une plateforme pour la comparaison de v7.",
@@ -2949,11 +2904,6 @@
   "vi": "Chương 5 · So sánh hồi cứu của v7",
   "zh-Hans": "第5章 · v7 回顾性比较"
  },
- "v7 compares the three rival families (current incentives, social trap, bus) on the v6 kernel. It is not a comparison across version numbers. Fitted on 2013–2019 filings; scored on 2020–2025. The outcome is disciplinary cases, not corruption prevalence.": {
-  "fr": "v7 compare les trois familles rivales (incitations actuelles, piège social, bus) sur le noyau v6. Il ne s’agit pas d’une comparaison entre numéros de version. Ajusté sur les dossiers de 2013–2019 ; évalué sur 2020–2025. Le résultat est constitué des affaires disciplinaires, non de la prévalence de la corruption.",
-  "vi": "v7 so sánh ba nhóm cơ chế đối lập (động cơ khuyến khích hiện tại, bẫy xã hội, xe buýt) trên hạt nhân v6. Đây không phải là so sánh giữa các số phiên bản. Được khớp trên các hồ sơ 2013–2019; được tính điểm trên 2020–2025. Kết quả là các vụ việc kỷ luật, không phải tỷ lệ phổ biến của tham nhũng.",
-  "zh-Hans": "v7 在 v6 内核上比较三个对立机制族（当前激励、社会陷阱、bus）。这不是跨版本号的比较。在 2013–2019 年立案数据上拟合；在 2020–2025 年上评分。结果是纪律案件，而非腐败发生率。"
- },
  "Log RMSE at 50,000 agents, strict: current incentives 0.195, social trap 0.190, bus 0.190. Bus and social trap are indistinguishable (0.1898 vs 0.1896). At the fitted settings the extra bus mechanisms do nothing for case counts.": {
   "fr": "Log RMSE à 50 000 agents, strict : incitations actuelles 0,195, piège social 0,190, bus 0,190. Bus et piège social sont indiscernables (0,1898 contre 0,1896). Aux réglages ajustés, les mécanismes supplémentaires du bus n’apportent rien aux décomptes d’affaires.",
   "vi": "Log RMSE với 50.000 tác nhân, chế độ nghiêm ngặt: động cơ khuyến khích hiện tại 0,195, bẫy xã hội 0,190, xe buýt 0,190. Xe buýt và bẫy xã hội không thể phân biệt được (0,1898 so với 0,1896). Ở các thiết lập đã khớp, các cơ chế bổ sung của xe buýt không tác động gì đến số vụ việc.",
@@ -2963,11 +2913,6 @@
   "fr": "Rétrospectif : les résultats de 2020–25 étaient déjà connus lors de la conception de l’exercice. Une période future indépendante ou un échantillon de rétention organisationnel est nécessaire pour un test non touché. Les six erreurs annuelles sont fortement corrélées et trop peu nombreuses pour un classement fiable des modèles.",
   "vi": "Hồi cứu: các kết quả 2020–25 đã được biết khi bài tập này được thiết kế. Cần một giai đoạn tương lai độc lập hoặc một tập giữ lại theo tổ chức để có một kiểm định chưa bị chạm tới. Sáu sai số hằng năm có tương quan cao và quá ít để xếp hạng mô hình một cách đáng tin cậy.",
   "zh-Hans": "回顾性：在设计该练习时，2020–25 年的结果已经已知。需要进行未受触碰的检验，就需要一个独立的未来时期或组织层面的留出集。六个年度误差高度相关，且数量太少，无法可靠地对模型进行排序。"
- },
- "Room for improvement: compare provincial land receipts and fines/fees, add organisational or faction evidence, and run head-replacement and full-reset experiments. A future forecast must state its information cutoff and score only outcomes not already seen. These proposed checks are not completed findings.": {
-  "fr": "Pistes d’amélioration : comparer les recettes foncières provinciales et les amendes/redevances, ajouter des éléments organisationnels ou factionnels, et mener des expériences de remplacement de tête et de réinitialisation complète. Une prévision future doit indiquer sa date limite d’information et n’évaluer que des résultats non déjà observés. Ces vérifications proposées ne sont pas des résultats achevés.",
-  "vi": "Dư địa cải thiện: so sánh nguồn thu từ đất và tiền phạt/phí ở cấp tỉnh, bổ sung bằng chứng về tổ chức hoặc phe phái, và chạy các thí nghiệm thay thế người đứng đầu và đặt lại hoàn toàn. Một dự báo tương lai phải nêu rõ mốc cắt thông tin của nó và chỉ tính điểm những kết quả chưa từng được thấy. Các kiểm tra được đề xuất này không phải là những phát hiện đã hoàn thành.",
-  "zh-Hans": "改进空间：比较省级土地收入与罚款/收费，增加组织或派系证据，并开展更换负责人和完全重置实验。未来预测必须说明其信息截止点，并且只对尚未见过的结果评分。这些拟议的检验并非已完成的发现。"
  },
  "forecast cases filed in year t": {
   "fr": "prévoir les affaires enregistrées pour l’année t",
@@ -2979,55 +2924,10 @@
   "vi": "Một dự báo 700 so với quan sát 1.000 cho ln 700 − ln 1.000 ≈ −0,357; bình phương ≈ 0,127. Lấy trung bình qua các năm và lấy căn bậc hai cho ra log RMSE được báo cáo.",
   "zh-Hans": "预测值为 700 而观测值为 1,000 时，得到 ln 700 − ln 1,000 ≈ −0.357；平方 ≈ 0.127。对各年取平均并取平方根，即得到所报告的对数 RMSE。"
  },
- "CCP bus · Rival mechanisms": {
-  "fr": "Bus du PCC · Mécanismes rivaux",
-  "vi": "Xe buýt CCP · Các cơ chế đối lập",
-  "zh-Hans": "CCP bus · 对立机制"
- },
- "Adds land revenue, credit, PLA procurement, four sectors and faction dynamics. Pattern-oriented ABC against CCDI cases plus six qualitative patterns; 17 accepted fits. Not tested out of sample.": {
-  "fr": "Ajoute les recettes foncières, le crédit, les marchés publics de l’APL, quatre secteurs et une dynamique factionnelle. ABC orienté motifs contre les affaires de la CCDI plus six motifs qualitatifs ; 17 ajustements acceptés. Non testé hors échantillon.",
-  "vi": "Bổ sung nguồn thu từ đất, tín dụng, mua sắm của PLA, bốn khu vực và động lực phe phái. ABC định hướng theo mẫu hình đối chiếu với các vụ việc của CCDI cùng sáu mẫu hình định tính; 17 kết quả khớp được chấp nhận. Chưa được kiểm định ngoài mẫu.",
-  "zh-Hans": "增加土地收入、信贷、解放军采购、四个部门以及派系动态。针对 CCDI 案件以及六个定性模式进行面向模式的 ABC；17 个被接受的拟合。未经过样本外检验。"
- },
- "CCP bus · Identification comparison": {
-  "fr": "Bus du PCC · Comparaison d’identification",
-  "vi": "Xe buýt CCP · So sánh nhận dạng",
-  "zh-Hans": "CCP bus · 识别比较"
- },
- "Which rival mechanism — enforcement, social trap or bus — best reproduces the observed pattern of disciplinary filings?": {
-  "fr": "Quel mécanisme rival — répression, piège social ou bus — reproduit le mieux le schéma observé des dossiers disciplinaires ?",
-  "vi": "Cơ chế đối lập nào — thực thi, bẫy xã hội hay xe buýt — tái tạo tốt nhất mẫu hình quan sát được của các hồ sơ kỷ luật?",
-  "zh-Hans": "哪一种对立机制——执法、社会陷阱还是 bus——最能再现所观察到的纪律立案模式？"
- },
  "Stored experiment · Exploratory fit": {
   "fr": "Expérience stockée · Ajustement exploratoire",
   "vi": "Thí nghiệm đã lưu · Khớp thăm dò",
   "zh-Hans": "已存储实验 · 探索性拟合"
- },
- "How do three mechanism families compare on identification in a common kernel — what each can and cannot distinguish given the observed disciplinary filings?": {
-  "fr": "Comment trois familles de mécanismes se comparent-elles en matière d’identification dans un noyau commun — qu’est-ce que chacune peut et ne peut pas distinguer compte tenu des dossiers disciplinaires observés ?",
-  "vi": "Ba nhóm cơ chế so sánh với nhau như thế nào về nhận dạng trong một hạt nhân chung — mỗi nhóm có thể và không thể phân biệt được điều gì khi dựa trên các hồ sơ kỷ luật quan sát được?",
-  "zh-Hans": "在共同内核中，三个机制族在识别方面如何比较——鉴于所观察到的纪律立案，各自能够区分和不能区分什么？"
- },
- "Can enforcement change corruption when obligations outlast a campaign?": {
-  "fr": "La répression peut-elle modifier la corruption lorsque les obligations survivent à une campagne ?",
-  "vi": "Liệu việc thực thi có thể làm thay đổi tham nhũng khi các nghĩa vụ kéo dài lâu hơn một chiến dịch?",
-  "zh-Hans": "当义务存续时间超过一场专项行动时，执法能否改变腐败？"
- },
- "CCP bus · Economy and factions (v3)": {
-  "fr": "Bus du PCC · Économie et factions (v3)",
-  "vi": "Xe buýt CCP · Kinh tế và phe phái (v3)",
-  "zh-Hans": "CCP bus · 经济与派系（v3）"
- },
- "Source · experiments/ccp-bus/models/": {
-  "fr": "Source · experiments/ccp-bus/models/",
-  "vi": "Nguồn · experiments/ccp-bus/models/",
-  "zh-Hans": "来源 · experiments/ccp-bus/models/"
- },
- "Does a sponsored entry route keep corruption going after a campaign?": {
-  "fr": "Une voie d'entrée parrainée permet-elle à la corruption de se poursuivre après une campagne ?",
-  "vi": "Liệu một con đường gia nhập được bảo trợ có khiến tham nhũng tiếp diễn sau một chiến dịch không?",
-  "zh-Hans": "受赞助的准入途径是否会使腐败在一场运动之后持续下去？"
  },
  "We follow a modular “model of models” design (Page, The Model Thinker): a broad framework whose pieces switch on and off, each tested against the pattern it bears on. Each added mechanism must earn its place against a pattern in data (Grimm et al. 2005, pattern-oriented modelling).": {
   "fr": "Nous suivons une conception modulaire de « modèle de modèles » (Page, The Model Thinker) : un cadre général dont les pièces s'activent et se désactivent, chacune étant testée par rapport au motif qu'elle concerne. Chaque mécanisme ajouté doit justifier sa place par rapport à un motif dans les données (Grimm et al. 2005, modélisation orientée motifs).",
@@ -3059,20 +2959,10 @@
   "vi": "Ba họ nhỏ trên cùng một ảnh chụp trạng thái",
   "zh-Hans": "同一快照上的三个小型族系"
  },
- "Current incentives: an official’s choice depends only on current deterrence. Social trap: strategic complementarities can produce multiple equilibria and hysteresis. Bus: adds sponsored entry that selects pliable clients and wires them into the sponsor’s circle, plus rewiring of corrupt officials toward each other.": {
-  "fr": "Incitations actuelles : le choix d'un responsable dépend uniquement de la dissuasion actuelle. Piège social : les complémentarités stratégiques peuvent produire des équilibres multiples et une hystérésis. Bus : ajoute une entrée parrainée qui sélectionne des clients malléables et les intègre au cercle du parrain, ainsi qu'un recâblage des responsables corrompus les uns vers les autres.",
-  "vi": "Động cơ hiện hành: lựa chọn của một quan chức chỉ phụ thuộc vào sự răn đe hiện tại. Bẫy xã hội: các bổ trợ chiến lược có thể tạo ra nhiều điểm cân bằng và hiện tượng trễ. Bus: bổ sung con đường gia nhập được bảo trợ, lựa chọn những khách hàng dễ uốn nắn và gắn họ vào vòng tròn của người bảo trợ, cùng với việc tái kết nối các quan chức tham nhũng với nhau.",
-  "zh-Hans": "当前激励：官员的选择仅取决于当前的威慑。社会陷阱：策略互补性可产生多重均衡与滞后现象。Bus：增加受赞助的准入途径，该途径挑选易受摆布的客户并将其接入赞助者的圈子，同时将腐败官员相互重新连接。"
- },
  "v1 model source and experiments": {
   "fr": "Source et expériences du modèle v1",
   "vi": "Mã nguồn và thí nghiệm của mô hình v1",
   "zh-Hans": "v1模型源代码与实验"
- },
- "Adding land, credit and factions": {
-  "fr": "Ajout du foncier, du crédit et des factions",
-  "vi": "Bổ sung đất đai, tín dụng và các phe phái",
-  "zh-Hans": "加入土地、信贷与派系"
  },
  "Pattern-oriented approximate Bayesian computation (ABC) against CCDI cases plus six qualitative patterns. The model is fitted to the patterns it is asked to reproduce.": {
   "fr": "Calcul bayésien approximatif (ABC) orienté motifs par rapport aux affaires de la CCDI, plus six motifs qualitatifs. Le modèle est ajusté aux motifs qu'on lui demande de reproduire.",
@@ -3088,11 +2978,6 @@
   "fr": "Un noyau plus grand, non calibré",
   "vi": "Một hạt nhân lớn hơn, chưa được hiệu chỉnh",
   "zh-Hans": "更大的内核，未经校准"
- },
- "The kernel is engineered for accounting and personnel identity. Mechanisms are labelled with Tilly’s vocabulary so that each can be switched on and off.": {
-  "fr": "Le noyau est conçu pour la comptabilité et l'identité du personnel. Les mécanismes sont étiquetés selon le vocabulaire de Tilly afin que chacun puisse être activé et désactivé.",
-  "vi": "Hạt nhân được thiết kế cho kế toán và nhận dạng nhân sự. Các cơ chế được gán nhãn theo từ vựng của Tilly để mỗi cơ chế có thể được bật và tắt.",
-  "zh-Hans": "该内核为会计与人员身份识别而设计。各机制以Tilly的术语加以标注，以便每一机制均可开启和关闭。"
  },
  "v6 results": {
   "fr": "Résultats v6",
@@ -3139,11 +3024,6 @@
   "vi": "Ba họ đối thủ nhỏ (động cơ hiện hành, bẫy xã hội, bus) được đặt trên cùng một ảnh chụp trạng thái 30%. Chỉ các mô hình có bổ trợ mới thể hiện hiện tượng trễ; mô hình không có bộ nhớ không bao giờ giữ lại hiệu ứng chiến dịch (0 trên 96 lần chạy).",
   "zh-Hans": "三个小型竞争族系（当前激励、社会陷阱、bus）设定于同一30%快照。只有具有互补性的模型才表现出滞后现象；无记忆模型从未保留运动效应（96次运行中为0次）。"
  },
- "CCP bus · Tilly mechanisms": {
-  "fr": "Bus CCP · Mécanismes de Tilly",
-  "vi": "Bus CCP · Các cơ chế của Tilly",
-  "zh-Hans": "CCP bus · Tilly机制"
- },
  "The three rival families on the v6 kernel, fitted to 2013–19 filings and scored on 2020–25. Retrospective: outcomes were known when the exercise was designed. Bus and social trap are indistinguishable on case counts.": {
   "fr": "Les trois familles rivales sur le noyau v6, ajustées aux dépôts de 2013-19 et évaluées sur 2020-25. Rétrospectif : les résultats étaient connus lors de la conception de l'exercice. Bus et piège social sont indiscernables sur le nombre d'affaires.",
   "vi": "Ba họ đối thủ trên hạt nhân v6, được khớp với số vụ thụ lý giai đoạn 2013–19 và được chấm điểm trên giai đoạn 2020–25. Hồi cứu: các kết quả đã được biết khi bài tập được thiết kế. Bus và bẫy xã hội không thể phân biệt được về số lượng vụ việc.",
@@ -3154,40 +3034,10 @@
   "vi": "Thí nghiệm đã lưu · So sánh cơ chế",
   "zh-Hans": "已存储实验 · 机制比较"
  },
- "Can Tilly-style state-making mechanisms — extraction, coercion and capital — illustrate how enforcement obligations outlast a campaign?": {
-  "fr": "Les mécanismes de formation de l'État à la manière de Tilly — extraction, coercition et capital — peuvent-ils illustrer comment les obligations d'application survivent à une campagne ?",
-  "vi": "Liệu các cơ chế xây dựng nhà nước kiểu Tilly — khai thác, cưỡng chế và tư bản — có thể minh họa cách các nghĩa vụ thực thi tồn tại lâu hơn một chiến dịch không?",
-  "zh-Hans": "Tilly式的国家建构机制——提取、强制与资本——能否说明执法义务如何在一场运动之后持续存在？"
- },
  "Stored experiment · Retrospective evaluation": {
   "fr": "Expérience archivée · Évaluation rétrospective",
   "vi": "Thí nghiệm đã lưu · Đánh giá hồi cứu",
   "zh-Hans": "已存储实验 · 回溯性评估"
- },
- "Four stored model versions compare competing synthetic mechanisms against observed disciplinary filings. The models describe mechanisms, not the prevalence of corruption.": {
-  "fr": "Quatre versions de modèle archivées comparent des mécanismes synthétiques concurrents aux dépôts disciplinaires observés. Les modèles décrivent des mécanismes, non la prévalence de la corruption.",
-  "vi": "Bốn phiên bản mô hình đã lưu so sánh các cơ chế tổng hợp cạnh tranh với số vụ thụ lý kỷ luật quan sát được. Các mô hình mô tả cơ chế, không phải mức độ phổ biến của tham nhũng.",
-  "zh-Hans": "四个已存储的模型版本将相互竞争的合成机制与观测到的纪律立案数据进行比较。这些模型描述的是机制，而非腐败的普遍程度。"
- },
- "CCP bus · Tilly mechanisms (v6)": {
-  "fr": "Bus CCP · Mécanismes de Tilly (v6)",
-  "vi": "Bus CCP · Các cơ chế của Tilly (v6)",
-  "zh-Hans": "CCP bus · Tilly机制（v6）"
- },
- "This page asks whether corruption in the Chinese Communist Party (CCP) persists after enforcement changes because entry by sponsorship creates obligations and shared exposure. In modelling terms, the claim is path dependence. It is a hypothesis, not a finding, and nothing here treats it as established fact. This page follows four stored model versions that ask whether that claim can be told apart from simpler mechanisms in the data we have. All agents are synthetic.": {
-  "fr": "Cette page examine si la corruption au sein du Parti communiste chinois (PCC) persiste après un changement des dispositifs de contrôle parce que l’entrée par parrainage crée des obligations et une exposition partagée. En termes de modélisation, l’affirmation est celle d’une dépendance au sentier. Il s’agit d’une hypothèse et non d’un résultat, et rien ici ne la traite comme un fait établi. Cette page suit quatre versions de modèle archivées qui demandent si cette affirmation peut être distinguée de mécanismes plus simples dans les données dont nous disposons. Tous les agents sont synthétiques.",
-  "vi": "Trang này xem xét liệu tham nhũng trong Đảng Cộng sản Trung Quốc (CCP) có tiếp diễn sau khi các biện pháp thực thi thay đổi hay không, vì việc gia nhập thông qua bảo trợ tạo ra các nghĩa vụ và sự phơi nhiễm chung. Theo thuật ngữ mô hình hóa, tuyên bố này là sự phụ thuộc vào lộ trình. Đây là một giả thuyết chứ không phải một kết quả, và không nội dung nào ở đây coi nó là sự thật đã được xác lập. Trang này theo dõi bốn phiên bản mô hình đã lưu, nhằm hỏi liệu tuyên bố đó có thể được phân biệt với các cơ chế đơn giản hơn trong dữ liệu mà chúng ta có hay không. Tất cả các tác nhân đều là tổng hợp.",
-  "zh-Hans": "本页探讨：在执法发生变化之后，中国共产党（CCP）内部的腐败是否会因通过举荐进入而形成的义务与共同暴露而延续。就建模而言，该主张属于路径依赖。它是一个假设而非结论，本页任何内容均不将其视为既定事实。本页追踪四个已存储的模型版本，考察在我们所拥有的数据中，该主张能否与更简单的机制相区分。所有主体均为合成主体。"
- },
- "The sponsorship hypothesis is the project’s own and is not peer reviewed. Nothing on this page treats it as established fact, and nothing here estimates the actual prevalence of corruption in China, identifies any real official as corrupt, or describes anyone’s personal motives.": {
-  "fr": "L’hypothèse du parrainage est celle du projet et n’a pas fait l’objet d’une évaluation par les pairs. Rien sur cette page ne la traite comme un fait établi, et rien ici n’estime la prévalence réelle de la corruption en Chine, n’identifie aucun responsable réel comme corrompu, ni ne décrit les motivations personnelles de quiconque.",
-  "vi": "Giả thuyết về bảo trợ là của chính dự án và chưa được bình duyệt. Không nội dung nào trên trang này coi nó là sự thật đã được xác lập, và không nội dung nào ở đây ước tính mức độ phổ biến thực tế của tham nhũng ở Trung Quốc, xác định bất kỳ quan chức thực tế nào là tham nhũng, hay mô tả động cơ cá nhân của bất kỳ ai.",
-  "zh-Hans": "举荐假设是本项目自身的假设，未经同行评审。本页任何内容均不将其视为既定事实，本页也不估计中国腐败的实际普遍程度，不指认任何真实官员存在腐败，亦不描述任何人的个人动机。"
- },
- "If sponsored entry keeps corruption going after a campaign, what should we see, and what do the filings actually record?": {
-  "fr": "Si l’entrée par parrainage maintient la corruption après une campagne, que devrions-nous observer, et que consignent réellement les dossiers ?",
-  "vi": "Nếu việc gia nhập thông qua bảo trợ khiến tham nhũng tiếp diễn sau một chiến dịch, chúng ta nên quan sát thấy gì, và các hồ sơ thực tế ghi nhận những gì?",
-  "zh-Hans": "如果通过举荐进入使腐败在一场运动之后仍得以延续，我们应当看到什么，而备案材料实际记录了些什么？"
  },
  "The 2019 land figure was published in May 2020, so the information cutoff for the v7 exercise is 24 May 2020. The 2020–25 outcomes were already known when the exercise was designed; this is a retrospective holdout, not an untouched forecast.": {
   "fr": "Le chiffre foncier de 2019 a été publié en mai 2020 ; la date limite d’information pour l’exercice v7 est donc le 24 mai 2020. Les résultats de 2020–25 étaient déjà connus lors de la conception de l’exercice ; il s’agit d’une validation rétrospective sur données retenues, et non d’une prévision sur données intactes.",
@@ -3219,25 +3069,10 @@
   "vi": "Mã v1 (zip)",
   "zh-Hans": "v1 代码（zip）"
  },
- "Does a richer political economy change what the bus predicts?": {
-  "fr": "Une économie politique plus riche modifie-t-elle ce que prédit le bus ?",
-  "vi": "Một nền kinh tế chính trị phong phú hơn có làm thay đổi những gì mô hình bus dự đoán không?",
-  "zh-Hans": "更丰富的政治经济学是否会改变 bus 的预测？"
- },
- "17 accepted fits. Within the simulation, modeled faction status predicts simulated removal about as well as modeled corruption (AUC 0.67 vs 0.66). This is a within-simulation discrimination, not an empirical finding about real officials.": {
-  "fr": "17 ajustements acceptés. Au sein de la simulation, le statut factionnel modélisé prédit l’éviction simulée à peu près aussi bien que la corruption modélisée (AUC 0,67 contre 0,66). Il s’agit d’une discrimination interne à la simulation, et non d’un résultat empirique concernant de réels responsables.",
-  "vi": "17 lần khớp được chấp nhận. Trong nội bộ mô phỏng, địa vị phe phái được mô hình hóa dự đoán việc bị loại bỏ trong mô phỏng gần như tốt ngang với tham nhũng được mô hình hóa (AUC 0,67 so với 0,66). Đây là một sự phân biệt trong nội bộ mô phỏng, không phải một phát hiện thực nghiệm về các quan chức thực tế.",
-  "zh-Hans": "17 次被接受的拟合。在模拟内部，建模的派系地位对模拟免职的预测能力与建模的腐败大致相当（AUC 0.67 对 0.66）。这是模拟内部的区分，而非关于真实官员的实证发现。"
- },
  "v3 code (zip)": {
   "fr": "Code v3 (zip)",
   "vi": "Mã v3 (zip)",
   "zh-Hans": "v3 代码（zip）"
- },
- "What does a large Tilly-style kernel add, and what does it not yet show?": {
-  "fr": "Qu’apporte un noyau de type Tilly de grande taille, et que ne montre-t-il pas encore ?",
-  "vi": "Một hạt nhân kiểu Tilly quy mô lớn bổ sung điều gì, và nó chưa cho thấy điều gì?",
-  "zh-Hans": "大型 Tilly 式内核增加了什么，又尚未展示什么？"
  },
  "Well engineered: 14 passing checks and exact accounting. These checks are implementation verification, not a scientific result. Uncalibrated: 42 hand-set parameters, several mechanisms inert, little memory.": {
   "fr": "Bien conçu : 14 contrôles réussis et une comptabilité exacte. Ces contrôles relèvent de la vérification de l’implémentation, et non d’un résultat scientifique. Non calibré : 42 paramètres fixés manuellement, plusieurs mécanismes inertes, peu de mémoire.",
@@ -3248,11 +3083,6 @@
   "fr": "Code v6 (zip)",
   "vi": "Mã v6 (zip)",
   "zh-Hans": "v6 代码（zip）"
- },
- "On a common kernel, can the bus be told apart from simpler mechanisms?": {
-  "fr": "Sur un noyau commun, le bus peut-il être distingué de mécanismes plus simples ?",
-  "vi": "Trên một hạt nhân chung, liệu mô hình bus có thể được phân biệt với các cơ chế đơn giản hơn không?",
-  "zh-Hans": "在共同内核上，bus 能否与更简单的机制相区分？"
  },
  "A shared case scale is profiled separately for each fit. The 64-draw search and three families generated 192 candidate evaluations, each with two screening seeds; the best four per family were re-ranked with eight independent training seeds. Five parameter dimensions were sampled, with peer gain and reporting capture inactive in the current-incentives family.": {
   "fr": "Une échelle de cas commune est profilée séparément pour chaque ajustement. La recherche à 64 tirages et trois familles ont généré 192 évaluations de candidats, chacune avec deux graines de présélection ; les quatre meilleures par famille ont été reclassées avec huit graines d’entraînement indépendantes. Cinq dimensions de paramètres ont été échantillonnées, le gain entre pairs et la captation du signalement étant inactifs dans la famille des incitations actuelles.",
@@ -3284,45 +3114,10 @@
   "vi": "Bản tóm tắt để xem xét",
   "zh-Hans": "供审阅的简报"
  },
- "CCP bus · Economy and factions": {
-  "fr": "Bus PCC · Économie et factions",
-  "vi": "Bus CCP · Kinh tế và phe phái",
-  "zh-Hans": "CCP bus · 经济与派系"
- },
- "50,000 agents, 64 organisations, 5 ranks, Tilly-labelled mechanisms. Well engineered (14 passing checks, exact accounting) but uncalibrated: 42 hand-set parameters, several mechanisms inert, little memory.": {
-  "fr": "50 000 agents, 64 organisations, 5 rangs, mécanismes étiquetés Tilly. Bien conçu (14 contrôles réussis, comptabilité exacte) mais non calibré : 42 paramètres fixés manuellement, plusieurs mécanismes inertes, peu de mémoire.",
-  "vi": "50.000 tác nhân, 64 tổ chức, 5 cấp bậc, các cơ chế được gắn nhãn Tilly. Được thiết kế tốt (14 kiểm tra đạt, hạch toán chính xác) nhưng chưa hiệu chỉnh: 42 tham số được đặt thủ công, một số cơ chế không hoạt động, ít bộ nhớ.",
-  "zh-Hans": "50,000 个主体、64 个组织、5 个层级、以 Tilly 命名的机制。工程设计良好（14 项检查通过，核算精确），但未经校准：42 个手工设定参数，若干机制处于惰性状态，记忆性很弱。"
- },
- "On national case counts, the bus cannot yet be told apart from simpler mechanisms. Bus and social trap are indistinguishable (log RMSE 0.1898 vs 0.1896), all three families miss the 2024–25 surge, and the memory test finds no lasting memory at the fitted settings. The bus is a coherent, testable theory instrument, not yet evidence for itself. All agents are synthetic. Nothing here estimates the actual prevalence of corruption in China, identifies any real official as corrupt, or describes anyone’s personal motives.": {
-  "fr": "Sur les décomptes nationaux de cas, le bus ne peut pas encore être distingué de mécanismes plus simples. Le bus et le piège social sont indiscernables (log RMSE 0,1898 contre 0,1896), les trois familles manquent la montée de 2024–25, et le test de mémoire ne trouve aucune mémoire durable aux réglages ajustés. Le bus est un instrument théorique cohérent et testable, mais pas encore une preuve de lui-même. Tous les agents sont synthétiques. Rien ici n’estime la prévalence réelle de la corruption en Chine, n’identifie aucun responsable réel comme corrompu, ni ne décrit les motivations personnelles de quiconque.",
-  "vi": "Trên các số liệu đếm trường hợp quốc gia, mô hình bus chưa thể được phân biệt với các cơ chế đơn giản hơn. Bus và bẫy xã hội không thể phân biệt được (log RMSE 0,1898 so với 0,1896), cả ba họ đều bỏ lỡ đợt gia tăng 2024–25, và kiểm tra bộ nhớ không tìm thấy bộ nhớ lâu dài ở các thiết lập đã khớp. Bus là một công cụ lý thuyết mạch lạc, có thể kiểm định, nhưng chưa phải là bằng chứng cho chính nó. Tất cả các tác nhân đều là tổng hợp. Không nội dung nào ở đây ước tính mức độ phổ biến thực tế của tham nhũng ở Trung Quốc, xác định bất kỳ quan chức thực tế nào là tham nhũng, hay mô tả động cơ cá nhân của bất kỳ ai.",
-  "zh-Hans": "就全国案件计数而言，bus 尚无法与更简单的机制相区分。bus 与社会陷阱无法区分（对数 RMSE 0.1898 对 0.1896），三个族均未捕捉到 2024–25 年的激增，记忆检验在拟合设定下未发现持久记忆。bus 是一个连贯、可检验的理论工具，但尚不能作为自身的证据。所有主体均为合成主体。本页任何内容均不估计中国腐败的实际普遍程度，不指认任何真实官员存在腐败，亦不描述任何人的个人动机。"
- },
- "How do economic conditions and factional competition interact to shape enforcement outcomes in the stored exploratory fit?": {
-  "fr": "Comment les conditions économiques et la concurrence factionnelle interagissent-elles pour façonner les résultats du contrôle dans l’ajustement exploratoire archivé ?",
-  "vi": "Các điều kiện kinh tế và cạnh tranh phe phái tương tác như thế nào để định hình kết quả thực thi trong lần khớp thăm dò đã lưu?",
-  "zh-Hans": "在已存储的探索性拟合中，经济状况与派系竞争如何相互作用以塑造执法结果？"
- },
  "Stored experiment · Illustrative kernel": {
   "fr": "Expérience archivée · Noyau illustratif",
   "vi": "Thí nghiệm đã lưu · Hạt nhân minh họa",
   "zh-Hans": "已存储实验 · 示例性内核"
- },
- "Political economy": {
-  "fr": "Économie politique",
-  "vi": "Kinh tế chính trị",
-  "zh-Hans": "政治经济学"
- },
- "CCP bus · Rival mechanisms (v1)": {
-  "fr": "Bus PCC · Mécanismes rivaux (v1)",
-  "vi": "Bus CCP · Các cơ chế đối thủ (v1)",
-  "zh-Hans": "CCP bus · 竞争性机制（v1）"
- },
- "CCP bus · Identification comparison (v7)": {
-  "fr": "Bus PCC · Comparaison d’identification (v7)",
-  "vi": "Bus CCP · So sánh nhận dạng (v7)",
-  "zh-Hans": "CCP bus · 识别比较（v7）"
  },
  "Education Planning Toolkit · UN methods": {
   "zh-Hans": "教育规划工具包 · 联合国方法",
@@ -3472,9 +3267,6 @@
  },
  "When a model doesn’t prove what I hoped": {
   "zh-Hans": "当模型未能证明我所期望的结论时"
- },
- "Several models here do not support the argument I started with, at least not yet. In one, two explanations of private tutoring turn out to be the same model under different labels. In another, national case counts cannot tell a theory of corruption apart from simpler rivals. That is not a failure of the site. It is the point: a model that can disagree with its author is a test, and a test that can fail is science.": {
-  "zh-Hans": "这里的若干模型并不支持我最初的论证，至少目前如此。在其中一个模型里，关于课外补习的两种解释最终被证明只是同一模型的不同标签。在另一个模型里，国家层面的案例计数无法将一种腐败理论与更简单的竞争性解释区分开来。这不是本站的失败。这正是其意义所在：一个能够与作者意见相左的模型才是一种检验，而一种可能失败的检验才是科学。"
  },
  "Those results stay visible, labelled for what they are. They tell me where to go back and keep working, and they are an open invitation for anyone else to try.": {
   "zh-Hans": "这些结果会保持可见，并如实标注其性质。它们告诉我该回到哪里继续工作，也是向任何其他人发出的公开邀请。"
@@ -4125,5 +3917,8 @@
  },
  "Evidence & assumptions": {
   "zh-Hans": "证据与假设"
+ },
+ "Several models here do not support the argument I started with, at least not yet. In one, two explanations of private tutoring turn out to be the same model under different labels. In another, national case counts cannot tell a theory apart from simpler rivals. That is not a failure of the site. It is the point: a model that can disagree with its author is a test, and a test that can fail is science.": {
+  "zh-Hans": "这里的若干模型并不支持我最初的论证，至少目前如此。在其中一个模型里，关于课外补习的两种解释最终被证明只是同一模型的不同标签。在另一个模型里，国家层面的案例计数无法将一种理论与更简单的竞争性解释区分开来。这不是本站的失败。这正是其意义所在：一个能够与作者意见相左的模型才是一种检验，而一种可能失败的检验才是科学。"
  }
 }

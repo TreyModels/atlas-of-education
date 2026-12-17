@@ -8,7 +8,7 @@ import { readMetas, writeSlugPages } from './slug-pages.mjs'
 const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')
 const base = process.env.ATLAS_BASE ?? '/atlas-of-education/'
-const metas = readMetas(join(root, 'src/projects'))
+const metas = [...readMetas(join(root, 'src/projects')), ...readMetas(join(root, 'src/unlisted'))]
 assert.ok(metas.length > 0, 'no projects found')
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
 for (const meta of metas) {

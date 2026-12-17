@@ -1,6 +1,6 @@
 // Writes one real index.html per project so every experiment has its own URL,
 // title and link preview. Called from vite.config.ts after the public copy.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 export const RESERVED = new Set(['assets', 'research', 'reference', 'guangzhou-explorer', 'kits', 'icons', 'fonts', 'engines'])
@@ -34,6 +34,7 @@ export function headFor(meta, base) {
     `<meta property="og:url" content="${esc(url)}">`,
     meta.ogImage ? `<meta property="og:image" content="${esc(ORIGIN + base + meta.ogImage)}">` : '',
     `<link rel="canonical" href="${esc(url)}">`,
+    `<link rel="icon" type="image/png" href="icons/icon-192.png">`,
     `<meta name="atlas-route" content="${esc(meta.slug)}">`,
     meta.listed ? '' : `<meta name="robots" content="noindex,nofollow">`,
   ].filter(Boolean).join('\n    ')
@@ -63,5 +64,28 @@ export function writeSlugPages(distDir, projectsDir, base) {
   writeFileSync(join(distDir, '404.html'), rootHtml.replace(/<head>/i, `<head>\n    <base href="${esc(base)}">`))
   const urls = [`${ORIGIN}${base}`, ...metas.filter(meta => meta.listed).map(meta => `${ORIGIN}${base}${meta.slug}/`)]
   writeFileSync(join(distDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')}\n</urlset>\n`)
+  return written
+}
+
+/** Unlisted pages are separate Vite entries (src/unlisted/<slug>/index.html) so the main bundle never references them. */
+export function unlistedEntries(unlistedDir) {
+  return Object.fromEntries(readMetas(unlistedDir).map(meta => [`unlisted-${meta.slug}`, join(unlistedDir, meta.slug, 'index.html')]))
+}
+
+/** Moves each built unlisted entry to dist/<slug>/index.html with noindex head tags. Returns the slugs written. */
+export function writeUnlistedPages(distDir, unlistedDir, base) {
+  const written = []
+  for (const meta of readMetas(unlistedDir)) {
+    if (meta.listed) throw new Error(`${meta.slug}: pages in src/unlisted must have listed: false`)
+    if (RESERVED.has(meta.slug)) throw new Error(`Slug "${meta.slug}" is reserved`)
+    const built = join(distDir, 'src/unlisted', meta.slug, 'index.html')
+    const target = resolve(distDir, meta.slug)
+    if (existsSync(target) && !existsSync(join(target, '.atlas-slug'))) throw new Error(`Slug "${meta.slug}" collides with an existing path in dist/`)
+    mkdirSync(target, { recursive: true })
+    writeFileSync(join(target, 'index.html'), readFileSync(built, 'utf8').replace(/<head>/i, `<head>\n    ${headFor(meta, base)}`))
+    writeFileSync(join(target, '.atlas-slug'), meta.slug)
+    written.push(meta.slug)
+  }
+  rmSync(join(distDir, 'src'), { recursive: true, force: true })
   return written
 }

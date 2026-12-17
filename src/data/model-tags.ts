@@ -51,7 +51,6 @@ export const PLAIN_TOPICS = [
   'money',
   'budgets',
   'government',
-  'corruption',
   'climate',
   'cities',
   'migration',
@@ -80,7 +79,6 @@ export const FAMILY_TAGS: Record<CatalogueItem['family'], string> = {
   fertility: 'fertility',
   shadow: 'shadow-education',
   deephistory: 'deep-history',
-  politics: 'political-economy',
   extension: 'field-schools',
 }
 
@@ -177,11 +175,6 @@ export const MODEL_TAGS: Record<string, ModelTagSet> = {
   'out-of-africa': { broad: [d('anthropology'), d('archaeology'), t('climate'), t('land')], specific: ['monte-carlo', 'uncertainty'], status: ['evaluated'] },
   'out-of-africa-bundle': { broad: [d('anthropology'), d('archaeology'), t('climate')], specific: ['monte-carlo'] },
 
-  // ── Political economy ────────────────────────────────────────────────────
-  'ccp-v1': { broad: [d('political-science'), d('sociology'), t('government'), t('corruption')], specific: ['enforcement'], status: ['mechanism'] },
-  'ccp-v3': { broad: [d('political-science'), d('sociology'), t('government'), t('corruption')], specific: ['enforcement', 'factions'] },
-  'ccp-v6': { broad: [d('political-science'), d('history'), t('government'), t('corruption')], specific: ['enforcement'], status: ['historical'] },
-  'ccp-v7': { broad: [d('political-science'), d('statistics'), t('corruption')], specific: ['enforcement', 'factions'], status: ['evaluated'] },
 
   // ── Farmer field schools ─────────────────────────────────────────────────
   'fs-diffusion': { broad: [d('agriculture'), t('farming'), d('sociology')], specific: ['adoption'] },

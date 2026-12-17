@@ -3,7 +3,7 @@
 // Every number here is copied from a stored Atlas result or the briefing; the check
 // script guards structure, labels and links. All agents are synthetic.
 
-import type { Journey, ModelCard } from './angkor-journey'
+import type { Journey, ModelCard } from '../../data/angkor-journey'
 
 const REPO = 'https://github.com/TreyModels/atlas-of-education'
 const COMMIT = '2e19f07'
