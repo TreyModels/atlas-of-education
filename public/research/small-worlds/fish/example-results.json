@@ -1,4 +1,5 @@
 {
+  "note": "Superseded: these runs came from an earlier version of model.js (for example 108 releases by default). The current code gives 159, 12 and 116 releases; see results-2026-12-17.json.",
   "default": {
     "params": {
       "n": 5000,

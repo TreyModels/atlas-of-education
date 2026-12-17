@@ -28,7 +28,10 @@ const sentences = metas.flatMap(meta => {
   const file = join(root, 'src/unlisted', meta.slug, 'translations.json')
   if (!existsSync(file)) return []
   const dictionary = JSON.parse(readFileSync(file, 'utf8'))
-  return Object.entries(dictionary).filter(([key]) => !mainSource.includes(key)).flatMap(([key, values]) => [key, ...Object.values(values)]).filter(text => typeof text === 'string' && text.length >= 24)
+  // retired.json: texts that described this page on the old main site (labels, summaries, statuses). None may return.
+  const retiredFile = join(root, 'src/unlisted', meta.slug, 'retired.json')
+  const retired = existsSync(retiredFile) ? JSON.parse(readFileSync(retiredFile, 'utf8')).map(text => [text, {}]) : []
+  return [...Object.entries(dictionary), ...retired].filter(([key]) => !mainSource.includes(key)).flatMap(([key, values]) => [key, ...Object.values(values)]).filter(text => typeof text === 'string' && text.length >= 24)
 })
 const leaks = []
 for (const name of seen) { const text = readFileSync(join(dist, 'assets', name), 'utf8'); for (const sentence of sentences) if (text.includes(sentence) || text.includes(JSON.stringify(sentence).slice(1, -1))) { leaks.push(`unlisted page text in assets/${name}: ${sentence.slice(0, 40)}…`); break } }

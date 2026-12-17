@@ -45,7 +45,7 @@ window.GZ_I18N = {
         "kind": "mc",
         "tag": "STEP 1 · THE QUESTION",
         "title": "A teacher’s question",
-        "lead": "I teach at a public high school in Guangzhou. It is roughly a top-20% school. Strong pupils can be re-banded: moved up into what are, in effect, top-10% classes.",
+        "lead": "I teach at a public high school in Guangzhou. Strong pupils can be re-banded: moved up into what are, in effect, top-10% classes.",
         "paras": [
           "My students do not look wealthy. They board, and they are at school all day. When I asked about weekend tutoring, they said no.",
           "Then I found what the researcher Mark Bray calls the “timescapes” of tutoring. The tutoring had not gone. It had moved to the holidays.",
@@ -501,7 +501,7 @@ window.GZ_I18N = {
         "kind": "mc",
         "tag": "第 1 步 · 问题",
         "title": "一位老师的问题",
-        "lead": "我在广州一所公办高中任教，大致是全市前 20% 的学校。成绩突出的学生可以通过重新分班升入实际上相当于前 10% 的班级。",
+        "lead": "我在广州一所公办高中任教。成绩突出的学生可以通过重新分班升入实际上相当于前 10% 的班级。",
         "paras": [
           "我的学生看上去并不富裕。他们住校，一整天都在学校。我问起周末补习，他们说没有。",
           "后来我读到研究者 Mark Bray 所说的补习“时间景观”：补习并没有消失，只是转移到了假期。",

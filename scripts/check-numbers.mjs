@@ -56,6 +56,21 @@ const sourceText = ({ repo, commit, path }) => {
   }
   return texts.get(key)
 }
+// The number a reader sees must be the stored value at the precision shown, and the locator must hold that value.
+// A display may round (2.47 shown as 2.5), show a share as a percent (0.196 as 19.6%), or say "about"
+// (then within 10%). Displays with no digits ("nothing", "about the same as") are checked by locator only.
+const tokens = text => [...String(text).replace(/(\d),(\d{3})/g, '$1$2').matchAll(/(?<![\w.])[−-]?\d+(?:\.\d+)?/g)].map(m => ({ x: Number(m[0].replace('−', '-')), dec: (m[0].split('.')[1] ?? '').length }))
+const near = (shown, value, loose) => [value, value * 100, value / 100].some(v => Math.abs(shown.x - v) <= (loose ? Math.max(0.1 * Math.abs(v), 0.5 * 10 ** -shown.dec) : 0.5 * 10 ** -shown.dec + 1e-9))
+function consistency(n) {
+  if (typeof n.value !== 'number') return null
+  const shown = tokens(n.display)
+  if (!shown.length) return null
+  const loose = /\b(about|around|roughly|nearly|almost|over|under|more than|less than|or)\b/i.test(n.display)
+  if (!shown.some(t => near(t, n.value, loose))) return 'display does not match value'
+  const held = tokens(n.source.locator)
+  if (held.length && !held.some(t => near(t, n.value, true) || near({ ...t, dec: Math.max(t.dec, 2) }, n.value, false))) return 'locator does not contain the value'
+  return null
+}
 let checkedSources = 0, skippedSources = 0
 const perRepo = {}
 const tally = (repo, kind) => { perRepo[repo] ??= { checked: 0, skipped: 0 }; perRepo[repo][kind]++ }
@@ -70,16 +85,21 @@ for (const file of projectFiles) {
     checkedSources++; tally(repo, 'checked')
     if (!locator) failures.push(`${relative(root, file)}: ${n.display} has no locator`)
     else if (!text.includes(locator)) failures.push(`${relative(root, file)}: "${locator.slice(0, 80)}" not found in ${path}`)
+    const mismatch = consistency(n)
+    if (mismatch) failures.push(`${relative(root, file)}: ${n.display} (value ${n.value}): ${mismatch}`)
   }
 }
 
 // 2. Denylist, with the corrections-block exception.
-const allowed = new Set()
+// A superseded figure on an old: line is allowed only in a file that also carries that project's question,
+// i.e. that project's own chunk or page, not anywhere in the site.
+const allowed = new Map()
 for (const file of projectFiles) {
+  const question = (await import(pathToFileURL(file).href)).default?.question?.en
   readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
     for (const s of denylist) {
       if (!line.includes(s)) continue
-      if (/\bold\s*:/.test(line)) allowed.add(s)
+      if (/\bold\s*:/.test(line)) { if (question) allowed.set(s, [...(allowed.get(s) ?? []), question]) }
       else failures.push(`${relative(root, file)}:${i + 1}: denylisted "${s}" outside an old: line`)
     }
   })
@@ -97,10 +117,13 @@ else {
 for (const file of distFiles) {
   const text = readFileSync(file, 'utf8')
   for (const s of denylist) {
-    if (allowed.has(s) || !text.includes(s)) continue
+    if (!text.includes(s) || (allowed.get(s) ?? []).some(question => text.includes(question))) continue
     failures.push(`${relative(root, file)}: contains denylisted "${s}"`)
   }
 }
+
+// Release builds must check every source: CI sets ATLAS_REQUIRE_SOURCES=1 after fetching the source repositories.
+if (process.env.ATLAS_REQUIRE_SOURCES === '1' && skippedSources > 0) failures.push(`${skippedSources} sources skipped; fetch full history and set PPM_REPO`)
 
 if (failures.length) {
   for (const f of failures) console.error('check-numbers: FAIL ' + f)

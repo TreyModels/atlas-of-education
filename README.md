@@ -93,6 +93,20 @@ results from the Python institution models remain downloadable, including the
 maintenance repair and separate accounting extension. See REACT_INTERFACE_CREDITS.md
 and CHANGES.md.
 
+## Run the checks
+
+Node 22 or later.
+
+```bash
+npm ci
+npm test                                   # unit tests, model worlds, translations, links
+npm run build && npm run check:dist        # pages, bundle size, old URLs, every number against its source
+```
+
+`check:dist` traces each number on the project pages to its source file at a fixed commit. It needs full git history (`git fetch --unshallow`) and a clone of [pinnacle-point-models](https://github.com/TreyModels/pinnacle-point-models) at `PPM_REPO`. Set `ATLAS_REQUIRE_SOURCES=1` to fail instead of skipping a source it cannot read.
+
+The browser checks (`npm run check:browser`) are not part of `npm ci`. Install Playwright and a browser first: `npm install --no-save playwright && npx playwright install chromium`.
+
 ## Attribution and reuse
 
 Credit and cite **Dr. Trey Menefee** when using, reproducing, sharing, or adapting his material. Licensed under [CC BY-NC 4.0](LICENSE): reuse and adaptation with attribution for noncommercial purposes; commercial use requires prior permission. Cite via [CITATION.cff](CITATION.cff) (DOI: [10.5281/zenodo.24369167](https://doi.org/10.5281/zenodo.24369167); details: [docs/DOI.md](docs/DOI.md)). Third-party materials retain their own terms.

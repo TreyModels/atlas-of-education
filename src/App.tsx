@@ -38,7 +38,9 @@ export default function App() {
       return saved === 'zh-Hans' ? saved : 'en'
     } catch { return 'en' }
   })
-  const [states, setStates] = useState<Record<string, Values>>({})
+  // Workbench settings survive a visit to the light site (which unmounts this app) for the rest of the session.
+  const [states, setStates] = useState<Record<string, Values>>(() => { try { return JSON.parse(sessionStorage.getItem('atlas-workbench-states') ?? '{}') } catch { return {} } })
+  useEffect(() => { try { sessionStorage.setItem('atlas-workbench-states', JSON.stringify(states)) } catch { /* Storage may be blocked. */ } }, [states])
   const [dictionaryReady, setDictionaryReady] = useState(dictionaryLoaded)
   useEffect(() => { let live = true; loadDictionary(language).then(() => { if (live) setDictionaryReady(dictionaryLoaded()) }); return () => { live = false } }, [language])
   const t = useCallback((value: string) => translate(value, language), [language, dictionaryReady]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -125,7 +127,7 @@ export default function App() {
       {storyFamily === 'systems' && <AngkorJourney key="systems" t={t} navigate={navigate} journey={systemsJourney} />}
 
       {world && <Workbench key={world.id} world={world} values={states[world.id] ?? world.defaults} onChange={values => setStates(previous => ({ ...previous, [world.id]: values }))} onReset={() => setStates(previous => { const next = { ...previous }; delete next[world.id]; return next })} onHandoff={handoff} navigate={navigate} t={t} />}
-      {route && route !== 'angkor-guide' && route !== 'about' && route !== 'how-models-work' && route !== 'workflow' && route !== 'catalogue' && !storyFamily && !schoolRoute && !world && !projectMeta && <Library t={t} navigate={navigate} />}
+      {route && route !== 'angkor-guide' && route !== 'about' && route !== 'how-models-work' && route !== 'workflow' && route !== 'catalogue' && route !== 'story-shadow-classic' && !storyFamily && !schoolRoute && !world && !projectMeta && <Library t={t} navigate={navigate} />}
       </Suspense>
       {projectMeta?.listed !== false && <footer className="site-footer"><div className="shell"><span>{t('Atlas Worlds')} · 2026</span><button className="text-link" onClick={() => navigate('workflow')}>{language === 'zh-Hans' ? '我的数字工作流程' : t('My digital workflow')}</button><p>{t('Settings remain in this tab. Language is saved in this browser only.')}</p><p>{language === 'zh-Hans' ? '© 2026 Dr. Trey Menefee。使用或复制本作品时请注明并引用 Dr. Trey Menefee。仅限非商业用途；商业用途须事先获得许可。第三方材料可能适用其他条款。' : language === 'vi' ? '© 2026 Dr. Trey Menefee. Vui lòng ghi công và trích dẫn Dr. Trey Menefee khi sử dụng hoặc sao chép tác phẩm. Chỉ sử dụng phi thương mại; sử dụng thương mại cần được cho phép trước. Điều khoản của bên thứ ba có thể được áp dụng.' : '© 2026 Dr. Trey Menefee. Credit and cite Dr. Trey Menefee when using or reproducing this work. Noncommercial use only; commercial use requires prior permission. Third-party terms may apply.'} <a href="LICENSE.txt">{language === 'zh-Hans' ? '使用条款' : language === 'vi' ? 'Điều khoản sử dụng' : 'Reuse terms'}</a> <a href="https://doi.org/10.5281/zenodo.24369167">DOI 10.5281/zenodo.24369167</a></p><a href="reference/education/index.html">{t('Full Education Atlas')}<ArrowUpRight size={14} /></a></div></footer>}
     </div>

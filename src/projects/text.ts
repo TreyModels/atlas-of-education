@@ -25,7 +25,6 @@ const chrome: Record<string, { zh: string }> = {
   'What changed': { zh: '更新记录' },
   'What we see': { zh: '现实中观察到的' },
   'Closest to what we see': { zh: '最接近现实' },
-  'None of these worlds reproduces what we see.': { zh: '这些设定都无法再现现实中观察到的结果。' },
   'Matching the real numbers does not prove an assumption is true; other assumptions might match too.': { zh: '与真实数字吻合并不能证明某个假设为真；其他假设也可能吻合。' },
   'Real-world data': { zh: '真实数据' },
   'Simulated': { zh: '模拟结果' },

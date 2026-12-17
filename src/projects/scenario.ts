@@ -8,13 +8,6 @@ export function closestWorld(s: Scenarios): string | null {
   return best.id
 }
 
-/** True when no world comes within half the observed value: the page then says none reproduces what we see. */
-export function noneClose(s: Scenarios): boolean {
-  if (s.mode !== 'observed-target') return false
-  const scale = Math.abs(s.observed.value) || 1
-  return s.worlds.every(world => Math.abs(world.result.value - s.observed.value) > 0.5 * scale)
-}
-
 const trim = (n: number) => Number(n.toPrecision(3)).toString()
 /** Plain-words gap, e.g. "0.4 above what we see". */
 export function gapText(world: World, observed: Num): string {

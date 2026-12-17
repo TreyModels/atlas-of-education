@@ -3020,8 +3020,8 @@
  "Who I am": {
   "zh-Hans": "我是谁"
  },
- "I am a comparative education researcher. I lived and worked in China for about twenty years, did my PhD at the University of Hong Kong on farmer field schools (studying under Mark Bray), and have written on shadow education, credentials and schooling. A larger project, a long working paper on human evolution and the role of schools, is now being broken down into separate models here.": {
-  "zh-Hans": "我是一名比较教育研究者。我在中国生活和工作了约二十年，在香港大学以农民田间学校为题完成博士论文（师从 Mark Bray），并撰写过关于影子教育、文凭与学校教育的文章。一个更大的项目——一篇关于人类演化与学校角色的长篇工作论文——目前正在这里被拆解为一个个独立的模型。"
+ "I am a comparative education researcher. I lived and worked in China for about twenty years, did my PhD at the University of Hong Kong on farmer field schools, and have written on shadow education, credentials and schooling. A larger project, a long working paper on human evolution and the role of schools, is now being broken down into separate models here.": {
+  "zh-Hans": "我是一名比较教育研究者。我在中国生活和工作了约二十年，在香港大学以农民田间学校为题完成博士论文，并撰写过关于影子教育、文凭与学校教育的文章。一个更大的项目——一篇关于人类演化与学校角色的长篇工作论文——目前正在这里被拆解为一个个独立的模型。"
  },
  "My limit is fieldwork: I can’t easily collect new data. So these models are built from published studies, public statistics and my own observations, and each one says which of those it rests on.": {
   "zh-Hans": "我的局限在于田野调查：我难以收集新数据。因此，这些模型建立在已发表研究、公开统计数据和我的个人观察之上，每个模型都会说明其所依据的是哪一类。"
@@ -3360,9 +3360,6 @@
  },
  "Three explanations of tutoring fit the published patterns equally well; the archived calibration predates later corrections.": {
   "zh-Hans": "三种关于补习的解释同样吻合已发表模式；存档的校准结果早于后来的修正。"
- },
- "Four versions of a path-dependence model; a holdout test cannot yet tell it apart from simpler mechanisms. Synthetic agents only.": {
-  "zh-Hans": "路径依赖模型的四个版本；留出检验尚无法将其与更简单的机制区分开。仅为合成主体。"
  },
  "Farmer field schools and food politics: two developing mechanism models and two historical mechanism cards. Observational motivation is not calibrated validation.": {
   "zh-Hans": "农民田间学校与粮食政治：两个开发中的机制模型和两张历史机制卡片。观察性动机并非经过校准的验证。"
