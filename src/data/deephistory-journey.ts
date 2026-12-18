@@ -191,6 +191,6 @@ export const deepHistoryJourney: Journey = {
     }
   },
   "bottomLine": "Under the tested constraints and a zero switching cost, mixed strategies rank best — but this is not evidence that actual humans definitely followed the coast. The Nefud interior constraint and switching-cost sensitivities are decisive, and the decisive sites are on the seabed. This is a model of strategy logic, not a dated history.",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "family": "deephistory"
 }

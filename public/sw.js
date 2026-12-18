@@ -1,6 +1,7 @@
-const CACHE = 'atlas-static-v1'
+const CACHE = 'atlas-static-v2'
+const scoped = path => new URL(path, self.registration.scope).href
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(['./icons/icon-192.png', './icons/icon-512.png'])).then(() => self.skipWaiting()))
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([scoped('icons/icon-192.png'), scoped('icons/icon-512.png')])).then(() => self.skipWaiting()))
 })
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()))

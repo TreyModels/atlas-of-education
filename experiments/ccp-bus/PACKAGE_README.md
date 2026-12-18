@@ -2,7 +2,7 @@
 
 Read `BRIEFING.md` first (two pages).
 
-- `papers/`: *The Priest and the Bandit* manuscript, the original white paper, and the literature review.
+- `papers/`: project papers (not included in this repository).
 - `models/A_claude_v1_three_models/`: three rival mechanism models, mean-field docking, experiments.
 - `models/B_claude_v3_economy_factions/`: economy + sectors + factions model, ABC calibration, scenarios.
 - `models/C_chatgpt_v6_tilly/`: 50,000-agent Tilly model, code, docs and summary results (raw run files omitted).

@@ -2,10 +2,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { unlistedEntries, writeSlugPages, writeUnlistedPages } from './scripts/slug-pages.mjs'
+
+const base = process.env.ATLAS_BASE ?? '/atlas-worlds/'
 
 export default defineConfig({
-  base: './',
+  base,
   publicDir: false,
+  define: { __ATLAS_FIXTURES__: JSON.stringify(process.env.ATLAS_FIXTURES === '1') },
   plugins: [
     react(),
     {
@@ -21,8 +25,14 @@ export default defineConfig({
           mkdirSync(dirname(output), { recursive: true })
           writeFileSync(output, readFileSync(input))
         }
+        // One real page per project: own URL, title, preview card and robots rule.
+        writeSlugPages(resolve(__dirname, 'dist'), resolve(__dirname, 'src/projects'), base)
+        writeUnlistedPages(resolve(__dirname, 'dist'), resolve(__dirname, 'src/unlisted'), base)
       },
     },
   ],
-  build: { outDir: 'dist', emptyOutDir: true },
+  build: {
+    outDir: 'dist', emptyOutDir: true,
+    rollupOptions: { input: { main: resolve(__dirname, 'index.html'), ...unlistedEntries(resolve(__dirname, 'src/unlisted')) } },
+  },
 })

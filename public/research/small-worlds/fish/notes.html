@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Model notes · The computational biography of a fish</title>
+  <style>
+    body {
+      font: 16px/1.6 system-ui, -apple-system, sans-serif;
+      background: #f5f5ed;
+      color: #20332e;
+      max-width: 860px;
+      margin: auto;
+      padding: 28px 20px;
+    }
+    h1 { font: 700 38px/1.1 Georgia, serif; margin: 12px 0 8px; }
+    h2 { font-size: 20px; margin: 22px 0 8px; }
+    section {
+      background: #fff;
+      border: 1px solid #d4d9ce;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e7ebe5; }
+    th { font-weight: 650; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    pre {
+      background: #f2f5f0;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    a { color: #306a59; }
+    .note { border-left: 3px solid #a28d58; padding-left: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">← Integrated biography</a> · <a href="labs.html">Mechanism labs</a></p>
+  <h1>Model notes &amp; assumptions</h1>
+  <p class="note"><b>Exploratory mechanism demonstration (December 2026).</b> No empirical survival forecast, psychological assessment, or aquarium-release recommendation is claimed.</p>
+
+  <section>
+    <h2>Scientific &amp; literary mechanisms</h2>
+    <ul>
+      <li><b>Invasion ecology (<code>nativeAssumption</code>, <code>invasionPenalty</code>)</b>: Sold as the <i>'Chinese algae eater'</i>, <i>Gyrinocheilus aymonieri</i> is native to the Mekong, Chao Phraya, and Mae Klong basins (<a href="https://fishbase.se/summary/Gyrinocheilus-aymonieri">FishBase</a>; <a href="https://www.seriouslyfish.com/country/china">Seriously Fish</a>). Unchecking the native assumption adds a non-native ecological penalty to the release decision.</li>
+      <li><b>Neuroethology (<code>neuralLatency</code>, <code>coldConfusion</code>)</b>: Burst escape uses a ~12 ms Mauthner-cell C-start latency (<a href="https://www.pnas.org/doi/10.1073/pnas.0806145105">PNAS, 2008</a>) plus cooling-induced directional misfires (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6741261/">PMC, 2019</a>).</li>
+      <li><b>Umwelt vs. 1:1 map (<code>sensoryRadius</code>)</b>: Dials between Uexküll's local 3×3 neighborhood (<code>1</code>) and Borges's global map (<code>12</code>).</li>
+      <li><b>Zhuangzi's bridge gap (<code>bridgeAlive</code>)</b>: Counts fish seen swimming away on Day 0 versus those surviving the 85-day winter.</li>
+      <li><b>ENSO &amp; thermal lag (<code>warming</code>, <code>thermalInertia</code>)</b>: Late-2026 strong-to-very-strong El Niño context (<a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">NOAA CPC</a>; <a href="https://wmo.int/resources/publication-series/el-ninola-nina-updates/november-2026">WMO</a>) motivates the synthetic <code>+1.5 °C</code> scenario slider; cold-spell prior (14/65) comes from <a href="https://www.mdpi.com/2073-4433/8/2/37">Guangzhou 1951–2015 climate records</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Seeded benchmark counts (seed 6971; 5,000 trials)</h2>
+    <p><small>Update, 17 December 2026: this table came from an earlier version of the code. The current model.js at its default settings gives 159 releases by default, 12 when the buyer researches first and 116 when the buyer knows the fish is not native (results-2026-12-17.json).</small></p>
+      <table>
+      <thead>
+        <tr><th>Scenario</th><th class="num">Algae eater</th><th class="num">Releases</th><th class="num">Winter survivors</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Default, all upstream gates sampled</td><td class="num">493</td><td class="num">108</td><td class="num">56</td></tr>
+        <tr><td>Research before purchase (<code>researchFirst=1</code>)</td><td class="num">52</td><td class="num">6</td><td class="num">1</td></tr>
+        <tr><td>Knows species is non-native (<code>nativeAssumption=0</code>)</td><td class="num">493</td><td class="num">74</td><td class="num">41</td></tr>
+        <tr><td>Online supply known, 36-month stay</td><td class="num">462</td><td class="num">97</td><td class="num">53</td></tr>
+        <tr><td>Start at attempted return, closure fixed</td><td class="num">—</td><td class="num">3,805</td><td class="num">2,107</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Atlas Worlds integration</h2>
+    <p>Suggested placement in <code>TreyModels/atlas-of-education</code>: <code>public/research/small-worlds/fish/</code>. Example entry for <code>src/data/model-catalogue.ts</code>:</p>
+    <pre>{
+  id: 'small-worlds-fish',
+  title: 'The Computational Biography of a Fish',
+  subtitle: 'From a ten-yuan betta to El Niño: overlapping decisions and bounded Umwelten',
+  collection: 'small-worlds',
+  path: '/research/small-worlds/fish/index.html',
+  tags: ['agent-based', 'monte-carlo', 'ecology', 'umwelt', 'decision-theory'],
+  status: 'prototype',
+}</pre>
+  </section>
+</body>
+</html>

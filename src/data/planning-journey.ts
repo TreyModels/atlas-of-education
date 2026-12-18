@@ -5,7 +5,7 @@ export const planningJourney: Journey = {
   "title": "Education planning: the arithmetic, shown",
   "lede": "Twelve small planning tools in the IIEP, UIS and education-sector-analysis tradition. They compute; they do not judge. Each card says what a tool is for and how far it has been checked.",
   "family": "planning",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "why": [
     {
       "claim": "open",
@@ -72,7 +72,7 @@ export const planningJourney: Journey = {
       "sources": [
         {
           "label": "School-age population tool",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
         }
       ],
       "models": [
@@ -169,7 +169,7 @@ export const planningJourney: Journey = {
       "sources": [
         {
           "label": "Teacher supply projection",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
         },
         {
           "label": "Teacher deployment tool",
@@ -275,7 +275,7 @@ export const planningJourney: Journey = {
       "sources": [
         {
           "label": "Access and places",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
         }
       ],
       "models": [
@@ -336,7 +336,7 @@ export const planningJourney: Journey = {
         },
         {
           "label": "Learning and targets",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
         }
       ],
       "models": [
@@ -356,9 +356,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Cohort-component projection of school-age numbers feeding a sector simulation of intake, repetition, dropout, teachers and cost. Developing: the demo country is stylised and only primary is simulated.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "sector",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "cohort": {
       "id": "cohort",
@@ -366,9 +366,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "checked",
       "note": "Promotion, repetition and dropout through the grades. Arithmetic implementation checked; not a policy validity claim.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "cohort",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "indicators": {
       "id": "indicators",
@@ -376,7 +376,7 @@ export const planningJourney: Journey = {
       "purpose": "accounting",
       "state": "checked",
       "note": "GER, NER, GIR, adjusted gender parity and teacher ratios from raw counts. Arithmetic implementation checked; not UNESCO endorsement.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=indicators"
     },
     "teachers": {
@@ -385,9 +385,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Age-structured teacher supply and demand projection with training lag, intake cap and quit rates. Developing: initial age counts and completion are synthetic.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "teachers",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "deployment": {
       "id": "deployment",
@@ -395,7 +395,7 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "checked",
       "note": "Education-sector-analysis R² diagnostic of whether teachers follow pupils. Arithmetic implementation checked; a diagnostic, not a fairness verdict.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=deployment"
     },
     "equity": {
@@ -404,7 +404,7 @@ export const planningJourney: Journey = {
       "purpose": "accounting",
       "state": "checked",
       "note": "Lorenz curve and benefit-incidence trace of public spending across a cohort. Arithmetic implementation checked; weights are user choices.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=equity"
     },
     "grants": {
@@ -413,7 +413,7 @@ export const planningJourney: Journey = {
       "purpose": "accounting",
       "state": "checked",
       "note": "Per-pupil, poverty and remoteness weights combined into an allocation per child. Arithmetic implementation checked; weights are choices, not facts.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=grants"
     },
     "schoolmap": {
@@ -422,9 +422,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Compares school locations with population locations. Developing: map data ages quickly and informal arrangements are missed.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "schoolmap",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "logistic": {
       "id": "logistic",
@@ -432,7 +432,7 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "checked",
       "note": "Compares the S-curve speed a coverage target requires with speeds historically achieved. A feasibility check, not a forecast.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=logistic"
     },
     "lays": {
@@ -441,9 +441,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Learning-adjusted years of schooling: expected years × harmonised score ÷ 625. Developing: the 625 benchmark is a convention and harmonised scores carry error.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "lays",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "absorption": {
       "id": "absorption",
@@ -451,9 +451,9 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Graduate-job queue: openings from replacement and job growth balanced against graduates each year. Developing: wages and firm hiring choices are absent.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "route": "absorption",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/src/models/worlds.js"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/src/models/worlds.js"
     },
     "population": {
       "id": "population",
@@ -461,7 +461,7 @@ export const planningJourney: Journey = {
       "purpose": "teaching",
       "state": "developing",
       "note": "Projection uses assumed fertility, mortality and migration, not a verified country forecast.",
-      "engine": "https://github.com/TreyModels/atlas-of-education/archive/refs/heads/main.zip",
+      "engine": "https://github.com/TreyModels/atlas-worlds/archive/refs/heads/main.zip",
       "research": "reference/education/index.html#tool=population"
     }
   },

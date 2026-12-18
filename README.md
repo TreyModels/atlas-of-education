@@ -1,7 +1,7 @@
 # Atlas Worlds · Model Lab
 
 
-Formerly **Atlas of Education**. Renamed **Atlas Worlds** on 19 November 2026: the project now covers education, history, political economy and human evolution, and every model builds a small world you can run.
+Formerly **Atlas of Education**; old addresses (`treymodels.github.io/atlas-of-education/…`) forward to the same page here. Renamed **Atlas Worlds** on 19 November 2026: the project now covers education, history, political economy and human evolution, and every model builds a small world you can run.
 Research experiments, literature and contribution guidance are in [research/README.md](research/README.md). The research revision supplies code and unrun production protocols, distinguishing toy mechanism exploration from descriptive, forecasting and policy claims. Historical numerical outputs retain their version labels.
 
 DOI: [10.5281/zenodo.24369167](https://doi.org/10.5281/zenodo.24369167) (concept DOI; always resolves to the latest release).
@@ -18,7 +18,7 @@ This repository contains several education research projects, rather than one mo
 | School systems and education planning | [Comparative cases](docs/engine/comparative_cases/README.md) and [education planning tools](public/reference/education/index.html) |
 | Farmer field schools | [Field-school research](public/research/field-schools/) |
 | Statistical battery | [Research record and results](research/statistical-battery/PROJECT_INDEX.md) |
-| DHS education analysis | [Survey-experiment record](https://github.com/TreyModels/atlas-of-education/tree/9a5e8009ab633dd7f4483cac9e6649ba73cdc42c/experiments/dhs_v1) |
+| DHS education analysis | [Survey-experiment record](https://github.com/TreyModels/atlas-worlds/tree/9a5e8009ab633dd7f4483cac9e6649ba73cdc42c/experiments/dhs_v1) |
 
 ### Independent projects
 
@@ -37,14 +37,14 @@ Guangzhou remains in its existing location. A project, a model, an experiment, a
 
 ## Current public release
 
-The default branch, [`main`](https://github.com/TreyModels/atlas-of-education/tree/main), is the source for the public GitHub Pages build. Branches and open pull requests contain work in progress or historical experiments.
+The default branch, [`main`](https://github.com/TreyModels/atlas-worlds/tree/main), is the source for the public GitHub Pages build. Branches and open pull requests contain work in progress or historical experiments.
 
 | Project | Live | Source on main |
 | --- | --- | --- |
-| Atlas Worlds | [Open Atlas Worlds](https://treymodels.github.io/atlas-of-education/) | [Application source](src/) |
-| Guangzhou Education Explorer | [Open the explorer](https://treymodels.github.io/atlas-of-education/guangzhou-explorer/) | [Explorer source and saved results](public/guangzhou-explorer/) |
+| Atlas Worlds | [Open Atlas Worlds](https://treymodels.github.io/atlas-worlds/) | [Application source](src/) |
+| Guangzhou Education Explorer | [Open the explorer](https://treymodels.github.io/atlas-worlds/guangzhou-explorer/) | [Explorer source and saved results](public/guangzhou-explorer/) |
 
-The Guangzhou explorer reads saved simulation results. Its main experiment covers 40.96 million simulated pupil-runs. The data and provenance manifest sit alongside the page source. [How we ran the study](https://treymodels.github.io/atlas-of-education/guangzhou-explorer/methods.html). Working paper: [Revision 2.0 draft](https://treymodels.github.io/atlas-of-education/guangzhou-explorer/paper.html); the Revision 1.6 family-support and boarding sweep is in [research/guangzhou-revision-1.6-home-input](research/guangzhou-revision-1.6-home-input/).
+The Guangzhou explorer reads saved simulation results. Its main experiment covers 40.96 million simulated pupil-runs. The data and provenance manifest sit alongside the page source. [How we ran the study](https://treymodels.github.io/atlas-worlds/guangzhou-explorer/methods.html). Working paper: [Revision 2.0 draft](https://treymodels.github.io/atlas-worlds/guangzhou-explorer/paper.html); the Revision 1.6 family-support and boarding sweep is in [research/guangzhou-revision-1.6-home-input](research/guangzhou-revision-1.6-home-input/).
 
 A unified catalogue of 65 entries across the nine research families: Education & work (8),
 Population & school systems (9), the IIEP/UIS planning collection (12), Historical systems:
@@ -92,6 +92,20 @@ One React entry point serves all 22 modules. Historical controller fixtures are 
 results from the Python institution models remain downloadable, including the
 maintenance repair and separate accounting extension. See REACT_INTERFACE_CREDITS.md
 and CHANGES.md.
+
+## Run the checks
+
+Node 22 or later.
+
+```bash
+npm ci
+npm test                                   # unit tests, model worlds, translations, links
+npm run build && npm run check:dist        # pages, bundle size, old URLs, every number against its source
+```
+
+`check:dist` traces each number on the project pages to its source file at a fixed commit. It needs full git history (`git fetch --unshallow`) and a clone of [pinnacle-point-models](https://github.com/TreyModels/pinnacle-point-models) at `PPM_REPO`. Set `ATLAS_REQUIRE_SOURCES=1` to fail instead of skipping a source it cannot read.
+
+The browser checks (`npm run check:browser`) are not part of `npm ci`. Install Playwright and a browser first: `npm install --no-save playwright && npx playwright install chromium`.
 
 ## Attribution and reuse
 

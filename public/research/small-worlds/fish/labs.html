@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Small Worlds · Mechanism lab</title>
+  <style>
+    body {
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      background: #f5f5ed;
+      color: #20332e;
+      max-width: 960px;
+      margin: auto;
+      padding: 24px;
+    }
+    h1 { font: bold 42px Georgia, serif; margin: 10px 0; }
+    h2 { margin: 0 0 12px; }
+    section {
+      background: #fff;
+      border: 1px solid #d4d9ce;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    label { display: block; margin: 8px 0; font-size: 14px; font-weight: 600; }
+    input { width: 100%; accent-color: #306a59; }
+    output { float: right; font-variant-numeric: tabular-nums; }
+    pre {
+      white-space: pre-wrap;
+      background: #f2f5f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 14px;
+    }
+    small { color: #566660; display: block; margin-top: 6px; }
+    canvas { width: 100%; max-width: 700px; height: auto; display: block; margin-top: 8px; }
+    a { color: #306a59; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #566660; margin-top: 6px; }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">← Integrated biography</a></p>
+  <h1>Seven small computational worlds</h1>
+  <p>Play with mechanisms individually. All parameters are illustrative. The independent labs use their own simplified equations and are not a calibrated forecast or a perfect decomposition of the integrated engine.</p>
+  <div id="labs"></div>
+
+  <script src="toy-models.js"></script>
+  <script>
+    const palette = ['#306a59', '#7094af'];
+
+    const labs = [
+      [
+        'The pet buyer',
+        'buyer',
+        [
+          ['budget', 'Initial budget (¥)', 10, 500, 5, 50],
+          ['months', 'Expected stay (months)', 3, 60, 3, 12],
+          ['online', 'Knows online supply (0/1)', 0, 1, 1, 0],
+          ['localShrimp', 'Local shrimp available (0/1)', 0, 1, 1, 0],
+          ['display', '¥10 betta package available (0/1)', 0, 1, 1, 1],
+          ['affinity', 'Shrimp affinity', 0, 1, 0.05, 1],
+          ['concern', 'Departure concern', 0, 1, 0.05, 0.8],
+        ],
+        v => ToyModels.buyer(v).map(x => `${x.name}: ${(100 * x.p).toFixed(1)}%`).join('\n'),
+      ],
+      [
+        'A tiny aquarium',
+        'aquarium',
+        [
+          ['volume', 'Water (L)', 0.2, 20, 0.2, 0.6],
+          ['interval', 'Water change interval (days)', 1, 14, 1, 3],
+          ['change', 'Fraction replaced', 0.1, 1, 0.1, 0.8],
+          ['removal', 'Daily generic waste removal', 0, 0.9, 0.05, 0],
+          ['light', 'Light (hours/day)', 0, 24, 1, 12],
+        ],
+        v => {
+          const a = ToyModels.aquarium(v);
+          return {
+            series: [a.map(x => x.waste), a.map(x => x.algae)],
+            names: ['Waste (arbitrary units)', 'Algae (fraction of capacity)'],
+            xLabels: ['Day 0', 'Day 90'],
+            label: 'Each curve is scaled to its own range on the plot.',
+            summary: `Day 90 waste: ${a.at(-1).waste.toFixed(2)}; algae: ${a.at(-1).algae.toFixed(2)}`,
+          };
+        },
+      ],
+      [
+        'The 0.45 L Ganten jar (Emerson NH₃ & survival)',
+        'jar',
+        [
+          ['volume', 'Net water (L)', 0.2, 20, 0.05, 0.45],
+          ['interval', 'Water change interval (days)', 1, 14, 1, 3],
+          ['change', 'Fraction replaced', 0.1, 0.9, 0.05, 0.67],
+          ['ph', 'Water pH (Ganten ~5.9, Nongfu ~7.4)', 5.5, 8.4, 0.1, 5.9],
+          ['temp', 'Temperature (°C, GZ summer ~28)', 16, 32, 0.5, 28],
+          ['biofilter', 'Biofilter daily removal', 0, 0.9, 0.05, 0],
+        ],
+        v => {
+          const a = ToyModels.jar(v);
+          const peakNH3 = Math.max(...a.map(x => x.nh3));
+          const med = a.find(x => x.surv <= 0.5);
+          return {
+            series: [a.map(x => x.surv), a.map(x => x.damage)],
+            names: ['Survival probability (0–1)', 'Cumulative slime-coat / gill stress (0–1)'],
+            xLabels: ['Day 0', 'Day 120'],
+            label: 'Illustrative hazard combining Emerson (1975) NH₃, osmotic/pH swings, and warm-water bacterial opportunism.',
+            summary: `Peak toxic NH₃: ${peakNH3.toFixed(4)} mg/L | Day 90 survival: ${(100 * a[90].surv).toFixed(1)}% | Median survival: ${med ? 'Day ' + med.day : '>120 days'}`,
+          };
+        },
+      ],
+      [
+        'The toilet & sanitary sewer (0–120 min)',
+        'toilet',
+        [
+          ['tan', 'Sewage TAN (mg/L)', 5, 60, 5, 30],
+          ['ph', 'Sewage pH', 6.5, 8.2, 0.1, 7.4],
+          ['doLevel', 'Dissolved oxygen (mg/L)', 0, 5, 0.25, 0.5],
+          ['detergent', 'Surfactant / detergent load', 0, 1, 0.05, 0.6],
+          ['pipeTrauma', 'Immediate flush/pipe trauma', 0, 0.8, 0.05, 0.35],
+        ],
+        v => {
+          const a = ToyModels.toilet(v);
+          const med = a.find(x => x.surv <= 0.5);
+          const p10 = a.find(x => x.surv <= 0.1);
+          return {
+            series: [a.map(x => x.surv), a.map(x => x.gill)],
+            names: ['Survival probability (0–1)', 'Remaining gill function (0–1)'],
+            xLabels: ['Flush (0m)', '120 min'],
+            label: 'Unlike a betta, G. aymonieri has no labyrinth organ to breathe air. After 60 min, survivors hit WWTP screens.',
+            summary: `Toxic NH₃: ${a[0].nh3.toFixed(2)} mg/L | Median death: ${med ? med.min + ' min' : '>120 min'} | 90% mortality: ${p10 ? p10.min + ' min' : '>120 min'}`,
+          };
+        },
+      ],
+      [
+        'Neighborhood retail',
+        'retail',
+        [
+          ['reserve', 'Starting cash (¥)', 0, 10000, 500, 3000],
+          ['rent', 'Monthly rent (¥)', 500, 5000, 100, 1800],
+          ['maintenance', 'Monthly stock maintenance (¥)', 0, 2000, 100, 500],
+          ['traffic', 'Potential customers/day', 1, 30, 1, 12],
+          ['margin', 'Margin/customer (¥)', 5, 50, 1, 12],
+          ['online', 'Online substitution', 0, 0.95, 0.05, 0.4],
+          ['cluster', 'Clustering / traffic multiplier', 0.5, 2, 0.1, 1],
+        ],
+        v => {
+          const a = ToyModels.retail(v);
+          return {
+            series: [a.map(x => x.cash)],
+            names: ['Cash balance (¥)'],
+            xLabels: ['Month 1', 'Month 12'],
+            zeroLine: true,
+            label: 'Cash balance over 12 illustrative months; dashed line marks ¥0 (closure threshold).',
+            summary: a.find(x => x.closed) ? `Closes in month ${a.find(x => x.closed).month}` : 'Stays open through month 12',
+          };
+        },
+      ],
+      [
+        'Seller and buyer',
+        'assurance',
+        [
+          ['trust', 'Trust in seller', 0, 1, 0.05, 0.7],
+          ['risk', 'Prior incompatibility concern', 0, 1, 0.05, 0.65],
+          ['assures', 'Seller assures compatibility (0/1)', 0, 1, 1, 1],
+          ['research', 'Independent research before purchase (0/1)', 0, 1, 1, 0],
+          ['need', 'Algae-removal motivation', 0, 10, 1, 8],
+        ],
+        v => {
+          const a = ToyModels.assurance(v);
+          return `Perceived incompatibility risk: ${(100 * a.perceived).toFixed(1)}%\nToy purchase probability: ${(100 * a.purchase).toFixed(1)}%`;
+        },
+      ],
+      [
+        'A fraction of a second',
+        'escape',
+        [
+          ['warning', 'Warning (ms)', 0, 500, 10, 150],
+          ['speed', 'Burst speed (m/s)', 0.2, 3, 0.1, 1.2],
+          ['detect', 'Early detection probability', 0, 1, 0.05, 0.75],
+          ['cover', 'Distance to shelter (cm)', 5, 40, 1, 15],
+        ],
+        v =>
+          Object.entries(ToyModels.escape(v))
+            .map(([k, n]) => `${k}: ${(n / 20).toFixed(1)}%`)
+            .join('\n'),
+      ],
+    ];
+
+    function plot(c, result) {
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const padL = 48, padR = 14, padT = 12, padB = 24;
+      const w = c.width - padL - padR;
+      const h = c.height - padT - padB;
+
+      // Background grid
+      ctx.font = '11px system-ui';
+      ctx.fillStyle = '#566660';
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (i * h) / 3;
+        ctx.strokeStyle = '#e7ebe5';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + w, y);
+        ctx.stroke();
+      }
+
+      result.series.forEach((a, i) => {
+        const lo = Math.min(0, ...a);
+        const hi = Math.max(1, ...a);
+        const range = Math.max(1e-6, hi - lo);
+
+        if (result.zeroLine && i === 0 && lo < 0) {
+          const zy = padT + h * (1 - (0 - lo) / range);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#b84940';
+          ctx.beginPath();
+          ctx.moveTo(padL, zy);
+          ctx.lineTo(padL + w, zy);
+          ctx.stroke();
+          ctx.restore();
+          ctx.fillText('¥0', 8, zy + 4);
+        }
+
+        if (i === 0) {
+          ctx.fillText(hi >= 100 ? hi.toFixed(0) : hi.toFixed(1), 8, padT + 10);
+          ctx.fillText(lo >= 100 || lo <= -100 ? lo.toFixed(0) : lo.toFixed(1), 8, padT + h);
+        }
+
+        ctx.strokeStyle = palette[i % palette.length];
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        a.forEach((v, j) => {
+          const x = padL + (w * j) / Math.max(1, a.length - 1);
+          const y = padT + h * (1 - (v - lo) / range);
+          j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.stroke();
+      });
+
+      if (result.xLabels) {
+        ctx.fillStyle = '#566660';
+        ctx.fillText(result.xLabels[0], padL, c.height - 6);
+        ctx.fillText(result.xLabels[1], padL + w - 50, c.height - 6);
+      }
+    }
+
+    for (const [title, id, defs, compute] of labs) {
+      const s = document.createElement('section');
+      s.innerHTML = `<h2>${title}</h2><div class="controls"></div><pre></pre><canvas width="700" height="175" hidden></canvas><div class="legend" hidden></div><small></small>`;
+      document.querySelector('#labs').append(s);
+
+      const v = {};
+      const update = () => {
+        const a = compute(v);
+        const isStr = typeof a === 'string';
+        s.querySelector('pre').textContent = isStr ? a : a.summary;
+        s.querySelector('canvas').hidden = isStr;
+        const leg = s.querySelector('.legend');
+        leg.hidden = isStr || !a.names;
+        if (!isStr && a.names) {
+          leg.innerHTML = a.names
+            .map((name, idx) => `<span><i class="sw" style="background:${palette[idx % palette.length]}"></i>${name}</span>`)
+            .join('');
+        }
+        s.querySelector('small').textContent = isStr ? '' : a.label;
+        if (!isStr) plot(s.querySelector('canvas'), a);
+      };
+
+      for (const [key, label, min, max, step, initial] of defs) {
+        v[key] = initial;
+        const l = document.createElement('label');
+        l.innerHTML = `${label}<output>${initial}</output><input type="range" min="${min}" max="${max}" step="${step}" value="${initial}">`;
+        l.querySelector('input').oninput = e => {
+          v[key] = +e.target.value;
+          l.querySelector('output').textContent = v[key];
+          update();
+        };
+        s.querySelector('.controls').append(l);
+      }
+      update();
+    }
+  </script>
+</body>
+</html>

@@ -1,8 +1,18 @@
-import translations from '../data/translations.json'
-import ui from '../data/ui-translations.json'
 import type { Language } from '../types'
-const dictionary:Record<string,Partial<Record<Language,string>>>={...translations,...ui}
-const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
+type Dictionary=Record<string,Partial<Record<Language,string>>>
+// The dictionaries (about 680 KB) load only when a non-English language is chosen.
+let dictionary:Dictionary={}
+let keys:string[]=[]
+let loading:Promise<void>|null=null
+export function dictionaryLoaded(){return keys.length>0}
+export function loadDictionary(language:Language):Promise<void>{
+ if(language==='en'||keys.length)return Promise.resolve()
+ loading??=Promise.all([import('../data/translations.json'),import('../data/ui-translations.json')]).then(([translations,ui])=>{
+  dictionary={...(translations.default as Dictionary),...(ui.default as Dictionary)}
+  keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length)
+ })
+ return loading
+}
 export function translate(source:string,language:Language):string {
  if(language==='en')return source
  if(dictionary[source]?.[language])return dictionary[source][language]!
@@ -17,4 +27,4 @@ export function translate(source:string,language:Language):string {
  return result
 }
 export const supportedLanguages:Language[]=['en','zh-Hans']
-export const translationDictionary=dictionary
+export const translationDictionary=()=>dictionary

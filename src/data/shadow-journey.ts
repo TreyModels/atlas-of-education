@@ -3,7 +3,7 @@ export const shadowJourney: Journey = {
   "kicker": "Shadow education \u00b7 Cambodia",
   "title": "Why do pupils pay their own teachers?",
   "lede": "In six Siem Reap schools, about four in five secondary pupils bought private lessons, and more than half of those lessons came from the teacher who already taught them (Bray and colleagues, 2016 and 2018). This page follows one question through the Atlas models: can those published patterns tell three rival explanations apart \u2014 a timetable too short, content held back and sold, or goodwill bought from your own teacher? The short answer is no. The way the models fail is more useful than a tidy verdict would have been.",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "family": "shadow",
   "why": [
     {
@@ -67,7 +67,7 @@ export const shadowJourney: Journey = {
         },
         {
           "label": "Shadow education research folder and README",
-          "href": "https://github.com/TreyModels/atlas-of-education/tree/main/research/shadow-education"
+          "href": "https://github.com/TreyModels/atlas-worlds/tree/main/research/shadow-education"
         }
       ],
       "models": [
@@ -126,7 +126,7 @@ export const shadowJourney: Journey = {
         },
         {
           "label": "Tutoring ABM review reruns (14 November 2026)",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/shadow-abm/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/shadow-abm/README.md"
         }
       ],
       "models": [
@@ -177,11 +177,11 @@ export const shadowJourney: Journey = {
       "sources": [
         {
           "label": "Tutoring ABM review reruns: fresh-world fit, ESS and evidence",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/shadow-abm/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/shadow-abm/README.md"
         },
         {
           "label": "The research README (generated from results/*.json)",
-          "href": "https://github.com/TreyModels/atlas-of-education/tree/main/research/shadow-education"
+          "href": "https://github.com/TreyModels/atlas-worlds/tree/main/research/shadow-education"
         }
       ],
       "models": []
@@ -277,11 +277,11 @@ export const shadowJourney: Journey = {
       "sources": [
         {
           "label": "Research README: equivalence, recovery test and discrimination test",
-          "href": "https://github.com/TreyModels/atlas-of-education/tree/main/research/shadow-education"
+          "href": "https://github.com/TreyModels/atlas-worlds/tree/main/research/shadow-education"
         },
         {
           "label": "Tutoring ABM review reruns: shared code and policy agreement",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/shadow-abm/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/shadow-abm/README.md"
         }
       ],
       "models": []
@@ -330,7 +330,7 @@ export const shadowJourney: Journey = {
       "sources": [
         {
           "label": "\u201cTo make the explanations rivals\u201d: the candidate signatures",
-          "href": "https://github.com/TreyModels/atlas-of-education/tree/main/research/shadow-education"
+          "href": "https://github.com/TreyModels/atlas-worlds/tree/main/research/shadow-education"
         }
       ],
       "models": [
@@ -407,7 +407,7 @@ export const shadowJourney: Journey = {
       "purpose": "mechanism",
       "state": "developing",
       "note": "The equivalence check, the simulated dataset bank, the recovery test and the discrimination test, with scripts to rerun them. Still developing: the planned paper on telling the explanations apart cannot be written from this model as built.",
-      "research": "https://github.com/TreyModels/atlas-of-education/tree/main/research/shadow-education"
+      "research": "https://github.com/TreyModels/atlas-worlds/tree/main/research/shadow-education"
     }
   },
   "bottomLine": "In the archived runs the three explanations fit the seven published patterns about equally well, and favour turned out to be thin with a different label: all 116 fitted favour settings, rewritten, give identical outputs. Their agreement about policy comes from shared code, not from independent evidence, so nothing here ranks the explanations. What the work does deliver is a sharper question and three measurable signatures for the next version."

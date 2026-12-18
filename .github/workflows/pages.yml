@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # check-numbers reads page numbers' sources at fixed commits on other branches
+      - name: Fetch the Pinnacle Point source repository
+        run: git clone --quiet --filter=blob:none https://github.com/TreyModels/pinnacle-point-models.git "$RUNNER_TEMP/ppm"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,6 +29,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run check:dist
+        env:
+          PPM_REPO: ${{ runner.temp }}/ppm
+          ATLAS_REQUIRE_SOURCES: '1'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

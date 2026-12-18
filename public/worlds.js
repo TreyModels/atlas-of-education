@@ -28,7 +28,7 @@ globalThis.AtlasWorldsLab = (() => {
   const cambodia = {
     id: 'cambodia', nav: 'Cambodia · Child labour', title: 'School and work in Cambodia',
     meta: 'EDUCATION WORLD 01 · 2025–2036', question: 'What happens to child labour when school costs less or offers more protection?',
-    version: 'Atlas of Education 0.11.2 · Cambodia child world · all policy levers', engines: ['camchild.js'],
+    version: 'Atlas Worlds 0.11.2 · Cambodia child world · all policy levers', engines: ['camchild.js'],
     defaults: {cash: 0, cashU: 0, feeding: 0, protection: 0, leftSupport: 0, harvest: 0, bridging: 0, tutorFix: 0,
       ban: 0, floorRise: 0, garmentBoom: 0, debtRelief: 0, thaiOpen: 1, runs: '4', seed: 7},
     controls: [
@@ -109,7 +109,7 @@ globalThis.AtlasWorldsLab = (() => {
   const china = {
     id: 'china', nav: 'China · Graduate jobs', title: 'China’s graduate queue',
     meta: 'EDUCATION WORLD 02 · MONTHLY LABOUR MARKET', question: 'How do the number of graduates and the demand for graduate jobs change youth unemployment?',
-    version: 'Atlas of Education 0.11.2 · Tilly graduate queue', engines: ['youth.js', 'atlas_data.js'],
+    version: 'Atlas Worlds 0.11.2 · Tilly graduate queue', engines: ['youth.js', 'atlas_data.js'],
     defaults: {gradSupply: 1, dr_drop: chinaFit.dr_drop, hoard: chinaFit.hoard, wait_max: chinaFit.wait_max},
     controls: [
       range('gradSupply', 'Graduate entrants from 2019', .5, 1.5, .01, v => number(v, 2) + '×', 'Scale the graduate input series after 2018.'),
@@ -155,7 +155,7 @@ globalThis.AtlasWorldsLab = (() => {
   const teachers = {
     id: 'teachers', nav: 'Planning · Teachers', title: 'Can teacher supply keep up?',
     meta: 'PLANNING TOOL 01 · 2025–2050', question: 'When does a teacher shortage open up if training takes longer or more teachers leave?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab teacher projection', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab teacher projection', engines: ['lab_models.js'],
     defaults: {growth: .02, lag: 4, cap: .1, youngQuit: .06},
     controls: [
       range('growth', 'Annual growth in teachers needed', -.04, .05, .005, pct, 'Sets the demand path from the starting teacher stock.'),
@@ -541,7 +541,7 @@ globalThis.AtlasWorldsLab = (() => {
   const cohortWorld = {
     id: 'cohort', nav: 'Planning · Reconstructed cohort', title: 'How many entrants finish primary school?',
     meta: 'PLANNING TOOL 02 · FLOWS AND INTERNAL EFFICIENCY', question: 'How do repetition and dropout change how many of 1,000 entrants graduate, and how many pupil-years each graduate costs?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab reconstructed cohort', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab reconstructed cohort', engines: ['lab_models.js'],
     defaults: {rep1: .18, repLater: .07, drop1: .08, dropLater: .05, maxRep: 3},
     controls: [
       range('rep1', 'Repetition in Grade 1', 0, .4, .01, pct, 'Share of Grade 1 pupils who repeat the grade.'),
@@ -585,7 +585,7 @@ globalThis.AtlasWorldsLab = (() => {
   const sectorWorld = {
     id: 'sector', nav: 'Planning · Sector simulation', title: 'Can the budget pay for the plan?',
     meta: 'PLANNING TOOL 03 · POPULATION AND ENROLMENT · 2025–2045', question: 'What teachers, classrooms and money do intake, repetition and dropout targets imply, and what is left unfunded?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab sector simulation', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab sector simulation', engines: ['lab_models.js'],
     defaults: {intakeT: 1, repT: .03, dropT: .01, ptrT: 40, salaryT: 3.5, growth: .05, eduShare: .15, popGrowth: 0},
     controls: [
       range('intakeT', 'Target gross intake rate', .8, 1.2, .01, pct, 'New Grade 1 entrants as a share of six-year-olds, reached by 2035.'),
@@ -637,7 +637,7 @@ globalThis.AtlasWorldsLab = (() => {
   const schoolMapWorld = {
     id: 'schoolmap', nav: 'Planning · School mapping', title: 'Where should the next schools go?',
     meta: 'PLANNING TOOL 04 · ACCESS AND PLACES', question: 'How far do children walk as new schools are added, and does building in the largest villages do as well as choosing sites carefully?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab school mapping', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab school mapping', engines: ['lab_models.js'],
     defaults: {add: 4, rule: 'greedy', maxKm: 3},
     controls: [
       range('add', 'New schools', 0, 12, 1, v => number(v), 'Schools added one at a time to the existing school.'),
@@ -676,7 +676,7 @@ globalThis.AtlasWorldsLab = (() => {
   const laysWorld = {
     id: 'lays', nav: 'Planning · Learning-adjusted years', title: 'Are years in school years of learning?',
     meta: 'PLANNING TOOL 05 · LEARNING AND TARGETS', question: 'How many years of schooling turn into years of learning, and how many children cannot read with comprehension?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab learning-adjusted years', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab learning-adjusted years', engines: ['lab_models.js'],
     defaults: {hlo: 450, eys: 9.5, oos: .08, bmp: .3},
     controls: [
       range('hlo', 'Harmonised test score', 300, 625, 5, v => number(v), 'Harmonised learning outcomes on the 300–625 scale; 625 is the benchmark of full learning.'),
@@ -716,7 +716,7 @@ globalThis.AtlasWorldsLab = (() => {
   const absorptionWorld = {
     id: 'absorption', nav: 'Planning · Graduate absorption', title: 'Can the economy absorb its graduates?',
     meta: 'PLANNING TOOL 06 · WORK AND EXTERNAL EFFICIENCY · 2025–2045', question: 'Do graduate-job openings keep pace with graduates, and how long does the queue of the unabsorbed grow?',
-    version: 'Atlas of Education 0.11.2 · Planning Lab graduate absorption', engines: ['lab_models.js'],
+    version: 'Atlas Worlds 0.11.2 · Planning Lab graduate absorption', engines: ['lab_models.js'],
     defaults: {gradGrowth: .05, gdpGrowth: .05, elasticity: .4, skillShift: .01, clear: .4},
     controls: [
       range('gradGrowth', 'Growth in graduates a year', -.02, .12, .005, pct, 'Starts from 90,000 graduates in 2025.'),

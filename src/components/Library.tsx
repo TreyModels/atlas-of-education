@@ -11,7 +11,7 @@ import { homeExplainer } from '../data/home-explainer'
 import { modelFamilies } from '../data/model-catalogue'
 const families = modelFamilies
 const sectionIds: Record<ModelFamily, string> = {
-  education: 'education-models', systems: 'school-systems', planning: 'planning-lab', angkor: 'angkor-case', fertility: 'fertility-models', shadow: 'shadow-models', deephistory: 'deep-history', politics: 'political-economy', extension: 'extension-field-schools',
+  education: 'education-models', systems: 'school-systems', planning: 'planning-lab', angkor: 'angkor-case', fertility: 'fertility-models', shadow: 'shadow-models', deephistory: 'deep-history', extension: 'extension-field-schools',
 }
 const isDownloadItem = (item: CatalogueItem) => item.method.toLowerCase().includes('download')
 

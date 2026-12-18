@@ -1,8 +1,9 @@
 import { worlds } from '../models'
 import { schoolFutures } from '../components/SchoolFutures'
 import { tagGroup, tagsFor } from './model-tags'
+import { shelfForCatalogue, type ShelfId } from '../site/entries'
 
-export type ModelFamily = 'education' | 'systems' | 'planning' | 'angkor' | 'fertility' | 'shadow' | 'deephistory' | 'politics' | 'extension'
+export type ModelFamily = 'education' | 'systems' | 'planning' | 'angkor' | 'fertility' | 'shadow' | 'deephistory' | 'extension'
 export type CatalogueItem = {
   id: string
   family: ModelFamily
@@ -17,10 +18,12 @@ export type CatalogueItem = {
   keywords?: string
   /** Curated hashtags, e.g. ['angkor','workbench','water']. Family and kind tags are automatic. */
   tags: string[]
+  /** Which shelf of the new site this entry sits on (src/site/entries.ts). */
+  shelf: ShelfId
 }
 
 /** Entries as authored: tags are derived once, centrally, in `catalogue` below. */
-type CatalogueItemInput = Omit<CatalogueItem, 'tags'>
+type CatalogueItemInput = Omit<CatalogueItem, 'tags' | 'shelf'>
 
 const atlas = 'reference/education/index.html'
 const external = (id: string, family: ModelFamily, title: string, question: string, method: string, target: string, keywords = ''): CatalogueItemInput => ({
@@ -102,13 +105,6 @@ const deephistory: CatalogueItemInput[] = [
   { id: 'out-of-africa-bundle', family: 'deephistory', title: 'Out of Africa model bundle', question: 'The Python model, the 800-run Monte Carlo results, the landscape grid and the static maps.', method: 'Code & data · download', format: 'Code & data download', route: 'story-deephistory', downloadHref: 'research/out-of-africa/coast-or-herds-model.zip', keywords: 'out of Africa code data download python' },
 ]
 
-const politics: CatalogueItemInput[] = [
-  { id: 'ccp-v1', family: 'politics', title: 'CCP bus · Rival mechanisms', question: 'Which rival mechanism — enforcement, social trap or bus — best reproduces the observed pattern of disciplinary filings?', method: 'Stored experiment · Mechanism comparison', format: 'Code & data download', route: 'story-politics', downloadHref: 'research/ccp-bus/ccp-bus-v1.zip', keywords: 'CCP corruption enforcement social trap bus mechanism comparison' },
-  { id: 'ccp-v3', family: 'politics', title: 'CCP bus · Economy and factions', question: 'How do economic conditions and factional competition interact to shape enforcement outcomes in the stored exploratory fit?', method: 'Stored experiment · Exploratory fit', format: 'Code & data download', route: 'story-politics', downloadHref: 'research/ccp-bus/ccp-bus-v3.zip', keywords: 'CCP economy factions exploratory fit enforcement' },
-  { id: 'ccp-v6', family: 'politics', title: 'CCP bus · Tilly mechanisms', question: 'Can Tilly-style state-making mechanisms — extraction, coercion and capital — illustrate how enforcement obligations outlast a campaign?', method: 'Stored experiment · Illustrative kernel', format: 'Code & data download', route: 'story-politics', downloadHref: 'research/ccp-bus/ccp-bus-v6.zip', keywords: 'CCP Tilly state making extraction coercion capital illustrative kernel' },
-  { id: 'ccp-v7', family: 'politics', title: 'CCP bus · Identification comparison', question: 'How do three mechanism families compare on identification in a common kernel — what each can and cannot distinguish given the observed disciplinary filings?', method: 'Stored experiment · Retrospective evaluation', format: 'Code & data download', route: 'story-politics', downloadHref: 'research/ccp-bus/ccp-bus-v7.zip', keywords: 'CCP identification comparison retrospective evaluation disciplinary filings mechanism families common kernel' },
-]
-
 const extension: CatalogueItemInput[] = [
   { id: 'fs-diffusion', family: 'extension', title: 'Farmer field schools · Diffusion', question: 'How does adoption spread through a finite horizon when existing adopters mediate it after an initial seed?', method: 'Stored experiment · diffusion grid', format: 'Code & data download', route: 'story-extension', downloadHref: 'research/field-schools/field-schools-models.zip', keywords: 'extension diffusion adoption finite horizon adopter mediated seed' },
   { id: 'fs-foodprice', family: 'extension', title: 'Farmer field schools · Food-price politics', question: 'What does the food-price model show on its endogenous simulated path, and what can it not show?', method: 'Stored experiment · annual periods 2004–2024', format: 'Code & data download', route: 'story-extension', downloadHref: 'research/field-schools/field-schools-models.zip', keywords: 'extension food price politics OLS endogenous simulated path' },
@@ -116,8 +112,8 @@ const extension: CatalogueItemInput[] = [
   { id: 'fs-pricetag', family: 'extension', title: 'Farmer field schools · Price-tag advice market', question: 'What did the earlier price-tag advice story propose about ambiguity and willingness to pay for private advice?', method: 'Historical mechanism card', format: 'Narrated journey', route: 'story-extension', keywords: 'extension price tag advice market historical unverified ambiguity willingness to pay' },
 ]
 
-const catalogueInput: CatalogueItemInput[] = [...education, ...systems, ...planning, ...angkor, ...fertility, ...shadow, ...deephistory, ...politics, ...extension]
-export const catalogue: CatalogueItem[] = catalogueInput.map(item => ({ ...item, tags: tagsFor(item) }))
+const catalogueInput: CatalogueItemInput[] = [...education, ...systems, ...planning, ...angkor, ...fertility, ...shadow, ...deephistory, ...extension]
+export const catalogue: CatalogueItem[] = catalogueInput.map(item => ({ ...item, tags: tagsFor(item), shelf: shelfForCatalogue(item.id, item.family) }))
 
 /** Reverse index: tag -> entries. Family and kind tags included. */
 export const tagIndex: Record<string, CatalogueItem[]> = {}
@@ -133,12 +129,12 @@ export const typeTags: string[] = allTags.filter(tag => tagGroup(tag) === 'type'
 export const statusTags: string[] = allTags.filter(tag => tagGroup(tag) === 'status').sort(byUsage)
 export const tagStats = { total: allTags.length, broad: broadTags.length, specific: specificTags.length, type: typeTags.length, status: statusTags.length }
 export { tagGroup, tagsFor }
-export const modelFamilies: ModelFamily[] = ['education', 'systems', 'planning', 'angkor', 'fertility', 'shadow', 'deephistory', 'politics', 'extension']
+export const modelFamilies: ModelFamily[] = ['education', 'systems', 'planning', 'angkor', 'fertility', 'shadow', 'deephistory', 'extension']
 
 /** Menu and homepage grouping (Trey, 19 Nov 2026). Families are research areas; the toolkit is methods, not models. */
 export const familyGroups: { id: string; title: string; families: ModelFamily[] }[] = [
   { id: 'education', title: 'Education and schooling', families: ['education', 'shadow', 'systems', 'extension'] },
-  { id: 'society', title: 'Societies, history and evolution', families: ['angkor', 'deephistory', 'fertility', 'politics'] },
+  { id: 'society', title: 'Societies, history and evolution', families: ['angkor', 'deephistory', 'fertility'] },
   { id: 'tools', title: 'Planning toolkit', families: ['planning'] },
 ]
 export const familyItems = (family: ModelFamily) => catalogue.filter(item => item.family === family)
@@ -181,11 +177,6 @@ export const familyInfo: Record<ModelFamily, { title: string; short: string; que
     question: 'How did people get from Africa to Australia?',
     description: 'A paleo-landscape model of the exit from Africa 85,000–65,000 years ago: coast-huggers, big-game hunters and mixed foragers raced across shifting sea levels and Green Arabia.',
   },
-  politics: {
-    title: 'Political economy', short: 'Political economy',
-    question: 'Can enforcement change corruption when obligations outlast a campaign?',
-    description: 'Four stored model versions compare competing synthetic mechanisms against observed disciplinary filings. The models describe mechanisms, not the prevalence of corruption.',
-  },
   extension: {
     title: 'Farmer field schools & food politics', short: 'Field schools',
     question: 'Can training farmers change what they know without making adoption pay?',
@@ -223,13 +214,6 @@ export const familyResearch: Record<ModelFamily, { label: string; href: string }
     { label: 'Coast or herds? Full write-up', href: 'research/out-of-africa.html' },
     { label: 'Model bundle · code, data & maps', href: 'research/out-of-africa/coast-or-herds-model.zip' },
   ],
-  politics: [
-    { label: 'CCP bus · Rival mechanisms (v1)', href: 'research/ccp-bus/ccp-bus-v1.zip' },
-    { label: 'CCP bus · Economy and factions (v3)', href: 'research/ccp-bus/ccp-bus-v3.zip' },
-    { label: 'CCP bus · Tilly mechanisms (v6)', href: 'research/ccp-bus/ccp-bus-v6.zip' },
-    { label: 'CCP bus · Identification comparison (v7)', href: 'research/ccp-bus/ccp-bus-v7.zip' },
-    { label: 'Source · experiments/ccp-bus/models/', href: 'https://github.com/TreyModels/atlas-of-education/tree/2e19f07/experiments/ccp-bus/models/' },
-  ],
   extension: [
     { label: 'Model bundle · code, data & README', href: 'research/field-schools/field-schools-models.zip' },
     { label: 'README', href: 'research/field-schools/README.md' },
@@ -246,7 +230,7 @@ const experimentalInput: CatalogueItemInput[] = [
     keywords: 'scenario theatre pinned comparison experimental planning sector',
   },
 ]
-export const experimentalInterfaces: CatalogueItem[] = experimentalInput.map(item => ({ ...item, tags: tagsFor(item) }))
+export const experimentalInterfaces: CatalogueItem[] = experimentalInput.map(item => ({ ...item, tags: tagsFor(item), shelf: 'experimental' as const }))
 
 export const classicLabs = [
   { title: 'Original Angkor Atlas', description: 'The unified offline experiment in rice, population, temples, labour and regional competition.', href: 'reference/angkor/index.html', label: 'Classic integrated lab' },

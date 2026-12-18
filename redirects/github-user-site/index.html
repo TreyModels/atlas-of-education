@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Atlas Worlds has moved</title>
+<script>
+  // Old addresses: treymodels.github.io/atlas-of-education/<anything> now live at /atlas-worlds/<anything>.
+  // Keeps the rest of the path, the query (?lang=zh-Hans) and the hash (#story-angkor).
+  (function () {
+    var OLD = '/atlas-of-education', NEW = '/atlas-worlds'
+    var path = location.pathname
+    if (path === NEW || path.indexOf(NEW + '/') === 0) return // a missing page on the new site: never loop
+    var rest = path === OLD || path.indexOf(OLD + '/') === 0 ? path.slice(OLD.length) : '/'
+    location.replace(NEW + (rest || '/') + location.search + location.hash)
+  })()
+</script>
+</head>
+<body>
+<p>Atlas Worlds has moved to <a href="/atlas-worlds/">treymodels.github.io/atlas-worlds</a>.</p>
+</body>
+</html>
