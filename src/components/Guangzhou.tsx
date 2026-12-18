@@ -7,7 +7,7 @@ const bins = [
   { label: '30–45%', value: 1.488495 }, { label: '45–60%', value: 1.412554 },
   { label: '60–75%', value: 1.292776 }, { label: '75–90%', value: 1.243324 },
 ]
-const release = 'https://github.com/TreyModels/atlas-of-education/releases/tag/v2026.11.27-guangzhou-r2'
+const release = 'https://github.com/TreyModels/atlas-worlds/releases/tag/v2026.11.27-guangzhou-r2'
 
 
 function Pathways({ chinese = false }: { chinese?: boolean }) {
@@ -62,7 +62,7 @@ export function Guangzhou({ language }: { language: Language }) {
     </div></main>
   return <main id="main-content" className="gz">
     <header className="gz-hero"><div className="gz-wrap">
-      <p className="gz-kicker">ATLAS OF EDUCATION · GUANGZHOU</p>
+      <p className="gz-kicker">ATLAS WORLDS · GUANGZHOU</p>
       <h1>Same score,<br /><em>same chance?</em></h1>
       <p className="gz-lead">A model of family resources, tutoring and the competition for university places.</p>
       <p>When students reach the same entrance score by different routes, what does equal treatment at the next gate tell us about fairness?</p>
@@ -101,7 +101,7 @@ export function Guangzhou({ language }: { language: Language }) {
         <p>Selected mathematical properties were checked in Lean, including the balance between pupils gaining and losing seats when both rankings fill the same number of places. The Python cutoff admits ties, so exact seat capacity is checked for each sampled run rather than guaranteed for every possible input.</p>
         <p>Field context comes from the author’s observations and one confidential informant. The informant’s educational pathway is not included on this public page.</p>
       </section>
-      <section className="gz-section"><p className="gz-kicker">OPEN RESEARCH</p><h2>Help improve the assumptions</h2><p>The model has no empirical moment-matching calibration or independent validation sample. Families do not re-optimize their budgets and prices do not adjust after a policy switch. Neutral-world tests and a complete 32-input rank-sensitivity table are bundled with the code.</p><p>The most valuable evidence would connect entrance scores, class and teacher assignments, tutoring, family resources and later results. The parameter register identifies the ranges and their sources. Contributions with a clear population, year, units and source are welcome.</p><div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">Read the paper</a><a href={release}>Code, proofs and synthetic data ↗</a><a href="research/guangzhou/model.zip">Download complete ZIP</a><a href="https://doi.org/10.5281/zenodo.24575246">Earlier archive DOI ↗</a><a href="https://github.com/TreyModels/atlas-of-education/issues">Suggest evidence ↗</a></div></section>
+      <section className="gz-section"><p className="gz-kicker">OPEN RESEARCH</p><h2>Help improve the assumptions</h2><p>The model has no empirical moment-matching calibration or independent validation sample. Families do not re-optimize their budgets and prices do not adjust after a policy switch. Neutral-world tests and a complete 32-input rank-sensitivity table are bundled with the code.</p><p>The most valuable evidence would connect entrance scores, class and teacher assignments, tutoring, family resources and later results. The parameter register identifies the ranges and their sources. Contributions with a clear population, year, units and source are welcome.</p><div className="gz-actions"><a className="gz-primary" href="research/guangzhou/paper.pdf">Read the paper</a><a href={release}>Code, proofs and synthetic data ↗</a><a href="research/guangzhou/model.zip">Download complete ZIP</a><a href="https://doi.org/10.5281/zenodo.24575246">Earlier archive DOI ↗</a><a href="https://github.com/TreyModels/atlas-worlds/issues">Suggest evidence ↗</a></div></section>
     </div>
   </main>
 }

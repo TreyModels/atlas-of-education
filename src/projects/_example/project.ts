@@ -1,7 +1,7 @@
 // Fixture for the page checks. Numbers are made up and point at a file in this repo.
 import type { Num, Project, Source } from '../types'
 
-const src = (locator: string): Source => ({ repo: 'atlas-of-education', commit: 'fixture', path: 'src/projects/_example/project.ts', locator })
+const src = (locator: string): Source => ({ repo: 'atlas-worlds', commit: 'fixture', path: 'src/projects/_example/project.ts', locator })
 const n = (value: number, display: string, unit?: string): Num => ({ value, display, unit, source: src(display) })
 
 const project: Project = {

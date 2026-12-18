@@ -7,9 +7,9 @@ const COMMIT = '7e37e2ba0fc2de817c2493dd2300515eab3133ef'
 const GF = 'research/guangzhou-final/'
 const PAPER = { a: `${GF}f15_papers/corrected_2026-12-14/Clean/2026a_clean.docx`, b: `${GF}f15_papers/corrected_2026-12-14/Clean/2026b_clean.docx`, c: `${GF}f15_papers/corrected_2026-12-14/Clean/2026c_clean.docx` }
 const BASELINE = `${GF}f15_papers/evidence/yang/PAPER_BASELINE_NUMBERS.md`
-const src = (path: string, locator: string): Source => ({ repo: 'atlas-of-education', commit: COMMIT, path, locator })
+const src = (path: string, locator: string): Source => ({ repo: 'atlas-worlds', commit: COMMIT, path, locator })
 const num = (value: number, display: string, path: string, locator: string, unit?: string): Num => ({ value, display, unit, source: src(path, locator) })
-const blob = (path: string) => `https://github.com/TreyModels/atlas-of-education/blob/${COMMIT}/${path}`
+const blob = (path: string) => `https://github.com/TreyModels/atlas-worlds/blob/${COMMIT}/${path}`
 
 const numbers = {
   nPupils: num(40000, '40,000', PAPER.a, 'I follow 40,000 pupils through two examinations under each of 20,480 sets of assumptions'),

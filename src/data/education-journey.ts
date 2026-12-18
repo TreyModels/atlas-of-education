@@ -3,7 +3,7 @@ export const educationJourney: Journey = {
   "kicker": "Education & work \u00b7 Credentials, schooling and labour markets",
   "title": "Who stays in school, and what is the diploma worth?",
   "lede": "A credential can teach a skill, rank an applicant or open a queue that would otherwise be closed. Those three jobs pull in different directions. This page follows one question through the Atlas models of education and work: when families, employers and states all respond to the same diploma, what can the evidence actually separate? The short answer is less than we would like, and the models are most useful when they show why.",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "family": "education",
   "why": [
     {
@@ -167,11 +167,11 @@ export const educationJourney: Journey = {
       "sources": [
         {
           "label": "Youth review: bounds, step, holdout and lake null",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/youth-review/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/youth-review/README.md"
         },
         {
           "label": "China forecast ledger",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/research/china-forecast-ledger/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/research/china-forecast-ledger/README.md"
         },
         {
           "label": "Full Education Atlas",
@@ -265,7 +265,7 @@ export const educationJourney: Journey = {
       "sources": [
         {
           "label": "Cambodia child labour: seed spread of headline outputs",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/camchild-seeds/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/camchild-seeds/README.md"
         },
         {
           "label": "The Cambodia household engine",
@@ -375,7 +375,7 @@ export const educationJourney: Journey = {
         },
         {
           "label": "Credential-floor research folder",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/research/credential-floor/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/research/credential-floor/README.md"
         },
         {
           "label": "Cambodia DHS 2021\u201322 (FR377)",
@@ -521,7 +521,7 @@ export const educationJourney: Journey = {
         },
         {
           "label": "Review status and evidence gaps",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/REVIEW_STATUS.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/REVIEW_STATUS.md"
         }
       ],
       "models": []
@@ -536,7 +536,7 @@ export const educationJourney: Journey = {
       "state": "developing",
       "note": "Fitted to the supplied NBS graduate series. Status: fitted + free residual. The +5 pp rise survives refits, but the Aug-2021 step carries most of it and is unexplained; a naive benchmark beats the model out of sample (2023 H1 MAE 7.14 vs 2.50; verified Dec 2023\u2013Sep 2026 5.54 vs 1.61). The 2024 reporting-definition change and several labour-market responses remain assumptions.",
       "route": "china",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/youth-review/README.md"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/youth-review/README.md"
     },
     "cambodia": {
       "id": "cambodia",
@@ -546,7 +546,7 @@ export const educationJourney: Journey = {
       "note": "6,000 households over 12 years, 2025\u20132036. Out-of-school rates are calibrated; the cost index is illustrative and its unit costs are unsourced. Five of 13 single-lever effects on the 2036 national child-labour rate are smaller than the reference seed SD of 0.46 pp. School values are calibrated, not measured.",
       "engine": "engines/camchild.js",
       "route": "cambodia",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/camchild-seeds/README.md"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/camchild-seeds/README.md"
     },
     "credentials": {
       "id": "credentials",
@@ -555,7 +555,7 @@ export const educationJourney: Journey = {
       "state": "developing",
       "note": "24,000 draws per country \u00d7 structure. With a hard liquidity threshold no draw fits the wealth profile and the relational floor fails; with a graded threshold all three structures fit and predict 57\u201358% against 55\u201364% observed. Stored v2.1 results are historical; the premium counterfactual now compares falling and baseline paths in the same year (2035), and the paired effect must be rerun.",
       "route": "credentials",
-      "research": "https://github.com/TreyModels/atlas-of-education/blob/main/research/credential-floor/README.md"
+      "research": "https://github.com/TreyModels/atlas-worlds/blob/main/research/credential-floor/README.md"
     },
     "massification-parents": {
       "id": "massification-parents",

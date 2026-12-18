@@ -5,7 +5,7 @@
 
 import type { Journey, ModelCard } from '../../data/angkor-journey'
 
-const REPO = 'https://github.com/TreyModels/atlas-of-education'
+const REPO = 'https://github.com/TreyModels/atlas-worlds'
 const COMMIT = '2e19f07'
 const MODELS = `${REPO}/blob/${COMMIT}/experiments/ccp-bus/models`
 const BRIEFING = `${REPO}/blob/main/experiments/ccp-bus/BRIEFING.md`

@@ -1,6 +1,6 @@
 # The teaching track
 
-This folder turns the Atlas of Education into a course resource. The idea is simple. An external review on 14 November 2026 found that most models in the Atlas are "illustrative": their headline results come from assumptions built into them. Every model stays in the Atlas. Each review finding becomes an exercise in which students find the built-in result themselves.
+This folder turns Atlas Worlds into a course resource. The idea is simple. An external review on 14 November 2026 found that most models in the Atlas are "illustrative": their headline results come from assumptions built into them. Every model stays in the Atlas. Each review finding becomes an exercise in which students find the built-in result themselves.
 
 - `EXERCISES.md`: twelve "find the built-in result" exercises, ordered from easiest to hardest, 20 to 40 minutes each.
 - `COURSE_MAP.md`: an eight-session module, "Reading models critically", with readings, hand-ins and a capstone.

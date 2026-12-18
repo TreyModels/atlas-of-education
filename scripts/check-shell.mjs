@@ -28,7 +28,7 @@ try {
   assert.ok(!homeText.includes('failed a test we set in advance'), 'What didn’t work blurb does not claim every test was set in advance')
   assert.equal(await home.page.locator('#home-didnt-work .entry-evidence').count(), await home.page.locator('#home-didnt-work .entry-list li').count(), 'every What didn’t work entry has an evidence label')
   const rc = await home.page.locator('#home-didnt-work a', { hasText: 'long, supported childhood' }).getAttribute('href')
-  assert.ok(rc.endsWith('research/release-capture.html#:~:text=the%20Domus%20ABM'), 'Release and Capture links to the Domus experiment')
+  assert.ok(rc.endsWith('research/release-capture.html#domus-rev16'), 'Release and Capture links to the Domus experiment')
   // Everything opens the model catalogue, which lists and finds the project pages but never the unlisted one.
   const everything = await home.page.locator('.site-nav a', { hasText: 'Everything' }).getAttribute('href')
   assert.ok(everything.endsWith('#catalogue'), 'Everything goes to the catalogue')

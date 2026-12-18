@@ -557,7 +557,7 @@ function runStoryAction(action) {
   else if (action === 'sources') navigateMode('explorer', 'sources');
   else if (action === 'dials') goDials();
   else if (action === 'methods') location.href = lang === 'zh' ? 'methods.html#zh' : 'methods.html';
-  else if (action === 'github') window.open('https://github.com/TreyModels/atlas-of-education', '_blank', 'noopener');
+  else if (action === 'github') window.open('https://github.com/TreyModels/atlas-worlds', '_blank', 'noopener');
 }
 
 function renderStoryStep() {
@@ -1162,7 +1162,7 @@ async function start() {
     });
 
     $('copy-bib').addEventListener('click', async () => {
-      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 2.3 draft, Atlas of Education},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas of Education collection}\n}`;
+      const bib = `@misc{menefee2026guangzhou,\n  author = {Menefee, James W., III},\n  title = {Educational Opportunity and Private Tutoring in Guangzhou},\n  year = {2026},\n  note = {Working paper, Revision 2.3 draft, Atlas Worlds},\n  doi = {10.5281/zenodo.24369167},\n  comment = {DOI refers to the Atlas Worlds collection}\n}`;
       try {
         await navigator.clipboard.writeText(bib);
         $('cite-status').textContent = T().bibCopied;

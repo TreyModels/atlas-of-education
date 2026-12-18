@@ -14,7 +14,7 @@ node scripts/build-kit.mjs kits/<slug>/manifest.json
 {
   "slug": "example",
   "version": "v1",
-  "sourceRepo": "atlas-of-education",
+  "sourceRepo": "atlas-worlds",
   "sourceCommit": "<full commit hash the files come from>",
   "files": [
     { "from": "kits/example/README.md", "to": "README.md" },

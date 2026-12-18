@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Number checks. Run after `npm run build`.
 // 1. Every `source: { repo, commit, path, locator }` in src/projects/*/project.ts must contain the locator.
-//    repo 'atlas-of-education' is read from this repo; repo 'pinnacle-point-models' from the clone at $PPM_REPO
+//    repo 'atlas-worlds' (formerly 'atlas-of-education') is read from this repo; repo 'pinnacle-point-models' from the clone at $PPM_REPO
 //    (default ~/pinnacle-point-models-exploratory). A missing clone or commit is counted as skipped, not passed.
 // 2. Superseded figures (denylist) must not appear in dist/assets/*.js or any dist/**/index.html.
 //    Exception: a denylisted string that appears on an `old:` line of a project.ts (a corrections
@@ -29,7 +29,8 @@ import { pathToFileURL } from 'node:url'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 const REPOS = {
-  'atlas-of-education': root,
+  'atlas-worlds': root,
+  'atlas-of-education': root, // the repository's name before December 2026
   'pinnacle-point-models': process.env.PPM_REPO || join(homedir(), 'pinnacle-point-models-exploratory'),
 }
 const isNum = value => value && typeof value === 'object' && typeof value.display === 'string' && value.source && typeof value.source.locator === 'string'
@@ -80,7 +81,7 @@ for (const file of projectFiles) {
     const { repo, path, locator } = n.source
     const text = sourceText(n.source)
     // A file in this checkout ('worktree' or 'fixture') must exist: missing is a failure, not a skip.
-    if (text === null && repo === 'atlas-of-education' && (n.source.commit === 'worktree' || n.source.commit === 'fixture')) { failures.push(`${relative(root, file)}: ${n.display} cites ${path}, which is not in this checkout`); continue }
+    if (text === null && REPOS[repo] === root && (n.source.commit === 'worktree' || n.source.commit === 'fixture')) { failures.push(`${relative(root, file)}: ${n.display} cites ${path}, which is not in this checkout`); continue }
     if (text === null) { skippedSources++; tally(repo, 'skipped'); continue }
     checkedSources++; tally(repo, 'checked')
     if (!locator) failures.push(`${relative(root, file)}: ${n.display} has no locator`)

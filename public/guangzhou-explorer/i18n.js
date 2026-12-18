@@ -3,8 +3,8 @@
 window.GZ_I18N = {
   en: {
     htmlLang: 'en',
-    pageTitle: 'Guangzhou Education Explorer · James W. Menefee III · Atlas of Education',
-    brandTitle: 'Atlas of Education',
+    pageTitle: 'Guangzhou Education Explorer · James W. Menefee III · Atlas Worlds',
+    brandTitle: 'Atlas Worlds',
     githubRepo: 'Explorer source on GitHub',
     modeStory: "Guided story (9 short steps)",
     modeExplorer: 'Full Explorer & 141 Assumptions',
@@ -433,7 +433,7 @@ window.GZ_I18N = {
     dlStory: 'Real saved example-cohort results (story_paths.json)',
     dlProv: 'Experiment scope & SHA-256 hashes',
     dlGithub: 'GitHub repository (full Python simulation code)',
-    dlZenodo: 'Zenodo Atlas of Education collection',
+    dlZenodo: 'Zenodo Atlas Worlds collection',
     anchorsHeading: 'Empirical & institutional anchors',
     provHeading: 'Cryptographic provenance (SHA-256)',
     provLead: 'Loaded live from provenance.json so every displayed chart and storyboard chart traces directly back to its saved output file.',
@@ -459,8 +459,8 @@ window.GZ_I18N = {
 
   zh: {
     htmlLang: 'zh-Hans',
-    pageTitle: '广州教育机会交互浏览器 · James W. Menefee III · Atlas of Education',
-    brandTitle: '教育图谱 · Atlas of Education',
+    pageTitle: '广州教育机会交互浏览器 · James W. Menefee III · Atlas Worlds',
+    brandTitle: '教育图谱 · Atlas Worlds',
     githubRepo: '在 GitHub 查看探索器源码',
     modeStory: "故事导览（9个简短步骤）",
     modeExplorer: '完整数据浏览器与141项假设',
@@ -1321,7 +1321,7 @@ Object.assign(window.GZ_I18N.en, {
   ariaChart: 'Saved result chart',
   ariaStoryChart: 'Storyboard saved result chart',
   linkEarlierArchive: 'GitHub working-paper archive (earlier revision)',
-  linkZenodo: 'Zenodo Atlas of Education collection',
+  linkZenodo: 'Zenodo Atlas Worlds collection',
   noteTitle: 'Guangzhou Model Assumption Note (Rev 1.4 · Dr. Trey Menefee)',
   noteDefault: 'Default', noteRange: 'Range', noteSuggested: 'Suggested', noteRationale: 'Rationale', noteLink: 'Link',
   noteUnspecified: '(not specified)', promptCopy: 'Copy:'

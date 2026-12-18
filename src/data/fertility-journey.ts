@@ -5,7 +5,7 @@ export const fertilityJourney: Journey = {
   "title": "Fertility & family formation",
   "lede": "Why did fertility fall across six East and Southeast Asian places, and what can still move it? This journey separates observed period fertility from assumed mechanisms, simulated scenarios and open questions. Read the labels: data, simulation, assumption, open.",
   "family": "fertility",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "why": [
     {
       "claim": "open",
@@ -129,7 +129,7 @@ export const fertilityJourney: Journey = {
       "sources": [
         {
           "label": "Fertility trend check (repository)",
-          "href": "https://github.com/TreyModels/atlas-of-education/blob/main/experiments/fertility-trend-check/README.md"
+          "href": "https://github.com/TreyModels/atlas-worlds/blob/main/experiments/fertility-trend-check/README.md"
         },
         {
           "label": "Fertility collapse lab",

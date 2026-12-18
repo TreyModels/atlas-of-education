@@ -22,14 +22,14 @@ body:
     attributes:
       label: Fork or repository URL
       description: Link to your fork or repository containing the modified version.
-      placeholder: "https://github.com/your-name/atlas-of-education/tree/your-branch"
+      placeholder: "https://github.com/your-name/atlas-worlds/tree/your-branch"
     validations:
       required: true
   - type: input
     id: base_commit
     attributes:
       label: Base commit
-      description: The atlas-of-education commit you started from.
+      description: The atlas-worlds commit you started from.
       placeholder: "e.g. 4f2a91c"
     validations:
       required: true

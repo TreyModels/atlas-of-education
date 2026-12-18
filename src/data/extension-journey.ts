@@ -302,6 +302,6 @@ export const extensionJourney: Journey = {
   },
   bottomLine:
     'Training changes what farmers know. Prices, tenure and fiscal limits change what they can do. These models make that gap explicit and invite you to test it.',
-  repo: 'https://github.com/TreyModels/atlas-of-education',
+  repo: 'https://github.com/TreyModels/atlas-worlds',
   family: 'extension',
 }

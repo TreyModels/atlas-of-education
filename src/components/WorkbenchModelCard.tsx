@@ -25,7 +25,7 @@ export function WorkbenchModelCard({ world, item, t, navigate }: {
   // The pinned engine version strings still carry the historical project name.
   // Show the version number here; the full historical label stays in the
   // evidence panel and the exported run JSON, so provenance is not rewritten.
-  const versionLabel = world.version.replace(/^Atlas of Education\s+/, '')
+  const versionLabel = world.version.replace(/^Atlas (of Education|Worlds)\s+/, '')
   const openTag = (tag: string) => window.dispatchEvent(new CustomEvent<string>('atlas:search', { detail: `#${tag}` }))
 
   return <section className="model-card" aria-labelledby="model-card-title">

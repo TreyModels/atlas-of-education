@@ -47,7 +47,7 @@ export const journey: Journey = {
   kicker: 'Historical systems · Angkor',
   title: 'How did a medieval city feed itself, and what could break it?',
   lede: 'Angkor, in today’s Cambodia, was one of the largest pre-industrial cities ever mapped: an urban landscape of at least 1,500 km² and up to 900,000 people between the 9th and 14th centuries. This page starts from a peer-reviewed study of how its food economy was organised, then follows the Atlas models built on top of it, one assumption at a time.',
-  repo: 'https://github.com/TreyModels/atlas-of-education',
+  repo: 'https://github.com/TreyModels/atlas-worlds',
   family: 'angkor',
   why: [
     { text: 'Cities need farmers to feed people who do not farm. A common view in economic anthropology is that farming more intensively brings diminishing returns: each extra hour of work yields less. Angkor is hard to square with that view. Its core alone held more than 150,000 people.' },
@@ -130,7 +130,7 @@ export const journey: Journey = {
       limitation: [
         { claim: 'open', text: 'The geography and population are synthetic. The older growth engine has no annual grain ledger, and its military and monument spending can exceed its budget. Use it to inspect the growth rules, not as a reconstruction.' },
       ],
-      sources: [{ label: 'Angkor model review: before and after', href: 'https://github.com/TreyModels/atlas-of-education/blob/main/experiments/angkor-review/README.md' }],
+      sources: [{ label: 'Angkor model review: before and after', href: 'https://github.com/TreyModels/atlas-worlds/blob/main/experiments/angkor-review/README.md' }],
       models: ['angkor', 'maintenance'],
     },
     {

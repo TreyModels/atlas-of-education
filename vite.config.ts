@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'n
 import { dirname, resolve } from 'node:path'
 import { unlistedEntries, writeSlugPages, writeUnlistedPages } from './scripts/slug-pages.mjs'
 
-const base = process.env.ATLAS_BASE ?? '/atlas-of-education/'
+const base = process.env.ATLAS_BASE ?? '/atlas-worlds/'
 
 export default defineConfig({
   base,

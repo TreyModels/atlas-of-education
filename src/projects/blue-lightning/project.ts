@@ -6,7 +6,7 @@
 import type { Num, Project, Source } from '../types'
 
 const FISH = 'public/research/small-worlds/fish/'
-const src = (file: string, locator: string): Source => ({ repo: 'atlas-of-education', commit: 'worktree', path: FISH + file, locator })
+const src = (file: string, locator: string): Source => ({ repo: 'atlas-worlds', commit: 'worktree', path: FISH + file, locator })
 const num = (value: number, display: string, file: string, locator: string, unit?: string): Num => ({ value, display, unit, source: src(file, locator) })
 const RESULTS = 'results-2026-12-17.json'
 
@@ -78,7 +78,7 @@ const project: Project = {
     { label: { en: 'The whole story as one model, with what-if presets' }, href: 'research/small-worlds/fish/index.html' },
   ],
   readMore: [
-    { label: { en: 'The code on GitHub: clone it, change an assumption, send a change' }, href: 'https://github.com/TreyModels/atlas-of-education' },
+    { label: { en: 'The code on GitHub: clone it, change an assumption, send a change' }, href: 'https://github.com/TreyModels/atlas-worlds' },
     { label: { en: 'Every assumption: what was observed, what is known, what is guessed' }, href: 'research/small-worlds/fish/assumptions.md' },
     { label: { en: 'The sources behind the fish models' }, href: 'research/small-worlds/fish/sources.md' },
   ],

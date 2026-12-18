@@ -3,7 +3,7 @@ export const systemsJourney: Journey = {
   "kicker": "Population & school systems · cohorts",
   "title": "What happens when a birth wave reaches school?",
   "lede": "A school system is a pipeline with memory. Children born this year become pupils years later, and the teachers they need must have been trained before the wave arrives. This page follows cohorts through schools, teachers, classrooms and budgets in East Asian forecasts, country cases and synthetic teaching worlds. It separates country projections from published inputs, transparent toy worlds, and the limited retrospective checks that actually exist.",
-  "repo": "https://github.com/TreyModels/atlas-of-education",
+  "repo": "https://github.com/TreyModels/atlas-worlds",
   "family": "systems",
   "why": [
     {

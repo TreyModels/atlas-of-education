@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '../..')
-export const BASE = process.env.ATLAS_BASE ?? '/atlas-of-education/'
+export const BASE = process.env.ATLAS_BASE ?? '/atlas-worlds/'
 export const PORT = Number(process.env.CHECK_PORT ?? 4173)
 export const ORIGIN = `http://localhost:${PORT}`
 

@@ -56,7 +56,7 @@ export function Home({ language }: { language: Language }) {
     </section>
     <section className="home-run">
       <h2>{c('Run the code yourself')}</h2>
-      <p>Every result here comes from code, and the code is on <a href="https://github.com/TreyModels/atlas-of-education">GitHub</a>: read it, rerun it, change an assumption. Download kits you can hand to ChatGPT, Claude, Kimi or DeepSeek are coming, page by page.</p>
+      <p>Every result here comes from code, and the code is on <a href="https://github.com/TreyModels/atlas-worlds">GitHub</a>: read it, rerun it, change an assumption. Download kits you can hand to ChatGPT, Claude, Kimi or DeepSeek are coming, page by page.</p>
     </section>
     <section className="home-about">
       <h2>{c('Why I model')}</h2>
