@@ -10,7 +10,7 @@ export const ORIGIN = `http://localhost:${PORT}`
 
 export async function launch() {
   const { chromium } = await import('playwright').catch(() => { throw new Error('Browser checks need Playwright: npm install --no-save playwright && npx playwright install chromium') })
-  const fallback = ['/opt/pw-browsers/chromium', '/Applications/Helium.app/Contents/MacOS/Helium'].find(path => existsSync(path))
+  const fallback = ['/opt/pw-browsers/chromium'].find(path => existsSync(path)) // else set PW_EXECUTABLE to any Chromium
   const executablePath = process.env.PW_EXECUTABLE ?? fallback
   return chromium.launch(executablePath ? { executablePath, headless: true } : { headless: true })
 }

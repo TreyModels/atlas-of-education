@@ -10,6 +10,7 @@
   (function () {
     var OLD = '/atlas-of-education', NEW = '/atlas-worlds'
     var path = location.pathname
+    if (path === NEW || path.indexOf(NEW + '/') === 0) return // a missing page on the new site: never loop
     var rest = path === OLD || path.indexOf(OLD + '/') === 0 ? path.slice(OLD.length) : '/'
     location.replace(NEW + (rest || '/') + location.search + location.hash)
   })()
